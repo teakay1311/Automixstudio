@@ -1,0 +1,1112 @@
+{
+  "schemaVersion": 1,
+  "commands": {
+    "plugin.list": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "filter": {
+            "enum": [
+              "all",
+              "ready",
+              "unscanned",
+              "limited",
+              "errors",
+              "stale"
+            ]
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "query",
+          "filter",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "inventoryPage",
+      "guard": "read local inventory",
+      "mutates": false,
+      "scope": "application",
+      "idempotency": "not_required"
+    },
+    "plugin.discover": {
+      "payload": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "resultType": "ack",
+      "guard": "discovery consent; allowed roots; coalesce requests",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.settingsGet": {
+      "payload": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "resultType": "settings",
+      "guard": "local app session",
+      "mutates": false,
+      "scope": "application",
+      "idempotency": "not_required"
+    },
+    "plugin.setDiscoveryConsent": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "allowed",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "settings",
+      "guard": "CAS; disabling cancels new scans safely",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.setAutoEnabled": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "enabled",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "settings",
+      "guard": "CAS; no mutation of running snapshots",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.addRoot": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "locatorToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "locatorToken",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "settings",
+      "guard": "token from system picker, local allowed root",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.removeRoot": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "locatorToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "locatorToken",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "settings",
+      "guard": "CAS; only remove search root, not installed file",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.detail": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "installationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "installationId"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "detail",
+      "guard": "installation exists including missing history",
+      "mutates": false,
+      "scope": "application",
+      "idempotency": "not_required"
+    },
+    "plugin.scan": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "installationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "installationId",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "jobAck",
+      "guard": "consent; present; fingerprint valid; explicit scan; deduplicate; quarantine retry permitted only explicit with safe worker",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.batchStart": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "enum": [
+              "selected",
+              "unscanned",
+              "stale",
+              "all"
+            ]
+          },
+          "installationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "maxItems": 10000,
+            "uniqueItems": true
+          },
+          "inventoryRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "scope",
+          "installationIds",
+          "inventoryRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "batchAck",
+      "guard": "scope selected requires nonempty IDs; otherwise empty IDs; CAS inventory; exclude unavailable; freeze denominator",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.jobCancel": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "jobId",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "jobAck",
+      "guard": "nonterminal; wait for worker ack",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.jobPause": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "jobId",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "jobAck",
+      "guard": "queued/running; safe boundary",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.jobResume": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "jobId",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "jobAck",
+      "guard": "paused; pin still valid; scheduler guard",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.batchPause": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "batchId",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "batchAck",
+      "guard": "nonterminal; suspend dispatch and request active safe stop",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.batchResume": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "batchId",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "batchAck",
+      "guard": "paused; validate pins",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.batchCancel": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "batchId",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "batchAck",
+      "guard": "nonterminal; cancel remaining only",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.jobs": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "jobPage",
+      "guard": "local read",
+      "mutates": false,
+      "scope": "application",
+      "idempotency": "not_required"
+    },
+    "plugin.batchGet": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "batchId"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "batch",
+      "guard": "local read",
+      "mutates": false,
+      "scope": "application",
+      "idempotency": "not_required"
+    },
+    "plugin.setPolicy": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "installationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "policy": {
+            "enum": [
+              "auto",
+              "prefer",
+              "manual_only",
+              "disabled"
+            ]
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "installationId",
+          "policy",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "detail",
+      "guard": "CAS; auto/prefer only for verified allowed support; disabled always permitted",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.log": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "installationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "diagnosticId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "installationId",
+          "diagnosticId"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "log",
+      "guard": "local read; sanitize output",
+      "mutates": false,
+      "scope": "application",
+      "idempotency": "not_required"
+    },
+    "plugin.exportLog": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "diagnosticId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "destinationToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "diagnosticId",
+          "destinationToken"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "artifact",
+      "guard": "explicit system picker; sanitized local export",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.diagnose": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "installationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "strictness": {
+            "type": "integer",
+            "minimum": 6,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "installationId",
+          "expectedRevision",
+          "strictness"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "jobAck",
+      "guard": "explicit diagnostics; resource safe; cannot promote without acoustic tests",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.forgetProfile": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "installationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "confirmationToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "installationId",
+          "expectedRevision",
+          "confirmationToken"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "detail",
+      "guard": "confirmed; deactivate profile only; retain pinned evidence",
+      "mutates": true,
+      "scope": "application",
+      "idempotency": "required"
+    },
+    "plugin.setProjectPolicy": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "policy": {
+            "enum": [
+              "inherit",
+              "auto",
+              "hybrid",
+              "manual"
+            ]
+          }
+        },
+        "required": [
+          "policy"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "project revision CAS; existing locked/manual unchanged",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.picker": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "targetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "effectType": {
+            "anyOf": [
+              {
+                "enum": [
+                  "gain",
+                  "parametric_eq",
+                  "dynamic_eq",
+                  "compressor",
+                  "multiband",
+                  "deesser",
+                  "gate",
+                  "expander",
+                  "transient",
+                  "parallel_compression",
+                  "sidechain",
+                  "spectral_masking",
+                  "gain_rider",
+                  "noise_reduction",
+                  "dehum",
+                  "declick",
+                  "decrackle",
+                  "declip",
+                  "dc_offset",
+                  "deplosive",
+                  "breath",
+                  "dereverb",
+                  "pitch",
+                  "timing",
+                  "offset_phase",
+                  "saturation",
+                  "reverb",
+                  "delay",
+                  "stereo",
+                  "limiter",
+                  "loudness",
+                  "reference"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "enum": [
+              "auto",
+              "manual"
+            ]
+          }
+        },
+        "required": [
+          "targetId",
+          "effectType",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "inventoryPage",
+      "guard": "authorized project/target; auto only eligible; manual safe",
+      "mutates": false,
+      "scope": "project",
+      "idempotency": "not_required"
+    },
+    "plugin.addEffect": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "targetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "installationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "capabilityId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "enum": [
+              "auto",
+              "manual"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "insertIndex": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "targetId",
+          "installationId",
+          "capabilityId",
+          "mode",
+          "required",
+          "insertIndex"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "CAS; valid target and pin, consent, resource; resolve actual state in host",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.replaceEffect": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "effectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "installationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "capabilityId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confirmationToken": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "effectId",
+          "installationId",
+          "capabilityId",
+          "confirmationToken"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "CAS; if locked/required prompt and validate token; safe pin and preserve routing",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.removeEffect": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "effectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "confirmationToken": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "effectId",
+          "confirmationToken"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "CAS; locked/required explicit confirmation; preserve source and undo",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.reorderEffect": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "effectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "insertIndex": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "effectId",
+          "insertIndex"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "CAS; chain scope, DAG, locks",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.setEffectMode": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "effectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "mode": {
+            "enum": [
+              "auto",
+              "manual",
+              "off"
+            ]
+          }
+        },
+        "required": [
+          "effectId",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "CAS; locks, verified capability for auto, latency-aware bypass",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.setParams": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "effectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "values": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "effectId",
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "CAS; normalized values, native readback, range, locks, consent, mapping domain for auto",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.setLocks": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "effectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "nativeParamLocks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "maxItems": 1000,
+            "uniqueItems": true
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "effectId",
+          "locked",
+          "nativeParamLocks",
+          "required"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "CAS; user explicit; enforceability of locks",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.editorOpen": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "effectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "effectId"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "editorAck",
+      "guard": "project revision checked; worker isolated; no competing render",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.editorClose": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "editorSessionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "apply": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "editorSessionId",
+          "apply"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "CAS; apply verifies state+locks, cancel discards draft",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.resolveRequired": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "resolutionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "choice": {
+            "enum": [
+              "retry",
+              "native",
+              "bypass",
+              "cancel"
+            ]
+          }
+        },
+        "required": [
+          "resolutionId",
+          "choice"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "ack",
+      "guard": "resolution token bound to paused render; choice allowed; explicit snapshot branch",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    },
+    "plugin.relink": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "effectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "installationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "effectId",
+          "installationId"
+        ],
+        "additionalProperties": false
+      },
+      "resultType": "projectAck",
+      "guard": "exact pin match only; replacement uses replaceEffect",
+      "mutates": true,
+      "scope": "project",
+      "idempotency": "required"
+    }
+  }
+}

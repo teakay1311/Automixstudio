@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "localeFallback": "vi",
+  "events": [
+    {
+      "code": "PLUGIN_DISCOVERED",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã phát hiện {count} plugin mới.",
+        "en": "Found {count} new plugins."
+      },
+      "trigger": "Discovery commit new >0",
+      "variables": {
+        "count": "integer"
+      },
+      "actionIds": [
+        "plugin.ui.list"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_DISCOVERY_FAILED",
+      "severity": "warning",
+      "presentation": "Banner",
+      "text": {
+        "vi": "Không thể tìm plugin: {reason}.",
+        "en": "Could not discover plugins: {reason}."
+      },
+      "trigger": "Discovery root or enumeration error",
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.discover",
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_DISCOVERY_DENIED",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Chưa được phép tìm plugin.",
+        "en": "Plugin discovery is not authorized."
+      },
+      "trigger": "Consent false / inaccessible root",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.setDiscoveryConsent",
+        "plugin.ui.addRoot"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_NOTHING_TO_SCAN",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Không có plugin cần quét.",
+        "en": "No plugins need scanning."
+      },
+      "trigger": "No admitted batch items",
+      "variables": {},
+      "actionIds": [],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_SCAN_QUEUED",
+      "severity": "info",
+      "presentation": "InlineProgress",
+      "text": {
+        "vi": "{name} đang chờ quét.",
+        "en": "{name} is queued."
+      },
+      "trigger": "Job queued",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.jobCancel"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": false,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_SCAN_STARTED",
+      "severity": "info",
+      "presentation": "InlineProgress",
+      "text": {
+        "vi": "Đang quét {name}.",
+        "en": "Scanning {name}."
+      },
+      "trigger": "Worker starts",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.jobCancel"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": false,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_SCAN_PAUSED",
+      "severity": "info",
+      "presentation": "InlineProgress",
+      "text": {
+        "vi": "Đã tạm dừng quét.",
+        "en": "Scanning paused."
+      },
+      "trigger": "User pause acknowledged",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.jobResume"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": false,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_SCAN_SUCCESS",
+      "severity": "success",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã xác minh và lưu kiến thức {name}.",
+        "en": "Verified and saved knowledge for {name}."
+      },
+      "trigger": "Profile atomic commit auto",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "suppress toast in batch; row/history",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_SCAN_PARTIAL",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} chỉ hỗ trợ một số chức năng tự động.",
+        "en": "{name} supports limited automatic processing."
+      },
+      "trigger": "Profile committed partial",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "row/history",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_MANUAL_ONLY",
+      "severity": "info",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} chỉ hỗ trợ sử dụng thủ công.",
+        "en": "{name} is available for manual use only."
+      },
+      "trigger": "Manual safe; insufficient auto evidence",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "row/history",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_SCAN_FAILED",
+      "severity": "error",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không thể hoàn thành quét {name}: {reason}.",
+        "en": "Could not finish scanning {name}: {reason}."
+      },
+      "trigger": "Failed scan terminal",
+      "variables": {
+        "name": "formatted_text",
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.scan",
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "row/history; no blocking per item",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_SCAN_CANCELLED",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã hủy quét {name}.",
+        "en": "Scan cancelled for {name}."
+      },
+      "trigger": "Job cancelled persisted",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.scan"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "suppress toast in batch",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_BATCH_COMPLETED",
+      "severity": "success",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã hoàn tất quét: {ready} sẵn sàng · {partial} một phần · {manual} thủ công · {incompatible} không tương thích · {unverified} chưa xác minh · {failed} lỗi · {cancelled} đã hủy · {skipped} bỏ qua.",
+        "en": "Scan complete: {ready} ready · {partial} partial · {manual} manual · {incompatible} incompatible · {unverified} unverified · {failed} failed · {cancelled} cancelled · {skipped} skipped."
+      },
+      "trigger": "Batch terminal; success severity only all auto/partial/manual safe, otherwise warning override",
+      "variables": {
+        "ready": "integer",
+        "partial": "integer",
+        "manual": "integer",
+        "incompatible": "integer",
+        "unverified": "integer",
+        "failed": "integer",
+        "cancelled": "integer",
+        "skipped": "integer"
+      },
+      "actionIds": [
+        "plugin.ui.batchGet"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_BATCH_CANCELLED",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã dừng quét hàng loạt; kết quả hoàn tất đã được giữ lại.",
+        "en": "Batch stopped; completed results were retained."
+      },
+      "trigger": "Batch cancelled terminal",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.batchGet"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_PROFILE_OUTDATED",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} cần được quét lại.",
+        "en": "{name} needs to be rescanned."
+      },
+      "trigger": "Fingerprint/environment/evidence invalidated",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.scan",
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_MISSING",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không tìm thấy {name} trên máy.",
+        "en": "{name} was not found on this Mac."
+      },
+      "trigger": "Confirmed missing installation",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.discover",
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_INCOMPATIBLE",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} không tương thích: {reason}.",
+        "en": "{name} is incompatible: {reason}."
+      },
+      "trigger": "Confirmed incompatible architecture/host/layout",
+      "variables": {
+        "name": "formatted_text",
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail",
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_TIMEOUT",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} không phản hồi trong giới hạn kiểm tra.",
+        "en": "{name} did not respond within the test deadline."
+      },
+      "trigger": "Watchdog/deadline",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.log",
+        "plugin.ui.scan"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_CRASHED",
+      "severity": "error",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} gặp lỗi và đã được cách ly.",
+        "en": "{name} crashed and was quarantined."
+      },
+      "trigger": "Crash/safety fault",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.log",
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_LICENSE_REQUIRED",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} yêu cầu kích hoạt bản quyền.",
+        "en": "{name} requires license activation."
+      },
+      "trigger": "Explicit vendor license signal only",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail",
+        "plugin.ui.scan"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_RESOURCE_PAUSED",
+      "severity": "warning",
+      "presentation": "Banner",
+      "text": {
+        "vi": "Đã tạm dừng quét để bảo vệ hiệu năng hệ thống.",
+        "en": "Scanning paused to protect system performance."
+      },
+      "trigger": "Resource manager pause",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.jobs"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_VALIDATOR_UNAVAILABLE",
+      "severity": "warning",
+      "presentation": "Banner",
+      "text": {
+        "vi": "Chưa thể xác minh tự động. Hiệu ứng tích hợp vẫn sử dụng được.",
+        "en": "Automatic verification is unavailable. Built-in effects remain available."
+      },
+      "trigger": "Missing/unverified pluginval runtime",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_PROFILE_SAVE_FAILED",
+      "severity": "error",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không lưu được kiến thức {name}. Hồ sơ cũ được giữ nếu còn hợp lệ.",
+        "en": "Could not save knowledge for {name}. The previous profile was retained if valid."
+      },
+      "trigger": "Atomic commit failure",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.scan",
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_PARAM_INVALID",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Thông số không hợp lệ hoặc nằm ngoài phạm vi đã xác minh.",
+        "en": "Parameter is invalid or outside its verified range."
+      },
+      "trigger": "Parameter guard rejects draft",
+      "variables": {},
+      "actionIds": [],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_STATE_RESTORE_FAILED",
+      "severity": "error",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không thể khôi phục cấu hình {name}.",
+        "en": "Could not restore settings for {name}."
+      },
+      "trigger": "Restore failure; required prompt separately",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_FALLBACK",
+      "severity": "warning",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã dùng bộ xử lý thay thế cho {name}: {reason}.",
+        "en": "Used a replacement processor for {name}: {reason}."
+      },
+      "trigger": "Optional fallback actually rendered and QC passed",
+      "variables": {
+        "name": "formatted_text",
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_REQUIRED_BLOCKED",
+      "severity": "error",
+      "presentation": "Modal",
+      "text": {
+        "vi": "Không thể sử dụng plugin bắt buộc {name}. Chọn cách xử lý.",
+        "en": "Required plugin {name} is unavailable. Choose how to proceed."
+      },
+      "trigger": "Render paused for explicit resolution",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.resolveRequired"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_EDITOR_UNAVAILABLE",
+      "severity": "info",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không mở được giao diện gốc. Có thể chỉnh thông số được công khai nếu hỗ trợ.",
+        "en": "Native editor unavailable. Exposed parameters may still be edited."
+      },
+      "trigger": "Editor unsupported/fails",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_AUTO_DISABLED",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã tắt tự động lựa chọn plugin; chuỗi đã lưu không thay đổi.",
+        "en": "Automatic plugin selection disabled; saved chains are unchanged."
+      },
+      "trigger": "Settings auto off committed",
+      "variables": {},
+      "actionIds": [],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_RECOVERY_PENDING",
+      "severity": "warning",
+      "presentation": "Banner",
+      "text": {
+        "vi": "Có tác vụ quét chưa hoàn tất.",
+        "en": "There are unfinished plugin scans."
+      },
+      "trigger": "Startup reconcile interrupted jobs",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.jobs"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_REVISION_CONFLICT",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Dữ liệu đã thay đổi. Hãy tải lại trước khi tiếp tục.",
+        "en": "Data changed. Refresh before continuing."
+      },
+      "trigger": "CAS conflict",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.list"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_RENDER_REJECTED",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Kết quả plugin không đạt kiểm tra chất lượng; đã loại bỏ phương án này.",
+        "en": "Plugin output failed quality checks; this candidate was rejected."
+      },
+      "trigger": "QC rejects candidate; no claim of fallback unless used",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    },
+    {
+      "code": "PLUGIN_DISCOVERY_EMPTY",
+      "severity": "info",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Chưa tìm thấy plugin âm thanh. Bạn vẫn có thể dùng hiệu ứng tích hợp.",
+        "en": "No audio plugins found. Built-in effects remain available."
+      },
+      "trigger": "Inventory empty after scan",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.discover",
+        "plugin.ui.addRoot"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs."
+    }
+  ],
+  "globalRules": "No toast per batch item; warnings/errors persistent in row/history. 0-valued batch categories omitted only by localized formatter; counts from terminal records. No claim auto ready before commit. Action guards checked again on click; modal safe default cancel; no module names in basic UI."
+}

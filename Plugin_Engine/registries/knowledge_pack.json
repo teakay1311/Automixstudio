@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "profiles": [],
+  "policy": "No factory verified commercial plugin profiles without measured evidence. Official documentation can create reported hypotheses; local scan required.",
+  "sources": [
+    "https://docs.juce.com/master/classjuce_1_1_AudioPluginInstance.html",
+    "https://github.com/Tracktion/pluginval"
+  ]
+}

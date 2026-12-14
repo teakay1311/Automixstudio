@@ -1,0 +1,331 @@
+{
+  "axes": {
+    "project": {
+      "initial": "empty",
+      "transitions": {
+        "empty": [
+          "importing",
+          "deleted"
+        ],
+        "importing": [
+          "validating",
+          "empty",
+          "readOnly"
+        ],
+        "validating": [
+          "ready",
+          "missingSource",
+          "empty",
+          "readOnly"
+        ],
+        "ready": [
+          "importing",
+          "missingSource",
+          "readOnly",
+          "deleted"
+        ],
+        "missingSource": [
+          "validating",
+          "readOnly",
+          "deleted"
+        ],
+        "readOnly": [
+          "validating",
+          "deleted"
+        ],
+        "deleted": []
+      }
+    },
+    "analysis": {
+      "initial": "notStarted",
+      "transitions": {
+        "notStarted": [
+          "running"
+        ],
+        "running": [
+          "ready",
+          "failed",
+          "cancelled"
+        ],
+        "ready": [
+          "stale",
+          "running"
+        ],
+        "stale": [
+          "running"
+        ],
+        "failed": [
+          "running"
+        ],
+        "cancelled": [
+          "running"
+        ]
+      }
+    },
+    "save": {
+      "initial": "clean",
+      "transitions": {
+        "clean": [
+          "dirty"
+        ],
+        "dirty": [
+          "saving"
+        ],
+        "saving": [
+          "clean",
+          "dirty",
+          "failed"
+        ],
+        "failed": [
+          "saving",
+          "dirty"
+        ]
+      }
+    },
+    "result": {
+      "initial": "none",
+      "transitions": {
+        "none": [
+          "valid",
+          "partial",
+          "rejected"
+        ],
+        "valid": [
+          "stale",
+          "valid",
+          "partial"
+        ],
+        "stale": [
+          "valid",
+          "partial",
+          "rejected"
+        ],
+        "partial": [
+          "stale",
+          "valid",
+          "partial"
+        ],
+        "rejected": [
+          "valid",
+          "partial"
+        ]
+      }
+    },
+    "playback": {
+      "initial": "stopped",
+      "transitions": {
+        "stopped": [
+          "playing",
+          "error"
+        ],
+        "playing": [
+          "paused",
+          "stopped",
+          "error"
+        ],
+        "paused": [
+          "playing",
+          "stopped",
+          "error"
+        ],
+        "error": [
+          "stopped",
+          "playing"
+        ]
+      }
+    },
+    "job": {
+      "initial": "queued",
+      "transitions": {
+        "queued": [
+          "preflight",
+          "cancelled"
+        ],
+        "preflight": [
+          "waitingForConsent",
+          "waitingForModel",
+          "running",
+          "failed",
+          "cancelled"
+        ],
+        "waitingForConsent": [
+          "preflight",
+          "cancelled"
+        ],
+        "waitingForModel": [
+          "preflight",
+          "cancelled",
+          "failed"
+        ],
+        "running": [
+          "pausing",
+          "cancelling",
+          "completed",
+          "partial",
+          "failed"
+        ],
+        "pausing": [
+          "paused",
+          "cancelling",
+          "failed"
+        ],
+        "paused": [
+          "preflight",
+          "cancelling",
+          "failed"
+        ],
+        "cancelling": [
+          "cancelled",
+          "partial",
+          "failed"
+        ],
+        "cancelled": [],
+        "completed": [],
+        "partial": [],
+        "failed": []
+      }
+    },
+    "export": {
+      "initial": "queued",
+      "transitions": {
+        "queued": [
+          "rendering",
+          "cancelled",
+          "failed"
+        ],
+        "rendering": [
+          "encoding",
+          "cancelled",
+          "failed"
+        ],
+        "encoding": [
+          "verifying",
+          "cancelled",
+          "failed"
+        ],
+        "verifying": [
+          "publishing",
+          "encoding",
+          "failed",
+          "cancelled"
+        ],
+        "publishing": [
+          "completed",
+          "partial",
+          "failed"
+        ],
+        "completed": [],
+        "partial": [],
+        "failed": [],
+        "cancelled": []
+      }
+    },
+    "model": {
+      "initial": "notInstalled",
+      "transitions": {
+        "notInstalled": [
+          "preflight"
+        ],
+        "preflight": [
+          "downloading",
+          "incompatible",
+          "failed",
+          "cancelled"
+        ],
+        "downloading": [
+          "downloadPaused",
+          "verifying",
+          "failed",
+          "cancelled"
+        ],
+        "downloadPaused": [
+          "downloading",
+          "cancelled",
+          "failed"
+        ],
+        "verifying": [
+          "unpacking",
+          "failed",
+          "cancelled"
+        ],
+        "unpacking": [
+          "installing",
+          "failed",
+          "cancelled"
+        ],
+        "installing": [
+          "smokeTesting",
+          "failed"
+        ],
+        "smokeTesting": [
+          "ready",
+          "failed",
+          "cancelled"
+        ],
+        "ready": [
+          "uninstalling",
+          "failed"
+        ],
+        "uninstalling": [
+          "notInstalled",
+          "failed"
+        ],
+        "failed": [
+          "preflight",
+          "uninstalling"
+        ],
+        "incompatible": [
+          "preflight"
+        ],
+        "cancelled": [
+          "preflight"
+        ]
+      }
+    },
+    "runtime": {
+      "initial": "unknown",
+      "transitions": {
+        "unknown": [
+          "checking"
+        ],
+        "checking": [
+          "missing",
+          "ready",
+          "incompatible",
+          "failed"
+        ],
+        "missing": [
+          "installing",
+          "checking"
+        ],
+        "installing": [
+          "verifying",
+          "failed"
+        ],
+        "verifying": [
+          "ready",
+          "failed",
+          "incompatible"
+        ],
+        "ready": [
+          "checking",
+          "failed"
+        ],
+        "incompatible": [
+          "checking"
+        ],
+        "failed": [
+          "checking",
+          "installing"
+        ]
+      }
+    }
+  },
+  "rules": [
+    "No implicit transition. Rejected request emits validation error and no mutation.",
+    "Retry creates new job with parent ID; resume from paused revalidates snapshot/checkpoint.",
+    "Atomic publish cannot be interrupted mid-rename; acknowledge cancel at next safe point.",
+    "Model update creates version row separately; ready old version stays valid until new smoke pass.",
+    "inUse/updateAvailable flags are independent, not lifecycle states."
+  ]
+}

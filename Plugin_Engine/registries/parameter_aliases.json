@@ -1,0 +1,4668 @@
+{
+  "version": "1",
+  "entries": [
+    {
+      "canonicalId": "gain.db",
+      "effectType": "gain",
+      "aliases": [
+        "db",
+        "gain",
+        "level",
+        "output gain",
+        "trim"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        -6,
+        6
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "canonicalId": "gain.mute",
+      "effectType": "gain",
+      "aliases": [
+        "mute"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": false
+    },
+    {
+      "canonicalId": "gain.pan",
+      "effectType": "gain",
+      "aliases": [
+        "pan"
+      ],
+      "unit": "normalized",
+      "type": "number",
+      "autoRange": [
+        -0.7,
+        0.7
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "canonicalId": "parametric_eq.filterType",
+      "effectType": "parametric_eq",
+      "aliases": [
+        "filter type",
+        "shape"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "bell",
+        "low_shelf",
+        "high_shelf",
+        "high_pass",
+        "low_pass",
+        "notch"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "bell"
+    },
+    {
+      "canonicalId": "parametric_eq.frequency",
+      "effectType": "parametric_eq",
+      "aliases": [
+        "center frequency",
+        "freq",
+        "frequency"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 1000
+    },
+    {
+      "canonicalId": "parametric_eq.gain",
+      "effectType": "parametric_eq",
+      "aliases": [
+        "band gain",
+        "boost",
+        "cut",
+        "gain"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        -4,
+        3
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "canonicalId": "parametric_eq.q",
+      "effectType": "parametric_eq",
+      "aliases": [
+        "q",
+        "quality factor"
+      ],
+      "unit": "ratio",
+      "type": "number",
+      "autoRange": [
+        0.5,
+        10
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 18,
+      "default": 1
+    },
+    {
+      "canonicalId": "parametric_eq.slope",
+      "effectType": "parametric_eq",
+      "aliases": [
+        "slope"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "6",
+        "12",
+        "24",
+        "48"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "12"
+    },
+    {
+      "canonicalId": "parametric_eq.bandEnabled",
+      "effectType": "parametric_eq",
+      "aliases": [
+        "band enabled"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    },
+    {
+      "canonicalId": "dynamic_eq.frequency",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "frequency"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 1000
+    },
+    {
+      "canonicalId": "dynamic_eq.q",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "q"
+      ],
+      "unit": "ratio",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 18,
+      "default": 2
+    },
+    {
+      "canonicalId": "dynamic_eq.threshold",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "threshold"
+      ],
+      "unit": "dBFS",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -80,
+      "max": 0,
+      "default": -20
+    },
+    {
+      "canonicalId": "dynamic_eq.ratio",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "ratio"
+      ],
+      "unit": ":1",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 10,
+      "default": 2
+    },
+    {
+      "canonicalId": "dynamic_eq.range",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 12,
+      "default": 4
+    },
+    {
+      "canonicalId": "dynamic_eq.direction",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "direction"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "cut",
+        "boost"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "cut"
+    },
+    {
+      "canonicalId": "dynamic_eq.attack",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 250,
+      "default": 15
+    },
+    {
+      "canonicalId": "dynamic_eq.release",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 2000,
+      "default": 120
+    },
+    {
+      "canonicalId": "dynamic_eq.detector",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "detector"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "band_rms",
+        "band_peak",
+        "external"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "band_rms"
+    },
+    {
+      "canonicalId": "dynamic_eq.source",
+      "effectType": "dynamic_eq",
+      "aliases": [
+        "source"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "compressor.threshold",
+      "effectType": "compressor",
+      "aliases": [
+        "thresh",
+        "threshold"
+      ],
+      "unit": "dBFS",
+      "type": "number",
+      "autoRange": [
+        -36,
+        -8
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -80,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "canonicalId": "compressor.ratio",
+      "effectType": "compressor",
+      "aliases": [
+        "ratio"
+      ],
+      "unit": ":1",
+      "type": "number",
+      "autoRange": [
+        1.2,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 20,
+      "default": 3
+    },
+    {
+      "canonicalId": "compressor.attack",
+      "effectType": "compressor",
+      "aliases": [
+        "attack",
+        "attack time"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        10,
+        40
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 250,
+      "default": 20
+    },
+    {
+      "canonicalId": "compressor.release",
+      "effectType": "compressor",
+      "aliases": [
+        "release",
+        "release time"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        50,
+        300
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 2000,
+      "default": 100
+    },
+    {
+      "canonicalId": "compressor.knee",
+      "effectType": "compressor",
+      "aliases": [
+        "knee"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        12
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "canonicalId": "compressor.makeup",
+      "effectType": "compressor",
+      "aliases": [
+        "make-up",
+        "makeup",
+        "makeup gain",
+        "output gain"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        -2,
+        3
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -12,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "canonicalId": "compressor.lookahead",
+      "effectType": "compressor",
+      "aliases": [
+        "lookahead"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        0,
+        5
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 20,
+      "default": 0
+    },
+    {
+      "canonicalId": "compressor.detector",
+      "effectType": "compressor",
+      "aliases": [
+        "detector"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "peak",
+        "rms"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "rms"
+    },
+    {
+      "canonicalId": "compressor.stereoLink",
+      "effectType": "compressor",
+      "aliases": [
+        "stereo link"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": [
+        100,
+        100
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "compressor.dryWet",
+      "effectType": "compressor",
+      "aliases": [
+        "dry wet"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "multiband.bands",
+      "effectType": "multiband",
+      "aliases": [
+        "bands"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "2",
+        "3",
+        "4"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "4"
+    },
+    {
+      "canonicalId": "multiband.crossover1",
+      "effectType": "multiband",
+      "aliases": [
+        "crossover1"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 120
+    },
+    {
+      "canonicalId": "multiband.crossover2",
+      "effectType": "multiband",
+      "aliases": [
+        "crossover2"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 1000
+    },
+    {
+      "canonicalId": "multiband.crossover3",
+      "effectType": "multiband",
+      "aliases": [
+        "crossover3"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 5000
+    },
+    {
+      "canonicalId": "multiband.threshold",
+      "effectType": "multiband",
+      "aliases": [
+        "threshold"
+      ],
+      "unit": "dBFS",
+      "type": "number",
+      "autoRange": [
+        -36,
+        -8
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -80,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "canonicalId": "multiband.ratio",
+      "effectType": "multiband",
+      "aliases": [
+        "ratio"
+      ],
+      "unit": ":1",
+      "type": "number",
+      "autoRange": [
+        1.2,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 20,
+      "default": 3
+    },
+    {
+      "canonicalId": "multiband.attack",
+      "effectType": "multiband",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        10,
+        40
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 250,
+      "default": 20
+    },
+    {
+      "canonicalId": "multiband.release",
+      "effectType": "multiband",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        50,
+        300
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 2000,
+      "default": 100
+    },
+    {
+      "canonicalId": "multiband.knee",
+      "effectType": "multiband",
+      "aliases": [
+        "knee"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        12
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "canonicalId": "multiband.makeup",
+      "effectType": "multiband",
+      "aliases": [
+        "makeup"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        -2,
+        3
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -12,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "canonicalId": "multiband.lookahead",
+      "effectType": "multiband",
+      "aliases": [
+        "lookahead"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        0,
+        5
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 20,
+      "default": 0
+    },
+    {
+      "canonicalId": "multiband.detector",
+      "effectType": "multiband",
+      "aliases": [
+        "detector"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "peak",
+        "rms"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "rms"
+    },
+    {
+      "canonicalId": "multiband.stereoLink",
+      "effectType": "multiband",
+      "aliases": [
+        "stereo link"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": [
+        100,
+        100
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "multiband.dryWet",
+      "effectType": "multiband",
+      "aliases": [
+        "dry wet"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "multiband.bandEnabled",
+      "effectType": "multiband",
+      "aliases": [
+        "band enabled"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    },
+    {
+      "canonicalId": "deesser.low",
+      "effectType": "deesser",
+      "aliases": [
+        "low"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 4000
+    },
+    {
+      "canonicalId": "deesser.high",
+      "effectType": "deesser",
+      "aliases": [
+        "high"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 10000
+    },
+    {
+      "canonicalId": "deesser.frequency",
+      "effectType": "deesser",
+      "aliases": [
+        "frequency"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 5800
+    },
+    {
+      "canonicalId": "deesser.threshold",
+      "effectType": "deesser",
+      "aliases": [
+        "threshold"
+      ],
+      "unit": "dBFS",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -80,
+      "max": 0,
+      "default": -24
+    },
+    {
+      "canonicalId": "deesser.range",
+      "effectType": "deesser",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 12,
+      "default": 4
+    },
+    {
+      "canonicalId": "deesser.attack",
+      "effectType": "deesser",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 30,
+      "default": 3
+    },
+    {
+      "canonicalId": "deesser.release",
+      "effectType": "deesser",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 200,
+      "default": 80
+    },
+    {
+      "canonicalId": "deesser.mode",
+      "effectType": "deesser",
+      "aliases": [
+        "mode"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "split_band",
+        "wideband"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "split_band"
+    },
+    {
+      "canonicalId": "gate.threshold",
+      "effectType": "gate",
+      "aliases": [
+        "threshold"
+      ],
+      "unit": "dBFS",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -90,
+      "max": 0,
+      "default": -42
+    },
+    {
+      "canonicalId": "gate.range",
+      "effectType": "gate",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 80,
+      "default": 12
+    },
+    {
+      "canonicalId": "gate.attack",
+      "effectType": "gate",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 100,
+      "default": 5
+    },
+    {
+      "canonicalId": "gate.hold",
+      "effectType": "gate",
+      "aliases": [
+        "hold"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 1000,
+      "default": 40
+    },
+    {
+      "canonicalId": "gate.release",
+      "effectType": "gate",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "canonicalId": "gate.hysteresis",
+      "effectType": "gate",
+      "aliases": [
+        "hysteresis"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 12,
+      "default": 3
+    },
+    {
+      "canonicalId": "expander.threshold",
+      "effectType": "expander",
+      "aliases": [
+        "threshold"
+      ],
+      "unit": "dBFS",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -90,
+      "max": 0,
+      "default": -42
+    },
+    {
+      "canonicalId": "expander.range",
+      "effectType": "expander",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 80,
+      "default": 12
+    },
+    {
+      "canonicalId": "expander.attack",
+      "effectType": "expander",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 100,
+      "default": 5
+    },
+    {
+      "canonicalId": "expander.hold",
+      "effectType": "expander",
+      "aliases": [
+        "hold"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 1000,
+      "default": 40
+    },
+    {
+      "canonicalId": "expander.release",
+      "effectType": "expander",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "canonicalId": "expander.hysteresis",
+      "effectType": "expander",
+      "aliases": [
+        "hysteresis"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 12,
+      "default": 3
+    },
+    {
+      "canonicalId": "expander.ratio",
+      "effectType": "expander",
+      "aliases": [
+        "ratio"
+      ],
+      "unit": ":1",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 10,
+      "default": 2
+    },
+    {
+      "canonicalId": "transient.attack",
+      "effectType": "transient",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -100,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "canonicalId": "transient.sustain",
+      "effectType": "transient",
+      "aliases": [
+        "sustain"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -100,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "canonicalId": "transient.sensitivity",
+      "effectType": "transient",
+      "aliases": [
+        "sensitivity"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "transient.dryWet",
+      "effectType": "transient",
+      "aliases": [
+        "dry wet"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "transient.outputGain",
+      "effectType": "transient",
+      "aliases": [
+        "output gain"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "canonicalId": "parallel_compression.threshold",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "threshold"
+      ],
+      "unit": "dBFS",
+      "type": "number",
+      "autoRange": [
+        -36,
+        -8
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -80,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "canonicalId": "parallel_compression.ratio",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "ratio"
+      ],
+      "unit": ":1",
+      "type": "number",
+      "autoRange": [
+        1.2,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 20,
+      "default": 3
+    },
+    {
+      "canonicalId": "parallel_compression.attack",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        10,
+        40
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 250,
+      "default": 20
+    },
+    {
+      "canonicalId": "parallel_compression.release",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        50,
+        300
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 2000,
+      "default": 100
+    },
+    {
+      "canonicalId": "parallel_compression.knee",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "knee"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        12
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "canonicalId": "parallel_compression.makeup",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "makeup"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        -2,
+        3
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -12,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "canonicalId": "parallel_compression.lookahead",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "lookahead"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        0,
+        5
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 20,
+      "default": 0
+    },
+    {
+      "canonicalId": "parallel_compression.detector",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "detector"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "peak",
+        "rms"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "rms"
+    },
+    {
+      "canonicalId": "parallel_compression.stereoLink",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "stereo link"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": [
+        100,
+        100
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "parallel_compression.dryWet",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "dry wet"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "parallel_compression.source",
+      "effectType": "parallel_compression",
+      "aliases": [
+        "source"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "sidechain.threshold",
+      "effectType": "sidechain",
+      "aliases": [
+        "threshold"
+      ],
+      "unit": "dBFS",
+      "type": "number",
+      "autoRange": [
+        -36,
+        -8
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -80,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "canonicalId": "sidechain.ratio",
+      "effectType": "sidechain",
+      "aliases": [
+        "ratio"
+      ],
+      "unit": ":1",
+      "type": "number",
+      "autoRange": [
+        1.2,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 20,
+      "default": 3
+    },
+    {
+      "canonicalId": "sidechain.attack",
+      "effectType": "sidechain",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        10,
+        40
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 250,
+      "default": 20
+    },
+    {
+      "canonicalId": "sidechain.release",
+      "effectType": "sidechain",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        50,
+        300
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 2000,
+      "default": 100
+    },
+    {
+      "canonicalId": "sidechain.range",
+      "effectType": "sidechain",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 12,
+      "default": 4
+    },
+    {
+      "canonicalId": "sidechain.highPass",
+      "effectType": "sidechain",
+      "aliases": [
+        "high pass"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 180
+    },
+    {
+      "canonicalId": "sidechain.lowPass",
+      "effectType": "sidechain",
+      "aliases": [
+        "low pass"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 7000
+    },
+    {
+      "canonicalId": "sidechain.source",
+      "effectType": "sidechain",
+      "aliases": [
+        "source"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "sidechain.lookahead",
+      "effectType": "sidechain",
+      "aliases": [
+        "lookahead"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 20,
+      "default": 0
+    },
+    {
+      "canonicalId": "spectral_masking.source",
+      "effectType": "spectral_masking",
+      "aliases": [
+        "source"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "spectral_masking.low",
+      "effectType": "spectral_masking",
+      "aliases": [
+        "low"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 1000
+    },
+    {
+      "canonicalId": "spectral_masking.high",
+      "effectType": "spectral_masking",
+      "aliases": [
+        "high"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 4000
+    },
+    {
+      "canonicalId": "spectral_masking.range",
+      "effectType": "spectral_masking",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "canonicalId": "spectral_masking.attack",
+      "effectType": "spectral_masking",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 250,
+      "default": 20
+    },
+    {
+      "canonicalId": "spectral_masking.release",
+      "effectType": "spectral_masking",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "canonicalId": "gain_rider.range",
+      "effectType": "gain_rider",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 6,
+      "default": 2
+    },
+    {
+      "canonicalId": "gain_rider.smoothing",
+      "effectType": "gain_rider",
+      "aliases": [
+        "smoothing"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 50,
+      "max": 2000,
+      "default": 250
+    },
+    {
+      "canonicalId": "noise_reduction.profile",
+      "effectType": "noise_reduction",
+      "aliases": [
+        "profile"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "auto",
+        "selection"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "auto"
+    },
+    {
+      "canonicalId": "noise_reduction.region",
+      "effectType": "noise_reduction",
+      "aliases": [
+        "region"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "noise_reduction.reduction",
+      "effectType": "noise_reduction",
+      "aliases": [
+        "reduction"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        6
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 18,
+      "default": 4
+    },
+    {
+      "canonicalId": "noise_reduction.smoothing",
+      "effectType": "noise_reduction",
+      "aliases": [
+        "smoothing"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "noise_reduction.strength",
+      "effectType": "noise_reduction",
+      "aliases": [
+        "strength"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "dehum.mode",
+      "effectType": "dehum",
+      "aliases": [
+        "mode"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "auto",
+        "50",
+        "60",
+        "custom"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "auto"
+    },
+    {
+      "canonicalId": "dehum.frequency",
+      "effectType": "dehum",
+      "aliases": [
+        "frequency"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 200,
+      "default": 50
+    },
+    {
+      "canonicalId": "dehum.q",
+      "effectType": "dehum",
+      "aliases": [
+        "q"
+      ],
+      "unit": "ratio",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 2,
+      "max": 80,
+      "default": 20
+    },
+    {
+      "canonicalId": "dehum.harmonics",
+      "effectType": "dehum",
+      "aliases": [
+        "harmonics"
+      ],
+      "unit": "count",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 8,
+      "default": 3
+    },
+    {
+      "canonicalId": "dehum.range",
+      "effectType": "dehum",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 36,
+      "default": 12
+    },
+    {
+      "canonicalId": "declick.sensitivity",
+      "effectType": "declick",
+      "aliases": [
+        "sensitivity"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "declick.maxDuration",
+      "effectType": "declick",
+      "aliases": [
+        "max duration"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 20,
+      "default": 3
+    },
+    {
+      "canonicalId": "declick.amount",
+      "effectType": "declick",
+      "aliases": [
+        "amount"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "decrackle.sensitivity",
+      "effectType": "decrackle",
+      "aliases": [
+        "sensitivity"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "decrackle.maxDuration",
+      "effectType": "decrackle",
+      "aliases": [
+        "max duration"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 20,
+      "default": 3
+    },
+    {
+      "canonicalId": "decrackle.amount",
+      "effectType": "decrackle",
+      "aliases": [
+        "amount"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "declip.detectOnly",
+      "effectType": "declip",
+      "aliases": [
+        "detect only"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    },
+    {
+      "canonicalId": "declip.threshold",
+      "effectType": "declip",
+      "aliases": [
+        "threshold"
+      ],
+      "unit": "dBFS",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -6,
+      "max": 0,
+      "default": -0.1
+    },
+    {
+      "canonicalId": "declip.strength",
+      "effectType": "declip",
+      "aliases": [
+        "strength"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "declip.headroom",
+      "effectType": "declip",
+      "aliases": [
+        "headroom"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 12,
+      "default": 3
+    },
+    {
+      "canonicalId": "dc_offset.cutoff",
+      "effectType": "dc_offset",
+      "aliases": [
+        "cutoff"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 15,
+      "default": 5
+    },
+    {
+      "canonicalId": "deplosive.sensitivity",
+      "effectType": "deplosive",
+      "aliases": [
+        "sensitivity"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "deplosive.range",
+      "effectType": "deplosive",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 12,
+      "default": 4
+    },
+    {
+      "canonicalId": "deplosive.attack",
+      "effectType": "deplosive",
+      "aliases": [
+        "attack"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 100,
+      "default": 5
+    },
+    {
+      "canonicalId": "deplosive.release",
+      "effectType": "deplosive",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 10,
+      "max": 500,
+      "default": 100
+    },
+    {
+      "canonicalId": "breath.amount",
+      "effectType": "breath",
+      "aliases": [
+        "amount"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "breath.range",
+      "effectType": "breath",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 12,
+      "default": 4
+    },
+    {
+      "canonicalId": "breath.region",
+      "effectType": "breath",
+      "aliases": [
+        "region"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "dereverb.strength",
+      "effectType": "dereverb",
+      "aliases": [
+        "strength"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "canonicalId": "dereverb.decay",
+      "effectType": "dereverb",
+      "aliases": [
+        "decay"
+      ],
+      "unit": "s",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 5,
+      "default": 0.5
+    },
+    {
+      "canonicalId": "pitch.key",
+      "effectType": "pitch",
+      "aliases": [
+        "key"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "auto",
+        "C",
+        "C#",
+        "D",
+        "D#",
+        "E",
+        "F",
+        "F#",
+        "G",
+        "G#",
+        "A",
+        "A#",
+        "B"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "auto"
+    },
+    {
+      "canonicalId": "pitch.scale",
+      "effectType": "pitch",
+      "aliases": [
+        "scale"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "auto",
+        "major",
+        "minor",
+        "chromatic",
+        "custom"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "auto"
+    },
+    {
+      "canonicalId": "pitch.a4",
+      "effectType": "pitch",
+      "aliases": [
+        "a4"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 415,
+      "max": 466,
+      "default": 440
+    },
+    {
+      "canonicalId": "pitch.strength",
+      "effectType": "pitch",
+      "aliases": [
+        "strength"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 25
+    },
+    {
+      "canonicalId": "pitch.retune",
+      "effectType": "pitch",
+      "aliases": [
+        "retune"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 500,
+      "default": 80
+    },
+    {
+      "canonicalId": "pitch.maxShift",
+      "effectType": "pitch",
+      "aliases": [
+        "max shift"
+      ],
+      "unit": "cents",
+      "type": "number",
+      "autoRange": [
+        0,
+        50
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 1200,
+      "default": 50
+    },
+    {
+      "canonicalId": "pitch.preserveFormant",
+      "effectType": "pitch",
+      "aliases": [
+        "preserve formant"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    },
+    {
+      "canonicalId": "pitch.preserveVibrato",
+      "effectType": "pitch",
+      "aliases": [
+        "preserve vibrato"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    },
+    {
+      "canonicalId": "pitch.region",
+      "effectType": "pitch",
+      "aliases": [
+        "region"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "timing.stretch",
+      "effectType": "timing",
+      "aliases": [
+        "stretch"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": [
+        95,
+        105
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 50,
+      "max": 200,
+      "default": 100
+    },
+    {
+      "canonicalId": "timing.preserveFormant",
+      "effectType": "timing",
+      "aliases": [
+        "preserve formant"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    },
+    {
+      "canonicalId": "timing.region",
+      "effectType": "timing",
+      "aliases": [
+        "region"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "offset_phase.source",
+      "effectType": "offset_phase",
+      "aliases": [
+        "source"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "offset_phase.offsetFrames",
+      "effectType": "offset_phase",
+      "aliases": [
+        "offset frames"
+      ],
+      "unit": "frames",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -96000,
+      "max": 96000,
+      "default": 0
+    },
+    {
+      "canonicalId": "offset_phase.polarity",
+      "effectType": "offset_phase",
+      "aliases": [
+        "polarity"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "normal",
+        "invert_left",
+        "invert_right",
+        "invert_all"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "normal"
+    },
+    {
+      "canonicalId": "offset_phase.autoAlign",
+      "effectType": "offset_phase",
+      "aliases": [
+        "auto align"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": false
+    },
+    {
+      "canonicalId": "saturation.mode",
+      "effectType": "saturation",
+      "aliases": [
+        "mode"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "clean",
+        "soft_clip",
+        "tube",
+        "tape",
+        "exciter"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "soft_clip"
+    },
+    {
+      "canonicalId": "saturation.drive",
+      "effectType": "saturation",
+      "aliases": [
+        "drive"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        3
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "canonicalId": "saturation.dryWet",
+      "effectType": "saturation",
+      "aliases": [
+        "dry wet"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "saturation.outputGain",
+      "effectType": "saturation",
+      "aliases": [
+        "output gain"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -18,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "canonicalId": "saturation.oversampling",
+      "effectType": "saturation",
+      "aliases": [
+        "oversampling"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "2"
+    },
+    {
+      "canonicalId": "saturation.gainMatch",
+      "effectType": "saturation",
+      "aliases": [
+        "gain match"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    },
+    {
+      "canonicalId": "reverb.type",
+      "effectType": "reverb",
+      "aliases": [
+        "type"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "room",
+        "plate",
+        "hall",
+        "chamber"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "room"
+    },
+    {
+      "canonicalId": "reverb.preDelay",
+      "effectType": "reverb",
+      "aliases": [
+        "pre delay",
+        "pre-delay",
+        "predelay"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": [
+        10,
+        60
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 200,
+      "default": 25
+    },
+    {
+      "canonicalId": "reverb.decay",
+      "effectType": "reverb",
+      "aliases": [
+        "decay"
+      ],
+      "unit": "s",
+      "type": "number",
+      "autoRange": [
+        0.4,
+        2.5
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0.1,
+      "max": 10,
+      "default": 1.2
+    },
+    {
+      "canonicalId": "reverb.damping",
+      "effectType": "reverb",
+      "aliases": [
+        "damping"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 45
+    },
+    {
+      "canonicalId": "reverb.highPass",
+      "effectType": "reverb",
+      "aliases": [
+        "high pass"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 180
+    },
+    {
+      "canonicalId": "reverb.lowPass",
+      "effectType": "reverb",
+      "aliases": [
+        "low pass"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 7000
+    },
+    {
+      "canonicalId": "reverb.send",
+      "effectType": "reverb",
+      "aliases": [
+        "send"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -60,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "canonicalId": "reverb.dryWet",
+      "effectType": "reverb",
+      "aliases": [
+        "dry wet"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "reverb.ducking",
+      "effectType": "reverb",
+      "aliases": [
+        "ducking"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": false
+    },
+    {
+      "canonicalId": "reverb.duckSource",
+      "effectType": "reverb",
+      "aliases": [
+        "duck source"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "delay.sync",
+      "effectType": "delay",
+      "aliases": [
+        "sync"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    },
+    {
+      "canonicalId": "delay.note",
+      "effectType": "delay",
+      "aliases": [
+        "note"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "1/1",
+        "1/2",
+        "1/4",
+        "1/8",
+        "1/8d",
+        "1/8t",
+        "1/16"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "1/8d"
+    },
+    {
+      "canonicalId": "delay.time",
+      "effectType": "delay",
+      "aliases": [
+        "time"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 2000,
+      "default": 375
+    },
+    {
+      "canonicalId": "delay.feedback",
+      "effectType": "delay",
+      "aliases": [
+        "feedback",
+        "regen"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": [
+        0,
+        30
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 90,
+      "default": 20
+    },
+    {
+      "canonicalId": "delay.stereoMode",
+      "effectType": "delay",
+      "aliases": [
+        "stereo mode"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "mono",
+        "stereo",
+        "ping_pong"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "stereo"
+    },
+    {
+      "canonicalId": "delay.highPass",
+      "effectType": "delay",
+      "aliases": [
+        "high pass"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 180
+    },
+    {
+      "canonicalId": "delay.lowPass",
+      "effectType": "delay",
+      "aliases": [
+        "low pass"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 7000
+    },
+    {
+      "canonicalId": "delay.dryWet",
+      "effectType": "delay",
+      "aliases": [
+        "dry wet"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "canonicalId": "delay.send",
+      "effectType": "delay",
+      "aliases": [
+        "send"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -60,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "canonicalId": "delay.ducking",
+      "effectType": "delay",
+      "aliases": [
+        "ducking"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": false
+    },
+    {
+      "canonicalId": "delay.duckSource",
+      "effectType": "delay",
+      "aliases": [
+        "duck source"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "stereo.width",
+      "effectType": "stereo",
+      "aliases": [
+        "stereo width",
+        "width"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 150,
+      "default": 100
+    },
+    {
+      "canonicalId": "stereo.balance",
+      "effectType": "stereo",
+      "aliases": [
+        "balance"
+      ],
+      "unit": "normalized",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "canonicalId": "stereo.midGain",
+      "effectType": "stereo",
+      "aliases": [
+        "mid gain"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "canonicalId": "stereo.sideGain",
+      "effectType": "stereo",
+      "aliases": [
+        "side gain"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "canonicalId": "stereo.monoBass",
+      "effectType": "stereo",
+      "aliases": [
+        "mono bass"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": false
+    },
+    {
+      "canonicalId": "stereo.bassCutoff",
+      "effectType": "stereo",
+      "aliases": [
+        "bass cutoff"
+      ],
+      "unit": "Hz",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 20000,
+      "default": 100
+    },
+    {
+      "canonicalId": "limiter.ceiling",
+      "effectType": "limiter",
+      "aliases": [
+        "ceiling",
+        "max output",
+        "output ceiling"
+      ],
+      "unit": "dBTP",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -6,
+      "max": -0.1,
+      "default": -1
+    },
+    {
+      "canonicalId": "limiter.inputGain",
+      "effectType": "limiter",
+      "aliases": [
+        "drive",
+        "input gain"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        -6,
+        12
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "canonicalId": "limiter.lookahead",
+      "effectType": "limiter",
+      "aliases": [
+        "lookahead"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 1,
+      "max": 20,
+      "default": 5
+    },
+    {
+      "canonicalId": "limiter.release",
+      "effectType": "limiter",
+      "aliases": [
+        "release"
+      ],
+      "unit": "ms",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 20,
+      "max": 500,
+      "default": 100
+    },
+    {
+      "canonicalId": "limiter.adaptiveRelease",
+      "effectType": "limiter",
+      "aliases": [
+        "adaptive release"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    },
+    {
+      "canonicalId": "limiter.oversampling",
+      "effectType": "limiter",
+      "aliases": [
+        "oversampling"
+      ],
+      "unit": null,
+      "type": "string",
+      "autoRange": null,
+      "enum": [
+        "2",
+        "4",
+        "8"
+      ],
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": "4"
+    },
+    {
+      "canonicalId": "limiter.range",
+      "effectType": "limiter",
+      "aliases": [
+        "range"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        4
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 12,
+      "default": 3
+    },
+    {
+      "canonicalId": "loudness.targetLUFS",
+      "effectType": "loudness",
+      "aliases": [
+        "target lufs"
+      ],
+      "unit": "LUFS",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": -30,
+      "max": -6,
+      "default": -14
+    },
+    {
+      "canonicalId": "reference.referenceId",
+      "effectType": "reference",
+      "aliases": [
+        "reference id"
+      ],
+      "unit": null,
+      "type": [
+        "string",
+        "null"
+      ],
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": null
+    },
+    {
+      "canonicalId": "reference.strength",
+      "effectType": "reference",
+      "aliases": [
+        "strength"
+      ],
+      "unit": "%",
+      "type": "number",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "canonicalId": "reference.maxCorrection",
+      "effectType": "reference",
+      "aliases": [
+        "max correction"
+      ],
+      "unit": "dB",
+      "type": "number",
+      "autoRange": [
+        0,
+        3
+      ],
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": 0,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "canonicalId": "reference.preserveDynamics",
+      "effectType": "reference",
+      "aliases": [
+        "preserve dynamics"
+      ],
+      "unit": null,
+      "type": "boolean",
+      "autoRange": null,
+      "enum": null,
+      "ambiguousRequiresGroup": true,
+      "status": "hypothesis_only",
+      "excludeIf": [
+        "readOnly",
+        "hidden",
+        "meter",
+        "unit_conflict",
+        "ambiguous_group"
+      ],
+      "min": null,
+      "max": null,
+      "default": true
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="26" font-weight="600" fill="#171717" text-anchor="start">Menu ngữ cảnh &amp; popover</text>
+<text x="48" y="84" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Các menu có chung chiều cao dòng, icon và trạng thái destructive.</text>
+<text x="48" y="123" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Menu dự án</text>
+<rect x="48" y="141" width="410" height="232" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(62 158) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="89" y="172" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Đổi tên</text>
+<g transform="translate(62 196) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="89" y="210" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Nhân bản dự án</text>
+<g transform="translate(62 234) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="89" y="248" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Mở thư mục</text>
+<g transform="translate(62 272) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="89" y="286" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Xuất báo cáo</text>
+<g transform="translate(62 310) scale(0.6666666666666666)" fill="none" stroke="#B53838" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></g>
+<text x="89" y="324" font-size="14" font-weight="400" fill="#B53838" text-anchor="start">Xóa dự án</text>
+<text x="502" y="123" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Menu track</text>
+<rect x="502" y="141" width="410" height="232" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(516 158) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="543" y="172" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Đổi vai trò</text>
+<g transform="translate(516 196) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="543" y="210" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Mở thông số track</text>
+<g transform="translate(516 234) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="543" y="248" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Khóa thông số</text>
+<g transform="translate(516 272) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="543" y="286" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Nhân bản track</text>
+<g transform="translate(516 310) scale(0.6666666666666666)" fill="none" stroke="#B53838" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></g>
+<text x="543" y="324" font-size="14" font-weight="400" fill="#B53838" text-anchor="start">Xóa track khỏi project</text>
+<text x="956" y="123" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Menu model</text>
+<rect x="956" y="141" width="410" height="232" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(970 158) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="172" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Thông tin &amp; giấy phép</text>
+<g transform="translate(970 196) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="210" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Kiểm tra inference</text>
+<g transform="translate(970 234) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="248" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Cập nhật</text>
+<g transform="translate(970 272) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="286" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Mở thư mục model</text>
+<g transform="translate(970 310) scale(0.6666666666666666)" fill="none" stroke="#B53838" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></g>
+<text x="997" y="324" font-size="14" font-weight="400" fill="#B53838" text-anchor="start">Gỡ cài đặt</text>
+<text x="48" y="473" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Menu phiên bản</text>
+<rect x="48" y="491" width="410" height="232" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(62 508) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="89" y="522" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Nghe A/B</text>
+<g transform="translate(62 546) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="89" y="560" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Đổi tên phiên bản</text>
+<g transform="translate(62 584) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="89" y="598" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Khôi phục phiên bản</text>
+<g transform="translate(62 622) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="89" y="636" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Xuất bản này</text>
+<g transform="translate(62 660) scale(0.6666666666666666)" fill="none" stroke="#B53838" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></g>
+<text x="89" y="674" font-size="14" font-weight="400" fill="#B53838" text-anchor="start">Xóa phiên bản</text>
+<text x="502" y="473" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Chọn chế độ</text>
+<rect x="502" y="491" width="410" height="156" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(516 508) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="543" y="522" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Nhanh</text>
+<g transform="translate(516 546) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="543" y="560" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Thông minh (mặc định)</text>
+<g transform="translate(516 584) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="543" y="598" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Chuyên sâu</text>
+<text x="956" y="473" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Chọn định dạng</text>
+<rect x="956" y="491" width="410" height="270" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(970 508) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="522" font-size="14" font-weight="400" fill="#171717" text-anchor="start">WAV 24-bit</text>
+<g transform="translate(970 546) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="560" font-size="14" font-weight="400" fill="#171717" text-anchor="start">WAV 32-bit Float</text>
+<g transform="translate(970 584) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="598" font-size="14" font-weight="400" fill="#171717" text-anchor="start">WAV 16-bit</text>
+<g transform="translate(970 622) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="636" font-size="14" font-weight="400" fill="#171717" text-anchor="start">FLAC</text>
+<g transform="translate(970 660) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="674" font-size="14" font-weight="400" fill="#171717" text-anchor="start">MP3 320 kbps</text>
+<g transform="translate(970 698) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="997" y="712" font-size="14" font-weight="400" fill="#171717" text-anchor="start">AAC / M4A</text>
+</svg>

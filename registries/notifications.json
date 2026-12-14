@@ -1,0 +1,3720 @@
+{
+  "schemaVersion": 1,
+  "localeFallback": "vi",
+  "severityPriority": [
+    "error",
+    "warning",
+    "success",
+    "info"
+  ],
+  "events": [
+    {
+      "code": "APP_FIRST_RUN",
+      "artboards": [
+        64
+      ],
+      "presentation": "Sheet",
+      "trigger": "Chưa setup",
+      "severity": "info",
+      "text": {
+        "vi": "Thiết lập lần đầu. Ứng dụng xử lý trên thiết bị. Có thể bắt đầu bằng DSP và tải model khi cần.",
+        "en": "First-time setup. Processing stays on this device. Start with DSP or install compatible models."
+      },
+      "variables": {},
+      "actionIds": [
+        "app_first_run.1",
+        "app_first_run.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Bắt đầu với DSP; Tải bộ khuyến nghị; kiểm runtime trước"
+    },
+    {
+      "code": "RUNTIME_CHECKING",
+      "artboards": [
+        111
+      ],
+      "presentation": "Inline",
+      "trigger": "Đang probe",
+      "severity": "info",
+      "text": {
+        "vi": "Đang kiểm tra môi trường. Kiểm tra macOS, kiến trúc và các thành phần xử lý.",
+        "en": "Checking the environment. Checking macOS, architecture and processing components."
+      },
+      "variables": {},
+      "actionIds": [
+        "runtime_checking.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy nếu an toàn; status từng dependency"
+    },
+    {
+      "code": "RUNTIME_MISSING",
+      "artboards": [
+        111
+      ],
+      "presentation": "Banner",
+      "trigger": "Dependency thiếu",
+      "severity": "warning",
+      "text": {
+        "vi": "Thiếu thành phần xử lý. Cần {component} để thực hiện {task}.",
+        "en": "Processing component missing. {component} is required for {task}."
+      },
+      "variables": {
+        "component": "formatted_text",
+        "task": "formatted_text"
+      },
+      "actionIds": [
+        "runtime_missing.1",
+        "runtime_missing.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Cài thành phần tương thích; Chi tiết"
+    },
+    {
+      "code": "RUNTIME_INSTALLING",
+      "artboards": [
+        111
+      ],
+      "presentation": "Progress",
+      "trigger": "Đang cài runtime",
+      "severity": "info",
+      "text": {
+        "vi": "Đang thiết lập {component}. Tải, xác minh và kiểm thử trước khi sử dụng.",
+        "en": "Setting up {component}. Download, verify and test before use."
+      },
+      "variables": {
+        "component": "formatted_text"
+      },
+      "actionIds": [
+        "runtime_installing.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy/tạm dừng theo phase; không ready sớm"
+    },
+    {
+      "code": "RUNTIME_FAILED",
+      "artboards": [
+        111
+      ],
+      "presentation": "Banner/error",
+      "trigger": "Install/smoke fail",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể thiết lập môi trường. {reason}. Dữ liệu dự án không bị thay đổi.",
+        "en": "Could not set up the environment. {reason}. Project data was not changed."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "runtime_failed.1",
+        "runtime_failed.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thử lại; Chẩn đoán; Dùng DSP nếu đủ core"
+    },
+    {
+      "code": "RUNTIME_READY",
+      "artboards": [
+        111
+      ],
+      "presentation": "Toast",
+      "trigger": "Smoke test pass",
+      "severity": "success",
+      "text": {
+        "vi": "Môi trường đã sẵn sàng. {component} đã vượt kiểm tra.",
+        "en": "Environment ready. {component} passed its checks."
+      },
+      "variables": {
+        "component": "formatted_text"
+      },
+      "actionIds": [
+        "runtime_ready.1"
+      ],
+      "autoDismissMs": 5000,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Mở cài đặt (optional)"
+    },
+    {
+      "code": "PROJECT_CREATED",
+      "artboards": [
+        1
+      ],
+      "presentation": "Inline",
+      "trigger": "Tạo project",
+      "severity": "success",
+      "text": {
+        "vi": "Dự án mới. Nhập âm thanh để bắt đầu.",
+        "en": "New project. Import audio to begin."
+      },
+      "variables": {},
+      "actionIds": [
+        "project_created.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn file; drag/drop"
+    },
+    {
+      "code": "IMPORT_SELECT",
+      "artboards": [
+        30
+      ],
+      "presentation": "Sheet",
+      "trigger": "Chọn file",
+      "severity": "info",
+      "text": {
+        "vi": "Nhập âm thanh. Kiểm tra danh sách file trước khi thêm vào dự án.",
+        "en": "Import audio. Review the file list before adding it."
+      },
+      "variables": {
+        "n": "integer"
+      },
+      "actionIds": [
+        "import_select.1",
+        "import_select.2",
+        "import_select.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thêm file; Bỏ qua file lỗi; Nhập {n} file hợp lệ; Hủy"
+    },
+    {
+      "code": "IMPORT_INVALID",
+      "artboards": [
+        54
+      ],
+      "presentation": "Dialog/inline",
+      "trigger": "Decode/unsupported",
+      "severity": "error",
+      "text": {
+        "vi": "File không thể đọc. {file}: {reason}. Các file hợp lệ khác vẫn được giữ.",
+        "en": "Cannot read file. {file}: {reason}. Other valid files are retained."
+      },
+      "variables": {
+        "file": "formatted_text",
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "import_invalid.1",
+        "import_invalid.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn file khác; Đóng"
+    },
+    {
+      "code": "IMPORT_PARTIAL",
+      "artboards": [
+        106
+      ],
+      "presentation": "Banner",
+      "trigger": "Một phần import thành công",
+      "severity": "warning",
+      "text": {
+        "vi": "Đã nhập một phần. {okCount} file đã nhập, {failedCount} file chưa thể đọc.",
+        "en": "Partially imported. {okCount} imported, {failedCount} could not be read."
+      },
+      "variables": {
+        "failedCount": "integer",
+        "okCount": "integer"
+      },
+      "actionIds": [
+        "import_partial.1",
+        "import_partial.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xem file lỗi; Thử lại phần lỗi"
+    },
+    {
+      "code": "IMPORT_DUPLICATE",
+      "artboards": [
+        109
+      ],
+      "presentation": "Inline/banner",
+      "trigger": "Fingerprint trùng",
+      "severity": "info",
+      "text": {
+        "vi": "File nguồn đã có trong dự án. Không tự thêm trùng track.",
+        "en": "Source already in project. Duplicate tracks are not added automatically."
+      },
+      "variables": {},
+      "actionIds": [
+        "import_duplicate.1",
+        "import_duplicate.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thêm bản sao; Bỏ qua"
+    },
+    {
+      "code": "INPUT_AMBIGUOUS",
+      "artboards": [
+        31
+      ],
+      "presentation": "Sheet",
+      "trigger": "Không rõ nhiều bài/track",
+      "severity": "info",
+      "text": {
+        "vi": "Các file này thuộc cùng một bài nhạc? Chọn cách tạo dự án để tránh ghép nhầm bài.",
+        "en": "Do these files belong to one song? Choose how to create projects to avoid mixing unrelated songs."
+      },
+      "variables": {},
+      "actionIds": [
+        "input_ambiguous.1",
+        "input_ambiguous.2",
+        "input_ambiguous.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Cùng bài; Nhiều bài riêng; Hủy"
+    },
+    {
+      "code": "ROLE_UNCERTAIN",
+      "artboards": [
+        31
+      ],
+      "presentation": "Sheet",
+      "trigger": "Role ảnh hưởng plan, confidence thấp",
+      "severity": "warning",
+      "text": {
+        "vi": "Xác nhận vai trò track. Chỉ cần xác nhận các track chưa chắc chắn.",
+        "en": "Confirm track roles. Only uncertain tracks need review."
+      },
+      "variables": {},
+      "actionIds": [
+        "role_uncertain.1",
+        "role_uncertain.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xác nhận; Dùng trung tính"
+    },
+    {
+      "code": "OFFSET_REVIEW",
+      "artboards": [
+        32
+      ],
+      "presentation": "Sheet",
+      "trigger": "Offset kỹ thuật chưa rõ",
+      "severity": "info",
+      "text": {
+        "vi": "Đồng bộ vị trí track. Giữ khoảng lặng đầu file; chỉ chỉnh offset khi có căn cứ.",
+        "en": "Align track positions. Keep leading silence; adjust only with evidence."
+      },
+      "variables": {},
+      "actionIds": [
+        "offset_review.1",
+        "offset_review.2",
+        "offset_review.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Giữ nguyên; Áp dụng; nghe thử"
+    },
+    {
+      "code": "SOURCE_MISSING",
+      "artboards": [
+        53
+      ],
+      "presentation": "Dialog",
+      "trigger": "File mất/không đọc",
+      "severity": "warning",
+      "text": {
+        "vi": "Không tìm thấy file nguồn. {file} không còn ở vị trí đã lưu.",
+        "en": "Source file not found. {file} is no longer at its saved location."
+      },
+      "variables": {
+        "file": "formatted_text"
+      },
+      "actionIds": [
+        "source_missing.1",
+        "source_missing.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Định vị file; Chỉ xem"
+    },
+    {
+      "code": "SOURCE_CHANGED",
+      "artboards": [
+        97
+      ],
+      "presentation": "Banner/dialog",
+      "trigger": "Hash khác",
+      "severity": "info",
+      "text": {
+        "vi": "File nguồn đã thay đổi. Kết quả phân tích và bản render cũ không đại diện cho nguồn mới.",
+        "en": "Source has changed. Old analysis and renders do not describe the new source."
+      },
+      "variables": {},
+      "actionIds": [
+        "source_changed.1",
+        "source_changed.2",
+        "source_changed.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chấp nhận nguồn mới và phân tích lại; Định vị file cũ; Hủy"
+    },
+    {
+      "code": "PERMISSION_REQUIRED",
+      "artboards": [
+        114
+      ],
+      "presentation": "Dialog",
+      "trigger": "Thiếu quyền read/write",
+      "severity": "info",
+      "text": {
+        "vi": "Cần quyền truy cập thư mục. Chọn lại {folder} bằng hộp thoại macOS để cấp quyền.",
+        "en": "Folder access required. Select {folder} again in the macOS picker."
+      },
+      "variables": {
+        "folder": "formatted_text"
+      },
+      "actionIds": [
+        "permission_required.1",
+        "permission_required.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn thư mục; Chỉ xem/Hủy"
+    },
+    {
+      "code": "PROJECT_READONLY",
+      "artboards": [
+        101
+      ],
+      "presentation": "Banner",
+      "trigger": "Không ghi được / mở read-only",
+      "severity": "info",
+      "text": {
+        "vi": "Dự án chỉ đọc. Có thể nghe và lưu bản sao vào thư mục có quyền ghi.",
+        "en": "Read-only project. Listen or save a copy to a writable folder."
+      },
+      "variables": {},
+      "actionIds": [
+        "project_readonly.1",
+        "project_readonly.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Lưu bản sao; Cấp quyền"
+    },
+    {
+      "code": "SAVE_RUNNING",
+      "artboards": [
+        2
+      ],
+      "presentation": "Inline",
+      "trigger": "Dirty→saving",
+      "severity": "info",
+      "text": {
+        "vi": "Đang lưu…",
+        "en": "Saving…"
+      },
+      "variables": {},
+      "actionIds": [],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Không modal; giữ draft"
+    },
+    {
+      "code": "SAVE_FAILED",
+      "artboards": [
+        102
+      ],
+      "presentation": "Banner",
+      "trigger": "Commit fail",
+      "severity": "error",
+      "text": {
+        "vi": "Chưa lưu được dự án. Thay đổi hiện tại chưa được ghi vào ổ đĩa.",
+        "en": "Could not save project. Current changes have not been written to disk."
+      },
+      "variables": {},
+      "actionIds": [
+        "save_failed.1",
+        "save_failed.2",
+        "save_failed.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thử lưu lại; Lưu bản sao; Chi tiết"
+    },
+    {
+      "code": "SAVE_DONE",
+      "artboards": [
+        2
+      ],
+      "presentation": "Inline",
+      "trigger": "Commit pass",
+      "severity": "success",
+      "text": {
+        "vi": "Đã lưu.",
+        "en": "Saved."
+      },
+      "variables": {},
+      "actionIds": [],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Không toast mỗi autosave"
+    },
+    {
+      "code": "PROJECT_RENAME",
+      "artboards": [
+        56
+      ],
+      "presentation": "Dialog",
+      "trigger": "Rename",
+      "severity": "info",
+      "text": {
+        "vi": "Đổi tên dự án. Tên hiển thị sẽ được cập nhật trong lịch sử.",
+        "en": "Rename project. The displayed history name will be updated."
+      },
+      "variables": {},
+      "actionIds": [
+        "project_rename.1",
+        "project_rename.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Lưu tên; Hủy; validate tên"
+    },
+    {
+      "code": "PROJECT_DELETE",
+      "artboards": [
+        55
+      ],
+      "presentation": "Dialog",
+      "trigger": "Delete request",
+      "severity": "info",
+      "text": {
+        "vi": "Xóa dự án? Dữ liệu dự án sẽ bị xóa; file nguồn và các bản xuất được bảo vệ.",
+        "en": "Delete project? Project metadata is removed; sources and exports are protected."
+      },
+      "variables": {},
+      "actionIds": [
+        "project_delete.1",
+        "project_delete.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy (default); Xóa dự án; stop job first"
+    },
+    {
+      "code": "TRACK_REMOVE",
+      "artboards": [
+        68
+      ],
+      "presentation": "Dialog",
+      "trigger": "Remove track",
+      "severity": "info",
+      "text": {
+        "vi": "Xóa track khỏi dự án? File âm thanh gốc không bị xóa. Routing liên quan sẽ được cập nhật.",
+        "en": "Remove track? The source audio stays unchanged. Related routing will be updated."
+      },
+      "variables": {},
+      "actionIds": [
+        "track_remove.1",
+        "track_remove.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy; Xóa track; undo"
+    },
+    {
+      "code": "ANALYSIS_RUNNING",
+      "artboards": [
+        95
+      ],
+      "presentation": "Progress",
+      "trigger": "Analyze start",
+      "severity": "info",
+      "text": {
+        "vi": "Đang phân tích. Đọc phổ tần, loudness, vai trò track và tương tác.",
+        "en": "Analyzing. Reading spectra, loudness, track roles and interactions."
+      },
+      "variables": {},
+      "actionIds": [
+        "analysis_running.1",
+        "analysis_running.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy phân tích; Xem chi tiết"
+    },
+    {
+      "code": "ANALYSIS_FAILED",
+      "artboards": [
+        96
+      ],
+      "presentation": "Banner",
+      "trigger": "Detector/decode/cache fail",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể hoàn tất phân tích. Nguồn còn nguyên; {reason}.",
+        "en": "Analysis incomplete. Source remains unchanged; {reason}."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "analysis_failed.1",
+        "analysis_failed.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Phân tích lại; Chi tiết"
+    },
+    {
+      "code": "ANALYSIS_STALE",
+      "artboards": [
+        97
+      ],
+      "presentation": "Banner",
+      "trigger": "Source/graph relevant changed",
+      "severity": "warning",
+      "text": {
+        "vi": "Cần phân tích lại. Dữ liệu cũ không còn đại diện cho cấu hình hiện tại.",
+        "en": "Analysis needs updating. Old data no longer describes the current configuration."
+      },
+      "variables": {},
+      "actionIds": [
+        "analysis_stale.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Phân tích lại"
+    },
+    {
+      "code": "ANALYSIS_CANCELLED",
+      "artboards": [
+        76,
+        95
+      ],
+      "presentation": "Inline",
+      "trigger": "User cancel",
+      "severity": "info",
+      "text": {
+        "vi": "Đã hủy phân tích. Các dữ liệu hợp lệ trước đó được giữ.",
+        "en": "Analysis cancelled. Previous valid data is retained."
+      },
+      "variables": {},
+      "actionIds": [
+        "analysis_cancelled.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Phân tích lại"
+    },
+    {
+      "code": "ANALYSIS_READY",
+      "artboards": [
+        2,
+        3,
+        4
+      ],
+      "presentation": "Inline",
+      "trigger": "Features committed",
+      "severity": "success",
+      "text": {
+        "vi": "Phân tích hoàn tất. {issueCount} vấn đề cần xem xét.",
+        "en": "Analysis complete. {issueCount} issues to review."
+      },
+      "variables": {
+        "issueCount": "integer"
+      },
+      "actionIds": [
+        "analysis_ready.1",
+        "analysis_ready.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xem báo cáo; primary process"
+    },
+    {
+      "code": "TASK_UNAVAILABLE",
+      "artboards": [
+        92
+      ],
+      "presentation": "Inline",
+      "trigger": "Task thiếu input",
+      "severity": "warning",
+      "text": {
+        "vi": "Chưa thể thực hiện công việc này. {reason}.",
+        "en": "Task unavailable. {reason}."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "task_unavailable.1",
+        "task_unavailable.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn công việc phù hợp; Thêm file/model"
+    },
+    {
+      "code": "MISSING_MODEL",
+      "artboards": [
+        5
+      ],
+      "presentation": "Banner",
+      "trigger": "Plan cần model chưa ready",
+      "severity": "warning",
+      "text": {
+        "vi": "Cần model {model}. {task} cần xử lý riêng {component}.",
+        "en": "Model {model} required. {task} needs separate processing of {component}."
+      },
+      "variables": {
+        "component": "formatted_text",
+        "model": "formatted_text",
+        "task": "formatted_text"
+      },
+      "actionIds": [
+        "missing_model.1",
+        "missing_model.2",
+        "missing_model.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tải model; Dùng DSP nếu fallback hợp lệ; Hủy"
+    },
+    {
+      "code": "MODEL_DOWNLOAD_CONFIRM",
+      "artboards": [
+        39
+      ],
+      "presentation": "Sheet",
+      "trigger": "Download selected",
+      "severity": "info",
+      "text": {
+        "vi": "Tải model AI. {model}, {size}. Sẽ kiểm tra tương thích, giấy phép và tính toàn vẹn.",
+        "en": "Download AI model. {model}, {size}. Compatibility, license and integrity will be checked."
+      },
+      "variables": {
+        "model": "formatted_text",
+        "size": "formatted_text"
+      },
+      "actionIds": [
+        "model_download_confirm.1",
+        "model_download_confirm.2",
+        "model_download_confirm.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tải xuống; Hủy; Xem giấy phép"
+    },
+    {
+      "code": "MODEL_DOWNLOADING",
+      "artboards": [
+        40,
+        110
+      ],
+      "presentation": "Row/progress",
+      "trigger": "Download",
+      "severity": "info",
+      "text": {
+        "vi": "Đang tải {model}. {received}/{total}; {speed} nếu đo được.",
+        "en": "Downloading {model}. {received}/{total}; {speed} when available."
+      },
+      "variables": {
+        "model": "formatted_text",
+        "received": "formatted_text",
+        "speed": "formatted_text",
+        "total": "formatted_text"
+      },
+      "actionIds": [
+        "model_downloading.1",
+        "model_downloading.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tạm dừng; Hủy tải"
+    },
+    {
+      "code": "MODEL_PAUSED",
+      "artboards": [
+        110
+      ],
+      "presentation": "Row",
+      "trigger": "Pause/network",
+      "severity": "info",
+      "text": {
+        "vi": "Đã tạm dừng tải. Có thể tiếp tục khi sẵn sàng.",
+        "en": "Download paused. Resume when ready."
+      },
+      "variables": {},
+      "actionIds": [
+        "model_paused.1",
+        "model_paused.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tiếp tục; Hủy tải"
+    },
+    {
+      "code": "MODEL_VERIFYING",
+      "artboards": [
+        110
+      ],
+      "presentation": "Row",
+      "trigger": "Verify hash",
+      "severity": "info",
+      "text": {
+        "vi": "Đang xác minh model. Kiểm tra checksum trước khi cài.",
+        "en": "Verifying model. Checking the checksum before installation."
+      },
+      "variables": {},
+      "actionIds": [
+        "model_verifying.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy tại safe point"
+    },
+    {
+      "code": "MODEL_UNPACKING",
+      "artboards": [
+        110
+      ],
+      "presentation": "Row",
+      "trigger": "Unpack/install",
+      "severity": "info",
+      "text": {
+        "vi": "Đang giải nén/cài đặt. Chưa thể sử dụng model.",
+        "en": "Unpacking or installing. The model cannot be used yet."
+      },
+      "variables": {},
+      "actionIds": [
+        "model_unpacking.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy nếu an toàn"
+    },
+    {
+      "code": "MODEL_SMOKE_TEST",
+      "artboards": [
+        111
+      ],
+      "presentation": "Row/progress",
+      "trigger": "Inference test",
+      "severity": "info",
+      "text": {
+        "vi": "Đang kiểm thử model. Kiểm tra khả năng chạy trên thiết bị.",
+        "en": "Testing model. Checking inference on this device."
+      },
+      "variables": {},
+      "actionIds": [
+        "model_smoke_test.1",
+        "model_smoke_test.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy; Chi tiết"
+    },
+    {
+      "code": "MODEL_READY",
+      "artboards": [
+        110
+      ],
+      "presentation": "Toast/row",
+      "trigger": "All checks pass",
+      "severity": "success",
+      "text": {
+        "vi": "Model đã sẵn sàng. {model} đã được cài đặt và kiểm thử.",
+        "en": "Model ready. {model} was installed and tested."
+      },
+      "variables": {
+        "model": "formatted_text"
+      },
+      "actionIds": [
+        "model_ready.1",
+        "model_ready.2"
+      ],
+      "autoDismissMs": 5000,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chi tiết; tiếp tục job đang chờ nếu consent còn hợp lệ"
+    },
+    {
+      "code": "MODEL_IN_USE",
+      "artboards": [
+        110
+      ],
+      "presentation": "Row",
+      "trigger": "Loaded active",
+      "severity": "info",
+      "text": {
+        "vi": "Đang sử dụng. Model đang phục vụ {job}.",
+        "en": "In use. The model is serving {job}."
+      },
+      "variables": {
+        "job": "formatted_text"
+      },
+      "actionIds": [
+        "model_in_use.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chi tiết; gỡ/update active bị disabled có lý do"
+    },
+    {
+      "code": "MODEL_INCOMPATIBLE",
+      "artboards": [
+        41
+      ],
+      "presentation": "Banner/dialog",
+      "trigger": "OS/runtime/license unsupported",
+      "severity": "error",
+      "text": {
+        "vi": "Model chưa tương thích. {reason}.",
+        "en": "Model incompatible. {reason}."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "model_incompatible.1",
+        "model_incompatible.2",
+        "model_incompatible.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Dùng model nhẹ tương thích; DSP nếu phù hợp; Đóng"
+    },
+    {
+      "code": "MODEL_FAILED",
+      "artboards": [
+        42
+      ],
+      "presentation": "Banner",
+      "trigger": "Download/hash/install/test fail",
+      "severity": "error",
+      "text": {
+        "vi": "Tải hoặc xác minh thất bại. {reason}. Model chưa được kích hoạt.",
+        "en": "Download or verification failed. {reason}. The model was not activated."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "model_failed.1",
+        "model_failed.2",
+        "model_failed.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thử lại; Chi tiết; Chọn model khác"
+    },
+    {
+      "code": "MODEL_DETAIL",
+      "artboards": [
+        43,
+        125
+      ],
+      "presentation": "Sheet",
+      "trigger": "Detail action",
+      "severity": "info",
+      "text": {
+        "vi": "Thông tin model. Phiên bản, backend, nguồn, checksum, giấy phép và kết quả kiểm thử thực tế.",
+        "en": "Model information. Version, backend, source, checksum, license and test results."
+      },
+      "variables": {},
+      "actionIds": [
+        "model_detail.1",
+        "model_detail.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Kiểm tra model; Đóng"
+    },
+    {
+      "code": "MODEL_UPDATE_AVAILABLE",
+      "artboards": [
+        44,
+        110
+      ],
+      "presentation": "Row",
+      "trigger": "Registry update verified",
+      "severity": "info",
+      "text": {
+        "vi": "Có bản cập nhật. {model} có phiên bản {version}.",
+        "en": "Update available. {model} has version {version}."
+      },
+      "variables": {
+        "model": "formatted_text",
+        "version": "formatted_text"
+      },
+      "actionIds": [
+        "model_update_available.1",
+        "model_update_available.2",
+        "model_update_available.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Cập nhật; Để sau; detail"
+    },
+    {
+      "code": "MODEL_UPDATE_CONFIRM",
+      "artboards": [
+        44
+      ],
+      "presentation": "Dialog",
+      "trigger": "Update",
+      "severity": "info",
+      "text": {
+        "vi": "Cập nhật model. Giữ phiên bản cũ nếu bản mới không vượt kiểm tra.",
+        "en": "Update model. Keep the previous version if the new version fails its checks."
+      },
+      "variables": {},
+      "actionIds": [
+        "model_update_confirm.1",
+        "model_update_confirm.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Cập nhật; Để sau"
+    },
+    {
+      "code": "MODEL_REMOVE_CONFIRM",
+      "artboards": [
+        45
+      ],
+      "presentation": "Dialog",
+      "trigger": "Remove installed inactive",
+      "severity": "info",
+      "text": {
+        "vi": "Gỡ cài đặt model? Giải phóng {size}; không xóa dự án hay file đã xuất.",
+        "en": "Uninstall model? Free {size}; projects and exported files stay intact."
+      },
+      "variables": {
+        "size": "formatted_text"
+      },
+      "actionIds": [
+        "model_remove_confirm.1",
+        "model_remove_confirm.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy; Gỡ model; cảnh báo dependency project"
+    },
+    {
+      "code": "MODEL_REMOVING",
+      "artboards": [
+        110
+      ],
+      "presentation": "Row",
+      "trigger": "Uninstalling",
+      "severity": "info",
+      "text": {
+        "vi": "Đang gỡ model…",
+        "en": "Uninstalling model…"
+      },
+      "variables": {},
+      "actionIds": [],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Disable thao tác xung đột"
+    },
+    {
+      "code": "MODEL_REMOVED",
+      "artboards": [
+        110
+      ],
+      "presentation": "Toast",
+      "trigger": "Uninstall pass",
+      "severity": "success",
+      "text": {
+        "vi": "Đã gỡ model. Có thể tải lại khi cần.",
+        "en": "Model uninstalled. Download again when needed."
+      },
+      "variables": {},
+      "actionIds": [
+        "model_removed.1"
+      ],
+      "autoDismissMs": 5000,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tải lại (optional)"
+    },
+    {
+      "code": "LICENSE_REVIEW",
+      "artboards": [
+        63
+      ],
+      "presentation": "Sheet",
+      "trigger": "View/consent license",
+      "severity": "info",
+      "text": {
+        "vi": "Giấy phép model. Mã nguồn, checkpoint và dependency có điều khoản riêng.",
+        "en": "Model license. Code, checkpoints and dependencies have separate terms."
+      },
+      "variables": {},
+      "actionIds": [
+        "license_review.1",
+        "license_review.2",
+        "license_review.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xem điều khoản; Đã hiểu/chấp nhận nếu cần; Hủy"
+    },
+    {
+      "code": "LICENSE_UNVERIFIED",
+      "artboards": [
+        63
+      ],
+      "presentation": "Banner",
+      "trigger": "License/provenance unknown",
+      "severity": "warning",
+      "text": {
+        "vi": "Chưa xác minh quyền sử dụng. Model này chưa đủ điều kiện kích hoạt/phân phối trong cấu hình hiện tại.",
+        "en": "Usage rights unverified. This model cannot be activated or distributed in this configuration."
+      },
+      "variables": {},
+      "actionIds": [
+        "license_unverified.1",
+        "license_unverified.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xem nguyên nhân; Chọn model khác"
+    },
+    {
+      "code": "OFFLINE",
+      "artboards": [
+        66
+      ],
+      "presentation": "Banner",
+      "trigger": "Network required unavailable",
+      "severity": "warning",
+      "text": {
+        "vi": "Không có kết nối mạng. Xử lý local vẫn hoạt động với thành phần đã cài.",
+        "en": "No network connection. Local processing works with installed components."
+      },
+      "variables": {},
+      "actionIds": [
+        "offline.1",
+        "offline.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tiếp tục offline; Thử tải lại khi có mạng"
+    },
+    {
+      "code": "PITCH_CONSENT",
+      "artboards": [
+        13,
+        60
+      ],
+      "presentation": "Dialog",
+      "trigger": "First artistic pitch request",
+      "severity": "info",
+      "text": {
+        "vi": "Cho phép chỉnh cao độ? Có thể thay đổi nốt/vibrato của {track}. Nghe thử trước khi áp dụng.",
+        "en": "Allow pitch correction? Notes or vibrato of {track} may change. Preview before applying."
+      },
+      "variables": {
+        "track": "formatted_text"
+      },
+      "actionIds": [
+        "pitch_consent.1",
+        "pitch_consent.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy/Giữ nguyên; Cho phép chỉnh cao độ"
+    },
+    {
+      "code": "TIMING_CONSENT",
+      "artboards": [
+        88,
+        123
+      ],
+      "presentation": "Dialog",
+      "trigger": "First artistic timing request",
+      "severity": "info",
+      "text": {
+        "vi": "Cho phép chỉnh nhịp biểu diễn? Có thể thay đổi thời điểm âm tiết/nốt trong vùng đã chọn.",
+        "en": "Allow performance timing correction? Notes or syllables may move in the selected region."
+      },
+      "variables": {},
+      "actionIds": [
+        "timing_consent.1",
+        "timing_consent.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Giữ nguyên; Cho phép chỉnh timing"
+    },
+    {
+      "code": "EFFECT_RESET",
+      "artboards": [
+        69
+      ],
+      "presentation": "Dialog",
+      "trigger": "Reset manual effect",
+      "severity": "info",
+      "text": {
+        "vi": "Khôi phục thông số hiệu ứng? Thay đổi thủ công của {effect} sẽ được bỏ. Có thể hoàn tác.",
+        "en": "Reset effect parameters? Manual changes to {effect} will be removed. Undo is available."
+      },
+      "variables": {
+        "effect": "formatted_text"
+      },
+      "actionIds": [
+        "effect_reset.1",
+        "effect_reset.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy; Khôi phục"
+    },
+    {
+      "code": "PARAM_LOCKED",
+      "artboards": [
+        70
+      ],
+      "presentation": "Inline/dialog",
+      "trigger": "Auto/manual conflict",
+      "severity": "warning",
+      "text": {
+        "vi": "Thông số đang được khóa. Auto Mix không ghi đè {parameter}.",
+        "en": "Parameter locked. Auto Mix cannot overwrite {parameter}."
+      },
+      "variables": {
+        "parameter": "formatted_text"
+      },
+      "actionIds": [
+        "param_locked.1",
+        "param_locked.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Giữ khóa; Mở khóa (explicit)"
+    },
+    {
+      "code": "PARAM_INVALID",
+      "artboards": [
+        117
+      ],
+      "presentation": "Inline",
+      "trigger": "Invalid value",
+      "severity": "error",
+      "text": {
+        "vi": "Giá trị ngoài phạm vi. Nhập {min}–{max} {unit}.",
+        "en": "Value out of range. Enter {min}–{max} {unit}."
+      },
+      "variables": {
+        "max": "formatted_text",
+        "min": "formatted_text",
+        "unit": "formatted_text"
+      },
+      "actionIds": [
+        "param_invalid.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Sửa giá trị; khôi phục draft hợp lệ"
+    },
+    {
+      "code": "ROUTING_CYCLE",
+      "artboards": [
+        15,
+        91
+      ],
+      "presentation": "Inline/error",
+      "trigger": "Edge creates cycle",
+      "severity": "warning",
+      "text": {
+        "vi": "Không thể kết nối routing. Kết nối này tạo vòng lặp hoặc nguồn detector không hợp lệ.",
+        "en": "Invalid routing. The connection creates a cycle or has an invalid detector source."
+      },
+      "variables": {},
+      "actionIds": [
+        "routing_cycle.1",
+        "routing_cycle.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn nguồn/đích khác; Hủy"
+    },
+    {
+      "code": "REFERENCE_SELECT",
+      "artboards": [
+        34
+      ],
+      "presentation": "Sheet",
+      "trigger": "Reference mode",
+      "severity": "info",
+      "text": {
+        "vi": "Nhạc tham chiếu. So sánh ở cùng loudness, không thay đổi giai điệu/cấu trúc bài nhạc.",
+        "en": "Reference audio. Compare at equal loudness without changing melody or structure."
+      },
+      "variables": {},
+      "actionIds": [
+        "reference_select.1",
+        "reference_select.2",
+        "reference_select.3",
+        "reference_select.4"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn file; Nghe thử; Dùng tham chiếu; Hủy"
+    },
+    {
+      "code": "REFERENCE_INVALID",
+      "artboards": [
+        34
+      ],
+      "presentation": "Inline",
+      "trigger": "Missing/bad/incompatible reference",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể dùng nhạc tham chiếu. {reason}.",
+        "en": "Reference unavailable. {reason}."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "reference_invalid.1",
+        "reference_invalid.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn file khác; Mastering độc lập"
+    },
+    {
+      "code": "INTENT_PARSE",
+      "artboards": [
+        58
+      ],
+      "presentation": "Sheet/inline",
+      "trigger": "Text interpreted",
+      "severity": "info",
+      "text": {
+        "vi": "Yêu cầu tinh chỉnh. Sẽ điều chỉnh {recognizedGoals}; giữ các giới hạn đã chọn.",
+        "en": "Refinement request. Adjust {recognizedGoals} while preserving selected limits."
+      },
+      "variables": {
+        "recognizedGoals": "formatted_text"
+      },
+      "actionIds": [
+        "intent_parse.1",
+        "intent_parse.2",
+        "intent_parse.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Nghe thử; Áp dụng; Hủy"
+    },
+    {
+      "code": "INTENT_AMBIGUOUS",
+      "artboards": [
+        59
+      ],
+      "presentation": "Sheet",
+      "trigger": "Conflicting/uncertain text",
+      "severity": "info",
+      "text": {
+        "vi": "Cần làm rõ yêu cầu. {question}",
+        "en": "Clarification needed. {question}"
+      },
+      "variables": {
+        "question": "formatted_text"
+      },
+      "actionIds": [
+        "intent_ambiguous.1",
+        "intent_ambiguous.2",
+        "intent_ambiguous.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn mục tiêu; Sửa yêu cầu; Hủy"
+    },
+    {
+      "code": "INTENT_UNSUPPORTED",
+      "artboards": [
+        59
+      ],
+      "presentation": "Inline",
+      "trigger": "Unsupported clauses",
+      "severity": "info",
+      "text": {
+        "vi": "Yêu cầu ngoài phạm vi. Chưa hỗ trợ {unsupported}.",
+        "en": "Unsupported request. {unsupported} is not supported yet."
+      },
+      "variables": {
+        "unsupported": "formatted_text"
+      },
+      "actionIds": [
+        "intent_unsupported.1",
+        "intent_unsupported.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Sửa yêu cầu; Dùng phần đã hiểu nếu xác nhận"
+    },
+    {
+      "code": "PRESET_SAVE",
+      "artboards": [
+        115,
+        133
+      ],
+      "presentation": "Dialog",
+      "trigger": "Save preset",
+      "severity": "info",
+      "text": {
+        "vi": "Lưu cấu hình xử lý. Lưu mục tiêu và chính sách, không ghi đè bài nhạc.",
+        "en": "Save processing preset. Save goals and policies without overwriting the song."
+      },
+      "variables": {},
+      "actionIds": [
+        "preset_save.1",
+        "preset_save.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Lưu cấu hình; Hủy"
+    },
+    {
+      "code": "PRESET_SAVED",
+      "artboards": [
+        93
+      ],
+      "presentation": "Toast",
+      "trigger": "Preset committed",
+      "severity": "success",
+      "text": {
+        "vi": "Đã lưu cấu hình. {name}.",
+        "en": "Preset saved. {name}."
+      },
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "preset_saved.1"
+      ],
+      "autoDismissMs": 5000,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Mở cấu hình"
+    },
+    {
+      "code": "PREVIEW_RUNNING",
+      "artboards": [
+        98
+      ],
+      "presentation": "Progress",
+      "trigger": "Render excerpt",
+      "severity": "info",
+      "text": {
+        "vi": "Đang tạo bản nghe thử. Chỉ xử lý vùng chọn, không ghi đè bản master.",
+        "en": "Rendering preview. Only the selected region is processed; the master is unchanged."
+      },
+      "variables": {},
+      "actionIds": [
+        "preview_running.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy nghe thử"
+    },
+    {
+      "code": "PREVIEW_READY",
+      "artboards": [
+        29,
+        98
+      ],
+      "presentation": "Inline",
+      "trigger": "Preview passed",
+      "severity": "success",
+      "text": {
+        "vi": "Bản nghe thử đã sẵn sàng.",
+        "en": "Preview ready."
+      },
+      "variables": {},
+      "actionIds": [
+        "preview_ready.1",
+        "preview_ready.2",
+        "preview_ready.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Phát A/B; Áp dụng; bỏ preview"
+    },
+    {
+      "code": "PREVIEW_CANCELLED",
+      "artboards": [
+        99
+      ],
+      "presentation": "Inline",
+      "trigger": "Cancel",
+      "severity": "info",
+      "text": {
+        "vi": "Đã hủy bản nghe thử. Bản kết quả cũ không thay đổi.",
+        "en": "Preview cancelled. The previous result is unchanged."
+      },
+      "variables": {},
+      "actionIds": [
+        "preview_cancelled.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Nghe thử lại"
+    },
+    {
+      "code": "PLAYBACK_FAILED",
+      "artboards": [
+        65,
+        131
+      ],
+      "presentation": "Banner/dialog",
+      "trigger": "Audio device fail",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể nghe thử. Kiểm tra thiết bị âm thanh; kết quả xử lý vẫn được lưu.",
+        "en": "Playback failed. Check the audio device; the saved processing result is retained."
+      },
+      "variables": {},
+      "actionIds": [
+        "playback_failed.1",
+        "playback_failed.2",
+        "playback_failed.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn thiết bị; Thử lại; Đóng"
+    },
+    {
+      "code": "JOB_RUNNING",
+      "artboards": [
+        6
+      ],
+      "presentation": "Progress",
+      "trigger": "Processing",
+      "severity": "info",
+      "text": {
+        "vi": "Đang {stage}. {progress} nếu đo được; nguồn/thông số của tác vụ hiện tại đã khóa.",
+        "en": "Running {stage}. {progress} when measured; the current job source and parameters are locked."
+      },
+      "variables": {
+        "progress": "formatted_text",
+        "stage": "formatted_text"
+      },
+      "actionIds": [
+        "job_running.1",
+        "job_running.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy xử lý; Xem tiến trình"
+    },
+    {
+      "code": "JOB_CANCEL_CONFIRM",
+      "artboards": [
+        46
+      ],
+      "presentation": "Dialog",
+      "trigger": "Cancel active",
+      "severity": "info",
+      "text": {
+        "vi": "Dừng xử lý bài nhạc? Lưu checkpoint hợp lệ; không thay thế kết quả trước đó.",
+        "en": "Stop processing? Keep a valid checkpoint and the previous result."
+      },
+      "variables": {},
+      "actionIds": [
+        "job_cancel_confirm.1",
+        "job_cancel_confirm.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tiếp tục (default); Dừng xử lý"
+    },
+    {
+      "code": "JOB_CANCELLED",
+      "artboards": [
+        46,
+        107
+      ],
+      "presentation": "Banner",
+      "trigger": "Cancel committed",
+      "severity": "info",
+      "text": {
+        "vi": "Đã dừng xử lý. Kết quả hợp lệ trước được giữ.",
+        "en": "Processing stopped. Previous valid results are retained."
+      },
+      "variables": {},
+      "actionIds": [
+        "job_cancelled.1",
+        "job_cancelled.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xử lý lại; Tiếp tục từ checkpoint nếu có"
+    },
+    {
+      "code": "JOB_PAUSED",
+      "artboards": [
+        107
+      ],
+      "presentation": "Banner",
+      "trigger": "Pause safe",
+      "severity": "info",
+      "text": {
+        "vi": "Đã tạm dừng xử lý. Checkpoint hợp lệ được lưu.",
+        "en": "Processing paused. A valid checkpoint was saved."
+      },
+      "variables": {},
+      "actionIds": [
+        "job_paused.1",
+        "job_paused.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tiếp tục; Hủy"
+    },
+    {
+      "code": "JOB_RETRY",
+      "artboards": [
+        67
+      ],
+      "presentation": "Dialog",
+      "trigger": "Retry failed",
+      "severity": "info",
+      "text": {
+        "vi": "Thử lại tác vụ. Chọn cấu hình nhẹ hơn hoặc dùng checkpoint tương thích.",
+        "en": "Retry job. Choose a lighter configuration or compatible checkpoint."
+      },
+      "variables": {},
+      "actionIds": [
+        "job_retry.1",
+        "job_retry.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thử lại; Hủy"
+    },
+    {
+      "code": "JOB_FAILED",
+      "artboards": [
+        67,
+        76
+      ],
+      "presentation": "Banner/error",
+      "trigger": "Nonrecoverable job",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể hoàn tất xử lý. {reason}. Kiểm tra chẩn đoán để xác nhận các dữ liệu còn hợp lệ.",
+        "en": "Processing failed. {reason}. Review diagnostics to confirm which data is still valid."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "job_failed.1",
+        "job_failed.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thử lại; Xem chi tiết"
+    },
+    {
+      "code": "MEMORY_PRESSURE",
+      "artboards": [
+        47
+      ],
+      "presentation": "Banner",
+      "trigger": "Pressure warning/critical",
+      "severity": "warning",
+      "text": {
+        "vi": "Bộ nhớ đang chịu áp lực. Đã giảm tải hoặc tạm dừng AI; không thay đổi chất lượng file.",
+        "en": "Memory pressure. Load was reduced or AI paused without changing output quality."
+      },
+      "variables": {},
+      "actionIds": [
+        "memory_pressure.1",
+        "memory_pressure.2",
+        "memory_pressure.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tiếp tục khi an toàn; Dùng DSP nếu hợp lệ; Hủy"
+    },
+    {
+      "code": "THERMAL_PROTECT",
+      "artboards": [
+        48
+      ],
+      "presentation": "Banner",
+      "trigger": "Serious/critical",
+      "severity": "warning",
+      "text": {
+        "vi": "Đang bảo vệ nhiệt độ. Tác vụ nặng được giảm tải/tạm dừng.",
+        "en": "Thermal protection. Heavy tasks are throttled or paused."
+      },
+      "variables": {},
+      "actionIds": [
+        "thermal_protect.1",
+        "thermal_protect.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tiếp tục khi an toàn; Dừng tác vụ"
+    },
+    {
+      "code": "DISK_INSUFFICIENT",
+      "artboards": [
+        49
+      ],
+      "presentation": "Dialog/banner",
+      "trigger": "Preflight hoặc write fail",
+      "severity": "info",
+      "text": {
+        "vi": "Không đủ dung lượng trống. Cần thêm {required}; hiện còn {free}. Không tự xóa nguồn.",
+        "en": "Insufficient storage. Need {required}; {free} available. Sources are not deleted automatically."
+      },
+      "variables": {
+        "free": "formatted_text",
+        "required": "formatted_text"
+      },
+      "actionIds": [
+        "disk_insufficient.1",
+        "disk_insufficient.2",
+        "disk_insufficient.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Quản lý lưu trữ; Đổi thư mục; Hủy"
+    },
+    {
+      "code": "MODEL_FALLBACK",
+      "artboards": [
+        108
+      ],
+      "presentation": "Banner",
+      "trigger": "Adapter failed",
+      "severity": "info",
+      "text": {
+        "vi": "Đang dùng phương án nhẹ. {skippedScope} không được thực hiện.",
+        "en": "Using a lighter approach. {skippedScope} was not performed."
+      },
+      "variables": {
+        "skippedScope": "formatted_text"
+      },
+      "actionIds": [
+        "model_fallback.1",
+        "model_fallback.2",
+        "model_fallback.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xem phương án; Chấp nhận/Chọn model khác nếu đổi scope"
+    },
+    {
+      "code": "JOB_PARTIAL",
+      "artboards": [
+        100
+      ],
+      "presentation": "Banner",
+      "trigger": "Degraded output committed",
+      "severity": "warning",
+      "text": {
+        "vi": "Hoàn thành một phần. Đã thực hiện {doneScope}; chưa thực hiện {missingScope}.",
+        "en": "Partially complete. Done: {doneScope}; missing: {missingScope}."
+      },
+      "variables": {
+        "doneScope": "formatted_text",
+        "missingScope": "formatted_text"
+      },
+      "actionIds": [
+        "job_partial.1",
+        "job_partial.2",
+        "job_partial.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Nghe bản hiện có; Hoàn tất phần thiếu; Chi tiết"
+    },
+    {
+      "code": "STEM_REVIEW",
+      "artboards": [
+        71
+      ],
+      "presentation": "Sheet",
+      "trigger": "Uncertain separation",
+      "severity": "info",
+      "text": {
+        "vi": "Chất lượng stem cần kiểm tra. Nghe từng stem và stereo gốc trước khi sử dụng.",
+        "en": "Review stem quality. Listen to the stems and original stereo before using them."
+      },
+      "variables": {},
+      "actionIds": [
+        "stem_review.1",
+        "stem_review.2",
+        "stem_review.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chấp nhận stem; Thử model khác; Giữ stereo gốc (không coi là tách thành công)"
+    },
+    {
+      "code": "QC_FAILED",
+      "artboards": [
+        50
+      ],
+      "presentation": "Banner/dialog",
+      "trigger": "Hard gate failed",
+      "severity": "error",
+      "text": {
+        "vi": "Kết quả chưa đạt kiểm tra. {metric}: {actual}, giới hạn {target}. Giữ bản hợp lệ trước nếu có.",
+        "en": "Quality checks failed. {metric}: {actual}; limit {target}. Retain a previous valid result if available."
+      },
+      "variables": {
+        "actual": "formatted_text",
+        "metric": "formatted_text",
+        "target": "formatted_text"
+      },
+      "actionIds": [
+        "qc_failed.1",
+        "qc_failed.2",
+        "qc_failed.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xem chi tiết; Sửa/xử lý lại; Dùng bản hợp lệ nếu có"
+    },
+    {
+      "code": "QC_NO_IMPROVE",
+      "artboards": [
+        51
+      ],
+      "presentation": "Sheet/banner",
+      "trigger": "Improvement uncertain",
+      "severity": "info",
+      "text": {
+        "vi": "Không có cải thiện rõ ràng. Ưu tiên giữ bản gốc hoặc bản mix ít can thiệp.",
+        "en": "No clear improvement. Prefer the original or less processed mix."
+      },
+      "variables": {},
+      "actionIds": [
+        "qc_no_improve.1",
+        "qc_no_improve.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Nghe A/B; Giữ bản gốc/baseline"
+    },
+    {
+      "code": "LOUDNESS_LIMIT",
+      "artboards": [
+        62
+      ],
+      "presentation": "Sheet/banner",
+      "trigger": "Excessive limiting",
+      "severity": "warning",
+      "text": {
+        "vi": "Không thể đạt loudness an toàn. Mục tiêu {target} cần limiting quá mạnh; đề xuất {safeTarget}.",
+        "en": "Safe loudness not achievable. {target} requires excessive limiting; suggested {safeTarget}."
+      },
+      "variables": {
+        "safeTarget": "formatted_text",
+        "target": "formatted_text"
+      },
+      "actionIds": [
+        "loudness_limit.1",
+        "loudness_limit.2",
+        "loudness_limit.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Dùng mức an toàn; Tự chỉnh; Hủy nếu cần"
+    },
+    {
+      "code": "NO_RESULT",
+      "artboards": [
+        103
+      ],
+      "presentation": "Empty",
+      "trigger": "No render",
+      "severity": "info",
+      "text": {
+        "vi": "Chưa có kết quả. Chạy công việc đã chọn để tạo bản kết quả đầu tiên.",
+        "en": "No result yet. Run the selected task to produce the first result."
+      },
+      "variables": {},
+      "actionIds": [
+        "no_result.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xử lý tự động"
+    },
+    {
+      "code": "RESULT_STALE",
+      "artboards": [
+        94
+      ],
+      "presentation": "Banner",
+      "trigger": "Revision changed",
+      "severity": "warning",
+      "text": {
+        "vi": "Kết quả đã lỗi thời. Bản đang xem là phiên bản cũ.",
+        "en": "Result is outdated. You are viewing a previous version."
+      },
+      "variables": {},
+      "actionIds": [
+        "result_stale.1",
+        "result_stale.2",
+        "result_stale.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xử lý lại; Xem phiên bản; xuất bản cũ có xác nhận"
+    },
+    {
+      "code": "RESULT_READY",
+      "artboards": [
+        18
+      ],
+      "presentation": "Inline/toast",
+      "trigger": "Final technical pass",
+      "severity": "success",
+      "text": {
+        "vi": "Đã hoàn tất xử lý. Kiểm tra kỹ thuật đạt yêu cầu; nghe A/B trước khi xuất.",
+        "en": "Processing complete. Technical checks passed; listen A/B before export."
+      },
+      "variables": {},
+      "actionIds": [
+        "result_ready.1",
+        "result_ready.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Mở kết quả; Xuất bài nhạc"
+    },
+    {
+      "code": "VERSION_RESTORE",
+      "artboards": [
+        27
+      ],
+      "presentation": "Dialog",
+      "trigger": "Restore recipe/version",
+      "severity": "info",
+      "text": {
+        "vi": "Khôi phục phiên bản? Thay đổi hiện tại được giữ trong lịch sử.",
+        "en": "Restore version? Current changes stay in history."
+      },
+      "variables": {},
+      "actionIds": [
+        "version_restore.1",
+        "version_restore.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Khôi phục; Hủy"
+    },
+    {
+      "code": "RECOVERY_AVAILABLE",
+      "artboards": [
+        52
+      ],
+      "presentation": "Dialog",
+      "trigger": "Valid checkpoint found",
+      "severity": "info",
+      "text": {
+        "vi": "Khôi phục dự án. Tìm thấy checkpoint hợp lệ của {project} tại {time}.",
+        "en": "Project recovery. Found a valid checkpoint for {project} at {time}."
+      },
+      "variables": {
+        "project": "formatted_text",
+        "time": "formatted_text"
+      },
+      "actionIds": [
+        "recovery_available.1",
+        "recovery_available.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Khôi phục; Mở bản đã lưu"
+    },
+    {
+      "code": "QUEUE_ADD",
+      "artboards": [
+        61
+      ],
+      "presentation": "Sheet",
+      "trigger": "Add batch",
+      "severity": "info",
+      "text": {
+        "vi": "Thêm vào hàng đợi. Các dự án xử lý tuần tự theo cấu hình đã chọn.",
+        "en": "Add to queue. Projects run sequentially with the selected configuration."
+      },
+      "variables": {},
+      "actionIds": [
+        "queue_add.1",
+        "queue_add.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thêm hàng đợi; Hủy; auto-export tùy chọn"
+    },
+    {
+      "code": "QUEUE_PAUSED",
+      "artboards": [
+        19
+      ],
+      "presentation": "Inline/banner",
+      "trigger": "Pause all",
+      "severity": "info",
+      "text": {
+        "vi": "Hàng đợi đã tạm dừng. Không bắt đầu tác vụ mới.",
+        "en": "Queue paused. No new tasks will start."
+      },
+      "variables": {},
+      "actionIds": [
+        "queue_paused.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Tiếp tục hàng đợi"
+    },
+    {
+      "code": "QUEUE_DONE",
+      "artboards": [
+        72
+      ],
+      "presentation": "Toast",
+      "trigger": "Queue finished",
+      "severity": "success",
+      "text": {
+        "vi": "Đã kết thúc hàng đợi. {completed} hoàn thành, {partial} một phần, {failed} lỗi, {cancelled} đã hủy.",
+        "en": "Queue finished. {completed} completed, {partial} partial, {failed} failed, {cancelled} cancelled."
+      },
+      "variables": {
+        "cancelled": "integer",
+        "completed": "integer",
+        "failed": "integer",
+        "partial": "integer"
+      },
+      "actionIds": [
+        "queue_done.1",
+        "queue_done.2"
+      ],
+      "autoDismissMs": 5000,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Mở kết quả; Thử lại lỗi"
+    },
+    {
+      "code": "EXPORT_SELECT",
+      "artboards": [
+        35,
+        73,
+        139
+      ],
+      "presentation": "Sheet",
+      "trigger": "Export valid output",
+      "severity": "info",
+      "text": {
+        "vi": "Xuất bài nhạc. Chọn đầu ra, định dạng và thư mục lưu.",
+        "en": "Export audio. Select outputs, format and destination."
+      },
+      "variables": {},
+      "actionIds": [
+        "export_select.1",
+        "export_select.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xuất đã chọn; Hủy"
+    },
+    {
+      "code": "EXPORT_CONFLICT",
+      "artboards": [
+        36
+      ],
+      "presentation": "Dialog",
+      "trigger": "Destination exists",
+      "severity": "warning",
+      "text": {
+        "vi": "File đã tồn tại. Chọn tên mới hoặc thay thế bản xuất cũ. Không ghi đè file nguồn.",
+        "en": "File already exists. Choose a new name or replace an old export; never overwrite sources."
+      },
+      "variables": {},
+      "actionIds": [
+        "export_conflict.1",
+        "export_conflict.2",
+        "export_conflict.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Lưu tên mới; Thay thế bản xuất; Hủy"
+    },
+    {
+      "code": "EXPORT_SOURCE_PROTECTED",
+      "artboards": [
+        36
+      ],
+      "presentation": "Inline/error",
+      "trigger": "Target resolves source/managed asset",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể ghi đè file nguồn. Hãy chọn tên hoặc thư mục khác.",
+        "en": "Cannot overwrite the source file. Choose a different name or folder."
+      },
+      "variables": {},
+      "actionIds": [
+        "export_source_protected.1",
+        "export_source_protected.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn tên khác; Đổi thư mục"
+    },
+    {
+      "code": "EXPORT_RUNNING",
+      "artboards": [
+        104
+      ],
+      "presentation": "Progress",
+      "trigger": "Render/encode/verify",
+      "severity": "info",
+      "text": {
+        "vi": "Đang xuất file. {stage}; {fileIndex}/{fileCount}.",
+        "en": "Exporting. {stage}; {fileIndex}/{fileCount}."
+      },
+      "variables": {
+        "fileCount": "integer",
+        "fileIndex": "integer",
+        "stage": "formatted_text"
+      },
+      "actionIds": [
+        "export_running.1",
+        "export_running.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy xuất; Chi tiết"
+    },
+    {
+      "code": "EXPORT_CANCELLED",
+      "artboards": [
+        105
+      ],
+      "presentation": "Banner/toast",
+      "trigger": "Cancel",
+      "severity": "info",
+      "text": {
+        "vi": "Đã hủy xuất file. Bản master đã lưu không thay đổi; {completedCount} file đã xuất hợp lệ được giữ.",
+        "en": "Export cancelled. Saved master is unchanged; {completedCount} verified files are retained."
+      },
+      "variables": {
+        "completedCount": "integer"
+      },
+      "actionIds": [
+        "export_cancelled.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xuất lại phần còn thiếu"
+    },
+    {
+      "code": "EXPORT_FAILED",
+      "artboards": [
+        38
+      ],
+      "presentation": "Banner/dialog",
+      "trigger": "Write/encode/QC fail",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể xuất file. {reason}. Bản master hợp lệ vẫn được lưu trong dự án.",
+        "en": "Export failed. {reason}. The valid master remains in the project."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "export_failed.1",
+        "export_failed.2",
+        "export_failed.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn thư mục khác; Thử lại; Chi tiết"
+    },
+    {
+      "code": "EXPORT_PARTIAL",
+      "artboards": [
+        38,
+        105
+      ],
+      "presentation": "Banner",
+      "trigger": "Multi-export partial",
+      "severity": "warning",
+      "text": {
+        "vi": "Đã xuất một phần. {okCount} file thành công, {failedCount} file chưa hoàn tất.",
+        "en": "Partially exported. {okCount} succeeded, {failedCount} unfinished."
+      },
+      "variables": {
+        "failedCount": "integer",
+        "okCount": "integer"
+      },
+      "actionIds": [
+        "export_partial.1",
+        "export_partial.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Mở thư mục; Thử lại phần lỗi"
+    },
+    {
+      "code": "EXPORT_DONE",
+      "artboards": [
+        37
+      ],
+      "presentation": "Toast",
+      "trigger": "Verified atomic publish",
+      "severity": "success",
+      "text": {
+        "vi": "Đã xuất bài nhạc. {format}; {fileCount} file đã được kiểm tra.",
+        "en": "Export complete. {format}; {fileCount} files verified."
+      },
+      "variables": {
+        "fileCount": "integer",
+        "format": "formatted_text"
+      },
+      "actionIds": [
+        "export_done.1"
+      ],
+      "autoDismissMs": 5000,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Mở thư mục"
+    },
+    {
+      "code": "CACHE_CLEAR",
+      "artboards": [
+        57
+      ],
+      "presentation": "Dialog",
+      "trigger": "Clear cache",
+      "severity": "info",
+      "text": {
+        "vi": "Dọn bộ nhớ đệm? Chỉ xóa dữ liệu có thể tạo lại; không xóa nguồn, model hoặc kết quả.",
+        "en": "Clear cache? Only reproducible data is deleted, not sources, models or results."
+      },
+      "variables": {},
+      "actionIds": [
+        "cache_clear.1",
+        "cache_clear.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Dọn cache; Hủy"
+    },
+    {
+      "code": "CACHE_CLEARED",
+      "artboards": [
+        24
+      ],
+      "presentation": "Toast",
+      "trigger": "Clear success",
+      "severity": "success",
+      "text": {
+        "vi": "Đã dọn bộ nhớ đệm. Giải phóng {size}.",
+        "en": "Cache cleared. Freed {size}."
+      },
+      "variables": {
+        "size": "formatted_text"
+      },
+      "actionIds": [
+        "cache_cleared.1"
+      ],
+      "autoDismissMs": 5000,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Mở lưu trữ"
+    },
+    {
+      "code": "STORAGE_MOVE_FAILED",
+      "artboards": [
+        24
+      ],
+      "presentation": "Banner",
+      "trigger": "Migration fail",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể chuyển vị trí lưu trữ. Dữ liệu cũ vẫn được giữ.",
+        "en": "Cannot move storage. Previous data is retained."
+      },
+      "variables": {},
+      "actionIds": [
+        "storage_move_failed.1",
+        "storage_move_failed.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thử lại; Chọn thư mục khác"
+    },
+    {
+      "code": "SETTINGS_RESET",
+      "artboards": [
+        112
+      ],
+      "presentation": "Dialog",
+      "trigger": "Reset",
+      "severity": "info",
+      "text": {
+        "vi": "Khôi phục cài đặt? Chỉ đặt lại cấu hình ứng dụng; không xóa dự án, model hoặc kết quả.",
+        "en": "Reset settings? Only app settings are reset, not projects, models or results."
+      },
+      "variables": {},
+      "actionIds": [
+        "settings_reset.1",
+        "settings_reset.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Hủy; Khôi phục"
+    },
+    {
+      "code": "SETTINGS_SAVE_FAILED",
+      "artboards": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "presentation": "Inline/banner",
+      "trigger": "Settings write fail",
+      "severity": "error",
+      "text": {
+        "vi": "Chưa lưu được cài đặt. {reason}.",
+        "en": "Could not save settings. {reason}."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "settings_save_failed.1",
+        "settings_save_failed.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thử lại; Khôi phục giá trị trước"
+    },
+    {
+      "code": "APP_UPDATE",
+      "artboards": [
+        113
+      ],
+      "presentation": "Sheet",
+      "trigger": "Update check",
+      "severity": "info",
+      "text": {
+        "vi": "Cập nhật ứng dụng. Kiểm tra tương thích và chữ ký trước khi cài.",
+        "en": "App update. Check compatibility and signature before installing."
+      },
+      "variables": {},
+      "actionIds": [
+        "app_update.1",
+        "app_update.2",
+        "app_update.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Kiểm tra cập nhật/Cài bản đã xác minh; Để sau"
+    },
+    {
+      "code": "APP_UPDATE_FAILED",
+      "artboards": [
+        113
+      ],
+      "presentation": "Banner",
+      "trigger": "Update/migration fail",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể cập nhật ứng dụng. Phiên bản và dữ liệu hợp lệ trước được giữ khi có thể.",
+        "en": "App update failed. Previous valid version and data are retained where possible."
+      },
+      "variables": {},
+      "actionIds": [
+        "app_update_failed.1",
+        "app_update_failed.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thử lại; Chẩn đoán"
+    },
+    {
+      "code": "APP_QUIT_ACTIVE",
+      "artboards": [
+        6,
+        19
+      ],
+      "presentation": "Dialog",
+      "trigger": "Quit with active jobs/dirty state",
+      "severity": "info",
+      "text": {
+        "vi": "Đang có tác vụ chưa hoàn tất. Lưu tiến trình trước khi thoát.",
+        "en": "Tasks unfinished. Save progress before quitting."
+      },
+      "variables": {},
+      "actionIds": [
+        "app_quit_active.1",
+        "app_quit_active.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Quay lại; Lưu và thoát an toàn; không báo saved nếu thất bại"
+    },
+    {
+      "code": "DIAGNOSTICS_EXPORT",
+      "artboards": [
+        25
+      ],
+      "presentation": "Sheet/toast",
+      "trigger": "User exports diagnostics",
+      "severity": "info",
+      "text": {
+        "vi": "Xuất báo cáo chẩn đoán. Xem và loại bỏ thông tin riêng tư trước khi chia sẻ.",
+        "en": "Export diagnostics. Preview and remove private details before sharing."
+      },
+      "variables": {},
+      "actionIds": [
+        "diagnostics_export.1",
+        "diagnostics_export.2",
+        "diagnostics_export.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xem trước; Xuất báo cáo; Hủy"
+    },
+    {
+      "code": "ANALYSIS_NO_ISSUES",
+      "artboards": [
+        134
+      ],
+      "presentation": "Inline",
+      "trigger": "No supported issue above threshold",
+      "severity": "info",
+      "text": {
+        "vi": "Không phát hiện vấn đề đáng kể. Có thể giữ nguyên hoặc xử lý nhẹ theo mục tiêu.",
+        "en": "No significant issues found. Keep the source or apply light goal-based processing."
+      },
+      "variables": {},
+      "actionIds": [
+        "analysis_no_issues.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xem báo cáo"
+    },
+    {
+      "code": "MODEL_FILES_MISSING",
+      "artboards": [
+        125
+      ],
+      "presentation": "Banner",
+      "trigger": "Installed file missing or hash mismatch",
+      "severity": "warning",
+      "text": {
+        "vi": "File model bị thiếu hoặc thay đổi. Cần sửa cài đặt trước khi dùng.",
+        "en": "Model files missing or changed. Repair installation before use."
+      },
+      "variables": {},
+      "actionIds": [
+        "model_files_missing.1",
+        "model_files_missing.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Sửa cài đặt"
+    },
+    {
+      "code": "CHECKPOINT_INVALID",
+      "artboards": [
+        52
+      ],
+      "presentation": "Dialog",
+      "trigger": "Checkpoint hash or runtime differs",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể khôi phục checkpoint. Có thể bắt đầu lại từ nguồn hợp lệ.",
+        "en": "Cannot recover checkpoint. Restart from a valid source."
+      },
+      "variables": {},
+      "actionIds": [
+        "checkpoint_invalid.1",
+        "checkpoint_invalid.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Bắt đầu lại; Hủy"
+    },
+    {
+      "code": "DEVICE_DISCONNECTED",
+      "artboards": [
+        131
+      ],
+      "presentation": "Banner",
+      "trigger": "Playback device disconnected",
+      "severity": "warning",
+      "text": {
+        "vi": "Thiết bị phát đã ngắt. Chọn thiết bị khác để tiếp tục nghe.",
+        "en": "Playback device disconnected. Choose another device to continue."
+      },
+      "variables": {},
+      "actionIds": [
+        "device_disconnected.1",
+        "device_disconnected.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn thiết bị"
+    },
+    {
+      "code": "DEPENDENCY_IN_USE",
+      "artboards": [
+        125
+      ],
+      "presentation": "Inline",
+      "trigger": "Runtime has active references",
+      "severity": "info",
+      "text": {
+        "vi": "Thành phần đang được sử dụng. Hãy đợi tác vụ kết thúc trước khi cập nhật hoặc gỡ.",
+        "en": "Dependency in use. Wait until active jobs finish before updating or removing it."
+      },
+      "variables": {},
+      "actionIds": [
+        "dependency_in_use.1"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Xem tác vụ"
+    },
+    {
+      "code": "PRESET_CONFLICT",
+      "artboards": [
+        133
+      ],
+      "presentation": "Dialog",
+      "trigger": "Normalized preset name already exists",
+      "severity": "warning",
+      "text": {
+        "vi": "Tên cấu hình đã tồn tại. Đổi tên hoặc xác nhận thay thế.",
+        "en": "Preset name already exists. Rename or explicitly replace it."
+      },
+      "variables": {},
+      "actionIds": [
+        "preset_conflict.1",
+        "preset_conflict.2",
+        "preset_conflict.3"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Đổi tên; Thay thế; Hủy"
+    },
+    {
+      "code": "MODEL_VERSION_UNAVAILABLE",
+      "artboards": [
+        125
+      ],
+      "presentation": "Banner",
+      "trigger": "Pinned release unavailable",
+      "severity": "warning",
+      "text": {
+        "vi": "Phiên bản model cũ không còn khả dụng. Không thể bảo đảm tái lập bản render cũ.",
+        "en": "Pinned model version unavailable. Old rendering may not be reproducible."
+      },
+      "variables": {},
+      "actionIds": [
+        "model_version_unavailable.1",
+        "model_version_unavailable.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chọn phiên bản khác"
+    },
+    {
+      "code": "NOTIFICATION_UNREAD",
+      "artboards": [
+        124
+      ],
+      "presentation": "Inline",
+      "trigger": "Unread notification count positive",
+      "severity": "info",
+      "text": {
+        "vi": "Có {count} thông báo chưa đọc.",
+        "en": "You have {count} unread notifications."
+      },
+      "variables": {
+        "count": "integer"
+      },
+      "actionIds": [
+        "notification_unread.1",
+        "notification_unread.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Mở thông báo"
+    },
+    {
+      "code": "BACKUP_FAILED",
+      "artboards": [
+        132
+      ],
+      "presentation": "Banner",
+      "trigger": "Backup write or verify fails",
+      "severity": "error",
+      "text": {
+        "vi": "Không thể sao lưu dự án. {reason}.",
+        "en": "Project backup failed. {reason}."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "backup_failed.1",
+        "backup_failed.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Thử lại; Chi tiết"
+    },
+    {
+      "code": "BACKUP_RESTORE",
+      "artboards": [
+        132
+      ],
+      "presentation": "Dialog",
+      "trigger": "User selects verified backup",
+      "severity": "info",
+      "text": {
+        "vi": "Khôi phục bản sao? Tạo revision mới; giữ lịch sử và nguồn.",
+        "en": "Restore backup? Create a new revision; retain history and sources."
+      },
+      "variables": {},
+      "actionIds": [
+        "backup_restore.1",
+        "backup_restore.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Khôi phục; Hủy"
+    },
+    {
+      "code": "UNEXPECTED_ERROR",
+      "artboards": [
+        124
+      ],
+      "presentation": "Banner",
+      "trigger": "Unclassified error",
+      "severity": "error",
+      "text": {
+        "vi": "Đã xảy ra lỗi. {reason}. Xem chẩn đoán để kiểm tra dữ liệu.",
+        "en": "An error occurred. {reason}. Review diagnostics to check data."
+      },
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "unexpected_error.1",
+        "unexpected_error.2"
+      ],
+      "autoDismissMs": null,
+      "dedup": "code+projectId+jobId+modelId+scope; replace progress; do not stack",
+      "readPolicy": "persist warning/error/terminal events; progress transient; dismiss does not clear fault",
+      "defaultFocus": "safe cancel/close for destructive dialog; otherwise first editable field",
+      "legacyActionNotes": "Chẩn đoán; Đóng"
+    },
+    {
+      "code": "PLUGIN_DISCOVERED",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã phát hiện {count} plugin mới.",
+        "en": "Found {count} new plugins."
+      },
+      "trigger": "Discovery commit new >0",
+      "variables": {
+        "count": "integer"
+      },
+      "actionIds": [
+        "plugin.ui.list"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_DISCOVERY_FAILED",
+      "severity": "warning",
+      "presentation": "Banner",
+      "text": {
+        "vi": "Không thể tìm plugin: {reason}.",
+        "en": "Could not discover plugins: {reason}."
+      },
+      "trigger": "Discovery root or enumeration error",
+      "variables": {
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.discover",
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_DISCOVERY_DENIED",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Chưa được phép tìm plugin.",
+        "en": "Plugin discovery is not authorized."
+      },
+      "trigger": "Consent false / inaccessible root",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.setDiscoveryConsent",
+        "plugin.ui.addRoot"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_NOTHING_TO_SCAN",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Không có plugin cần quét.",
+        "en": "No plugins need scanning."
+      },
+      "trigger": "No admitted batch items",
+      "variables": {},
+      "actionIds": [],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_SCAN_QUEUED",
+      "severity": "info",
+      "presentation": "InlineProgress",
+      "text": {
+        "vi": "{name} đang chờ quét.",
+        "en": "{name} is queued."
+      },
+      "trigger": "Job queued",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.jobCancel"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": false,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_SCAN_STARTED",
+      "severity": "info",
+      "presentation": "InlineProgress",
+      "text": {
+        "vi": "Đang quét {name}.",
+        "en": "Scanning {name}."
+      },
+      "trigger": "Worker starts",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.jobCancel"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": false,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_SCAN_PAUSED",
+      "severity": "info",
+      "presentation": "InlineProgress",
+      "text": {
+        "vi": "Đã tạm dừng quét.",
+        "en": "Scanning paused."
+      },
+      "trigger": "User pause acknowledged",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.jobResume"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": false,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_SCAN_SUCCESS",
+      "severity": "success",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã xác minh và lưu kiến thức {name}.",
+        "en": "Verified and saved knowledge for {name}."
+      },
+      "trigger": "Profile atomic commit auto",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "suppress toast in batch; row/history",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_SCAN_PARTIAL",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} chỉ hỗ trợ một số chức năng tự động.",
+        "en": "{name} supports limited automatic processing."
+      },
+      "trigger": "Profile committed partial",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "row/history",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_MANUAL_ONLY",
+      "severity": "info",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} chỉ hỗ trợ sử dụng thủ công.",
+        "en": "{name} is available for manual use only."
+      },
+      "trigger": "Manual safe; insufficient auto evidence",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "row/history",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_SCAN_FAILED",
+      "severity": "error",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không thể hoàn thành quét {name}: {reason}.",
+        "en": "Could not finish scanning {name}: {reason}."
+      },
+      "trigger": "Failed scan terminal",
+      "variables": {
+        "name": "formatted_text",
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.scan",
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "row/history; no blocking per item",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_SCAN_CANCELLED",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã hủy quét {name}.",
+        "en": "Scan cancelled for {name}."
+      },
+      "trigger": "Job cancelled persisted",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.scan"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "suppress toast in batch",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_BATCH_COMPLETED",
+      "severity": "success",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã hoàn tất quét: {ready} sẵn sàng · {partial} một phần · {manual} thủ công · {incompatible} không tương thích · {unverified} chưa xác minh · {failed} lỗi · {cancelled} đã hủy · {skipped} bỏ qua.",
+        "en": "Scan complete: {ready} ready · {partial} partial · {manual} manual · {incompatible} incompatible · {unverified} unverified · {failed} failed · {cancelled} cancelled · {skipped} skipped."
+      },
+      "trigger": "Batch terminal; success severity only all auto/partial/manual safe, otherwise warning override",
+      "variables": {
+        "ready": "integer",
+        "partial": "integer",
+        "manual": "integer",
+        "incompatible": "integer",
+        "unverified": "integer",
+        "failed": "integer",
+        "cancelled": "integer",
+        "skipped": "integer"
+      },
+      "actionIds": [
+        "plugin.ui.batchGet"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_BATCH_CANCELLED",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã dừng quét hàng loạt; kết quả hoàn tất đã được giữ lại.",
+        "en": "Batch stopped; completed results were retained."
+      },
+      "trigger": "Batch cancelled terminal",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.batchGet"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_PROFILE_OUTDATED",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} cần được quét lại.",
+        "en": "{name} needs to be rescanned."
+      },
+      "trigger": "Fingerprint/environment/evidence invalidated",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.scan",
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_MISSING",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không tìm thấy {name} trên máy.",
+        "en": "{name} was not found on this Mac."
+      },
+      "trigger": "Confirmed missing installation",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.discover",
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_INCOMPATIBLE",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} không tương thích: {reason}.",
+        "en": "{name} is incompatible: {reason}."
+      },
+      "trigger": "Confirmed incompatible architecture/host/layout",
+      "variables": {
+        "name": "formatted_text",
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail",
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_TIMEOUT",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} không phản hồi trong giới hạn kiểm tra.",
+        "en": "{name} did not respond within the test deadline."
+      },
+      "trigger": "Watchdog/deadline",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.log",
+        "plugin.ui.scan"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_CRASHED",
+      "severity": "error",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} gặp lỗi và đã được cách ly.",
+        "en": "{name} crashed and was quarantined."
+      },
+      "trigger": "Crash/safety fault",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.log",
+        "plugin.ui.detail"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_LICENSE_REQUIRED",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "{name} yêu cầu kích hoạt bản quyền.",
+        "en": "{name} requires license activation."
+      },
+      "trigger": "Explicit vendor license signal only",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.detail",
+        "plugin.ui.scan"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_RESOURCE_PAUSED",
+      "severity": "warning",
+      "presentation": "Banner",
+      "text": {
+        "vi": "Đã tạm dừng quét để bảo vệ hiệu năng hệ thống.",
+        "en": "Scanning paused to protect system performance."
+      },
+      "trigger": "Resource manager pause",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.jobs"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_VALIDATOR_UNAVAILABLE",
+      "severity": "warning",
+      "presentation": "Banner",
+      "text": {
+        "vi": "Chưa thể xác minh tự động. Hiệu ứng tích hợp vẫn sử dụng được.",
+        "en": "Automatic verification is unavailable. Built-in effects remain available."
+      },
+      "trigger": "Missing/unverified pluginval runtime",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_PROFILE_SAVE_FAILED",
+      "severity": "error",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không lưu được kiến thức {name}. Hồ sơ cũ được giữ nếu còn hợp lệ.",
+        "en": "Could not save knowledge for {name}. The previous profile was retained if valid."
+      },
+      "trigger": "Atomic commit failure",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.scan",
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_PARAM_INVALID",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Thông số không hợp lệ hoặc nằm ngoài phạm vi đã xác minh.",
+        "en": "Parameter is invalid or outside its verified range."
+      },
+      "trigger": "Parameter guard rejects draft",
+      "variables": {},
+      "actionIds": [],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_STATE_RESTORE_FAILED",
+      "severity": "error",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không thể khôi phục cấu hình {name}.",
+        "en": "Could not restore settings for {name}."
+      },
+      "trigger": "Restore failure; required prompt separately",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_FALLBACK",
+      "severity": "warning",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã dùng bộ xử lý thay thế cho {name}: {reason}.",
+        "en": "Used a replacement processor for {name}: {reason}."
+      },
+      "trigger": "Optional fallback actually rendered and QC passed",
+      "variables": {
+        "name": "formatted_text",
+        "reason": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_REQUIRED_BLOCKED",
+      "severity": "error",
+      "presentation": "Modal",
+      "text": {
+        "vi": "Không thể sử dụng plugin bắt buộc {name}. Chọn cách xử lý.",
+        "en": "Required plugin {name} is unavailable. Choose how to proceed."
+      },
+      "trigger": "Render paused for explicit resolution",
+      "variables": {
+        "name": "formatted_text"
+      },
+      "actionIds": [
+        "plugin.ui.resolveRequired"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_EDITOR_UNAVAILABLE",
+      "severity": "info",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Không mở được giao diện gốc. Có thể chỉnh thông số được công khai nếu hỗ trợ.",
+        "en": "Native editor unavailable. Exposed parameters may still be edited."
+      },
+      "trigger": "Editor unsupported/fails",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_AUTO_DISABLED",
+      "severity": "info",
+      "presentation": "Toast",
+      "text": {
+        "vi": "Đã tắt tự động lựa chọn plugin; chuỗi đã lưu không thay đổi.",
+        "en": "Automatic plugin selection disabled; saved chains are unchanged."
+      },
+      "trigger": "Settings auto off committed",
+      "variables": {},
+      "actionIds": [],
+      "autoDismissMs": 5000,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_RECOVERY_PENDING",
+      "severity": "warning",
+      "presentation": "Banner",
+      "text": {
+        "vi": "Có tác vụ quét chưa hoàn tất.",
+        "en": "There are unfinished plugin scans."
+      },
+      "trigger": "Startup reconcile interrupted jobs",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.jobs"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_REVISION_CONFLICT",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Dữ liệu đã thay đổi. Hãy tải lại trước khi tiếp tục.",
+        "en": "Data changed. Refresh before continuing."
+      },
+      "trigger": "CAS conflict",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.list"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_RENDER_REJECTED",
+      "severity": "warning",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Kết quả plugin không đạt kiểm tra chất lượng; đã loại bỏ phương án này.",
+        "en": "Plugin output failed quality checks; this candidate was rejected."
+      },
+      "trigger": "QC rejects candidate; no claim of fallback unless used",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.log"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "code": "PLUGIN_DISCOVERY_EMPTY",
+      "severity": "info",
+      "presentation": "Inline",
+      "text": {
+        "vi": "Chưa tìm thấy plugin âm thanh. Bạn vẫn có thể dùng hiệu ứng tích hợp.",
+        "en": "No audio plugins found. Built-in effects remain available."
+      },
+      "trigger": "Inventory empty after scan",
+      "variables": {},
+      "actionIds": [
+        "plugin.ui.discover",
+        "plugin.ui.addRoot"
+      ],
+      "autoDismissMs": null,
+      "batchPolicy": "normal",
+      "dedup": "code+installationId/jobId/batchId+scope; replace updates",
+      "persist": true,
+      "actionContext": "Render action only when all required IDs and current revision can be resolved; for project resolutions require valid token. Never synthesize missing IDs.",
+      "artboards": [
+        146,
+        147,
+        148
+      ]
+    }
+  ]
+}

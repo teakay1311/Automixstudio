@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Noto Sans, sans-serif"><title>Quét hàng loạt</title>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#fff" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#fff" stroke="none"/>
+<rect x="0" y="0" width="240" height="900" rx="0" fill="#f5f5f5" stroke="none"/>
+<path d="M240 0L240 900" stroke="#e7e7e7" stroke-width="1" fill="none"/>
+<circle cx="20" cy="23" r="6" fill="#ff6058"/>
+<circle cx="38" cy="23" r="6" fill="#ffbe2e"/>
+<circle cx="56" cy="23" r="6" fill="#27c840"/>
+<rect x="206" y="17" width="14" height="13" rx="1" fill="none" stroke="#777"/>
+<path d="M212 17L212 30" stroke="#777" stroke-width="1" fill="none"/>
+<path d="M20 69.5L20 76.5" stroke="#222" stroke-width="1.6" fill="none"/>
+<path d="M24 66.0L24 80.0" stroke="#222" stroke-width="1.6" fill="none"/>
+<path d="M28 63.0L28 83.0" stroke="#222" stroke-width="1.6" fill="none"/>
+<path d="M32 67.0L32 79.0" stroke="#222" stroke-width="1.6" fill="none"/>
+<path d="M36 70.0L36 76.0" stroke="#222" stroke-width="1.6" fill="none"/>
+<text x="53" y="80" font-size="19" font-weight="600" fill="#171717" text-anchor="start">Audio Studio</text>
+<text x="22" y="119" font-size="21" font-weight="400" fill="#666" text-anchor="start">+</text>
+<text x="51" y="119" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Dự án mới</text>
+<circle cx="29" cy="152" r="5" fill="none" stroke="#707070" stroke-width="1.3"/><path d="M33 156l5 5" stroke="#707070" stroke-width="1.3"/>
+<text x="51" y="160" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Tìm kiếm dự án</text>
+<path d="M23 190L37 190" stroke="#666" stroke-width="1.4" fill="none"/>
+<path d="M23 195L34 195" stroke="#666" stroke-width="1.4" fill="none"/>
+<path d="M23 200L31 200" stroke="#666" stroke-width="1.4" fill="none"/>
+<text x="51" y="201" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Hàng đợi xử lý</text>
+<text x="20" y="260" font-size="12" font-weight="400" fill="#777" text-anchor="start">Hôm nay</text>
+<text x="20" y="295" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Summer Night</text>
+<text x="20" y="332" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Acoustic Session</text>
+<text x="20" y="369" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Bản master 03</text>
+<text x="20" y="419" font-size="12" font-weight="400" fill="#777" text-anchor="start">7 ngày trước</text>
+<text x="20" y="454" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Vocal Demo 02</text>
+<text x="20" y="491" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Instrumental Master</text>
+<path d="M16 788L224 788" stroke="#e7e7e7" stroke-width="1" fill="none"/>
+<circle cx="24" cy="813" r="4" fill="#28734c"/>
+<text x="37" y="818" font-size="12" font-weight="400" fill="#666" text-anchor="start">Xử lý trên thiết bị</text>
+<rect x="10" y="836" width="220" height="39" rx="8" fill="#eaeaea" stroke="none"/>
+<circle cx="29" cy="855" r="4.5" stroke="#666" fill="none" stroke-width="1.4"/>
+<path d="M35.0 855.0L38.0 855.0" stroke="#666" stroke-width="1.3" fill="none"/>
+<path d="M33.242640687119284 859.2426406871193L35.36396103067893 861.363961030679" stroke="#666" stroke-width="1.3" fill="none"/>
+<path d="M29.0 861.0L29.0 864.0" stroke="#666" stroke-width="1.3" fill="none"/>
+<path d="M24.757359312880716 859.2426406871193L22.63603896932107 861.363961030679" stroke="#666" stroke-width="1.3" fill="none"/>
+<path d="M23.0 855.0L20.0 855.0" stroke="#666" stroke-width="1.3" fill="none"/>
+<path d="M24.757359312880716 850.7573593128807L22.63603896932107 848.636038969321" stroke="#666" stroke-width="1.3" fill="none"/>
+<path d="M29.0 849.0L29.0 846.0" stroke="#666" stroke-width="1.3" fill="none"/>
+<path d="M33.242640687119284 850.7573593128807L35.36396103067892 848.636038969321" stroke="#666" stroke-width="1.3" fill="none"/>
+<text x="51" y="862" font-size="14" font-weight="600" fill="#171717" text-anchor="start">Cài đặt</text>
+<text x="211" y="861" font-size="19" font-weight="400" fill="#666" text-anchor="middle">›</text>
+<rect x="240" y="0" width="1200" height="900" rx="0" fill="#fff" stroke="none"/>
+<text x="268" y="35" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Cài đặt</text>
+<text x="268" y="56" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Thiết lập ứng dụng · Lưu tự động</text>
+<line x1="240" y1="72" x2="1440" y2="72" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Chung</text>
+<line x1="476" y1="119" x2="540" y2="119" stroke="#171717" stroke-width="2" stroke-linecap="round"/>
+<text x="364" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Model AI</text>
+<text x="476" y="105" font-size="14" font-weight="600" fill="#171717">Plugin</text>
+<text x="564" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Hiệu năng</text>
+<text x="679" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Âm thanh &amp; xuất file</text>
+<text x="867" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Lưu trữ</text>
+<text x="967" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Chẩn đoán</text>
+<line x1="240" y1="121" x2="1440" y2="121" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="272" y="156" font-size="23" fill="#222" font-weight="600" text-anchor="start">Plugin</text>
+<text x="272" y="183" font-size="13" fill="#666" font-weight="400" text-anchor="start">8 plugin · 3 sẵn sàng</text>
+<text x="1370" y="156" font-size="13" fill="#222" font-weight="400" text-anchor="end">Tự động sử dụng</text>
+<rect x="1380" y="142" width="28" height="17" rx="9" fill="#222" stroke="none"/>
+<rect x="1393" y="144" width="13" height="13" rx="7" fill="#fff" stroke="none"/>
+<rect x="272" y="205" width="720" height="34" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="285" y="227" font-size="13" fill="#777" font-weight="400" text-anchor="start">Tìm plugin…</text>
+<rect x="1004" y="206" width="96" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1052.0" y="227" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Tất cả</text>
+<rect x="1112" y="206" width="120" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1172.0" y="227" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Tìm plugin mới</text>
+<rect x="1244" y="206" width="164" height="32" rx="7" fill="#222" stroke="#222"/>
+<text x="1326.0" y="227" font-size="13" fill="#fff" font-weight="500" text-anchor="middle">Quét hàng loạt</text>
+<rect x="272" y="264" width="1136" height="65" rx="8" fill="#f5f5f5" stroke="none"/>
+<text x="288" y="286" font-size="14" fill="#222" font-weight="500" text-anchor="start">Đang quét · 4/8 đã xử lý</text>
+<text x="288" y="310" font-size="12" fill="#666" font-weight="400" text-anchor="start">LoudMax · Đang xử lý</text>
+<rect x="700" y="293" width="420" height="4" rx="2" fill="#dedede" stroke="none"/>
+<rect x="700" y="293" width="210" height="4" rx="2" fill="#333" stroke="none"/>
+<rect x="1140" y="280" width="116" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1198.0" y="301" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Tạm dừng</text>
+<rect x="1268" y="280" width="124" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1330.0" y="301" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Dừng tất cả</text>
+<rect x="272" y="344" width="1136" height="34" rx="4" fill="#fafafa" stroke="none"/>
+<rect x="284" y="354" width="14" height="14" rx="3" fill="#fff" stroke="#aaa"/>
+<text x="320" y="366" font-size="12" fill="#666" font-weight="400" text-anchor="start">Plugin</text>
+<text x="1100" y="366" font-size="12" fill="#666" font-weight="400" text-anchor="start">Trạng thái</text>
+<text x="1350" y="366" font-size="12" fill="#666" font-weight="400" text-anchor="middle">Thao tác</text>
+<rect x="284" y="397" width="14" height="14" rx="3" fill="#fff" stroke="#aaa"/>
+<text x="320" y="399" font-size="14" fill="#222" font-weight="500" text-anchor="start">FabFilter Pro-Q 4</text>
+<text x="320" y="417" font-size="12" fill="#777" font-weight="400" text-anchor="start">EQ · VST3</text>
+<text x="1100" y="408" font-size="13" fill="#26714c" font-weight="400" text-anchor="start">Sẵn sàng</text>
+<rect x="1300" y="388" width="100" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1350.0" y="409" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Chi tiết</text>
+<path d="M272 430L1408 430" stroke="#e6e6e6" fill="none"/>
+<rect x="284" y="449" width="14" height="14" rx="3" fill="#fff" stroke="#aaa"/>
+<text x="320" y="451" font-size="14" fill="#222" font-weight="500" text-anchor="start">TDR Nova</text>
+<text x="320" y="469" font-size="12" fill="#777" font-weight="400" text-anchor="start">EQ / Dynamic EQ · VST3</text>
+<text x="1100" y="460" font-size="13" fill="#26714c" font-weight="400" text-anchor="start">Sẵn sàng</text>
+<rect x="1300" y="440" width="100" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1350.0" y="461" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Chi tiết</text>
+<path d="M272 482L1408 482" stroke="#e6e6e6" fill="none"/>
+<rect x="284" y="501" width="14" height="14" rx="3" fill="#fff" stroke="#aaa"/>
+<text x="320" y="503" font-size="14" fill="#222" font-weight="500" text-anchor="start">TDR Kotelnikov</text>
+<text x="320" y="521" font-size="12" fill="#777" font-weight="400" text-anchor="start">Compressor · AUv2</text>
+<text x="1100" y="512" font-size="13" fill="#26714c" font-weight="400" text-anchor="start">Sẵn sàng</text>
+<rect x="1300" y="492" width="100" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1350.0" y="513" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Chi tiết</text>
+<path d="M272 534L1408 534" stroke="#e6e6e6" fill="none"/>
+<rect x="284" y="553" width="14" height="14" rx="3" fill="#fff" stroke="#aaa"/>
+<text x="320" y="555" font-size="14" fill="#222" font-weight="500" text-anchor="start">Valhalla Supermassive</text>
+<text x="320" y="573" font-size="12" fill="#777" font-weight="400" text-anchor="start">Reverb · VST3</text>
+<text x="1100" y="564" font-size="13" fill="#666" font-weight="400" text-anchor="start">Chỉ thủ công</text>
+<rect x="1300" y="544" width="100" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1350.0" y="565" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Chi tiết</text>
+<path d="M272 586L1408 586" stroke="#e6e6e6" fill="none"/>
+<rect x="284" y="605" width="14" height="14" rx="3" fill="#fff" stroke="#aaa"/>
+<text x="320" y="607" font-size="14" fill="#222" font-weight="500" text-anchor="start">LoudMax</text>
+<text x="320" y="625" font-size="12" fill="#777" font-weight="400" text-anchor="start">Limiter · AUv2</text>
+<text x="1100" y="616" font-size="13" fill="#666" font-weight="400" text-anchor="start">Đang quét</text>
+<rect x="1300" y="596" width="100" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1350.0" y="617" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Dừng</text>
+<path d="M272 638L1408 638" stroke="#e6e6e6" fill="none"/>
+<rect x="284" y="657" width="14" height="14" rx="3" fill="#fff" stroke="#aaa"/>
+<text x="320" y="659" font-size="14" fill="#222" font-weight="500" text-anchor="start">iZotope Ozone</text>
+<text x="320" y="677" font-size="12" fill="#777" font-weight="400" text-anchor="start">Mastering · VST3</text>
+<text x="1100" y="668" font-size="13" fill="#666" font-weight="400" text-anchor="start">Đang chờ</text>
+<rect x="1300" y="648" width="100" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1350.0" y="669" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Hủy</text>
+<path d="M272 690L1408 690" stroke="#e6e6e6" fill="none"/>
+<rect x="284" y="709" width="14" height="14" rx="3" fill="#fff" stroke="#aaa"/>
+<text x="320" y="711" font-size="14" fill="#222" font-weight="500" text-anchor="start">Waves R-Vox</text>
+<text x="320" y="729" font-size="12" fill="#777" font-weight="400" text-anchor="start">Compressor · AUv2</text>
+<text x="1100" y="720" font-size="13" fill="#666" font-weight="400" text-anchor="start">Đang chờ</text>
+<rect x="1300" y="700" width="100" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1350.0" y="721" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Hủy</text>
+<path d="M272 742L1408 742" stroke="#e6e6e6" fill="none"/>
+<rect x="284" y="761" width="14" height="14" rx="3" fill="#fff" stroke="#aaa"/>
+<text x="320" y="763" font-size="14" fill="#222" font-weight="500" text-anchor="start">Example Plugin</text>
+<text x="320" y="781" font-size="12" fill="#777" font-weight="400" text-anchor="start">Chưa xác minh · VST3</text>
+<text x="1100" y="772" font-size="13" fill="#666" font-weight="400" text-anchor="start">Đang chờ</text>
+<rect x="1300" y="752" width="100" height="32" rx="7" fill="#fff" stroke="#ddd"/>
+<text x="1350.0" y="773" font-size="13" fill="#222" font-weight="500" text-anchor="middle">Hủy</text>
+<path d="M272 794L1408 794" stroke="#e6e6e6" fill="none"/>
+<text x="272" y="873" font-size="11" fill="#777" font-weight="400" text-anchor="start">Thiết kế tĩnh · Dữ liệu minh họa, không phải kết quả quét thực tế</text>
+</svg>

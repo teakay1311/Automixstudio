@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "job": {
+    "initial": "queued",
+    "terminal": [
+      "succeeded",
+      "failed",
+      "cancelled",
+      "skipped"
+    ],
+    "transitions": {
+      "queued": [
+        "running",
+        "paused",
+        "cancelled",
+        "skipped"
+      ],
+      "running": [
+        "pause_requested",
+        "cancel_requested",
+        "succeeded",
+        "failed",
+        "skipped"
+      ],
+      "pause_requested": [
+        "paused",
+        "cancel_requested",
+        "succeeded",
+        "failed",
+        "skipped"
+      ],
+      "paused": [
+        "queued",
+        "cancelled",
+        "skipped"
+      ],
+      "cancel_requested": [
+        "cancelled",
+        "succeeded",
+        "failed",
+        "skipped"
+      ],
+      "succeeded": [],
+      "failed": [],
+      "cancelled": [],
+      "skipped": []
+    },
+    "recovery": "running/pause_requested -> paused(interrupted) after reconciliation unless terminal persisted; cancel_requested -> cancelled after confirming worker stopped unless terminal persisted"
+  },
+  "axes": {
+    "availability": [
+      "present",
+      "missing",
+      "inaccessible",
+      "unsupported"
+    ],
+    "support": [
+      "unverified",
+      "auto",
+      "partial",
+      "manual",
+      "incompatible"
+    ],
+    "scanState": [
+      "unscanned",
+      "queued",
+      "scanning",
+      "paused",
+      "completed",
+      "failed",
+      "cancelled",
+      "stale"
+    ],
+    "policy": [
+      "auto",
+      "prefer",
+      "manual_only",
+      "disabled"
+    ],
+    "quarantined": [
+      false,
+      true
+    ]
+  },
+  "uiPrecedence": [
+    "missing/inaccessible/unsupported",
+    "quarantined/incompatible",
+    "active job",
+    "stale",
+    "last failure",
+    "support",
+    "unscanned"
+  ]
+}

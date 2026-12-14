@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "actions": [
+    {
+      "id": "plugin.ui.list",
+      "command": "plugin.list",
+      "label": {
+        "vi": "Tìm kiếm / Lọc",
+        "en": "Search / Filter"
+      },
+      "view": "plugin.library",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "read local inventory"
+    },
+    {
+      "id": "plugin.ui.discover",
+      "command": "plugin.discover",
+      "label": {
+        "vi": "Tìm plugin mới",
+        "en": "Find new plugins"
+      },
+      "view": "plugin.library",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "discovery consent; allowed roots; coalesce requests"
+    },
+    {
+      "id": "plugin.ui.setDiscoveryConsent",
+      "command": "plugin.setDiscoveryConsent",
+      "label": {
+        "vi": "Cho phép tìm plugin",
+        "en": "Allow discovery"
+      },
+      "view": "plugin.discovery_consent",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; disabling cancels new scans safely"
+    },
+    {
+      "id": "plugin.ui.setAutoEnabled",
+      "command": "plugin.setAutoEnabled",
+      "label": {
+        "vi": "Tự động sử dụng",
+        "en": "Use automatically"
+      },
+      "view": "plugin.library",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; no mutation of running snapshots"
+    },
+    {
+      "id": "plugin.ui.addRoot",
+      "command": "plugin.addRoot",
+      "label": {
+        "vi": "Thêm thư mục",
+        "en": "Add folder"
+      },
+      "view": "plugin.library",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "token from system picker, local allowed root"
+    },
+    {
+      "id": "plugin.ui.removeRoot",
+      "command": "plugin.removeRoot",
+      "label": {
+        "vi": "Bỏ thư mục",
+        "en": "Remove folder"
+      },
+      "view": "plugin.library",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; only remove search root, not installed file"
+    },
+    {
+      "id": "plugin.ui.detail",
+      "command": "plugin.detail",
+      "label": {
+        "vi": "Chi tiết / Xem lỗi",
+        "en": "Details / View error"
+      },
+      "view": "plugin.detail",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "installation exists including missing history"
+    },
+    {
+      "id": "plugin.ui.scan",
+      "command": "plugin.scan",
+      "label": {
+        "vi": "Quét / Quét lại / Thử lại",
+        "en": "Scan / Rescan / Retry"
+      },
+      "view": "plugin.library, plugin.detail",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "consent; present; fingerprint valid; explicit scan; deduplicate; quarantine retry permitted only explicit with safe worker"
+    },
+    {
+      "id": "plugin.ui.batchStart",
+      "command": "plugin.batchStart",
+      "label": {
+        "vi": "Quét hàng loạt / Bắt đầu",
+        "en": "Batch scan / Start"
+      },
+      "view": "plugin.batch_scope",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "scope selected requires nonempty IDs; otherwise empty IDs; CAS inventory; exclude unavailable; freeze denominator"
+    },
+    {
+      "id": "plugin.ui.jobCancel",
+      "command": "plugin.jobCancel",
+      "label": {
+        "vi": "Hủy / Dừng",
+        "en": "Cancel / Stop"
+      },
+      "view": "plugin.library, queue",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "nonterminal; wait for worker ack"
+    },
+    {
+      "id": "plugin.ui.jobPause",
+      "command": "plugin.jobPause",
+      "label": {
+        "vi": "Tạm dừng",
+        "en": "Pause"
+      },
+      "view": "plugin.library, queue",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "queued/running; safe boundary"
+    },
+    {
+      "id": "plugin.ui.jobResume",
+      "command": "plugin.jobResume",
+      "label": {
+        "vi": "Tiếp tục",
+        "en": "Resume"
+      },
+      "view": "plugin.library, queue",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "paused; pin still valid; scheduler guard"
+    },
+    {
+      "id": "plugin.ui.batchPause",
+      "command": "plugin.batchPause",
+      "label": {
+        "vi": "Tạm dừng",
+        "en": "Pause"
+      },
+      "view": "plugin.batch_active, queue",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "nonterminal; suspend dispatch and request active safe stop"
+    },
+    {
+      "id": "plugin.ui.batchResume",
+      "command": "plugin.batchResume",
+      "label": {
+        "vi": "Tiếp tục",
+        "en": "Resume"
+      },
+      "view": "plugin.batch_active, queue",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "paused; validate pins"
+    },
+    {
+      "id": "plugin.ui.batchCancel",
+      "command": "plugin.batchCancel",
+      "label": {
+        "vi": "Dừng tất cả",
+        "en": "Stop all"
+      },
+      "view": "plugin.batch_active, queue",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "nonterminal; cancel remaining only"
+    },
+    {
+      "id": "plugin.ui.jobs",
+      "command": "plugin.jobs",
+      "label": {
+        "vi": "Xem hàng đợi",
+        "en": "View queue"
+      },
+      "view": "queue",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "local read"
+    },
+    {
+      "id": "plugin.ui.setPolicy",
+      "command": "plugin.setPolicy",
+      "label": {
+        "vi": "Chính sách sử dụng",
+        "en": "Usage policy"
+      },
+      "view": "plugin.detail",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; auto/prefer only for verified allowed support; disabled always permitted"
+    },
+    {
+      "id": "plugin.ui.log",
+      "command": "plugin.log",
+      "label": {
+        "vi": "Xem nhật ký",
+        "en": "View log"
+      },
+      "view": "plugin.detail, diagnostics",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "local read; sanitize output"
+    },
+    {
+      "id": "plugin.ui.exportLog",
+      "command": "plugin.exportLog",
+      "label": {
+        "vi": "Lưu nhật ký",
+        "en": "Save log"
+      },
+      "view": "plugin.log",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "explicit system picker; sanitized local export"
+    },
+    {
+      "id": "plugin.ui.diagnose",
+      "command": "plugin.diagnose",
+      "label": {
+        "vi": "Kiểm tra sâu",
+        "en": "Deep test"
+      },
+      "view": "plugin.log",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "explicit diagnostics; resource safe; cannot promote without acoustic tests"
+    },
+    {
+      "id": "plugin.ui.forgetProfile",
+      "command": "plugin.forgetProfile",
+      "label": {
+        "vi": "Xóa kiến thức đã lưu",
+        "en": "Forget profile"
+      },
+      "view": "plugin.log",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "confirmed; deactivate profile only; retain pinned evidence"
+    },
+    {
+      "id": "plugin.ui.setProjectPolicy",
+      "command": "plugin.setProjectPolicy",
+      "label": {
+        "vi": "Chế độ Plugin",
+        "en": "Plugin mode"
+      },
+      "view": "advanced processing",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "project revision CAS; existing locked/manual unchanged"
+    },
+    {
+      "id": "plugin.ui.picker",
+      "command": "plugin.picker",
+      "label": {
+        "vi": "Thêm plugin",
+        "en": "Add plugin"
+      },
+      "view": "mixer, mastering",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "authorized project/target; auto only eligible; manual safe"
+    },
+    {
+      "id": "plugin.ui.addEffect",
+      "command": "plugin.addEffect",
+      "label": {
+        "vi": "Thêm",
+        "en": "Add"
+      },
+      "view": "plugin.picker",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; valid target and pin, consent, resource; resolve actual state in host"
+    },
+    {
+      "id": "plugin.ui.replaceEffect",
+      "command": "plugin.replaceEffect",
+      "label": {
+        "vi": "Thay thế",
+        "en": "Replace"
+      },
+      "view": "plugin.generic_editor",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; if locked/required prompt and validate token; safe pin and preserve routing"
+    },
+    {
+      "id": "plugin.ui.removeEffect",
+      "command": "plugin.removeEffect",
+      "label": {
+        "vi": "Xóa khỏi chuỗi",
+        "en": "Remove from chain"
+      },
+      "view": "plugin.generic_editor",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; locked/required explicit confirmation; preserve source and undo"
+    },
+    {
+      "id": "plugin.ui.reorderEffect",
+      "command": "plugin.reorderEffect",
+      "label": {
+        "vi": "Đổi thứ tự",
+        "en": "Reorder"
+      },
+      "view": "mixer",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; chain scope, DAG, locks"
+    },
+    {
+      "id": "plugin.ui.setEffectMode",
+      "command": "plugin.setEffectMode",
+      "label": {
+        "vi": "Bật / Tắt / Tự động",
+        "en": "Enable / Bypass / Auto"
+      },
+      "view": "plugin.generic_editor",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; locks, verified capability for auto, latency-aware bypass"
+    },
+    {
+      "id": "plugin.ui.setParams",
+      "command": "plugin.setParams",
+      "label": {
+        "vi": "Áp dụng thông số",
+        "en": "Apply parameters"
+      },
+      "view": "plugin.generic_editor",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; normalized values, native readback, range, locks, consent, mapping domain for auto"
+    },
+    {
+      "id": "plugin.ui.setLocks",
+      "command": "plugin.setLocks",
+      "label": {
+        "vi": "Khóa plugin / tham số",
+        "en": "Lock plugin / parameters"
+      },
+      "view": "plugin.generic_editor",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; user explicit; enforceability of locks"
+    },
+    {
+      "id": "plugin.ui.editorOpen",
+      "command": "plugin.editorOpen",
+      "label": {
+        "vi": "Mở giao diện plugin",
+        "en": "Open plugin editor"
+      },
+      "view": "plugin.generic_editor",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "project revision checked; worker isolated; no competing render"
+    },
+    {
+      "id": "plugin.ui.editorClose",
+      "command": "plugin.editorClose",
+      "label": {
+        "vi": "Áp dụng / Hủy",
+        "en": "Apply / Cancel"
+      },
+      "view": "native editor",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "CAS; apply verifies state+locks, cancel discards draft"
+    },
+    {
+      "id": "plugin.ui.resolveRequired",
+      "command": "plugin.resolveRequired",
+      "label": {
+        "vi": "Xử lý plugin bắt buộc",
+        "en": "Resolve required plugin"
+      },
+      "view": "plugin.resolve_required",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "resolution token bound to paused render; choice allowed; explicit snapshot branch"
+    },
+    {
+      "id": "plugin.ui.relink",
+      "command": "plugin.relink",
+      "label": {
+        "vi": "Liên kết lại",
+        "en": "Relink"
+      },
+      "view": "plugin.missing",
+      "payloadSource": "typed selected IDs/form/current revision; envelope context if project",
+      "guard": "exact pin match only; replacement uses replaceEffect"
+    },
+    {
+      "id": "plugin.ui.batchGet",
+      "command": "plugin.batchGet",
+      "label": {
+        "vi": "Xem chi tiết",
+        "en": "View details"
+      },
+      "view": "notification history",
+      "payloadSource": "validated current context; hide action if required fields unavailable",
+      "guard": "local read"
+    }
+  ],
+  "localActions": [
+    {
+      "id": "plugin.ui.closeDetail",
+      "label": {
+        "vi": "Đóng",
+        "en": "Close"
+      },
+      "behavior": "Close; restore focus; no mutation"
+    },
+    {
+      "id": "plugin.ui.selectRows",
+      "label": {
+        "vi": "Chọn plugin",
+        "en": "Select plugins"
+      },
+      "behavior": "Local selection; validated on enqueue"
+    },
+    {
+      "id": "plugin.ui.copyLog",
+      "label": {
+        "vi": "Sao chép nhật ký",
+        "en": "Copy log"
+      },
+      "behavior": "Copy sanitized text only by user action"
+    }
+  ]
+}

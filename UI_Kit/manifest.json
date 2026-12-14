@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "01-home",
+    "title": "Dự án mới",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/01-home.svg"
+  },
+  {
+    "id": "02-beat-vocal",
+    "title": "Tổng quan · Beat + Vocal",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/02-beat-vocal.svg"
+  },
+  {
+    "id": "03-multitrack",
+    "title": "Tổng quan · Đa track",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/03-multitrack.svg"
+  },
+  {
+    "id": "04-full-song",
+    "title": "Tổng quan · Bản stereo",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/04-full-song.svg"
+  },
+  {
+    "id": "05-missing-model",
+    "title": "Thiếu model tại chỗ",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/05-missing-model.svg"
+  },
+  {
+    "id": "06-processing",
+    "title": "Đang xử lý",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/06-processing.svg"
+  },
+  {
+    "id": "07-timeline",
+    "title": "Timeline mở rộng",
+    "group": "Chuyên sâu",
+    "description": "",
+    "file": "svg/07-timeline.svg"
+  },
+  {
+    "id": "08-mixer",
+    "title": "Mixer · Track và bus",
+    "group": "Chuyên sâu",
+    "description": "",
+    "file": "svg/08-mixer.svg"
+  },
+  {
+    "id": "09-track-inspector",
+    "title": "Thông số track",
+    "group": "Chuyên sâu",
+    "description": "",
+    "file": "svg/09-track-inspector.svg"
+  },
+  {
+    "id": "10-eq",
+    "title": "EQ tham số",
+    "group": "Chuyên sâu",
+    "description": "EQ tĩnh · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/10-eq.svg"
+  },
+  {
+    "id": "11-dynamics",
+    "title": "Compressor",
+    "group": "Chuyên sâu",
+    "description": "Dynamics · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/11-dynamics.svg"
+  },
+  {
+    "id": "12-restoration",
+    "title": "Phục hồi âm thanh",
+    "group": "Chuyên sâu",
+    "description": "Phục hồi · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/12-restoration.svg"
+  },
+  {
+    "id": "13-pitch-timing",
+    "title": "Chỉnh cao độ",
+    "group": "Chuyên sâu",
+    "description": "Pitch & timing · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/13-pitch-timing.svg"
+  },
+  {
+    "id": "14-space-stereo",
+    "title": "Reverb",
+    "group": "Chuyên sâu",
+    "description": "Không gian · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/14-space-stereo.svg"
+  },
+  {
+    "id": "15-routing-masking",
+    "title": "Spectral Masking & Sidechain",
+    "group": "Chuyên sâu",
+    "description": "Routing · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/15-routing-masking.svg"
+  },
+  {
+    "id": "16-automation",
+    "title": "Automation",
+    "group": "Chuyên sâu",
+    "description": "Automation · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/16-automation.svg"
+  },
+  {
+    "id": "17-mastering",
+    "title": "Mastering · Điều khiển tổng thể",
+    "group": "Chuyên sâu",
+    "description": "",
+    "file": "svg/17-mastering.svg"
+  },
+  {
+    "id": "18-results",
+    "title": "Kết quả · A/B và QC",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/18-results.svg"
+  },
+  {
+    "id": "19-queue",
+    "title": "Hàng đợi & xử lý hàng loạt",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/19-queue.svg"
+  },
+  {
+    "id": "20-settings-general",
+    "title": "Cài đặt · Chung",
+    "group": "Cài đặt",
+    "description": "Toàn Workspace · tab ngang · không khung lồng.",
+    "file": "svg/20-settings-general.svg"
+  },
+  {
+    "id": "21-settings-models",
+    "title": "Cài đặt · Model AI",
+    "group": "Cài đặt",
+    "description": "Toàn Workspace · tab ngang · không khung lồng.",
+    "file": "svg/21-settings-models.svg"
+  },
+  {
+    "id": "22-settings-performance",
+    "title": "Cài đặt · Hiệu năng",
+    "group": "Cài đặt",
+    "description": "Toàn Workspace · tab ngang · không khung lồng.",
+    "file": "svg/22-settings-performance.svg"
+  },
+  {
+    "id": "23-settings-audio",
+    "title": "Cài đặt · Âm thanh & xuất file",
+    "group": "Cài đặt",
+    "description": "Toàn Workspace · tab ngang · không khung lồng.",
+    "file": "svg/23-settings-audio.svg"
+  },
+  {
+    "id": "24-settings-storage",
+    "title": "Cài đặt · Lưu trữ",
+    "group": "Cài đặt",
+    "description": "Toàn Workspace · tab ngang · không khung lồng.",
+    "file": "svg/24-settings-storage.svg"
+  },
+  {
+    "id": "25-settings-diagnostics",
+    "title": "Cài đặt · Chẩn đoán",
+    "group": "Cài đặt",
+    "description": "Toàn Workspace · tab ngang · không khung lồng.",
+    "file": "svg/25-settings-diagnostics.svg"
+  },
+  {
+    "id": "26-qc-report",
+    "title": "Báo cáo QC chi tiết",
+    "group": "Chuyên sâu",
+    "description": "",
+    "file": "svg/26-qc-report.svg"
+  },
+  {
+    "id": "27-versions",
+    "title": "Lịch sử phiên bản & hoàn tác",
+    "group": "Chuyên sâu",
+    "description": "",
+    "file": "svg/27-versions.svg"
+  },
+  {
+    "id": "28-search",
+    "title": "Tìm kiếm dự án",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/28-search.svg"
+  },
+  {
+    "id": "29-refine",
+    "title": "Tinh chỉnh cảm nhận & ngôn ngữ",
+    "group": "Chuyên sâu",
+    "description": "",
+    "file": "svg/29-refine.svg"
+  },
+  {
+    "id": "30-import",
+    "title": "Nhập âm thanh",
+    "group": "Hộp thoại",
+    "description": "Chọn một hoặc nhiều file. Hệ thống tự phân loại theo nội dung.",
+    "file": "svg/30-import.svg"
+  },
+  {
+    "id": "31-track-classify",
+    "title": "Xác nhận vai trò track",
+    "group": "Hộp thoại",
+    "description": "Một số track chưa được nhận diện chắc chắn. Chọn vai trò để tiếp tục.",
+    "file": "svg/31-track-classify.svg"
+  },
+  {
+    "id": "32-timeline-offset",
+    "title": "Đồng bộ vị trí track",
+    "group": "Hộp thoại",
+    "description": "Giữ khoảng lặng đầu file; chỉ chỉnh offset nếu có căn cứ.",
+    "file": "svg/32-timeline-offset.svg"
+  },
+  {
+    "id": "33-advanced-processing",
+    "title": "Cài đặt xử lý nâng cao",
+    "group": "Hộp thoại",
+    "description": "Các hiệu ứng chỉ chạy khi phù hợp. Pitch và timing tắt mặc định.",
+    "file": "svg/33-advanced-processing.svg"
+  },
+  {
+    "id": "34-reference",
+    "title": "Nhạc tham chiếu",
+    "group": "Hộp thoại",
+    "description": "Tùy chọn một bài mẫu cùng thể loại. Không sao chép nội dung nhạc.",
+    "file": "svg/34-reference.svg"
+  },
+  {
+    "id": "35-export",
+    "title": "Xuất bài nhạc",
+    "group": "Hộp thoại",
+    "description": "Chọn định dạng và nội dung xuất. File gốc không bị ghi đè.",
+    "file": "svg/35-export.svg"
+  },
+  {
+    "id": "36-export-conflict",
+    "title": "File đã tồn tại",
+    "group": "Hộp thoại",
+    "description": "Bạn có thể lưu thành tên mới hoặc thay thế file xuất cũ. File nguồn vẫn được bảo toàn.",
+    "file": "svg/36-export-conflict.svg"
+  },
+  {
+    "id": "37-export-success",
+    "title": "Đã xuất bài nhạc",
+    "group": "Thông báo",
+    "description": "WAV 24-bit · file đã qua kiểm tra mã hóa (minh họa).",
+    "file": "svg/37-export-success.svg"
+  },
+  {
+    "id": "38-export-error",
+    "title": "Không thể xuất file",
+    "group": "Hộp thoại",
+    "description": "Kiểm tra quyền ghi và dung lượng trống. Project và file nguồn vẫn an toàn.",
+    "file": "svg/38-export-error.svg"
+  },
+  {
+    "id": "39-model-download",
+    "title": "Tải model AI",
+    "group": "Hộp thoại",
+    "description": "Model sẽ được xác minh tương thích và kiểm tra tính toàn vẹn sau khi tải.",
+    "file": "svg/39-model-download.svg"
+  },
+  {
+    "id": "40-model-progress",
+    "title": "Đang tải model",
+    "group": "Hộp thoại",
+    "description": "Có thể tạm dừng tải. Không nạp model vào RAM trong quá trình tải.",
+    "file": "svg/40-model-progress.svg"
+  },
+  {
+    "id": "41-model-incompatible",
+    "title": "Model chưa tương thích",
+    "group": "Hộp thoại",
+    "description": "Phiên bản macOS hoặc runtime hiện tại chưa đáp ứng yêu cầu model.",
+    "file": "svg/41-model-incompatible.svg"
+  },
+  {
+    "id": "42-model-failed",
+    "title": "Tải hoặc xác minh thất bại",
+    "group": "Hộp thoại",
+    "description": "Không kích hoạt model chưa kiểm tra checksum hoặc inference thành công.",
+    "file": "svg/42-model-failed.svg"
+  },
+  {
+    "id": "43-model-detail",
+    "title": "Thông tin model",
+    "group": "Hộp thoại",
+    "description": "Chỉ cài đặt checkpoint và runtime đã kiểm tra tương thích.",
+    "file": "svg/43-model-detail.svg"
+  },
+  {
+    "id": "44-model-update",
+    "title": "Cập nhật model",
+    "group": "Hộp thoại",
+    "description": "Phiên bản cũ vẫn được giữ nếu bản mới không vượt kiểm tra inference.",
+    "file": "svg/44-model-update.svg"
+  },
+  {
+    "id": "45-model-remove",
+    "title": "Gỡ cài đặt model?",
+    "group": "Hộp thoại",
+    "description": "Không xóa dự án hay file đã xuất. Có thể tải lại khi cần.",
+    "file": "svg/45-model-remove.svg"
+  },
+  {
+    "id": "46-cancel-job",
+    "title": "Dừng xử lý bài nhạc?",
+    "group": "Hộp thoại",
+    "description": "Tiến trình hợp lệ được lưu. Không ghi đè kết quả cũ.",
+    "file": "svg/46-cancel-job.svg"
+  },
+  {
+    "id": "47-memory-pressure",
+    "title": "Bộ nhớ đang chịu áp lực",
+    "group": "Thông báo",
+    "description": "Đã giảm cache, tạm dừng AI nặng. Có thể tiếp tục DSP nếu phù hợp.",
+    "file": "svg/47-memory-pressure.svg"
+  },
+  {
+    "id": "48-thermal",
+    "title": "Đang bảo vệ nhiệt độ",
+    "group": "Thông báo",
+    "description": "Tác vụ nặng tạm dừng, tự tiếp tục khi điều kiện an toàn.",
+    "file": "svg/48-thermal.svg"
+  },
+  {
+    "id": "49-disk-space",
+    "title": "Không đủ dung lượng trống",
+    "group": "Hộp thoại",
+    "description": "Cần thêm dung lượng cho cache và kết quả trung gian. Không tự xóa file nguồn.",
+    "file": "svg/49-disk-space.svg"
+  },
+  {
+    "id": "50-qc-fail",
+    "title": "Kết quả chưa đạt kiểm tra",
+    "group": "Hộp thoại",
+    "description": "Phát hiện True Peak vượt mục tiêu. Bản hợp lệ trước đó được bảo toàn.",
+    "file": "svg/50-qc-fail.svg"
+  },
+  {
+    "id": "51-qc-no-improve",
+    "title": "Không có cải thiện rõ ràng",
+    "group": "Hộp thoại",
+    "description": "Bản xử lý chưa cho thấy lợi ích đáng tin cậy. Ưu tiên giữ bản gốc hoặc bản mix nhẹ hơn.",
+    "file": "svg/51-qc-no-improve.svg"
+  },
+  {
+    "id": "52-recovery",
+    "title": "Khôi phục dự án",
+    "group": "Hộp thoại",
+    "description": "Tìm thấy checkpoint hợp lệ từ phiên làm việc trước.",
+    "file": "svg/52-recovery.svg"
+  },
+  {
+    "id": "53-source-missing",
+    "title": "Không tìm thấy file nguồn",
+    "group": "Hộp thoại",
+    "description": "Chọn lại vị trí file hoặc mở project ở chế độ chỉ xem.",
+    "file": "svg/53-source-missing.svg"
+  },
+  {
+    "id": "54-file-invalid",
+    "title": "File không thể đọc",
+    "group": "Hộp thoại",
+    "description": "File bị lỗi hoặc định dạng không được hỗ trợ. Các file hợp lệ khác vẫn được giữ.",
+    "file": "svg/54-file-invalid.svg"
+  },
+  {
+    "id": "55-delete-project",
+    "title": "Xóa dự án?",
+    "group": "Hộp thoại",
+    "description": "Chỉ xóa dữ liệu project đã chọn. File âm thanh gốc nằm ngoài project không bị xóa.",
+    "file": "svg/55-delete-project.svg"
+  },
+  {
+    "id": "56-rename-project",
+    "title": "Đổi tên dự án",
+    "group": "Hộp thoại",
+    "description": "Tên mới được cập nhật trong lịch sử và thư mục quản lý.",
+    "file": "svg/56-rename-project.svg"
+  },
+  {
+    "id": "57-clear-cache",
+    "title": "Dọn bộ nhớ đệm",
+    "group": "Hộp thoại",
+    "description": "Chỉ xóa dữ liệu trung gian có thể tạo lại. Không xóa model, nguồn hoặc bản master.",
+    "file": "svg/57-clear-cache.svg"
+  },
+  {
+    "id": "58-natural-language",
+    "title": "Xác nhận yêu cầu tinh chỉnh",
+    "group": "Hộp thoại",
+    "description": "Hệ thống chỉ thực hiện những mục tiêu đã nhận diện được.",
+    "file": "svg/58-natural-language.svg"
+  },
+  {
+    "id": "59-unsupported-intent",
+    "title": "Chưa hiểu yêu cầu",
+    "group": "Hộp thoại",
+    "description": "Hãy mô tả độ rõ, bass, âm lượng, độ chói, stereo hoặc độ động.",
+    "file": "svg/59-unsupported-intent.svg"
+  },
+  {
+    "id": "60-pitch-permission",
+    "title": "Cho phép chỉnh cao độ và timing?",
+    "group": "Hộp thoại",
+    "description": "Thay đổi này có thể ảnh hưởng đến cách biểu diễn. Luôn tạo phiên bản có thể hoàn tác.",
+    "file": "svg/60-pitch-permission.svg"
+  },
+  {
+    "id": "61-batch-add",
+    "title": "Thêm vào hàng đợi",
+    "group": "Hộp thoại",
+    "description": "Các project được xử lý tuần tự theo cấu hình đã chọn.",
+    "file": "svg/61-batch-add.svg"
+  },
+  {
+    "id": "62-loudness-limit",
+    "title": "Không thể đạt loudness an toàn",
+    "group": "Hộp thoại",
+    "description": "Mục tiêu hiện tại cần limiting quá mạnh. Nên giảm mức âm lượng mục tiêu.",
+    "file": "svg/62-loudness-limit.svg"
+  },
+  {
+    "id": "63-license",
+    "title": "Giấy phép model",
+    "group": "Hộp thoại",
+    "description": "Kiểm tra giấy phép mã nguồn và checkpoint riêng. Model chưa xác minh không được phân phối tự động.",
+    "file": "svg/63-license.svg"
+  },
+  {
+    "id": "64-first-run",
+    "title": "Thiết lập lần đầu",
+    "group": "Hộp thoại",
+    "description": "Ứng dụng chạy local. Có thể bắt đầu bằng DSP và tải model khi cần.",
+    "file": "svg/64-first-run.svg"
+  },
+  {
+    "id": "65-preview-failure",
+    "title": "Không thể nghe thử",
+    "group": "Hộp thoại",
+    "description": "Kiểm tra thiết bị âm thanh. Kết quả xử lý vẫn được lưu.",
+    "file": "svg/65-preview-failure.svg"
+  },
+  {
+    "id": "66-offline",
+    "title": "Không có kết nối mạng",
+    "group": "Hộp thoại",
+    "description": "Mixing và mastering local vẫn hoạt động. Tải model cần mạng.",
+    "file": "svg/66-offline.svg"
+  },
+  {
+    "id": "67-retry-job",
+    "title": "Thử lại tác vụ",
+    "group": "Hộp thoại",
+    "description": "Chọn cấu hình nhẹ hơn hoặc tiếp tục từ checkpoint hợp lệ.",
+    "file": "svg/67-retry-job.svg"
+  },
+  {
+    "id": "68-remove-track",
+    "title": "Xóa track khỏi dự án?",
+    "group": "Hộp thoại",
+    "description": "Không xóa file âm thanh gốc. Các bus liên quan sẽ được cập nhật.",
+    "file": "svg/68-remove-track.svg"
+  },
+  {
+    "id": "69-reset-effect",
+    "title": "Khôi phục thông số hiệu ứng?",
+    "group": "Hộp thoại",
+    "description": "Các thay đổi thủ công của hiệu ứng này sẽ được bỏ. Có thể hoàn tác.",
+    "file": "svg/69-reset-effect.svg"
+  },
+  {
+    "id": "70-undo-lock",
+    "title": "Thông số đang được khóa",
+    "group": "Hộp thoại",
+    "description": "Tự động mixing không ghi đè các tham số đã khóa.",
+    "file": "svg/70-undo-lock.svg"
+  },
+  {
+    "id": "71-stem-preview",
+    "title": "Chất lượng stem cần kiểm tra",
+    "group": "Hộp thoại",
+    "description": "Nghe thử stem trước khi remix. Có thể giữ stereo gốc nếu có artefact.",
+    "file": "svg/71-stem-preview.svg"
+  },
+  {
+    "id": "72-job-done",
+    "title": "Đã hoàn tất hàng đợi",
+    "group": "Thông báo",
+    "description": "3 / 3 tác vụ hoàn thành (minh họa). Kết quả lưu trong từng dự án.",
+    "file": "svg/72-job-done.svg"
+  },
+  {
+    "id": "73-export-stems",
+    "title": "Xuất stem và bản trung gian",
+    "group": "Hộp thoại",
+    "description": "Chỉ hiển thị nội dung có dữ liệu thực tế trong project.",
+    "file": "svg/73-export-stems.svg"
+  },
+  {
+    "id": "74-notifications",
+    "title": "Thông báo · Toast / Banner",
+    "group": "Thành phần",
+    "description": "",
+    "file": "svg/74-notifications.svg"
+  },
+  {
+    "id": "75-menus",
+    "title": "Menu ngữ cảnh & Popover",
+    "group": "Thành phần",
+    "description": "",
+    "file": "svg/75-menus.svg"
+  },
+  {
+    "id": "76-states",
+    "title": "Trạng thái trống / tải / lỗi",
+    "group": "Thành phần",
+    "description": "",
+    "file": "svg/76-states.svg"
+  },
+  {
+    "id": "77-design-system",
+    "title": "Design System · Tokens & Controls",
+    "group": "Thành phần",
+    "description": "",
+    "file": "svg/77-design-system.svg"
+  },
+  {
+    "id": "78-compact-sidebar",
+    "title": "Sidebar thu gọn · Tận dụng chiều ngang",
+    "group": "Luồng chính",
+    "description": "",
+    "file": "svg/78-compact-sidebar.svg"
+  },
+  {
+    "id": "79-dynamic-eq",
+    "title": "Dynamic EQ",
+    "group": "Chuyên sâu",
+    "description": "EQ động · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/79-dynamic-eq.svg"
+  },
+  {
+    "id": "80-multiband",
+    "title": "Multiband Compressor",
+    "group": "Chuyên sâu",
+    "description": "Dynamics · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/80-multiband.svg"
+  },
+  {
+    "id": "81-deesser",
+    "title": "De-esser",
+    "group": "Chuyên sâu",
+    "description": "Dynamics · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/81-deesser.svg"
+  },
+  {
+    "id": "82-gate-expander",
+    "title": "Gate & Expander",
+    "group": "Chuyên sâu",
+    "description": "Dynamics · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/82-gate-expander.svg"
+  },
+  {
+    "id": "83-transient",
+    "title": "Transient Shaper",
+    "group": "Chuyên sâu",
+    "description": "Dynamics · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/83-transient.svg"
+  },
+  {
+    "id": "84-saturation",
+    "title": "Saturation",
+    "group": "Chuyên sâu",
+    "description": "Tone · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/84-saturation.svg"
+  },
+  {
+    "id": "85-delay",
+    "title": "Delay",
+    "group": "Chuyên sâu",
+    "description": "Không gian · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/85-delay.svg"
+  },
+  {
+    "id": "86-stereo",
+    "title": "Stereo & Mid/Side",
+    "group": "Chuyên sâu",
+    "description": "Không gian · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/86-stereo.svg"
+  },
+  {
+    "id": "87-phase",
+    "title": "Phase & Polarity",
+    "group": "Chuyên sâu",
+    "description": "Routing · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/87-phase.svg"
+  },
+  {
+    "id": "88-timing",
+    "title": "Timing & Offset",
+    "group": "Chuyên sâu",
+    "description": "Pitch & timing · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/88-timing.svg"
+  },
+  {
+    "id": "89-limiter",
+    "title": "True Peak Limiter",
+    "group": "Chuyên sâu",
+    "description": "Mastering · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/89-limiter.svg"
+  },
+  {
+    "id": "90-parallel",
+    "title": "Parallel Compression",
+    "group": "Chuyên sâu",
+    "description": "Dynamics · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/90-parallel.svg"
+  },
+  {
+    "id": "91-sidechain",
+    "title": "Sidechain Compression",
+    "group": "Chuyên sâu",
+    "description": "Routing · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/91-sidechain.svg"
+  },
+  {
+    "id": "92-processing-modes",
+    "title": "Chọn công việc",
+    "group": "Trạng thái",
+    "description": "Một workspace, nhiều công việc độc lập; không chạy thêm hiệu ứng ngoài phạm vi đã chọn.",
+    "file": "svg/92-processing-modes.svg"
+  },
+  {
+    "id": "93-presets",
+    "title": "Cấu hình xử lý cá nhân",
+    "group": "Trạng thái",
+    "description": "Lưu mục tiêu và chính sách xử lý, không dùng thông số tuyệt đối của bài khác làm mặc định.",
+    "file": "svg/93-presets.svg"
+  },
+  {
+    "id": "94-stale-result",
+    "title": "Kết quả đã lỗi thời",
+    "group": "Trạng thái",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/94-stale-result.svg"
+  },
+  {
+    "id": "95-analyzing",
+    "title": "Đang phân tích",
+    "group": "Trạng thái",
+    "description": "Đọc phổ tần, loudness, vai trò track và tương tác.",
+    "file": "svg/95-analyzing.svg"
+  },
+  {
+    "id": "96-analysis-failed",
+    "title": "Không thể hoàn tất phân tích",
+    "group": "Trạng thái",
+    "description": "Dữ liệu nguồn còn nguyên. Kiểm tra file hoặc tạo lại cache.",
+    "file": "svg/96-analysis-failed.svg"
+  },
+  {
+    "id": "97-analysis-stale",
+    "title": "Cần phân tích lại",
+    "group": "Trạng thái",
+    "description": "Nguồn đã thay đổi; thông số và kết quả cũ không còn đại diện.",
+    "file": "svg/97-analysis-stale.svg"
+  },
+  {
+    "id": "98-preview-running",
+    "title": "Đang tạo bản nghe thử",
+    "group": "Trạng thái",
+    "description": "Chỉ render vùng chọn; không ghi đè bản master.",
+    "file": "svg/98-preview-running.svg"
+  },
+  {
+    "id": "99-preview-cancelled",
+    "title": "Đã hủy bản nghe thử",
+    "group": "Trạng thái",
+    "description": "Thông số được lưu, bản kết quả cũ không thay đổi.",
+    "file": "svg/99-preview-cancelled.svg"
+  },
+  {
+    "id": "100-processing-partial",
+    "title": "Hoàn thành một phần",
+    "group": "Trạng thái",
+    "description": "Model tách nhạc không khả dụng; chỉ hoàn thành mastering stereo.",
+    "file": "svg/100-processing-partial.svg"
+  },
+  {
+    "id": "101-project-readonly",
+    "title": "Dự án chỉ đọc",
+    "group": "Trạng thái",
+    "description": "Chưa có quyền ghi vào thư mục. Có thể nghe và lưu bản sao.",
+    "file": "svg/101-project-readonly.svg"
+  },
+  {
+    "id": "102-save-failed",
+    "title": "Chưa lưu được dự án",
+    "group": "Trạng thái",
+    "description": "Thay đổi hiện tại chưa được ghi vào ổ đĩa.",
+    "file": "svg/102-save-failed.svg"
+  },
+  {
+    "id": "103-no-result",
+    "title": "Chưa có kết quả",
+    "group": "Trạng thái",
+    "description": "Chạy công việc đã chọn để tạo bản kết quả đầu tiên.",
+    "file": "svg/103-no-result.svg"
+  },
+  {
+    "id": "104-export-rendering",
+    "title": "Đang xuất file",
+    "group": "Trạng thái",
+    "description": "Render → mã hóa → kiểm tra file đã xuất.",
+    "file": "svg/104-export-rendering.svg"
+  },
+  {
+    "id": "105-export-cancelled",
+    "title": "Đã hủy xuất file",
+    "group": "Trạng thái",
+    "description": "Bản master đã lưu không thay đổi; file tạm được dọn.",
+    "file": "svg/105-export-cancelled.svg"
+  },
+  {
+    "id": "106-import-partial",
+    "title": "Đã nhập một phần",
+    "group": "Trạng thái",
+    "description": "2 file hợp lệ đã nhập, 1 file không thể đọc.",
+    "file": "svg/106-import-partial.svg"
+  },
+  {
+    "id": "107-job-paused",
+    "title": "Đã tạm dừng xử lý",
+    "group": "Trạng thái",
+    "description": "Checkpoint hợp lệ được lưu, có thể tiếp tục.",
+    "file": "svg/107-job-paused.svg"
+  },
+  {
+    "id": "108-model-fallback",
+    "title": "Đang dùng phương án nhẹ",
+    "group": "Trạng thái",
+    "description": "Model không khả dụng. Phạm vi xử lý được giảm; không giả báo thành công.",
+    "file": "svg/108-model-fallback.svg"
+  },
+  {
+    "id": "109-duplicate-source",
+    "title": "File nguồn đã có trong dự án",
+    "group": "Trạng thái",
+    "description": "Không tự thêm trùng track. Có thể thêm bản sao nếu cần.",
+    "file": "svg/109-duplicate-source.svg"
+  },
+  {
+    "id": "110-model-lifecycle",
+    "title": "Vòng đời model · mọi trạng thái",
+    "group": "Cài đặt",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/110-model-lifecycle.svg"
+  },
+  {
+    "id": "111-runtime-setup",
+    "title": "Thiết lập môi trường & dependency",
+    "group": "Cài đặt",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/111-runtime-setup.svg"
+  },
+  {
+    "id": "112-reset-settings",
+    "title": "Khôi phục cài đặt?",
+    "group": "Hộp thoại",
+    "description": "Chỉ đặt lại cấu hình ứng dụng; không xóa dự án, model hoặc kết quả.",
+    "file": "svg/112-reset-settings.svg"
+  },
+  {
+    "id": "113-app-update",
+    "title": "Cập nhật ứng dụng",
+    "group": "Hộp thoại",
+    "description": "Kiểm tra tương thích và chữ ký trước khi cài đặt.",
+    "file": "svg/113-app-update.svg"
+  },
+  {
+    "id": "114-permission",
+    "title": "Cần quyền truy cập thư mục",
+    "group": "Hộp thoại",
+    "description": "Chọn lại thư mục bằng hộp thoại macOS để cấp quyền.",
+    "file": "svg/114-permission.svg"
+  },
+  {
+    "id": "115-save-preset",
+    "title": "Lưu cấu hình xử lý",
+    "group": "Hộp thoại",
+    "description": "Cấu hình lưu mục tiêu và chính sách, không ghi đè bản nhạc.",
+    "file": "svg/115-save-preset.svg"
+  },
+  {
+    "id": "116-shortcuts",
+    "title": "Phím tắt",
+    "group": "Hộp thoại",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/116-shortcuts.svg"
+  },
+  {
+    "id": "117-control-states",
+    "title": "Control states · Focus / Disabled / Invalid",
+    "group": "Thành phần",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/117-control-states.svg"
+  },
+  {
+    "id": "118-responsive-1024",
+    "title": "Workspace · 1024 × 700",
+    "group": "Responsive",
+    "description": "Canvas thực, cột phụ thu gọn, chữ giữ kích thước.",
+    "file": "svg/118-responsive-1024.svg"
+  },
+  {
+    "id": "119-responsive-1024-settings",
+    "title": "Cài đặt · 1024 × 700",
+    "group": "Responsive",
+    "description": "Canvas thực, cột phụ thu gọn, chữ giữ kích thước.",
+    "file": "svg/119-responsive-1024-settings.svg"
+  },
+  {
+    "id": "120-responsive-1280",
+    "title": "Workspace · 1280 × 800",
+    "group": "Responsive",
+    "description": "Canvas thực, cột phụ thu gọn, chữ giữ kích thước.",
+    "file": "svg/120-responsive-1280.svg"
+  },
+  {
+    "id": "121-responsive-1280-settings",
+    "title": "Cài đặt · 1280 × 800",
+    "group": "Responsive",
+    "description": "Canvas thực, cột phụ thu gọn, chữ giữ kích thước.",
+    "file": "svg/121-responsive-1280-settings.svg"
+  },
+  {
+    "id": "122-responsive-1920",
+    "title": "Workspace · 1920 × 1080",
+    "group": "Responsive",
+    "description": "Canvas thực, cột phụ thu gọn, chữ giữ kích thước.",
+    "file": "svg/122-responsive-1920.svg"
+  },
+  {
+    "id": "123-timing-permission",
+    "title": "Quyền chỉnh timing",
+    "group": "Hộp thoại",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/123-timing-permission.svg"
+  },
+  {
+    "id": "124-notification-center",
+    "title": "Thông báo",
+    "group": "Trạng thái",
+    "description": "Tất cả · Chưa đọc · Lỗi / Cảnh báo · Dự án hiện tại",
+    "file": "svg/124-notification-center.svg"
+  },
+  {
+    "id": "125-model-dependencies",
+    "title": "Chi tiết model & dependency",
+    "group": "Cài đặt",
+    "description": "Chỉ cho phép cài khi release đã được xác minh.",
+    "file": "svg/125-model-dependencies.svg"
+  },
+  {
+    "id": "126-download-history",
+    "title": "Lịch sử tải model",
+    "group": "Cài đặt",
+    "description": "Theo dõi phiên bản, dung lượng, retry và tình trạng xác minh.",
+    "file": "svg/126-download-history.svg"
+  },
+  {
+    "id": "127-effect-locks",
+    "title": "Khóa từng thông số",
+    "group": "Chuyên sâu",
+    "description": "Auto chỉ điều chỉnh các thông số không khóa.",
+    "file": "svg/127-effect-locks.svg"
+  },
+  {
+    "id": "128-automation-point",
+    "title": "Chỉnh điểm automation",
+    "group": "Hộp thoại",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/128-automation-point.svg"
+  },
+  {
+    "id": "129-routing-editor",
+    "title": "Routing · bus / send / detector",
+    "group": "Chuyên sâu",
+    "description": "Chọn nguồn và đích. Không cho tạo vòng lặp.",
+    "file": "svg/129-routing-editor.svg"
+  },
+  {
+    "id": "130-export-codec",
+    "title": "Thông số codec",
+    "group": "Hộp thoại",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/130-export-codec.svg"
+  },
+  {
+    "id": "131-device-error",
+    "title": "Lỗi thiết bị âm thanh",
+    "group": "Thông báo",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/131-device-error.svg"
+  },
+  {
+    "id": "132-backup-restore",
+    "title": "Sao lưu & khôi phục dự án",
+    "group": "Cài đặt",
+    "description": "Sao lưu metadata và recipe; không xóa file nguồn hay bản xuất.",
+    "file": "svg/132-backup-restore.svg"
+  },
+  {
+    "id": "133-presets",
+    "title": "Cấu hình cá nhân",
+    "group": "Chuyên sâu",
+    "description": "Preset chỉ lưu intent, policy và thông số được phép.",
+    "file": "svg/133-presets.svg"
+  },
+  {
+    "id": "134-processing-plan",
+    "title": "Kế hoạch xử lý",
+    "group": "Chuyên sâu",
+    "description": "Các action có bằng chứng, giới hạn, dependencies và dự phòng.",
+    "file": "svg/134-processing-plan.svg"
+  },
+  {
+    "id": "135-qc-metric",
+    "title": "Chi tiết chỉ số QC",
+    "group": "Chuyên sâu",
+    "description": "Số đo minh họa; backend cung cấp giá trị và ngưỡng.",
+    "file": "svg/135-qc-metric.svg"
+  },
+  {
+    "id": "136-batch-job",
+    "title": "Chỉnh tác vụ hàng đợi",
+    "group": "Hộp thoại",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/136-batch-job.svg"
+  },
+  {
+    "id": "137-tooltip-focus",
+    "title": "Tooltip & điều hướng bàn phím",
+    "group": "Design System",
+    "description": "Focus rõ · mô tả tiếng Việt · VoiceOver · phím Tab/Shift+Tab.",
+    "file": "svg/137-tooltip-focus.svg"
+  },
+  {
+    "id": "138-localization",
+    "title": "Ngôn ngữ & hiển thị",
+    "group": "Design System",
+    "description": "Ví dụ bản song ngữ. Không cắt chữ; cho phép xuống dòng.",
+    "file": "svg/138-localization.svg"
+  },
+  {
+    "id": "139-export-restored",
+    "title": "Xuất bản phục hồi",
+    "group": "Hộp thoại",
+    "description": "Thiết kế tĩnh · dữ liệu minh họa.",
+    "file": "svg/139-export-restored.svg"
+  },
+  {
+    "id": "140-noise",
+    "title": "Giảm nhiễu",
+    "group": "Chuyên sâu",
+    "description": "Phục hồi · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/140-noise.svg"
+  },
+  {
+    "id": "141-dehum",
+    "title": "De-hum",
+    "group": "Chuyên sâu",
+    "description": "Phục hồi · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/141-dehum.svg"
+  },
+  {
+    "id": "142-declick",
+    "title": "De-click / De-crackle",
+    "group": "Chuyên sâu",
+    "description": "Phục hồi · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/142-declick.svg"
+  },
+  {
+    "id": "143-declip",
+    "title": "De-clip",
+    "group": "Chuyên sâu",
+    "description": "Phục hồi · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/143-declip.svg"
+  },
+  {
+    "id": "144-plosive-breath",
+    "title": "De-plosive & Breath",
+    "group": "Chuyên sâu",
+    "description": "Phục hồi · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/144-plosive-breath.svg"
+  },
+  {
+    "id": "145-dereverb",
+    "title": "De-reverb / DC offset",
+    "group": "Chuyên sâu",
+    "description": "Phục hồi · đồ thị và điều khiển chuyên biệt.",
+    "file": "svg/145-dereverb.svg"
+  },
+  {
+    "id": "146-plugin-library",
+    "title": "Thư viện Plugin",
+    "group": "Plugin",
+    "description": "Bố cục 4 cột; dữ liệu minh họa; trạng thái và action theo registry.",
+    "file": "svg/146-plugin-library.svg"
+  },
+  {
+    "id": "147-plugin-knowledge",
+    "title": "Chi tiết kiến thức",
+    "group": "Plugin",
+    "description": "Bố cục 4 cột; dữ liệu minh họa; trạng thái và action theo registry.",
+    "file": "svg/147-plugin-knowledge.svg"
+  },
+  {
+    "id": "148-plugin-batch",
+    "title": "Quét hàng loạt",
+    "group": "Plugin",
+    "description": "Bố cục 4 cột; dữ liệu minh họa; trạng thái và action theo registry.",
+    "file": "svg/148-plugin-batch.svg"
+  },
+  {
+    "id": "149-plugin-empty",
+    "title": "Danh sách Plugin trống",
+    "group": "Plugin",
+    "description": "Bố cục 4 cột; dữ liệu minh họa; trạng thái và action theo registry.",
+    "file": "svg/149-plugin-empty.svg"
+  },
+  {
+    "id": "150-plugin-batch-paused",
+    "title": "Quét hàng loạt tạm dừng",
+    "group": "Plugin",
+    "description": "Bố cục 4 cột; dữ liệu minh họa; trạng thái và action theo registry.",
+    "file": "svg/150-plugin-batch-paused.svg"
+  }
+]

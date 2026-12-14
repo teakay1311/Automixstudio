@@ -1,0 +1,84 @@
+{
+  "pop": {
+    "masteringPrior": "vocal_focus",
+    "roleMultipliers": {
+      "lead_vocal": 1.1
+    },
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "ballad": {
+    "masteringPrior": "natural",
+    "roleMultipliers": {
+      "lead_vocal": 1.1
+    },
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "edm": {
+    "masteringPrior": "punchy",
+    "roleMultipliers": {
+      "kick": 1.1,
+      "sub_bass": 1.1
+    },
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "hip_hop": {
+    "masteringPrior": "vocal_focus",
+    "roleMultipliers": {
+      "lead_vocal": 1.1,
+      "synth_bass": 1.1
+    },
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "rock": {
+    "masteringPrior": "punchy",
+    "roleMultipliers": {
+      "electric_guitar": 1.1,
+      "drum_kit": 1.1
+    },
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "acoustic": {
+    "masteringPrior": "natural",
+    "roleMultipliers": {},
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "classical": {
+    "masteringPrior": "natural",
+    "roleMultipliers": {},
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "lofi": {
+    "masteringPrior": "warm",
+    "roleMultipliers": {},
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "cinematic": {
+    "masteringPrior": "natural",
+    "roleMultipliers": {},
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "rnb": {
+    "masteringPrior": "balanced",
+    "roleMultipliers": {
+      "lead_vocal": 1.1,
+      "electric_bass": 1.1
+    },
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  },
+  "unknown": {
+    "masteringPrior": "balanced",
+    "roleMultipliers": {},
+    "confidenceMin": 0.8,
+    "maxPriorBlend": 0.25
+  }
+}

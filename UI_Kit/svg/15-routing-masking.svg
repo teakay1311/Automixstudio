@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="0" width="240" height="900" rx="0" fill="#F6F6F6"/>
+<line x1="240" y1="0" x2="240" y2="900" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<circle cx="20" cy="23" r="6" fill="#FF6058"/>
+<circle cx="38" cy="23" r="6" fill="#FFBD2E"/>
+<circle cx="56" cy="23" r="6" fill="#28C840"/>
+<g transform="translate(204 14) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16"/></g>
+<g transform="translate(18 61) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="53" y="80" font-size="18" font-weight="600" fill="#171717" text-anchor="start">Audio Studio</text>
+<g transform="translate(21 104) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="51" y="120" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Dự án mới</text>
+<g transform="translate(21 145) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></g>
+<text x="51" y="161" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Tìm kiếm dự án</text>
+<g transform="translate(21 186) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></g>
+<text x="51" y="202" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Hàng đợi xử lý</text>
+<text x="20" y="260" font-size="12" font-weight="500" fill="#666666" text-anchor="start">Hôm nay</text>
+<rect x="10" y="273" width="220" height="34" rx="7" fill="#ECECEC"/>
+<text x="20" y="295" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Summer Night</text>
+<g transform="translate(201 283) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<text x="20" y="332" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Acoustic Session</text>
+<text x="20" y="369" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Bản master 03</text>
+<text x="20" y="419" font-size="12" font-weight="500" fill="#666666" text-anchor="start">7 ngày trước</text>
+<text x="20" y="454" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Vocal Demo 02</text>
+<text x="20" y="491" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Instrumental Master</text>
+<line x1="16" y1="788" x2="224" y2="788" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<circle cx="24" cy="814" r="4" fill="#28764B"/>
+<text x="37" y="819" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Xử lý trên thiết bị</text>
+<g transform="translate(20 846) scale(0.8333333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g>
+<text x="51" y="862" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Cài đặt</text>
+<g transform="translate(205 847) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="268" y="35" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Summer Night</text>
+<text x="268" y="56" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Beat + Vocal · 2 track · 48 kHz · Đã lưu</text>
+<g transform="translate(1390 22) scale(0.9166666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<line x1="240" y1="72" x2="1440" y2="72" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Tổng quan</text>
+<text x="368" y="105" font-size="14" font-weight="600" fill="#171717" text-anchor="start">Mixer</text>
+<line x1="368" y1="119" x2="426" y2="119" stroke="#171717" stroke-width="2" stroke-linecap="round"/>
+<text x="446" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Mastering</text>
+<text x="550" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Kết quả</text>
+<rect x="1266" y="82" width="146" height="30" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(1278 88.5) scale(0.7083333333333334)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="1302" y="102.0" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Thêm file</text>
+<line x1="240" y1="121" x2="1440" y2="121" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="153" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Spectral Masking &amp; Sidechain</text>
+<text x="268" y="176" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Lead Vocal · Hiệu ứng không phá hủy · thông số minh họa</text>
+<rect x="1090" y="140" width="76.5625" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1128.28125" y="161.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tự động</text>
+<rect x="1174.5625" y="140" width="84.296875" height="32" rx="8" fill="#F7F7F7"/>
+<text x="1216.7109375" y="161.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Thủ công</text>
+<rect x="1266.859375" y="140" width="70" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1301.859375" y="161.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tắt</text>
+<rect x="268" y="196" width="704" height="390" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<line x1="322" y1="231.0" x2="948" y2="231.0" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="313" y="235.0" font-size="11" font-weight="400" fill="#666666" text-anchor="end">12</text>
+<line x1="322" y1="309.0" x2="948" y2="309.0" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="313" y="313.0" font-size="11" font-weight="400" fill="#666666" text-anchor="end">6</text>
+<line x1="322" y1="387.0" x2="948" y2="387.0" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="313" y="391.0" font-size="11" font-weight="400" fill="#666666" text-anchor="end">0</text>
+<line x1="322" y1="465.0" x2="948" y2="465.0" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="313" y="469.0" font-size="11" font-weight="400" fill="#666666" text-anchor="end">-6</text>
+<line x1="322" y1="543.0" x2="948" y2="543.0" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="313" y="547.0" font-size="11" font-weight="400" fill="#666666" text-anchor="end">-12</text>
+<line x1="322.0" y1="231" x2="322.0" y2="543" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="322.0" y="563" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">20</text>
+<line x1="426.3333333333333" y1="231" x2="426.3333333333333" y2="543" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="426.3333333333333" y="563" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">60</text>
+<line x1="530.6666666666666" y1="231" x2="530.6666666666666" y2="543" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="530.6666666666666" y="563" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">200</text>
+<line x1="635.0" y1="231" x2="635.0" y2="543" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="635.0" y="563" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">1k</text>
+<line x1="739.3333333333333" y1="231" x2="739.3333333333333" y2="543" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="739.3333333333333" y="563" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">4k</text>
+<line x1="843.6666666666666" y1="231" x2="843.6666666666666" y2="543" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="843.6666666666666" y="563" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">10k</text>
+<line x1="948.0" y1="231" x2="948.0" y2="543" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="948.0" y="563" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">20k</text>
+<polyline points="322.0,396.36 328.26,399.69439694141755 334.52,401.25864636566064 340.78,401.2176281921708 347.04,399.8489663448554 353.3,397.52115578589314 359.56,394.6651392757426 365.82,391.74140437612596 372.08,389.204995519446 378.34000000000003,387.4709866815223 384.6,386.8829263965648 390.86,387.68655099558055 397.12,390.01067967572214 403.38,393.8566840207954 409.64,399.09730264592537 415.9,405.48489380162334 422.15999999999997,412.668534163632 428.42,420.2187302652844 434.68,427.65795660524077 440.94,434.49481141827494 447.2,440.25931808884957 453.46000000000004,444.53681627923277 459.72,446.9979881214384 465.98,447.4228439527453 472.24,445.7169288385189 478.5,441.91857388227356 484.76,436.19666430087784 491.02,428.83908249697345 497.28,420.23265917195044 503.53999999999996,410.8360800011003 509.8,401.1477050191877 516.06,391.6706257181364 522.3199999999999,382.8774842896886 528.58,375.1775960089449 534.84,368.888748253793 541.1,364.21571023116377 547.36,361.23700073147216 553.62,359.90086242974235 559.88,360.0307237867744 566.14,361.3397418420124 572.4,363.453360967476 578.6600000000001,365.93824166432677 584.9200000000001,368.3354518287688 591.1800000000001,370.19550404329357 597.44,371.1126887431262 603.7,370.75620425387353 609.96,368.89581698804716 616.22,365.42018169263434 622.48,360.34648381822774 628.74,353.8206952695597 635.0,346.1084154050824 641.26,337.57695186086596 647.52,328.6699311103795 653.78,319.876270597577 660.04,311.69575352503364 666.3,304.60369428411786 672.56,299.0172491853034 678.8199999999999,295.26580874785174 685.0799999999999,293.56761291298506 691.3399999999999,294.0142805154619 697.6,296.56437178790566 703.86,301.04644906130375 710.12,307.1714135174909 716.38,314.55322464036396 722.64,322.736502530796 728.9,331.2290154344632 735.1600000000001,339.53670174711687 741.4200000000001,347.19869298642635 747.6800000000001,353.8198049914085 753.94,359.0981488683308 760.2,362.84586758964986 766.46,365.0015029867855 772.72,365.633105009016 778.98,364.93186655347864 785.24,363.1967542503008 791.5,360.8112585240542 797.76,358.21395773403924 804.02,355.8650398099143 810.28,354.2112180376156 816.54,353.6515942637451 822.8,354.5069543234137 829.06,356.99473191645006 835.32,361.2114664708725 841.58,367.12403749788285 847.84,374.5703219069185 854.1,383.26923779917706 860.36,392.83945788000017 866.62,402.8254471251398 872.88,412.7289482456607 879.14,422.0436433053741 885.4,430.290489190985 891.66,437.0511752346091 897.92,441.9972867241231 904.18,444.913068499557 910.44,445.71014583218493 916.7,444.4331417737517 922.96,441.25578898129913 929.22,436.46782193672067 935.48,430.4536026498554 941.74,423.6640310232533 948.0,416.58377673490764" fill="none" stroke="#365E83" stroke-width="2"/>
+<polyline points="322.0,437.90332945979026 328.26,431.5192220328019 334.52,424.26201979967766 340.78,416.6159090607564 347.04,409.071242650004 353.3,402.08941712256626 359.56,396.06998626579144 365.82,391.3223903405593 372.08,388.044345150496 378.34000000000003,386.3084516435865 384.6,386.0579903049412 390.86,387.1121983235405 397.12,389.18063969171794 403.38,391.8856188670353 409.64,394.791005184651 415.9,397.4353701333786 422.15999999999997,399.3670266024693 428.42,400.17842095181857 434.68,399.53737527627925 440.94,397.2129051568461 447.2,393.09373100480565 453.46000000000004,387.1981303484808 459.72,379.6744057389715 465.98,370.7919229069147 472.24,360.92335711852695 478.5,350.5194228438336 484.76,340.07790669441687 491.02,330.1092366325065 497.28,321.1010717676058 503.53999999999996,313.48446842913427 509.8,307.60406445967493 516.06,303.69443305200707 522.3199999999999,301.8643110086907 528.58,302.08983638033976 534.84,304.217278329323 541.1,307.9750550157149 547.36,312.994163089542 553.62,318.8355337000886 559.88,325.0223288973761 566.14,331.07483520164715 572.4,336.54542382295836 578.6600000000001,341.05104309006657 584.9200000000001,344.30088837414684 591.1800000000001,346.1172451399893 597.44,346.44799633381047 603.7,345.369890208249 609.96,343.0823350563611 616.22,339.89217459791064 622.48,336.19055212893704 628.74,332.4235455897963 635.0,329.05870782820597 641.26,326.54994376743133 647.52,325.3032773794537 653.78,325.6459975231826 660.04,327.8014274601802 666.3,331.87115589899406 672.56,337.8260272284097 678.8199999999999,345.50655431806234 685.0799999999999,354.63273484829455 691.3399999999999,364.8225710245198 697.6,375.6179620847636 703.86,386.51610490236214 710.12,397.0041389186912 716.38,406.5945365287006 722.64,414.8586859209803 728.9,421.4562441662547 735.1600000000001,426.1581445777949 741.4200000000001,428.8616018469982 747.6800000000001,429.59603789627886 753.94,428.51950880683574 760.2,425.90590093854433 766.46,422.1238326326471 772.72,417.6087982568565 778.98,412.8305803193057 785.24,408.2582975171937 791.5,404.325627111806 797.76,401.3987265827873 804.02,399.7491830900165 810.28,399.5339540991203 816.54,400.7837550718369 822.8,403.4007371600517 829.06,407.16562379230044 835.32,411.75378875017543 841.58,416.75910953267805 847.84,421.72386551583713 854.1,426.1725115261437 860.36,429.6468757663676 866.62,431.7402269767166 872.88,432.12773682821353 879.14,430.59112395645843 885.4,427.0356868886946 891.66,421.49848390640625 897.92,414.1470587147984 904.18,405.2687952302635 910.44,395.25166325784653 916.7,384.55774015614963 922.96,373.6914166150711 929.22,363.1645795072009 935.48,353.46128353433335 941.74,345.0044602271346 948.0,338.12706510074656" fill="none" stroke="#888888" stroke-width="2"/>
+<text x="281" y="215" font-size="11" font-weight="400" fill="#666666" text-anchor="start">dB</text>
+<text x="960" y="577" font-size="11" font-weight="400" fill="#666666" text-anchor="end">Hz</text>
+<line x1="984" y1="192" x2="984" y2="803" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="996" y="216" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Thông số</text>
+<text x="996" y="258" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Nguồn detector</text>
+<rect x="1258" y="239" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="260" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Lead Vocal</text>
+<g transform="translate(1388 247) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="996" y="320" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Track đích</text>
+<rect x="1258" y="301" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="322" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Instrumental</text>
+<g transform="translate(1388 309) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="996" y="382" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Dải ưu tiên</text>
+<rect x="1258" y="363" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="384" font-size="12" font-weight="400" fill="#171717" text-anchor="start">1–4 kHz</text>
+<g transform="translate(1388 371) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="996" y="444" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Mức giảm tối đa</text>
+<text x="1412" y="444" font-size="13" font-weight="500" fill="#171717" text-anchor="end">3 dB</text>
+<line x1="996" y1="459" x2="1412" y2="459" stroke="#E4E4E4" stroke-width="4" stroke-linecap="round"/>
+<line x1="996" y1="459" x2="1179.04" y2="459" stroke="#171717" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1179.04" cy="459" r="6" fill="#FFFFFF" stroke="#171717"/>
+<text x="996" y="506" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Attack</text>
+<text x="1412" y="506" font-size="13" font-weight="500" fill="#171717" text-anchor="end">20 ms</text>
+<line x1="996" y1="521" x2="1412" y2="521" stroke="#E4E4E4" stroke-width="4" stroke-linecap="round"/>
+<line x1="996" y1="521" x2="1179.04" y2="521" stroke="#171717" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1179.04" cy="521" r="6" fill="#FFFFFF" stroke="#171717"/>
+<text x="996" y="568" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Release</text>
+<text x="1412" y="568" font-size="13" font-weight="500" fill="#171717" text-anchor="end">150 ms</text>
+<line x1="996" y1="583" x2="1412" y2="583" stroke="#E4E4E4" stroke-width="4" stroke-linecap="round"/>
+<line x1="996" y1="583" x2="1179.04" y2="583" stroke="#171717" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1179.04" cy="583" r="6" fill="#FFFFFF" stroke="#171717"/>
+<text x="996" y="630" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Bus đầu ra</text>
+<rect x="1258" y="611" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="632" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Music Bus</text>
+<g transform="translate(1388 619) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="996" y="692" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Bù độ trễ</text>
+<rect x="1258" y="673" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="694" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Tự động</text>
+<g transform="translate(1388 681) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<rect x="268" y="612" width="17" height="17" rx="4" fill="#171717" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(269 613) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="294" y="625" font-size="13" font-weight="400" fill="#171717" text-anchor="start">So sánh A/B tại cùng loudness</text>
+<text x="268" y="653" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Đồ thị và số liệu minh họa, không phải kết quả đo.</text>
+<rect x="268" y="757" width="164" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="350.0" y="780.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Khôi phục mặc định</text>
+<rect x="442" y="757" width="152" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(454 766.5) scale(0.7083333333333334)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></g>
+<text x="478" y="780.0" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Khóa thông số</text>
+<rect x="1230" y="757" width="182" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1321.0" y="780.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Lưu thông số</text>
+<rect x="241" y="826" width="1199" height="74" rx="0" fill="#FFFFFF"/>
+<line x1="240" y1="826" x2="1440" y2="826" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<circle cx="290" cy="863" r="20" fill="#F7F7F7"/>
+<g transform="translate(280 853) scale(0.8333333333333334)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l12 7-12 7z"/></g>
+<text x="321" y="868" font-size="13" font-weight="400" fill="#666666" text-anchor="start">01:24 / 04:12</text>
+<line x1="440" y1="863" x2="970" y2="863" stroke="#E4E4E4" stroke-width="4" stroke-linecap="round"/>
+<line x1="440" y1="863" x2="614.9" y2="863" stroke="#171717" stroke-width="4" stroke-linecap="round"/>
+<circle cx="614.9" cy="863" r="5" fill="#171717"/>
+<rect x="985" y="844" width="174" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1072.0" y="867.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Nghe thử nhanh</text>
+<rect x="1172" y="844" width="240" height="38" rx="8" fill="#171717"/>
+<text x="1292.0" y="868.0" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">Tự động Mix &amp; Master</text>
+</svg>

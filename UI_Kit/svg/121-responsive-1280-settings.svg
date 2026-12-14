@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="800" fill="#FFFFFF"/>
+<rect x="0" y="0" width="220" height="800" rx="0" fill="#F6F6F6"/>
+<line x1="220" y1="0" x2="220" y2="800" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<circle cx="13" cy="19" r="4.5" fill="#FF6058"/>
+<circle cx="28" cy="19" r="4.5" fill="#FFBD2E"/>
+<circle cx="43" cy="19" r="4.5" fill="#28C840"/>
+<g transform="translate(20 55) scale(0.875)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16"/></g>
+<text x="52" y="71" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Audio Studio</text>
+<g transform="translate(20 98) scale(0.875)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="52" y="114" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Dự án mới</text>
+<g transform="translate(20 141) scale(0.875)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></g>
+<text x="52" y="157" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Tìm kiếm</text>
+<g transform="translate(20 184) scale(0.875)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></g>
+<text x="52" y="200" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Hàng đợi</text>
+<g transform="translate(20 227) scale(0.875)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 3h9v11H3z"/></g>
+<text x="52" y="243" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Summer Night</text>
+<g transform="translate(20 758) scale(0.875)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g>
+<text x="52" y="775" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Cài đặt</text>
+<text x="240" y="32" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Cài đặt</text>
+<text x="240" y="53" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Lưu tự động</text>
+<line x1="220" y1="65" x2="1280" y2="65" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="91" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Chung</text>
+<text x="304.53125" y="91" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Model AI</text>
+<text x="382.875" y="91" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Hiệu năng</text>
+<text x="469.25" y="91" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Âm thanh</text>
+<text x="551.875" y="91" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Lưu trữ</text>
+<text x="619.828125" y="91" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Chẩn đoán</text>
+<line x1="220" y1="106" x2="1280" y2="106" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="139" font-size="18" font-weight="600" fill="#171717" text-anchor="start">Thư viện model AI</text>
+<rect x="1070" y="120" width="190" height="34" rx="8" fill="#171717"/>
+<text x="1165.0" y="142.0" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">Tải bộ khuyến nghị</text>
+<line x1="240" y1="166" x2="1260" y2="166" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="189" font-size="14" font-weight="500" fill="#171717" text-anchor="start">HTDemucs MLX</text>
+<text x="240" y="209" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Tách 4 stem · 160 MiB · MLX</text>
+<rect x="1135" y="181" width="125" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1197.5" y="202.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Chi tiết</text>
+<line x1="240" y1="235" x2="1260" y2="235" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="258" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Mel-Band RoFormer</text>
+<text x="240" y="278" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Tách giọng hát · 64 MiB · MLX</text>
+<rect x="1135" y="250" width="125" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1197.5" y="271.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tải xuống</text>
+<line x1="240" y1="304" x2="1260" y2="304" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="327" font-size="14" font-weight="500" fill="#171717" text-anchor="start">BS-RoFormer-SW</text>
+<text x="240" y="347" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Tách nâng cao · 667 MiB · MLX</text>
+<rect x="1135" y="319" width="125" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1197.5" y="340.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tải xuống</text>
+<line x1="240" y1="373" x2="1260" y2="373" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="396" font-size="14" font-weight="500" fill="#171717" text-anchor="start">YAMNet Lite</text>
+<text x="240" y="416" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Phân loại · 4 MB · LiteRT</text>
+<rect x="1135" y="388" width="125" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1197.5" y="409.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Chi tiết</text>
+<line x1="240" y1="442" x2="1260" y2="442" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="465" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Basic Pitch</text>
+<text x="240" y="485" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Nhận diện nốt · Core ML</text>
+<rect x="1135" y="457" width="125" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1197.5" y="478.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tải xuống</text>
+<text x="240" y="768" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Cuộn để xem các model còn lại · thông số minh họa</text>
+</svg>

@@ -1,0 +1,26 @@
+.DS_Store
+AudioStudioUI/.build/
+AudioStudioUI/.swiftpm/
+AudioStudioUI/.snapshots/
+*.xcodeproj
+.swiftpm/
+
+# Local builds, dependencies and user data
+*.dmg
+*.dSYM/
+*.app/
+*.bundle
+*.sqlite*
+*.db
+*.log
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/JUCE-master/
+/pluginval-develop/
+/NativeWorkers/build*/
+/third-party/
+/dist/

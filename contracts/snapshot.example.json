@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "demo-project",
+    "name": "Demo",
+    "type": "beat_vocal",
+    "sampleRate": 48000,
+    "revision": 12,
+    "settingsRevision": 1,
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z",
+    "status": "ready",
+    "sourcePolicy": "linked",
+    "schemaVersion": 1,
+    "currentVersionId": null
+  },
+  "intent": {
+    "task": "mix_master",
+    "mode": "smart",
+    "styleContext": "auto",
+    "styleTarget": "balanced",
+    "intensity": 50,
+    "preserveCharacter": true,
+    "permissions": [],
+    "loudness": {
+      "mode": "auto",
+      "targetLUFS": null,
+      "maxTruePeakDBTP": -1
+    },
+    "goals": {
+      "vocal": 50,
+      "bass": 50,
+      "space": 50,
+      "punch": 50
+    },
+    "referenceId": null,
+    "referenceStrength": 50
+  },
+  "assets": [
+    {
+      "id": "asset-vocal",
+      "projectId": "demo-project",
+      "locatorToken": "demo-asset-vocal",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "originalFormat": "wav",
+      "rate": 48000,
+      "channels": 1,
+      "frames": 14400000,
+      "availability": "available",
+      "warnings": []
+    },
+    {
+      "id": "asset-beat",
+      "projectId": "demo-project",
+      "locatorToken": "demo-asset-beat",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "originalFormat": "wav",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 14400000,
+      "availability": "available",
+      "warnings": []
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track-vocal",
+      "assetId": "asset-vocal",
+      "role": "lead_vocal",
+      "roleConfidence": 0.95,
+      "roleLocked": true,
+      "name": "Lead vocal",
+      "offsetFrames": 0,
+      "gainDb": 0,
+      "pan": 0,
+      "renderMute": false,
+      "groupBusId": "vocal-bus",
+      "effectIds": [
+        "eq-1"
+      ],
+      "automationIds": []
+    },
+    {
+      "id": "track-beat",
+      "assetId": "asset-beat",
+      "role": "beat",
+      "roleConfidence": 0.95,
+      "roleLocked": true,
+      "name": "Beat",
+      "offsetFrames": 0,
+      "gainDb": 0,
+      "pan": 0,
+      "renderMute": false,
+      "groupBusId": "music-bus",
+      "effectIds": [],
+      "automationIds": []
+    }
+  ],
+  "buses": [
+    {
+      "id": "vocal-bus",
+      "projectId": "demo-project",
+      "type": "group",
+      "name": "Vocal Bus",
+      "parentBusId": "mix-bus",
+      "gainDb": 0,
+      "pan": 0,
+      "effectIds": [],
+      "sendIds": []
+    },
+    {
+      "id": "music-bus",
+      "projectId": "demo-project",
+      "type": "group",
+      "name": "Music Bus",
+      "parentBusId": "mix-bus",
+      "gainDb": 0,
+      "pan": 0,
+      "effectIds": [],
+      "sendIds": []
+    },
+    {
+      "id": "mix-bus",
+      "projectId": "demo-project",
+      "type": "mix",
+      "name": "Mix Bus",
+      "parentBusId": "master-bus",
+      "gainDb": 0,
+      "pan": 0,
+      "effectIds": [],
+      "sendIds": []
+    },
+    {
+      "id": "master-bus",
+      "projectId": "demo-project",
+      "type": "master",
+      "name": "Master Bus",
+      "parentBusId": null,
+      "gainDb": 0,
+      "pan": 0,
+      "effectIds": [],
+      "sendIds": []
+    }
+  ],
+  "effects": [
+    {
+      "id": "eq-1",
+      "targetId": "track-vocal",
+      "type": "parametric_eq",
+      "mode": "auto",
+      "params": {},
+      "paramLocks": [],
+      "schemaVersion": 1,
+      "latencySamples": 0,
+      "tailPolicy": "none"
+    }
+  ],
+  "edges": [],
+  "automation": [],
+  "modelPins": [],
+  "snapshotHash": "798f64cd77376bd0f4be6128454bceb5c59e712044e14b097333b387b3db6339"
+}

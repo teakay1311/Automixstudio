@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="26" font-weight="600" fill="#171717" text-anchor="start">Thông báo &amp; trạng thái hệ thống</text>
+<text x="48" y="84" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Toast không chặn luồng · cảnh báo có hành động · lỗi cần quyết định dùng hộp thoại.</text>
+<rect x="48" y="120" width="660" height="67" rx="8" fill="#EBF5EE"/>
+<g transform="translate(62 134) scale(0.7916666666666666)" fill="none" stroke="#28764B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="91" y="145" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Đã lưu dự án</text>
+<text x="91" y="165" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Các thay đổi đã được lưu tự động.</text>
+<rect x="732" y="120" width="660" height="67" rx="8" fill="#EBF5EE"/>
+<g transform="translate(746 134) scale(0.7916666666666666)" fill="none" stroke="#28764B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="775" y="145" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Đã tải model</text>
+<text x="775" y="165" font-size="12" font-weight="400" fill="#666666" text-anchor="start">HTDemucs đã qua kiểm tra inference.</text>
+<rect x="1254" y="136" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1315.0" y="157.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Chi tiết</text>
+<rect x="48" y="232" width="660" height="67" rx="8" fill="#EBF5EE"/>
+<g transform="translate(62 246) scale(0.7916666666666666)" fill="none" stroke="#28764B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="91" y="257" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Đã hoàn thành mixing</text>
+<text x="91" y="277" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Kết quả đã được lưu thành phiên bản mới.</text>
+<rect x="570" y="248" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="631.0" y="269.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Nghe thử</text>
+<rect x="732" y="232" width="660" height="67" rx="8" fill="#F7F7F7"/>
+<g transform="translate(746 246) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v7M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></g>
+<text x="775" y="257" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Đã thêm vào hàng đợi</text>
+<text x="775" y="277" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Sẽ xử lý tuần tự.</text>
+<rect x="1254" y="248" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1315.0" y="269.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Hàng đợi</text>
+<rect x="48" y="344" width="660" height="67" rx="8" fill="#FFF5E4"/>
+<g transform="translate(62 358) scale(0.7916666666666666)" fill="none" stroke="#986319" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 9v5M12 17h.01"/></g>
+<text x="91" y="369" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Thiếu model</text>
+<text x="91" y="389" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Có thể tải ngay hoặc tiếp tục bằng DSP.</text>
+<rect x="570" y="360" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="631.0" y="381.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tải model</text>
+<rect x="732" y="344" width="660" height="67" rx="8" fill="#FFF5E4"/>
+<g transform="translate(746 358) scale(0.7916666666666666)" fill="none" stroke="#986319" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 9v5M12 17h.01"/></g>
+<text x="775" y="369" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Đang giảm tải RAM</text>
+<text x="775" y="389" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Đã giải phóng cache không cần thiết.</text>
+<rect x="1254" y="360" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1315.0" y="381.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Chi tiết</text>
+<rect x="48" y="456" width="660" height="67" rx="8" fill="#FFF5E4"/>
+<g transform="translate(62 470) scale(0.7916666666666666)" fill="none" stroke="#986319" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 9v5M12 17h.01"/></g>
+<text x="91" y="481" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Đã tạm dừng vì nhiệt độ</text>
+<text x="91" y="501" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Tác vụ nặng sẽ chờ điều kiện an toàn.</text>
+<rect x="570" y="472" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="631.0" y="493.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Chi tiết</text>
+<rect x="732" y="456" width="660" height="67" rx="8" fill="#FFF0F0"/>
+<g transform="translate(746 470) scale(0.7916666666666666)" fill="none" stroke="#B53838" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 9v5M12 17h.01"/></g>
+<text x="775" y="481" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Tải model bị gián đoạn</text>
+<text x="775" y="501" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Kiểm tra mạng và thử lại.</text>
+<rect x="1254" y="472" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1315.0" y="493.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Thử lại</text>
+<rect x="48" y="568" width="660" height="67" rx="8" fill="#FFF0F0"/>
+<g transform="translate(62 582) scale(0.7916666666666666)" fill="none" stroke="#B53838" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 9v5M12 17h.01"/></g>
+<text x="91" y="593" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Không đọc được file</text>
+<text x="91" y="613" font-size="12" font-weight="400" fill="#666666" text-anchor="start">File hợp lệ khác được giữ nguyên.</text>
+<rect x="570" y="584" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="631.0" y="605.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Chi tiết</text>
+<rect x="732" y="568" width="660" height="67" rx="8" fill="#FFF5E4"/>
+<g transform="translate(746 582) scale(0.7916666666666666)" fill="none" stroke="#986319" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 9v5M12 17h.01"/></g>
+<text x="775" y="593" font-size="13" font-weight="600" fill="#171717" text-anchor="start">QC cần nghe xác nhận</text>
+<text x="775" y="613" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Chỉ số tự động chưa đủ kết luận.</text>
+<rect x="1254" y="584" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1315.0" y="605.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Nghe A/B</text>
+<rect x="48" y="680" width="660" height="67" rx="8" fill="#F7F7F7"/>
+<g transform="translate(62 694) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v7M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></g>
+<text x="91" y="705" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Đã hoàn tác</text>
+<text x="91" y="725" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Khôi phục phiên bản trước đó.</text>
+<rect x="570" y="696" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="631.0" y="717.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Làm lại</text>
+<rect x="732" y="680" width="660" height="67" rx="8" fill="#EBF5EE"/>
+<g transform="translate(746 694) scale(0.7916666666666666)" fill="none" stroke="#28764B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="775" y="705" font-size="13" font-weight="600" fill="#171717" text-anchor="start">Đã xuất file</text>
+<text x="775" y="725" font-size="12" font-weight="400" fill="#666666" text-anchor="start">WAV 24-bit · kiểm tra thành công.</text>
+<rect x="1254" y="696" width="122" height="32" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1315.0" y="717.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Mở thư mục</text>
+</svg>

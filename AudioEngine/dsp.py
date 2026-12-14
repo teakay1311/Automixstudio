@@ -1,0 +1,971 @@
+"""All 32 Native DSP Effect Groups / 189 Parameters (`DSP-01..06`, `registries/dsp_parameters.json`)."""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from scipy.interpolate import CubicSpline
+from scipy.ndimage import maximum_filter1d
+from scipy.signal import butter, iirnotch, lfilter, resample_poly, sosfilt, stft, istft
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+_DSP_SCHEMA_CACHE: dict[str, dict[str, dict[str, Any]]] | None = None
+
+
+def load_dsp_schema() -> dict[str, dict[str, dict[str, Any]]]:
+    global _DSP_SCHEMA_CACHE
+    if _DSP_SCHEMA_CACHE is None:
+        raw = json.loads((REPO_ROOT / "registries/dsp_parameters.json").read_text(encoding="utf-8"))
+        out: dict[str, dict[str, dict[str, Any]]] = {}
+        for eff in raw["effects"]:
+            out[eff["id"]] = {p["id"]: p for p in eff["parameters"]}
+        _DSP_SCHEMA_CACHE = out
+    return _DSP_SCHEMA_CACHE
+
+
+def clamp_params(effect_id: str, params: dict[str, Any]) -> dict[str, Any]:
+    schema = load_dsp_schema().get(effect_id, {})
+    cleaned: dict[str, Any] = {}
+    for pid, pdef in schema.items():
+        short = pid.split(".", 1)[-1]
+        if pid in params:
+            val = params[pid]
+        elif short in params:
+            val = params[short]
+        else:
+            val = pdef.get("default")
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            lo = pdef.get("min")
+            hi = pdef.get("max")
+            if lo is not None:
+                val = max(float(lo), float(val))
+            if hi is not None:
+                val = min(float(hi), float(val))
+        cleaned[pid] = val
+    for k, v in params.items():
+        if k not in cleaned:
+            cleaned[k] = v
+    return cleaned
+
+
+def _p(params: dict[str, Any], canonical: str, *aliases: str, default: Any = 0.0) -> Any:
+    if canonical in params and params[canonical] is not None:
+        return params[canonical]
+    for a in aliases:
+        if a in params and params[a] is not None:
+            return params[a]
+    return default
+
+
+def _rbj_biquad(sr: int, f0: float, gain_db: float, q: float, ftype: str = "bell") -> tuple[np.ndarray, np.ndarray]:
+    """RBJ Audio EQ Cookbook biquads: bell, low_shelf, high_shelf, high_pass, low_pass, notch."""
+    f0 = max(20.0, min(0.45 * sr, float(f0)))
+    q = max(0.1, float(q))
+    A = 10.0 ** (float(gain_db) / 40.0)
+    w0 = 2.0 * math.pi * f0 / sr
+    cos_w0 = math.cos(w0)
+    sin_w0 = math.sin(w0)
+    alpha = sin_w0 / (2.0 * q)
+    ft = str(ftype).lower().replace("-", "_")
+
+    if ft in ("low_shelf", "lowshelf"):
+        sq = 2.0 * math.sqrt(A) * alpha
+        b0 = A * ((A + 1.0) - (A - 1.0) * cos_w0 + sq)
+        b1 = 2.0 * A * ((A - 1.0) - (A + 1.0) * cos_w0)
+        b2 = A * ((A + 1.0) - (A - 1.0) * cos_w0 - sq)
+        a0 = (A + 1.0) + (A - 1.0) * cos_w0 + sq
+        a1 = -2.0 * ((A - 1.0) + (A + 1.0) * cos_w0)
+        a2 = (A + 1.0) + (A - 1.0) * cos_w0 - sq
+    elif ft in ("high_shelf", "highshelf"):
+        sq = 2.0 * math.sqrt(A) * alpha
+        b0 = A * ((A + 1.0) + (A - 1.0) * cos_w0 + sq)
+        b1 = -2.0 * A * ((A - 1.0) + (A + 1.0) * cos_w0)
+        b2 = A * ((A + 1.0) + (A - 1.0) * cos_w0 - sq)
+        a0 = (A + 1.0) - (A - 1.0) * cos_w0 + sq
+        a1 = 2.0 * ((A - 1.0) - (A + 1.0) * cos_w0)
+        a2 = (A + 1.0) - (A - 1.0) * cos_w0 - sq
+    elif ft in ("high_pass", "highpass", "hp"):
+        b0 = (1.0 + cos_w0) * 0.5
+        b1 = -(1.0 + cos_w0)
+        b2 = (1.0 + cos_w0) * 0.5
+        a0 = 1.0 + alpha
+        a1 = -2.0 * cos_w0
+        a2 = 1.0 - alpha
+    elif ft in ("low_pass", "lowpass", "lp"):
+        b0 = (1.0 - cos_w0) * 0.5
+        b1 = 1.0 - cos_w0
+        b2 = (1.0 - cos_w0) * 0.5
+        a0 = 1.0 + alpha
+        a1 = -2.0 * cos_w0
+        a2 = 1.0 - alpha
+    elif ft == "notch":
+        b0, b1, b2 = 1.0, -2.0 * cos_w0, 1.0
+        a0, a1, a2 = 1.0 + alpha, -2.0 * cos_w0, 1.0 - alpha
+    else:  # bell / peaking
+        b0 = 1.0 + alpha * A
+        b1 = -2.0 * cos_w0
+        b2 = 1.0 - alpha * A
+        a0 = 1.0 + alpha / A
+        a1 = -2.0 * cos_w0
+        a2 = 1.0 - alpha / A
+
+    return np.array([b0 / a0, b1 / a0, b2 / a0], dtype=np.float64), np.array([1.0, a1 / a0, a2 / a0], dtype=np.float64)
+
+
+def _envelope_follower(mono: np.ndarray, sr: int, attack_ms: float, release_ms: float) -> np.ndarray:
+    """Fast decimated control-rate envelope follower (~15x faster than per-sample Python loop)."""
+    x = np.abs(mono.astype(np.float64))
+    n = len(x)
+    if n == 0:
+        return np.empty(0, dtype=np.float64)
+    if n <= 256:
+        att = math.exp(-1.0 / max(1.0, float(attack_ms) * 0.001 * sr))
+        rel = math.exp(-1.0 / max(1.0, float(release_ms) * 0.001 * sr))
+        env = np.empty(n, dtype=np.float64)
+        cur = 0.0
+        for i in range(n):
+            v = float(x[i])
+            cur = (att * cur + (1.0 - att) * v) if v > cur else (rel * cur + (1.0 - rel) * v)
+            env[i] = cur
+        return env
+    step = 16
+    pad = (-n) % step
+    xp = np.pad(x, (0, pad), mode="edge") if pad else x
+    blocks = xp.reshape(-1, step)
+    blk_peak = np.max(blocks, axis=1)
+    att_b = math.exp(-step / max(1.0, float(attack_ms) * 0.001 * sr))
+    rel_b = math.exp(-step / max(1.0, float(release_ms) * 0.001 * sr))
+    m = len(blk_peak)
+    env_b = np.empty(m, dtype=np.float64)
+    cur = 0.0
+    for i in range(m):
+        v = float(blk_peak[i])
+        cur = (att_b * cur + (1.0 - att_b) * v) if v > cur else (rel_b * cur + (1.0 - rel_b) * v)
+        env_b[i] = cur
+    centers = np.arange(m, dtype=np.float64) * step + (step * 0.5)
+    return np.interp(np.arange(n, dtype=np.float64), centers, env_b)
+
+
+def _compress_array(
+    arr: np.ndarray,
+    sr: int,
+    thresh_db: float,
+    ratio: float,
+    attack_ms: float,
+    release_ms: float,
+    makeup_db: float = 0.0,
+    dry_wet: float = 1.0,
+    key: np.ndarray | None = None,
+    knee_db: float = 0.0,
+    stereo_link: float = 100.0,
+) -> np.ndarray:
+    src = _aligned_key(key, arr) if key is not None else arr
+    link = float(np.clip(stereo_link / 100.0, 0.0, 1.0))
+    linked_det = np.mean(np.abs(src), axis=0)
+    k = max(0.0, float(knee_db))
+    slope = 1.0 - 1.0 / max(1.0, ratio)
+    if arr.shape[0] > 1 and link < 0.999 and src.shape[0] == arr.shape[0]:
+        wet = np.empty_like(arr, dtype=np.float32)
+        for ch in range(arr.shape[0]):
+            ch_det = link * linked_det + (1.0 - link) * np.abs(src[ch])
+            env = _envelope_follower(ch_det, sr, attack_ms, release_ms)
+            env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+            if k > 0.1:
+                diff = env_db - thresh_db
+                over = np.where(diff <= -k * 0.5, 0.0, np.where(diff >= k * 0.5, diff, ((diff + k * 0.5) ** 2) / (2.0 * k)))
+            else:
+                over = np.maximum(0.0, env_db - thresh_db)
+            gr_db = -over * slope
+            gain = (10.0 ** ((gr_db + makeup_db) / 20.0)).astype(np.float32)
+            wet[ch] = arr[ch] * gain
+    else:
+        env = _envelope_follower(linked_det, sr, attack_ms, release_ms)
+        env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+        if k > 0.1:
+            diff = env_db - thresh_db
+            over = np.where(diff <= -k * 0.5, 0.0, np.where(diff >= k * 0.5, diff, ((diff + k * 0.5) ** 2) / (2.0 * k)))
+        else:
+            over = np.maximum(0.0, env_db - thresh_db)
+        gr_db = -over * slope
+        gain = (10.0 ** ((gr_db + makeup_db) / 20.0)).astype(np.float32)
+        wet = arr * gain[None, :]
+    w = float(np.clip(dry_wet, 0.0, 1.0))
+    return (w * wet + (1.0 - w) * arr).astype(np.float32)
+
+
+def pan_and_gain(pcm: np.ndarray, gain_db: float | np.ndarray, pan: float | np.ndarray) -> np.ndarray:
+    """Mono uses equal power panning; stereo uses balance without adding gain to the other channel."""
+    linear = np.power(10.0, np.asarray(gain_db, dtype=np.float64) / 20)
+    position = np.clip(np.asarray(pan, dtype=np.float64), -1, 1)
+    if pcm.shape[0] == 1:
+        angle = (position + 1) * np.pi / 4
+        return np.vstack([pcm[0] * np.cos(angle) * linear, pcm[0] * np.sin(angle) * linear]).astype(np.float32)
+    output = pcm.copy() * linear
+    output[0] *= np.where(position > 0, np.cos(position * np.pi / 2), 1)
+    output[1] *= np.where(position < 0, np.cos(position * np.pi / 2), 1)
+    return output.astype(np.float32)
+
+
+def _aligned_key(key: np.ndarray, arr: np.ndarray) -> np.ndarray:
+    normalized = key[None, :] if key.ndim == 1 else key
+    if normalized.ndim != 2 or normalized.shape[0] == 0 or not np.isfinite(normalized).all():
+        raise ValueError("sidechain.invalidAudio")
+    frames = arr.shape[1]
+    if normalized.shape[1] < frames:
+        return np.pad(normalized, ((0, 0), (0, frames - normalized.shape[1])))
+    return normalized[:, :frames]
+
+
+def _lookahead_limiter(
+    arr: np.ndarray,
+    sr: int,
+    ceiling_db: float,
+    input_gain_db: float = 0.0,
+    lookahead_ms: float = 2.0,
+    release_ms: float = 50.0,
+    oversampling: int = 1,
+    adaptive_release: bool = False,
+) -> tuple[np.ndarray, int]:
+    """Lookahead peak envelope limiter with block-accelerated gain smoothing and strict ceiling guard."""
+    g_in = np.float32(10.0 ** (float(input_gain_db) / 20.0))
+    driven = arr * g_in
+    la_samples = max(1, int(round(max(0.5, float(lookahead_ms)) * 0.001 * sr)))
+    ceil_lin = 10.0 ** (float(ceiling_db) / 20.0)
+
+    n = driven.shape[1]
+    if n == 0:
+        return driven.astype(np.float32), 0
+    os_factor = int(oversampling) if int(oversampling) in (2, 4) else 1
+    if os_factor > 1 and n >= 8:
+        up = resample_poly(driven, os_factor, 1, axis=1)
+        up_peak = np.max(np.abs(up), axis=0)[: n * os_factor]
+        if len(up_peak) < n * os_factor:
+            up_peak = np.pad(up_peak, (0, n * os_factor - len(up_peak)))
+        peak_env = np.max(up_peak.reshape(n, os_factor), axis=1).astype(np.float64)
+    else:
+        peak_env = np.max(np.abs(driven), axis=0).astype(np.float64)
+
+    la_peak = maximum_filter1d(peak_env, size=la_samples, origin=-(la_samples // 2), mode="constant", cval=0.0)
+    desired_gain = np.minimum(1.0, ceil_lin / np.maximum(la_peak, 1e-12))
+
+    eff_rel_ms = float(release_ms)
+    if adaptive_release:
+        avg_gr = float(np.mean(1.0 - desired_gain))
+        eff_rel_ms = max(10.0, eff_rel_ms * (1.0 - 0.5 * min(1.0, avg_gr * 4.0)))
+
+    if n <= 256:
+        rel = math.exp(-1.0 / max(1.0, eff_rel_ms * 0.001 * sr))
+        att = math.exp(-1.0 / max(1.0, la_samples * 0.5))
+        gain = np.empty(n, dtype=np.float64)
+        cur = 1.0
+        for i in range(n):
+            dg = float(desired_gain[i])
+            cur = (att * cur + (1.0 - att) * dg) if dg < cur else (rel * cur + (1.0 - rel) * dg)
+            gain[i] = min(cur, dg)
+    else:
+        step = 16
+        pad = (-n) % step
+        dgp = np.pad(desired_gain, (0, pad), mode="edge") if pad else desired_gain
+        blk_min = np.min(dgp.reshape(-1, step), axis=1)
+        rel_b = math.exp(-step / max(1.0, eff_rel_ms * 0.001 * sr))
+        att_b = math.exp(-step / max(1.0, la_samples * 0.5))
+        m = len(blk_min)
+        gain_b = np.empty(m, dtype=np.float64)
+        cur = 1.0
+        for i in range(m):
+            dg = float(blk_min[i])
+            cur = (att_b * cur + (1.0 - att_b) * dg) if dg < cur else (rel_b * cur + (1.0 - rel_b) * dg)
+            gain_b[i] = min(cur, dg)
+        centers = np.arange(m, dtype=np.float64) * step + (step * 0.5)
+        gain = np.minimum(np.interp(np.arange(n, dtype=np.float64), centers, gain_b), desired_gain)
+
+    out = (driven * gain.astype(np.float32)[None, :]).astype(np.float32)
+    return np.clip(out, -ceil_lin, ceil_lin).astype(np.float32), 0
+
+
+def _feedback_delay(arr: np.ndarray, delay: int, feedback: float) -> np.ndarray:
+    """Sparse feedback comb in O(frames), without a delay-sized dense filter."""
+    source = arr.astype(np.float64)
+    wet = np.zeros_like(source)
+    for start in range(delay, source.shape[1], delay):
+        end = min(source.shape[1], start + delay)
+        wet[:, start:end] = source[:, start-delay:end-delay] + feedback * wet[:, start-delay:end-delay]
+    return wet
+
+
+def _phase_vocoder_stretch(x_mono: np.ndarray, rate: float, n_fft: int = 2048, hop: int = 512) -> np.ndarray:
+    """Pitch-preserving STFT phase-vocoder time stretch (rate > 1 lengthens, rate < 1 shortens)."""
+    n = len(x_mono)
+    if n < 64 or not np.isfinite(rate) or rate <= 0.0 or abs(rate - 1.0) < 1e-4:
+        return x_mono.astype(np.float32, copy=True)
+    nperseg = min(n_fft, max(64, 1 << (n.bit_length() - 1)))
+    hop_sz = max(16, min(hop, nperseg // 4))
+    _, _, Z = stft(x_mono.astype(np.float64), nperseg=nperseg, noverlap=nperseg - hop_sz, window="hann")
+    n_bins, n_frames = Z.shape
+    if n_frames < 2:
+        new_n = max(1, int(round(n * rate)))
+        return np.interp(np.linspace(0, n - 1, new_n), np.arange(n), x_mono).astype(np.float32)
+
+    step = 1.0 / rate
+    time_steps = np.arange(0.0, n_frames - 1.0, step, dtype=np.float64)
+    if len(time_steps) < 2:
+        time_steps = np.array([0.0, float(n_frames - 1)], dtype=np.float64)
+    omega = 2.0 * np.pi * hop_sz * np.arange(n_bins, dtype=np.float64) / float(nperseg)
+    phase_acc = np.angle(Z[:, 0]).copy()
+    out_spec = np.empty((n_bins, len(time_steps)), dtype=np.complex128)
+    for idx, t_pos in enumerate(time_steps):
+        i0 = int(math.floor(t_pos))
+        i1 = min(i0 + 1, n_frames - 1)
+        frac = t_pos - i0
+        mag = (1.0 - frac) * np.abs(Z[:, i0]) + frac * np.abs(Z[:, i1])
+        out_spec[:, idx] = mag * np.exp(1j * phase_acc)
+        dp = np.angle(Z[:, i1]) - np.angle(Z[:, i0]) - omega
+        dp = dp - 2.0 * np.pi * np.round(dp / (2.0 * np.pi))
+        phase_acc += omega + dp
+
+    _, y = istft(out_spec, nperseg=nperseg, noverlap=nperseg - hop_sz, window="hann")
+    target_n = max(1, int(round(n * rate)))
+    y = np.nan_to_num(y, nan=0.0, posinf=0.0, neginf=0.0)
+    if len(y) >= target_n:
+        return y[:target_n].astype(np.float32)
+    padded = np.zeros(target_n, dtype=np.float32)
+    padded[: len(y)] = y.astype(np.float32)
+    return padded
+
+
+def apply_effect(
+    effect_id: str,
+    pcm: np.ndarray,
+    sr: int,
+    params: dict[str, Any] | None = None,
+    mode: str = "auto",
+    sidechain_pcm: np.ndarray | None = None,
+    permissions: dict[str, bool] | None = None,
+) -> tuple[np.ndarray, int]:
+    """Process `(channels, frames)` Float32 PCM through any of the 32 DSP groups.
+    Returns `(output_pcm, latency_samples)`. Mode `'off'`/`'bypass'` guarantees exact identity (`<= -100 dBFS`)."""
+    arr = pcm.astype(np.float32) if pcm.ndim == 2 else pcm[None, :].astype(np.float32)
+    if mode in ("off", "bypass"):
+        return arr.copy(), 0
+
+    raw_params = params or {}
+    p = clamp_params(effect_id, raw_params)
+    perms = permissions or {}
+
+    if effect_id == "gain":
+        if bool(_p(p, "gain.mute", "mute", default=False)):
+            return np.zeros_like(arr), 0
+        db = float(_p(p, "gain.db", "gain_db", "db", default=0.0))
+        pan = float(np.clip(_p(p, "gain.pan", "pan", default=0.0), -1.0, 1.0))
+        lin = np.float32(10.0 ** (db / 20.0))
+        out = arr * lin
+        if abs(pan) > 1e-5:
+            out = pan_and_gain(arr, db, pan)
+        return out.astype(np.float32), 0
+
+    if effect_id == "parametric_eq":
+        if not bool(_p(p, "parametric_eq.bandEnabled", "bandEnabled", default=True)):
+            return arr.copy(), 0
+        ftype = str(_p(p, "parametric_eq.filterType", "type", "filterType", default="bell"))
+        f0 = float(_p(p, "parametric_eq.frequency", "freq_hz", "frequency", default=1000.0))
+        gdb = float(_p(p, "parametric_eq.gain", "gain_db", "gain", default=0.0))
+        q = float(_p(p, "parametric_eq.q", "q", default=1.0))
+        slope = int(_p(p, "parametric_eq.slope", default=12))
+        if ftype.lower() in ("bell", "peaking", "low_shelf", "high_shelf", "lowshelf", "highshelf") and abs(gdb) < 1e-4:
+            return arr.copy(), 0
+        b, a = _rbj_biquad(sr, f0, gdb, q, ftype=ftype)
+        stages = max(1, min(4, slope // 12)) if ftype.lower() in ("high_pass", "highpass", "hpf", "low_pass", "lowpass", "lpf") else 1
+        out = arr
+        for _ in range(stages):
+            out = lfilter(b, a, out, axis=1)
+        return out.astype(np.float32), 0
+
+    if effect_id in ("dynamic_eq", "spectral_masking"):
+        if effect_id == "dynamic_eq":
+            f0 = float(_p(p, "dynamic_eq.frequency", "freq_hz", default=1000.0))
+            q = float(_p(p, "dynamic_eq.q", "q", default=1.8))
+            thresh_db = float(_p(p, "dynamic_eq.threshold", "threshold_db", default=-18.0))
+            raw_range = float(_p(p, "dynamic_eq.range", "range_db", default=3.0))
+            direction = str(_p(p, "dynamic_eq.direction", default="cut")).lower()
+            max_range = -abs(raw_range) if direction == "cut" else abs(raw_range)
+            att = float(_p(p, "dynamic_eq.attack", "attack_ms", default=10.0))
+            rel = float(_p(p, "dynamic_eq.release", "release_ms", default=120.0))
+        else:
+            lo = float(_p(p, "spectral_masking.low", default=500.0))
+            hi = float(_p(p, "spectral_masking.high", default=4000.0))
+            f0 = math.sqrt(max(20.0, lo) * max(lo + 10.0, hi))
+            q = 1.4
+            thresh_db = -22.0
+            max_range = -abs(float(_p(p, "spectral_masking.range", default=3.0)))
+            att = float(_p(p, "spectral_masking.attack", default=10.0))
+            rel = float(_p(p, "spectral_masking.release", default=120.0))
+        if abs(max_range) < 1e-4:
+            return arr.copy(), 0
+        # Envelope-following dynamic bell: blend dry & full-cut band according to band envelope
+        key_src = _aligned_key(sidechain_pcm, arr) if sidechain_pcm is not None else arr
+        lo_band = max(20.0, min(0.42 * sr, f0 / 1.4))
+        hi_band = min(0.45 * sr, max(lo_band + 20.0, f0 * 1.4))
+        if hi_band <= lo_band:
+            return arr.copy(), 0
+        sos_bp = butter(2, [lo_band / (0.5 * sr), hi_band / (0.5 * sr)], btype="bandpass", output="sos")
+        det_band = sosfilt(sos_bp, np.mean(key_src, axis=0))
+        env = _envelope_follower(det_band, sr, att, rel)
+        env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+        depth = np.clip((env_db - thresh_db) / 12.0, 0.0, 1.0).astype(np.float32)
+        b, a = _rbj_biquad(sr, f0, max_range, q, ftype="bell")
+        cut_sig = lfilter(b, a, arr, axis=1).astype(np.float32)
+        return (arr * (1.0 - depth[None, :]) + cut_sig * depth[None, :]).astype(np.float32), 0
+
+    if effect_id in ("compressor", "parallel_compression"):
+        pref = effect_id
+        thresh = float(_p(p, f"{pref}.threshold", "threshold_db", "threshold", default=-18.0))
+        ratio = max(1.0, float(_p(p, f"{pref}.ratio", "ratio", default=3.0)))
+        att = float(_p(p, f"{pref}.attack", "attack_ms", "attack", default=10.0))
+        rel = float(_p(p, f"{pref}.release", "release_ms", "release", default=100.0))
+        makeup = float(_p(p, f"{pref}.makeup", "makeup_db", "makeup", default=0.0))
+        knee = float(_p(p, f"{pref}.knee", default=0.0))
+        link = float(_p(p, f"{pref}.stereoLink", default=100.0))
+        dw_raw = float(_p(p, f"{pref}.dryWet", "mix", "dryWet", default=100.0 if effect_id == "compressor" else 35.0))
+        dw = dw_raw / 100.0
+        return _compress_array(arr, sr, thresh, ratio, att, rel, makeup_db=makeup, dry_wet=dw, knee_db=knee, stereo_link=link), 0
+
+    if effect_id == "multiband":
+        dw = float(_p(p, "multiband.dryWet", default=100.0)) / 100.0
+        if not bool(_p(p, "multiband.bandEnabled", default=True)) or dw <= 0:
+            return arr.copy(), 0
+        c1 = max(40.0, min(0.4 * sr, float(_p(p, "multiband.crossover1", default=200.0))))
+        c2 = max(c1 + 100.0, min(0.45 * sr, float(_p(p, "multiband.crossover2", default=3500.0))))
+        thresh = float(_p(p, "multiband.threshold", default=-20.0))
+        ratio = max(1.0, float(_p(p, "multiband.ratio", default=2.5)))
+        att = float(_p(p, "multiband.attack", default=10.0))
+        rel = float(_p(p, "multiband.release", default=120.0))
+        makeup = float(_p(p, "multiband.makeup", default=0.0))
+        knee = float(_p(p, "multiband.knee", default=0.0))
+        link = float(_p(p, "multiband.stereoLink", default=100.0))
+        # Linkwitz-Riley 4th order (cascaded 2nd-order Butterworth)
+        sos_lp1 = butter(2, c1 / (0.5 * sr), btype="lowpass", output="sos")
+        sos_hp1 = butter(2, c1 / (0.5 * sr), btype="highpass", output="sos")
+        sos_lp2 = butter(2, c2 / (0.5 * sr), btype="lowpass", output="sos")
+        sos_hp2 = butter(2, c2 / (0.5 * sr), btype="highpass", output="sos")
+        low = sosfilt(sos_lp1, sosfilt(sos_lp1, arr, axis=1), axis=1).astype(np.float32)
+        rest = sosfilt(sos_hp1, sosfilt(sos_hp1, arr, axis=1), axis=1).astype(np.float32)
+        mid = sosfilt(sos_lp2, sosfilt(sos_lp2, rest, axis=1), axis=1).astype(np.float32)
+        high = sosfilt(sos_hp2, sosfilt(sos_hp2, rest, axis=1), axis=1).astype(np.float32)
+        low_c = _compress_array(low, sr, thresh, ratio, att * 1.5, rel * 1.5, makeup_db=makeup, knee_db=knee, stereo_link=link)
+        mid_c = _compress_array(mid, sr, thresh, ratio, att, rel, makeup_db=makeup, knee_db=knee, stereo_link=link)
+        high_c = _compress_array(high, sr, thresh, ratio, max(2.0, att * 0.5), max(30.0, rel * 0.7), makeup_db=makeup, knee_db=knee, stereo_link=link)
+        return ((1.0 - dw) * arr + dw * (low_c + mid_c + high_c)).astype(np.float32), 0
+
+    if effect_id == "deesser":
+        center_f = _p(p, "deesser.frequency", default=None)
+        if center_f is not None and "deesser.low" not in raw_params and "deesser.high" not in raw_params:
+            cf = max(2000.0, min(0.4 * sr, float(center_f)))
+            lo = max(1000.0, cf * 0.75)
+            hi = min(0.45 * sr, cf * 1.35)
+        else:
+            lo = max(1000.0, min(0.42 * sr, float(_p(p, "deesser.low", default=5000.0))))
+            hi = min(0.45 * sr, float(_p(p, "deesser.high", default=9500.0)))
+        if hi <= lo:
+            hi = min(0.45 * sr, lo + 500.0)
+        if hi <= lo:
+            return arr.copy(), 0
+        thresh_db = float(_p(p, "deesser.threshold", default=-24.0))
+        max_red = abs(float(_p(p, "deesser.range", "reduction_db", default=4.0)))
+        d_att = float(_p(p, "deesser.attack", default=2.0))
+        d_rel = float(_p(p, "deesser.release", default=40.0))
+        d_mode = str(_p(p, "deesser.mode", default="split")).lower()
+        sos_bp = butter(2, [lo / (0.5 * sr), hi / (0.5 * sr)], btype="bandpass", output="sos")
+        sib = sosfilt(sos_bp, arr, axis=1).astype(np.float32)
+        env = _envelope_follower(np.mean(np.abs(sib), axis=0), sr, d_att, d_rel)
+        env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+        red_db = -np.clip(env_db - thresh_db, 0.0, max_red)
+        gain = (10.0 ** (red_db / 20.0)).astype(np.float32)
+        if d_mode in ("wide", "wideband", "broad"):
+            return (arr * gain[None, :]).astype(np.float32), 0
+        return ((arr - sib) + sib * gain[None, :]).astype(np.float32), 0
+
+    if effect_id in ("gate", "expander"):
+        thresh = float(_p(p, f"{effect_id}.threshold", "threshold_db", default=-45.0))
+        rng = -abs(float(_p(p, f"{effect_id}.range", default=24.0 if effect_id == "gate" else 12.0)))
+        ratio = max(1.0, float(_p(p, "expander.ratio", default=2.0))) if effect_id == "expander" else 10.0
+        att = float(_p(p, f"{effect_id}.attack", default=3.0))
+        rel = float(_p(p, f"{effect_id}.release", default=120.0))
+        hold_ms = max(0.0, float(_p(p, f"{effect_id}.hold", default=0.0)))
+        hyst_db = max(0.0, float(_p(p, f"{effect_id}.hysteresis", default=0.0)))
+        env = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, att, rel)
+        if hold_ms > 0.5:
+            hold_n = max(1, int(round(hold_ms * 0.001 * sr)))
+            env = maximum_filter1d(env, size=hold_n, origin=-(hold_n // 2), mode="constant", cval=0.0)
+        env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+        eff_thresh = thresh - hyst_db * 0.5
+        under = np.maximum(0.0, eff_thresh - env_db)
+        atten_db = np.maximum(rng, -under * (ratio - 1.0))
+        return (arr * (10.0 ** (atten_db / 20.0)).astype(np.float32)[None, :]).astype(np.float32), 0
+
+    if effect_id == "transient":
+        att_amt = float(_p(p, "transient.attack", default=0.0))
+        sus_amt = float(_p(p, "transient.sustain", default=0.0))
+        sens = max(0.1, float(_p(p, "transient.sensitivity", default=50.0)) / 50.0)
+        fast = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, 1.0, 15.0)
+        slow = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, 25.0, 180.0)
+        diff = (fast - slow) * sens
+        gain = np.clip(1.0 + (att_amt / 100.0) * np.maximum(0.0, diff) * 6.0 + (sus_amt / 100.0) * np.maximum(0.0, -diff) * 4.0, 0.25, 2.5).astype(np.float32)
+        dw = float(_p(p, "transient.dryWet", default=100.0)) / 100.0
+        output = np.float32(10.0 ** (float(_p(p, "transient.outputGain", default=0.0)) / 20.0))
+        return (arr * ((1.0 - dw) + dw * gain[None, :]) * output).astype(np.float32), 0
+
+    if effect_id == "sidechain":
+        key = sidechain_pcm if sidechain_pcm is not None else arr
+        thresh = float(_p(p, "sidechain.threshold", default=-22.0))
+        ratio = max(1.0, float(_p(p, "sidechain.ratio", default=3.0)))
+        att = float(_p(p, "sidechain.attack", default=5.0))
+        rel = float(_p(p, "sidechain.release", default=120.0))
+        return _compress_array(arr, sr, thresh, ratio, att, rel, key=key), 0
+
+    if effect_id == "gain_rider":
+        max_rng = abs(float(_p(p, "gain_rider.range", default=4.0)))
+        smooth_ms = float(_p(p, "gain_rider.smoothing", default=250.0))
+        env = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, smooth_ms * 0.5, smooth_ms)
+        env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+        active = env_db > -50.0
+        target = float(np.median(env_db[active])) if np.any(active) else -20.0
+        delta = np.clip(target - env_db, -max_rng, max_rng)
+        delta[~active] = 0.0
+        return (arr * (10.0 ** (delta / 20.0)).astype(np.float32)[None, :]).astype(np.float32), 0
+
+    if effect_id == "noise_reduction":
+        if arr.shape[1] < 4:
+            return arr.copy(), 0
+        red_db = abs(float(_p(p, "noise_reduction.reduction", "amount_db", default=8.0)))
+        strength = float(_p(p, "noise_reduction.strength", default=50.0)) / 100.0
+        smooth_pct = float(np.clip(_p(p, "noise_reduction.smoothing", default=0.0), 0.0, 100.0)) / 100.0
+        if red_db < 1e-3 or strength < 1e-3:
+            return arr.copy(), 0
+        # Spectral subtraction per channel
+        nperseg = min(1024, arr.shape[1])
+        out = np.empty_like(arr)
+        floor_lin = 10.0 ** (-red_db / 20.0)
+        for ch in range(arr.shape[0]):
+            _, _, Z = stft(arr[ch], fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
+            mag = np.abs(Z)
+            noise_est = np.percentile(mag, 15, axis=1, keepdims=True)
+            gain = np.clip(1.0 - strength * (noise_est / np.maximum(mag, 1e-12)), floor_lin, 1.0)
+            if smooth_pct > 0.05 and gain.shape[1] > 2:
+                a_sm = 0.85 * smooth_pct
+                for ti in range(1, gain.shape[1]):
+                    gain[:, ti] = a_sm * gain[:, ti - 1] + (1.0 - a_sm) * gain[:, ti]
+            _, y = istft(Z * gain, fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
+            out[ch] = y[: arr.shape[1]].astype(np.float32)
+        return out, 0
+
+    if effect_id == "dehum":
+        f0 = float(_p(p, "dehum.frequency", default=50.0))
+        q = float(_p(p, "dehum.q", default=20.0))
+        n_harm = int(max(1, min(6, _p(p, "dehum.harmonics", default=3))))
+        reduction = max(0, float(_p(p, "dehum.range", default=12)))
+        if reduction == 0:
+            return arr.copy(), 0
+        wet = 1 - 10 ** (-reduction / 20)
+        out = arr.astype(np.float64)
+        for h in range(1, n_harm + 1):
+            fh = f0 * h
+            if fh < 0.45 * sr:
+                b, a = iirnotch(fh, q, fs=sr)
+                filtered = lfilter(b, a, out, axis=1)
+                out = out * (1 - wet) + filtered * wet
+        return out.astype(np.float32), 0
+
+    if effect_id in ("declick", "decrackle"):
+        from .transient_analysis import click_spans
+        sensitivity = float(_p(p, f"{effect_id}.sensitivity", default=50.0)) / 100.0
+        amount = float(_p(p, f"{effect_id}.amount", default=50.0)) / 100.0
+        maximum_ms = float(_p(p, f"{effect_id}.maxDuration", default=5.0))
+        if amount <= 0.0:
+            return arr.copy(), 0
+        out = arr.copy()
+        for channel in range(arr.shape[0]):
+            for start, end in click_spans(arr[channel], sr, maximum_ms, threshold_mad=12.0 - 8.0 * sensitivity):
+                repaired = np.linspace(float(arr[channel, start - 1]), float(arr[channel, end]), end - start + 2)[1:-1]
+                out[channel, start:end] = (1.0 - amount) * arr[channel, start:end] + amount * repaired
+        return out, 0
+
+    if effect_id == "declip":
+        if bool(_p(p, "declip.detectOnly", default=False)):
+            return arr.copy(), 0
+        thresh = 10.0 ** (float(_p(p, "declip.threshold", default=-0.1)) / 20.0)
+        strength = float(_p(p, "declip.strength", default=70.0)) / 100.0
+        headroom_db = float(_p(p, "declip.headroom", default=-1.0))
+        if strength <= 0.0:
+            return arr.copy(), 0
+        out = arr.copy().astype(np.float64)
+        repaired = False
+        for ch in range(out.shape[0]):
+            x = out[ch]
+            clipped = np.abs(x) >= thresh
+            if not np.any(clipped):
+                continue
+            # Find contiguous clipped runs and reconstruct peaks via cubic spline from clean neighbors
+            idx = 0
+            n = len(x)
+            while idx < n:
+                if clipped[idx]:
+                    start = idx
+                    while idx < n and clipped[idx]:
+                        idx += 1
+                    end = idx
+                    if start >= 3 and end <= n - 3 and (end - start) <= 64:
+                        xs = np.array([start - 3, start - 2, start - 1, end, end + 1, end + 2], dtype=np.float64)
+                        ys = x[xs.astype(int)]
+                        cs = CubicSpline(xs, ys)
+                        recon = cs(np.arange(start, end, dtype=np.float64))
+                        x[start:end] = (1.0 - strength) * x[start:end] + strength * recon
+                        repaired = True
+                else:
+                    idx += 1
+        # Apply headroom normalization if reconstruction exceeded 1.0
+        peak = float(np.max(np.abs(out)))
+        ceil = 10.0 ** (-abs(headroom_db) / 20.0)
+        if repaired and peak > ceil:
+            out *= ceil / peak
+        return out.astype(np.float32), 0
+
+    if effect_id == "dc_offset":
+        fc = max(5.0, min(40.0, float(_p(p, "dc_offset.cutoff", default=15.0))))
+        sos = butter(2, fc / (0.5 * sr), btype="highpass", output="sos")
+        return sosfilt(sos, arr, axis=1).astype(np.float32), 0
+
+    if effect_id == "deplosive":
+        rng_db = -abs(float(_p(p, "deplosive.range", default=6.0)))
+        sos_lp = butter(2, 120.0 / (0.5 * sr), btype="lowpass", output="sos")
+        lows = sosfilt(sos_lp, arr, axis=1).astype(np.float32)
+        env = _envelope_follower(np.mean(np.abs(lows), axis=0), sr, 3.0, 50.0)
+        env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+        red = np.clip(-(env_db + 18.0), rng_db, 0.0)
+        gain = (10.0 ** (red / 20.0)).astype(np.float32)
+        return ((arr - lows) + lows * gain[None, :]).astype(np.float32), 0
+
+    if effect_id == "breath":
+        amt = float(_p(p, "breath.amount", default=50.0)) / 100.0
+        rng_db = -abs(float(_p(p, "breath.range", default=8.0)))
+        if amt < 1e-3:
+            return arr.copy(), 0
+        # Attenuate quiet high-frequency breath passages (-45..-24 dBFS, high HF/LF ratio)
+        sos_hp = butter(2, 1800.0 / (0.5 * sr), btype="highpass", output="sos")
+        hf = sosfilt(sos_hp, arr, axis=1).astype(np.float32)
+        env_tot = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, 10.0, 60.0)
+        env_hf = _envelope_follower(np.mean(np.abs(hf), axis=0), sr, 10.0, 60.0)
+        tot_db = 20.0 * np.log10(np.maximum(env_tot, 1e-12))
+        hf_ratio = env_hf / np.maximum(env_tot, 1e-9)
+        is_breath = (tot_db > -50.0) & (tot_db < -22.0) & (hf_ratio > 0.45)
+        gain = np.ones(arr.shape[1], dtype=np.float32)
+        gain[is_breath] = np.float32(10.0 ** ((rng_db * amt) / 20.0))
+        return (arr * gain[None, :]).astype(np.float32), 0
+
+    if effect_id == "dereverb":
+        if arr.shape[1] < 4:
+            return arr.copy(), 0
+        strength = float(_p(p, "dereverb.strength", "amount", default=40.0)) / 100.0
+        decay_p = float(np.clip(_p(p, "dereverb.decay", default=75.0), 10.0, 95.0)) / 100.0
+        if strength < 1e-3:
+            return arr.copy(), 0
+        # Spectral late-tail decay suppression
+        nperseg = min(1024, arr.shape[1])
+        out = np.empty_like(arr)
+        for ch in range(arr.shape[0]):
+            _, _, Z = stft(arr[ch], fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
+            mag = np.abs(Z)
+            late = np.zeros_like(mag)
+            decay = decay_p
+            for t_i in range(1, mag.shape[1]):
+                late[:, t_i] = decay * late[:, t_i - 1] + (1.0 - decay) * mag[:, t_i - 1]
+            gain = np.clip(1.0 - strength * 0.65 * (late / np.maximum(mag, 1e-12)), 0.25, 1.0)
+            _, y = istft(Z * gain, fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
+            out[ch] = y[: arr.shape[1]].astype(np.float32)
+        return out, 0
+
+    if effect_id == "pitch":
+        if not perms.get("pitch", False):
+            return arr.copy(), 0
+        strength = float(_p(p, "pitch.strength", default=50.0)) / 100.0
+        max_shift = abs(float(_p(p, "pitch.maxShift", default=0.0)))
+        if strength <= 1e-4 or max_shift < 0.1:
+            return arr.copy(), 0
+        n = arr.shape[1]
+        region = perms.get("pitch_region") if isinstance(perms.get("pitch_region"), dict) else raw_params.get("pitch.region")
+        s_idx, e_idx = 0, n
+        if isinstance(region, dict):
+            s_idx = max(0, min(n, int(region.get("startFrame", 0))))
+            e_idx = max(s_idx, min(n, int(region.get("endFrame", n))))
+            if e_idx - s_idx < 64:
+                return arr.copy(), 0
+        seg_len = e_idx - s_idx
+        key_map = {"c": 0, "c#": 1, "db": 1, "d": 2, "d#": 3, "eb": 3, "e": 4, "f": 5, "f#": 6, "gb": 6, "g": 7, "g#": 8, "ab": 8, "a": 9, "a#": 10, "bb": 10, "b": 11}
+        scale_map = {
+            "chromatic": (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11),
+            "major": (0, 2, 4, 5, 7, 9, 11),
+            "minor": (0, 2, 3, 5, 7, 8, 10),
+            "natural_minor": (0, 2, 3, 5, 7, 8, 10),
+            "harmonic_minor": (0, 2, 3, 5, 7, 8, 11),
+            "pentatonic_major": (0, 2, 4, 7, 9),
+            "pentatonic_minor": (0, 3, 5, 7, 10),
+            "dorian": (0, 2, 3, 5, 7, 9, 10),
+            "mixolydian": (0, 2, 4, 5, 7, 9, 10),
+        }
+        if "pitch.scale" in raw_params or "pitch.key" in raw_params:
+            # Scale-aware pitch correction: estimate dominant fundamental in vocal range (80..1000 Hz)
+            # and snap to the nearest pitch class in the selected key + scale.
+            mono_seg = np.mean(arr[:, s_idx:e_idx], axis=0).astype(np.float64)
+            win = np.hanning(len(mono_seg))
+            spec = np.abs(np.fft.rfft(mono_seg * win))
+            freqs = np.fft.rfftfreq(len(mono_seg), 1.0 / sr)
+            band = (freqs >= 80.0) & (freqs <= 1000.0)
+            if not np.any(band) or float(np.max(spec[band])) < 1e-5:
+                return arr.copy(), 0
+            band_indices = np.where(band)[0]
+            peak_local = int(np.argmax(spec[band_indices]))
+            peak_bin = int(band_indices[peak_local])
+            if 0 < peak_bin < len(spec) - 1:
+                a, b, c = float(spec[peak_bin - 1]), float(spec[peak_bin]), float(spec[peak_bin + 1])
+                denom = a - 2.0 * b + c
+                delta_bin = 0.5 * (a - c) / denom if abs(denom) > 1e-12 else 0.0
+                f0 = float((peak_bin + np.clip(delta_bin, -0.5, 0.5)) * (sr / len(mono_seg)))
+            else:
+                f0 = float(freqs[peak_bin])
+            if f0 <= 0.0:
+                return arr.copy(), 0
+            a4 = float(_p(p, "pitch.a4", default=440.0))
+            midi = 69.0 + 12.0 * math.log2(f0 / max(400.0, a4))
+            root_pc = key_map.get(str(_p(p, "pitch.key", default="C")).strip().lower(), 0)
+            scale_intervals = scale_map.get(str(_p(p, "pitch.scale", default="chromatic")).strip().lower(), scale_map["chromatic"])
+            allowed_pcs = {(root_pc + iv) % 12 for iv in scale_intervals}
+            base_int = int(math.floor(midi))
+            candidates = [m for m in range(base_int - 2, base_int + 3) if (m % 12) in allowed_pcs]
+            nearest = min(candidates, key=lambda m: abs(m - midi)) if candidates else round(midi)
+            deviation_cents = (nearest - midi) * 100.0
+            if abs(deviation_cents) < 1.0:
+                return arr.copy(), 0
+            retune_scale = 1.0
+            if "pitch.retune" in raw_params:
+                retune_ms = float(_p(p, "pitch.retune", default=20.0))
+                retune_scale = float(np.clip(1.0 - max(0.0, retune_ms - 10.0) / 400.0, 0.25, 1.0))
+            cents = float(np.clip(deviation_cents, -max_shift, max_shift)) * strength * retune_scale
+        else:
+            # Explicit shift when no key/scale target is requested
+            cents = float(_p(p, "pitch.maxShift", default=0.0)) * strength
+        if abs(cents) < 0.5:
+            return arr.copy(), 0
+        factor = 2.0 ** (cents / 1200.0)
+        out = arr.copy()
+        for ch in range(arr.shape[0]):
+            seg = arr[ch, s_idx:e_idx]
+            stretched = _phase_vocoder_stretch(seg, rate=factor)
+            resampled = np.interp(
+                np.linspace(0.0, max(1, len(stretched) - 1), seg_len),
+                np.arange(len(stretched)),
+                stretched,
+            ).astype(np.float32)
+            out[ch, s_idx:e_idx] = np.nan_to_num(resampled, nan=0.0, posinf=0.0, neginf=0.0)
+        return out, 0
+
+    if effect_id == "timing":
+        if not perms.get("timing", False):
+            return arr.copy(), 0
+        stretch = float(_p(p, "timing.stretch", default=100.0)) / 100.0
+        if abs(stretch - 1.0) < 1e-3:
+            return arr.copy(), 0
+        n = arr.shape[1]
+        region = perms.get("timing_region") if isinstance(perms.get("timing_region"), dict) else raw_params.get("timing.region")
+        s_idx, e_idx = 0, n
+        if isinstance(region, dict):
+            s_idx = max(0, min(n, int(region.get("startFrame", 0))))
+            e_idx = max(s_idx, min(n, int(region.get("endFrame", n))))
+            if e_idx - s_idx < 64:
+                return arr.copy(), 0
+        seg_n = e_idx - s_idx
+        new_seg_n = max(1, int(round(seg_n * stretch)))
+        seg_out = np.empty((arr.shape[0], new_seg_n), dtype=np.float32)
+        for ch in range(arr.shape[0]):
+            stretched = _phase_vocoder_stretch(arr[ch, s_idx:e_idx], rate=stretch)
+            if len(stretched) >= new_seg_n:
+                seg_out[ch] = stretched[:new_seg_n]
+            else:
+                seg_out[ch] = np.pad(stretched, (0, new_seg_n - len(stretched)))
+        if s_idx == 0 and e_idx == n:
+            return seg_out, 0
+        return np.concatenate([arr[:, :s_idx], seg_out, arr[:, e_idx:]], axis=1).astype(np.float32), 0
+
+    if effect_id == "offset_phase":
+        out = arr.copy()
+        polarity = _p(p, "offset_phase.polarity", default="normal")
+        if polarity == "invert_all":
+            out = -out
+        elif polarity == "invert_left":
+            out[0] = -out[0]
+        elif polarity == "invert_right" and out.shape[0] > 1:
+            out[1] = -out[1]
+        shift = int(_p(p, "offset_phase.offsetFrames", "offset_samples", default=0))
+        if shift != 0:
+            delayed = np.zeros_like(out)
+            if 0 < shift < out.shape[1]:
+                delayed[:, shift:] = out[:, :-shift]
+            elif -out.shape[1] < shift < 0:
+                delayed[:, :shift] = out[:, -shift:]
+            out = delayed
+        return out.astype(np.float32), 0
+
+    if effect_id == "saturation":
+        drive = float(_p(p, "saturation.drive", default=0.0))
+        dw_raw = float(_p(p, "saturation.dryWet", "mix", default=100.0))
+        dw = dw_raw / 100.0
+        output = np.float32(10.0 ** (float(_p(p, "saturation.outputGain", default=0.0)) / 20.0))
+        sat_mode = str(_p(p, "saturation.mode", default="tape")).lower()
+        if drive <= 1e-4 or dw <= 1e-4:
+            return (arr * output).astype(np.float32), 0
+        # 4x oversampled saturation with mode shaping & RMS gain matching (`T05-01`)
+        up = resample_poly(arr, 4, 1, axis=1)
+        k = 1.0 + drive * 0.08
+        if sat_mode == "tube":
+            wet_up = np.tanh(up * k + 0.12 * (up ** 2)) / math.tanh(k)
+        elif sat_mode in ("transistor", "hard"):
+            wet_up = (2.0 / math.pi) * np.arctan(up * k * 1.4)
+        elif sat_mode == "soft":
+            wet_up = (up * k) / (1.0 + np.abs(up * k))
+        else:
+            wet_up = np.tanh(up * k) / math.tanh(k)
+        wet = resample_poly(wet_up, 1, 4, axis=1)[:, : arr.shape[1]].astype(np.float32)
+        if bool(_p(p, "saturation.gainMatch", default=True)):
+            rms_in = float(np.sqrt(np.mean(arr ** 2))) + 1e-9
+            rms_w = float(np.sqrt(np.mean(wet ** 2))) + 1e-9
+            wet = (wet * np.float32(rms_in / rms_w)).astype(np.float32)
+        return ((dw * wet + (1.0 - dw) * arr) * output).astype(np.float32), 0
+
+    if effect_id == "reverb":
+        pre_ms = float(_p(p, "reverb.preDelay", default=15.0))
+        decay_s = float(np.clip(_p(p, "reverb.decay", default=1.2), 0.1, 8.0))
+        dw_raw = float(_p(p, "reverb.dryWet", "mix", default=20.0))
+        dw = dw_raw / 100.0
+        rev_type = str(raw_params.get("reverb.type", "room")).lower()
+        damping = float(np.clip(raw_params.get("reverb.damping", 0.0), 0.0, 100.0)) / 100.0 if "reverb.damping" in raw_params else 0.0
+        hp_hz = float(_p(p, "reverb.highPass", default=0.0)) if "reverb.highPass" in raw_params else 0.0
+        lp_hz = float(_p(p, "reverb.lowPass", default=0.0)) if "reverb.lowPass" in raw_params else 0.0
+        if dw <= 1e-4:
+            return arr.copy(), 0
+        # Schroeder parallel comb filters scaled by reverb type + optional damping/HP/LP
+        type_scale = {"room": 1.0, "plate": 0.82, "chamber": 1.15, "hall": 1.45}.get(rev_type, 1.0)
+        pre = int(round(pre_ms * 0.001 * sr))
+        comb_ms = [m * type_scale for m in (29.7, 37.1, 41.1, 43.7)]
+        wet = np.zeros_like(arr, dtype=np.float64)
+        for d_ms in comb_ms:
+            d = max(1, int(round(d_ms * 0.001 * sr)))
+            g = min(0.85, 10.0 ** (-3.0 * (d_ms * 0.001) / max(0.1, decay_s)))
+            wet += _feedback_delay(arr, d, g) * 0.25
+        if damping > 0.01 and arr.shape[1] >= 8:
+            damp_fc = max(1200.0, min(0.42 * sr, 14000.0 * (1.0 - 0.8 * damping)))
+            sos_dp = butter(1, damp_fc / (0.5 * sr), btype="lowpass", output="sos")
+            wet = sosfilt(sos_dp, wet, axis=1)
+        if hp_hz >= 20.0 and hp_hz < 0.42 * sr and arr.shape[1] >= 8:
+            sos_hp = butter(2, hp_hz / (0.5 * sr), btype="highpass", output="sos")
+            wet = sosfilt(sos_hp, wet, axis=1)
+        if lp_hz >= 500.0 and lp_hz < 0.45 * sr and arr.shape[1] >= 8:
+            sos_lp = butter(2, lp_hz / (0.5 * sr), btype="lowpass", output="sos")
+            wet = sosfilt(sos_lp, wet, axis=1)
+        if pre > 0:
+            shifted = np.zeros_like(wet)
+            if pre < arr.shape[1]:
+                shifted[:, pre:] = wet[:, :-pre]
+            wet = shifted
+        return ((1.0 - dw) * arr + dw * wet.astype(np.float32)).astype(np.float32), 0
+
+    if effect_id == "delay":
+        t_ms = float(np.clip(_p(p, "delay.time", "time_ms", default=250.0), 1.0, 2000.0))
+        if bool(raw_params.get("delay.sync", False)):
+            note = str(_p(p, "delay.note", default="1/4")).strip()
+            note_beats = {"1/1": 4.0, "1/2": 2.0, "1/4": 1.0, "1/8": 0.5, "1/16": 0.25, "1/8d": 0.75, "1/4t": 2.0 / 3.0}
+            t_ms = float(np.clip((60000.0 / 120.0) * note_beats.get(note, 1.0), 1.0, 2000.0))
+        fb = float(np.clip(_p(p, "delay.feedback", default=30.0) / 100.0, 0.0, 0.85))
+        dw_raw = float(_p(p, "delay.dryWet", "mix", default=20.0))
+        dw = dw_raw / 100.0
+        st_mode = str(raw_params.get("delay.stereoMode", "stereo")).lower()
+        hp_hz = float(_p(p, "delay.highPass", default=0.0)) if "delay.highPass" in raw_params else 0.0
+        lp_hz = float(_p(p, "delay.lowPass", default=0.0)) if "delay.lowPass" in raw_params else 0.0
+        if dw <= 1e-4:
+            return arr.copy(), 0
+        d = max(1, int(round(t_ms * 0.001 * sr)))
+        if st_mode == "ping_pong" and arr.shape[0] >= 2:
+            mono_in = (0.5 * (arr[0] + arr[1])).astype(np.float64)
+            wet = np.zeros((2, arr.shape[1]), dtype=np.float64)
+            for start in range(d, arr.shape[1], d):
+                end = min(arr.shape[1], start + d)
+                wet[0, start:end] = mono_in[start - d : end - d] + fb * wet[1, start - d : end - d]
+                wet[1, start:end] = fb * wet[0, start - d : end - d]
+        elif st_mode == "mono" and arr.shape[0] >= 2:
+            mono_w = _feedback_delay(0.5 * (arr[0:1] + arr[1:2]), d, fb)
+            wet = np.vstack([mono_w, mono_w])
+        else:
+            wet = _feedback_delay(arr, d, fb)
+        if hp_hz >= 20.0 and hp_hz < 0.42 * sr and arr.shape[1] >= 8:
+            sos_hp = butter(2, hp_hz / (0.5 * sr), btype="highpass", output="sos")
+            wet = sosfilt(sos_hp, wet, axis=1)
+        if lp_hz >= 500.0 and lp_hz < 0.45 * sr and arr.shape[1] >= 8:
+            sos_lp = butter(2, lp_hz / (0.5 * sr), btype="lowpass", output="sos")
+            wet = sosfilt(sos_lp, wet, axis=1)
+        return ((1.0 - dw) * arr + dw * wet.astype(np.float32)).astype(np.float32), 0
+
+    if effect_id == "stereo":
+        if arr.shape[0] < 2:
+            return arr.copy(), 0
+        w_raw = float(_p(p, "stereo.width", "width_pct", "width", default=100.0))
+        width = w_raw / 100.0
+        pan = float(np.clip(_p(p, "stereo.balance", "pan", default=0.0), -1.0, 1.0))
+        mid_gain = np.float32(10.0 ** (float(_p(p, "stereo.midGain", default=0.0)) / 20.0))
+        side_gain = np.float32(10.0 ** (float(_p(p, "stereo.sideGain", default=0.0)) / 20.0))
+        mid = 0.5 * (arr[0] + arr[1]) * mid_gain
+        side = 0.5 * (arr[0] - arr[1]) * np.float32(width) * side_gain
+        if bool(_p(p, "stereo.monoBass", default=False)):
+            fc = max(40.0, min(300.0, float(_p(p, "stereo.bassCutoff", default=120.0))))
+            sos_hp = butter(2, fc / (0.5 * sr), btype="highpass", output="sos")
+            side = sosfilt(sos_hp, side).astype(np.float32)
+        out = np.vstack([mid + side, mid - side]).astype(np.float32)
+        if abs(pan) > 1e-5:
+            out = pan_and_gain(out, 0, pan)
+        return out, 0
+
+    if effect_id == "loudness":
+        from .analyzer import measure_loudness_bs1770
+        measured = measure_loudness_bs1770(arr, sr)["integratedLUFS"]
+        if measured is None:
+            return arr.copy(), 0
+        target = float(_p(p, "loudness.targetLUFS", default=-14.0))
+        return (arr * np.float32(10.0 ** ((target - measured) / 20.0))).astype(np.float32), 0
+
+    if effect_id == "reference":
+        if sidechain_pcm is None or not _p(p, "reference.referenceId", default=None):
+            return arr.copy(), 0
+        from .mastering import compute_reference_similarity
+        max_corr = float(_p(p, "reference.maxCorrection", default=3.0))
+        if bool(_p(p, "reference.preserveDynamics", default=True)):
+            max_corr = min(max_corr, 3.0)
+        reference = compute_reference_similarity(arr, sidechain_pcm, sr,
+            max_broad_eq_db=max_corr,
+            strength=float(_p(p, "reference.strength", default=100.0)))
+        out = arr.copy()
+        if reference["compatible"]:
+            for band in reference["matchBands"]:
+                out, _ = apply_effect("parametric_eq", out, sr, band)
+        return out, 0
+
+    if effect_id == "limiter":
+        ceil_db = float(_p(p, "limiter.ceiling", "ceiling_db", "ceiling", default=-1.0))
+        in_gain = float(_p(p, "limiter.inputGain", "input_gain_db", default=0.0))
+        la_ms = float(_p(p, "limiter.lookahead", "lookahead_ms", default=2.0))
+        rel_ms = float(_p(p, "limiter.release", "release_ms", default=50.0))
+        os_raw = _p(p, "limiter.oversampling", default=1)
+        os_val = int(str(os_raw).lower().replace("x", "")) if str(os_raw).lower().replace("x", "").isdigit() else 1
+        adapt = bool(_p(p, "limiter.adaptiveRelease", default=False))
+        return _lookahead_limiter(arr, sr, ceil_db, input_gain_db=in_gain, lookahead_ms=la_ms, release_ms=rel_ms, oversampling=os_val, adaptive_release=adapt)
+
+    raise ValueError(f"Unknown DSP effect group: {effect_id}")

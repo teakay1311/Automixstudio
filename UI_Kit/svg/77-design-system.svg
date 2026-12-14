@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="26" font-weight="600" fill="#171717" text-anchor="start">Design system · Light / Tiếng Việt</text>
+<text x="48" y="84" font-size="13" font-weight="400" fill="#666666" text-anchor="start">SF Pro trên macOS · Inter fallback trong SVG · grid 4/8 pt · nút 36–40 pt.</text>
+<rect x="48" y="122" width="130" height="70" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="48" y="213" font-size="12" font-weight="500" fill="#171717" text-anchor="start">Nền</text>
+<text x="48" y="232" font-size="11" font-weight="400" fill="#666666" text-anchor="start">#FFFFFF</text>
+<rect x="197" y="122" width="130" height="70" rx="8" fill="#F6F6F6" stroke="#E4E4E4" stroke-width="1"/>
+<text x="197" y="213" font-size="12" font-weight="500" fill="#171717" text-anchor="start">Sidebar</text>
+<text x="197" y="232" font-size="11" font-weight="400" fill="#666666" text-anchor="start">#F6F6F6</text>
+<rect x="346" y="122" width="130" height="70" rx="8" fill="#ECECEC" stroke="#E4E4E4" stroke-width="1"/>
+<text x="346" y="213" font-size="12" font-weight="500" fill="#171717" text-anchor="start">Hover</text>
+<text x="346" y="232" font-size="11" font-weight="400" fill="#666666" text-anchor="start">#ECECEC</text>
+<rect x="495" y="122" width="130" height="70" rx="8" fill="#E4E4E4" stroke="#E4E4E4" stroke-width="1"/>
+<text x="495" y="213" font-size="12" font-weight="500" fill="#171717" text-anchor="start">Viền</text>
+<text x="495" y="232" font-size="11" font-weight="400" fill="#666666" text-anchor="start">#E4E4E4</text>
+<rect x="644" y="122" width="130" height="70" rx="8" fill="#171717" stroke="#E4E4E4" stroke-width="1"/>
+<text x="644" y="213" font-size="12" font-weight="500" fill="#171717" text-anchor="start">Chữ chính</text>
+<text x="644" y="232" font-size="11" font-weight="400" fill="#666666" text-anchor="start">#171717</text>
+<rect x="793" y="122" width="130" height="70" rx="8" fill="#666666" stroke="#E4E4E4" stroke-width="1"/>
+<text x="793" y="213" font-size="12" font-weight="500" fill="#171717" text-anchor="start">Chữ phụ</text>
+<text x="793" y="232" font-size="11" font-weight="400" fill="#666666" text-anchor="start">#666666</text>
+<rect x="942" y="122" width="130" height="70" rx="8" fill="#28764B" stroke="#E4E4E4" stroke-width="1"/>
+<text x="942" y="213" font-size="12" font-weight="500" fill="#171717" text-anchor="start">Thành công</text>
+<text x="942" y="232" font-size="11" font-weight="400" fill="#666666" text-anchor="start">#28764B</text>
+<rect x="1091" y="122" width="130" height="70" rx="8" fill="#986319" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1091" y="213" font-size="12" font-weight="500" fill="#171717" text-anchor="start">Cảnh báo</text>
+<text x="1091" y="232" font-size="11" font-weight="400" fill="#666666" text-anchor="start">#986319</text>
+<rect x="1240" y="122" width="130" height="70" rx="8" fill="#B53838" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1240" y="213" font-size="12" font-weight="500" fill="#171717" text-anchor="start">Lỗi</text>
+<text x="1240" y="232" font-size="11" font-weight="400" fill="#666666" text-anchor="start">#B53838</text>
+<text x="48" y="282" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Typography</text>
+<text x="48" y="324" font-size="32" font-weight="600" fill="#171717" text-anchor="start">Hoàn thiện bài nhạc</text>
+<text x="48" y="360" font-size="21" font-weight="600" fill="#171717" text-anchor="start">Thông số track</text>
+<text x="48" y="388" font-size="14" font-weight="400" fill="#171717" text-anchor="start">Độ rõ giọng hát và cân bằng nhạc nền</text>
+<text x="48" y="414" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Thông tin phụ · 48 kHz · 24-bit</text>
+<text x="735" y="282" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Nút &amp; điều khiển</text>
+<rect x="735" y="302" width="190" height="36" rx="8" fill="#171717"/>
+<text x="830.0" y="325.0" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">Xử lý tự động</text>
+<rect x="937" y="302" width="160" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1017.0" y="325.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tinh chỉnh</text>
+<rect x="1109" y="302" width="135" height="36" rx="8" fill="#B53838"/>
+<text x="1176.5" y="325.0" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">Xóa</text>
+<rect x="1256" y="302" width="135" height="36" rx="8" fill="#F7F7F7"/>
+<text x="1323.5" y="325.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Đã cài</text>
+<text x="735" y="370" font-size="12" font-weight="500" fill="#666666" text-anchor="start">Chế độ xử lý</text>
+<rect x="735" y="379" width="310" height="38" rx="7" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="747" y="403" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Thông minh</text>
+<g transform="translate(1020 389) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<rect x="1080" y="391" width="36" height="20" rx="10" fill="#171717"/>
+<circle cx="1106" cy="401" r="7" fill="#FFFFFF"/>
+<rect x="1130" y="391" width="36" height="20" rx="10" fill="#D6D6D6"/>
+<circle cx="1140" cy="401" r="7" fill="#FFFFFF"/>
+<rect x="1190" y="388" width="78.8" height="25" rx="6" fill="#EBF5EE"/>
+<text x="1229.4" y="405" font-size="11" font-weight="500" fill="#28764B" text-anchor="middle">Sẵn sàng</text>
+<text x="48" y="477" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Điều hướng &amp; biểu tượng</text>
+<g transform="translate(55 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="48" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">plus</text>
+<g transform="translate(175 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></g>
+<text x="168" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">search</text>
+<g transform="translate(295 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></g>
+<text x="288" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">queue</text>
+<g transform="translate(415 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g>
+<text x="408" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">settings</text>
+<g transform="translate(535 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="528" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">close</text>
+<g transform="translate(655 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="648" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">check</text>
+<g transform="translate(775 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g>
+<text x="768" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">download</text>
+<g transform="translate(895 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="888" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">audio</text>
+<g transform="translate(1015 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l12 7-12 7z"/></g>
+<text x="1008" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">play</text>
+<g transform="translate(1135 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></g>
+<text x="1128" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">pause</text>
+<g transform="translate(1255 502) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l-5 5 5 5M4 10h10a5 5 0 0 1 0 10"/></g>
+<text x="1248" y="546" font-size="11" font-weight="400" fill="#666666" text-anchor="start">undo</text>
+<g transform="translate(55 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l5 5-5 5M20 10H10a5 5 0 0 0 0 10"/></g>
+<text x="48" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">redo</text>
+<g transform="translate(175 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16"/></g>
+<text x="168" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">panel</text>
+<g transform="translate(295 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 3v6M15 9v6M10 15v6"/></g>
+<text x="288" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">sliders</text>
+<g transform="translate(415 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 3h9v11H3z"/></g>
+<text x="408" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">folder</text>
+<g transform="translate(535 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 9v5M12 17h.01"/></g>
+<text x="528" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">warning</text>
+<g transform="translate(655 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<text x="648" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">more</text>
+<g transform="translate(775 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/></g>
+<text x="768" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">mic</text>
+<g transform="translate(895 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></g>
+<text x="888" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">lock</text>
+<g transform="translate(1015 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></g>
+<text x="1008" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">refresh</text>
+<g transform="translate(1135 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 13h5v7H3zM16 13h5v7h-5z"/></g>
+<text x="1128" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">headphones</text>
+<g transform="translate(1255 572) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></g>
+<text x="1248" y="616" font-size="11" font-weight="400" fill="#666666" text-anchor="start">trash</text>
+<text x="48" y="685" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Quy tắc hiển thị</text>
+<text x="48" y="714" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Sidebar 240 pt · co gọn khi cần · Inspector 450 pt theo ngữ cảnh · nội dung cuộn độc lập.</text>
+<text x="48" y="742" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Một hành động chính mỗi trạng thái · focus rõ · keyboard / VoiceOver · màu không phải tín hiệu duy nhất.</text>
+<text x="48" y="770" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Trạng thái loading có tiến trình hoặc nhãn · nút disable có lý do · destructive có xác nhận.</text>
+</svg>

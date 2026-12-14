@@ -1,0 +1,492 @@
+{
+  "version": "1",
+  "recipes": {
+    "gain": {
+      "required": [
+        "gain.db"
+      ],
+      "fixedAllowed": [],
+      "metrics": {
+        "gain_error_db": {
+          "min": 0,
+          "max": 0.5,
+          "unit": "dB"
+        },
+        "unintended_channel_delta_db": {
+          "min": 0,
+          "max": 0.5,
+          "unit": "dB"
+        },
+        "pluginval_exit": {
+          "min": 0,
+          "max": 0,
+          "unit": "exit_code"
+        },
+        "host_smoke": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "state_roundtrip": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "latency_error_samples": {
+          "min": 0,
+          "max": 1,
+          "unit": "sample"
+        },
+        "isolation": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "heldout": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "mapping_roundtrip_normalized": {
+          "min": 0,
+          "max": 0.0001,
+          "unit": "normalized"
+        }
+      },
+      "version": "1",
+      "autoEnabled": true
+    },
+    "parametric_eq": {
+      "required": [
+        "parametric_eq.frequency",
+        "parametric_eq.gain",
+        "parametric_eq.q",
+        "parametric_eq.filterType"
+      ],
+      "fixedAllowed": [
+        "parametric_eq.frequency",
+        "parametric_eq.q",
+        "parametric_eq.filterType"
+      ],
+      "metrics": {
+        "center_error_ratio": {
+          "min": 0,
+          "max": 0.05,
+          "unit": "ratio"
+        },
+        "gain_error_db": {
+          "min": 0,
+          "max": 0.5,
+          "unit": "dB"
+        },
+        "q_error_ratio": {
+          "min": 0,
+          "max": 0.2,
+          "unit": "ratio"
+        },
+        "outside_band_delta_db": {
+          "min": 0,
+          "max": 0.5,
+          "unit": "dB"
+        },
+        "pluginval_exit": {
+          "min": 0,
+          "max": 0,
+          "unit": "exit_code"
+        },
+        "host_smoke": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "state_roundtrip": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "latency_error_samples": {
+          "min": 0,
+          "max": 1,
+          "unit": "sample"
+        },
+        "isolation": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "heldout": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "mapping_roundtrip_normalized": {
+          "min": 0,
+          "max": 0.0001,
+          "unit": "normalized"
+        }
+      },
+      "version": "1",
+      "autoEnabled": true
+    },
+    "compressor": {
+      "required": [
+        "compressor.threshold",
+        "compressor.ratio",
+        "compressor.attack",
+        "compressor.release"
+      ],
+      "fixedAllowed": [
+        "compressor.attack",
+        "compressor.release"
+      ],
+      "metrics": {
+        "threshold_error_db": {
+          "min": 0,
+          "max": 1,
+          "unit": "dB"
+        },
+        "ratio_slope_error": {
+          "min": 0,
+          "max": 0.1,
+          "unit": "ratio"
+        },
+        "time_error_fraction": {
+          "min": 0,
+          "max": 0.2,
+          "unit": "ratio"
+        },
+        "below_threshold_delta_db": {
+          "min": 0,
+          "max": 0.5,
+          "unit": "dB"
+        },
+        "pluginval_exit": {
+          "min": 0,
+          "max": 0,
+          "unit": "exit_code"
+        },
+        "host_smoke": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "state_roundtrip": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "latency_error_samples": {
+          "min": 0,
+          "max": 1,
+          "unit": "sample"
+        },
+        "isolation": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "heldout": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "mapping_roundtrip_normalized": {
+          "min": 0,
+          "max": 0.0001,
+          "unit": "normalized"
+        }
+      },
+      "version": "1",
+      "autoEnabled": true
+    },
+    "limiter": {
+      "required": [
+        "limiter.ceiling",
+        "limiter.inputGain"
+      ],
+      "fixedAllowed": [
+        "limiter.ceiling"
+      ],
+      "metrics": {
+        "ceiling_overshoot_db": {
+          "min": 0,
+          "max": 0.1,
+          "unit": "dB"
+        },
+        "gain_error_db": {
+          "min": 0,
+          "max": 0.5,
+          "unit": "dB"
+        },
+        "nonfinite_count": {
+          "min": 0,
+          "max": 0,
+          "unit": "count"
+        },
+        "pluginval_exit": {
+          "min": 0,
+          "max": 0,
+          "unit": "exit_code"
+        },
+        "host_smoke": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "state_roundtrip": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "latency_error_samples": {
+          "min": 0,
+          "max": 1,
+          "unit": "sample"
+        },
+        "isolation": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "heldout": {
+          "min": 1,
+          "max": 1,
+          "unit": "boolean"
+        },
+        "mapping_roundtrip_normalized": {
+          "min": 0,
+          "max": 0.0001,
+          "unit": "normalized"
+        }
+      },
+      "version": "1",
+      "autoEnabled": true
+    },
+    "dynamic_eq": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "multiband": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "deesser": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "gate": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "expander": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "transient": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "parallel_compression": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "sidechain": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "spectral_masking": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "gain_rider": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "noise_reduction": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "dehum": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "declick": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "decrackle": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "declip": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "dc_offset": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "deplosive": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "breath": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "dereverb": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "pitch": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "timing": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "offset_phase": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "saturation": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "reverb": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "delay": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "stereo": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "loudness": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    },
+    "reference": {
+      "version": "1",
+      "autoEnabled": false,
+      "required": [],
+      "fixedAllowed": [],
+      "metrics": {},
+      "reason": "Manual-only until a numerical recipe and actual evidence are added. Existing specification retains probe design."
+    }
+  },
+  "repeats": 2,
+  "safeDomain": "V5 autoRange intersection verified domain; no interpolation beyond measured intervals."
+}

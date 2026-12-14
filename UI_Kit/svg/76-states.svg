@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="26" font-weight="600" fill="#171717" text-anchor="start">Trạng thái trống, tải &amp; lỗi</text>
+<text x="48" y="84" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Mỗi trạng thái có lý do, bước tiếp theo và không tạo màn hình cụt.</text>
+<rect x="48" y="119" width="416" height="214" rx="10" fill="#F7F7F7" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(243 143) scale(1.0833333333333333)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="256" y="196" font-size="17" font-weight="600" fill="#171717" text-anchor="middle">Chưa có dự án</text>
+<text x="256" y="223" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Kéo thả file để bắt đầu.</text>
+<rect x="173" y="251" width="166" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="256.0" y="274.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tạo dự án</text>
+<rect x="502" y="119" width="416" height="214" rx="10" fill="#F7F7F7" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(697 143) scale(1.0833333333333333)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="710" y="196" font-size="17" font-weight="600" fill="#171717" text-anchor="middle">Không có kết quả tìm kiếm</text>
+<text x="710" y="223" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Thử từ khóa khác.</text>
+<rect x="627" y="251" width="166" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="710.0" y="274.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Xóa tìm kiếm</text>
+<rect x="956" y="119" width="416" height="214" rx="10" fill="#F7F7F7" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(1151 143) scale(1.0833333333333333)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="1164" y="196" font-size="17" font-weight="600" fill="#171717" text-anchor="middle">Hàng đợi trống</text>
+<text x="1164" y="223" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Thêm dự án để xử lý tuần tự.</text>
+<rect x="1081" y="251" width="166" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1164.0" y="274.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Thêm dự án</text>
+<rect x="48" y="364" width="416" height="214" rx="10" fill="#F7F7F7" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(243 388) scale(1.0833333333333333)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="256" y="441" font-size="17" font-weight="600" fill="#171717" text-anchor="middle">Chưa có kết quả</text>
+<text x="256" y="468" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Chạy Auto Mix &amp; Master trước.</text>
+<rect x="173" y="496" width="166" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="256.0" y="519.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Xử lý tự động</text>
+<rect x="502" y="364" width="416" height="214" rx="10" fill="#F7F7F7" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(697 388) scale(1.0833333333333333)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v7M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></g>
+<text x="710" y="441" font-size="17" font-weight="600" fill="#171717" text-anchor="middle">Đang phân tích</text>
+<text x="710" y="468" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Đọc đặc trưng âm thanh…</text>
+<rect x="627" y="496" width="166" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="710.0" y="519.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Hủy</text>
+<rect x="552" y="545" width="316" height="5" rx="2" fill="#E4E4E4"/>
+<rect x="552" y="545" width="158" height="5" rx="2" fill="#171717"/>
+<rect x="956" y="364" width="416" height="214" rx="10" fill="#F7F7F7" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(1151 388) scale(1.0833333333333333)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v7M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></g>
+<text x="1164" y="441" font-size="17" font-weight="600" fill="#171717" text-anchor="middle">Đang xác minh model</text>
+<text x="1164" y="468" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Kiểm tra checksum và inference…</text>
+<rect x="1081" y="496" width="166" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1164.0" y="519.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Hủy</text>
+<rect x="1006" y="545" width="316" height="5" rx="2" fill="#E4E4E4"/>
+<rect x="1006" y="545" width="158" height="5" rx="2" fill="#171717"/>
+<rect x="48" y="609" width="416" height="214" rx="10" fill="#F7F7F7" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(243 633) scale(1.0833333333333333)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v7M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></g>
+<text x="256" y="686" font-size="17" font-weight="600" fill="#171717" text-anchor="middle">Model chưa cài</text>
+<text x="256" y="713" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Tải khi cần hoặc dùng DSP.</text>
+<rect x="173" y="741" width="166" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="256.0" y="764.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tải xuống</text>
+<rect x="502" y="609" width="416" height="214" rx="10" fill="#F7F7F7" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(697 633) scale(1.0833333333333333)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v7M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></g>
+<text x="710" y="686" font-size="17" font-weight="600" fill="#171717" text-anchor="middle">Không thể tải báo cáo</text>
+<text x="710" y="713" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Thử đọc lại cache hợp lệ.</text>
+<rect x="627" y="741" width="166" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="710.0" y="764.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Thử lại</text>
+<rect x="956" y="609" width="416" height="214" rx="10" fill="#F7F7F7" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(1151 633) scale(1.0833333333333333)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v7M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></g>
+<text x="1164" y="686" font-size="17" font-weight="600" fill="#171717" text-anchor="middle">Đã tạm dừng</text>
+<text x="1164" y="713" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Có thể tiếp tục từ checkpoint.</text>
+<rect x="1081" y="741" width="166" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1164.0" y="764.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Tiếp tục</text>
+</svg>

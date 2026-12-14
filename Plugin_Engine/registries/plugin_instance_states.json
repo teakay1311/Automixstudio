@@ -1,0 +1,28 @@
+{
+  "initial": "new",
+  "transitions": {
+    "new": [
+      "loaded",
+      "failed"
+    ],
+    "loaded": [
+      "prepared",
+      "released",
+      "failed"
+    ],
+    "prepared": [
+      "processing",
+      "released",
+      "failed"
+    ],
+    "processing": [
+      "prepared",
+      "failed"
+    ],
+    "failed": [
+      "released"
+    ],
+    "released": []
+  },
+  "editor": "orthogonal open/closed; only loaded/prepared; close before release; no render while editor owns mutation generation"
+}

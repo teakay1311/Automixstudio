@@ -1,0 +1,5289 @@
+{
+  "schemaVersion": 1,
+  "effects": [
+    {
+      "id": "gain",
+      "artboards": [
+        8,
+        9,
+        16
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "native",
+      "parameters": [
+        {
+          "id": "gain.db",
+          "label": {
+            "vi": "Gain",
+            "en": "Gain"
+          },
+          "tooltip": {
+            "vi": "Gain: -24–24 dB; ngoài phạm vi bị từ chối.",
+            "en": "Gain: -24–24 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -24,
+          "max": 24,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            -6,
+            6
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "gain.mute",
+          "label": {
+            "vi": "Tắt tiếng render",
+            "en": "Render mute"
+          },
+          "tooltip": {
+            "vi": "Tắt tiếng render",
+            "en": "Render mute"
+          },
+          "type": "boolean",
+          "default": false,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "gain.pan",
+          "label": {
+            "vi": "Pan",
+            "en": "Pan"
+          },
+          "tooltip": {
+            "vi": "Pan: -1–1 normalized; ngoài phạm vi bị từ chối.",
+            "en": "Pan: -1–1 normalized; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "normalized",
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "default": 0,
+          "autoRange": [
+            -0.7,
+            0.7
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "parametric_eq",
+      "artboards": [
+        10
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "SOS biquad",
+      "parameters": [
+        {
+          "id": "parametric_eq.filterType",
+          "label": {
+            "vi": "Loại bộ lọc",
+            "en": "Filter type"
+          },
+          "tooltip": {
+            "vi": "Loại bộ lọc — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Filter type — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "bell",
+            "low_shelf",
+            "high_shelf",
+            "high_pass",
+            "low_pass",
+            "notch"
+          ],
+          "default": "bell",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parametric_eq.frequency",
+          "label": {
+            "vi": "Tần số",
+            "en": "Frequency"
+          },
+          "tooltip": {
+            "vi": "Tần số: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Frequency: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 1000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parametric_eq.gain",
+          "label": {
+            "vi": "Gain",
+            "en": "Gain"
+          },
+          "tooltip": {
+            "vi": "Gain: -18–18 dB; ngoài phạm vi bị từ chối.",
+            "en": "Gain: -18–18 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -18,
+          "max": 18,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            -4,
+            3
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parametric_eq.q",
+          "label": {
+            "vi": "Q",
+            "en": "Q"
+          },
+          "tooltip": {
+            "vi": "Q: 0.1–18 ratio; ngoài phạm vi bị từ chối.",
+            "en": "Q: 0.1–18 ratio; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ratio",
+          "min": 0.1,
+          "max": 18,
+          "step": 0.1,
+          "default": 1,
+          "autoRange": [
+            0.5,
+            10
+          ],
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parametric_eq.slope",
+          "label": {
+            "vi": "Độ dốc",
+            "en": "Slope"
+          },
+          "tooltip": {
+            "vi": "Độ dốc — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Slope — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "6",
+            "12",
+            "24",
+            "48"
+          ],
+          "default": "12",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": {
+            "filterType": [
+              "high_pass",
+              "low_pass"
+            ]
+          },
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parametric_eq.bandEnabled",
+          "label": {
+            "vi": "Bật dải",
+            "en": "Band enabled"
+          },
+          "tooltip": {
+            "vi": "Bật dải",
+            "en": "Band enabled"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "instancePolicy": "repeatable bands stable bandId, max 12, independent locks; slope only supported types; gain only bell/shelf; Q adapter-dependent",
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "dynamic_eq",
+      "artboards": [
+        79
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "band detector + SOS",
+      "parameters": [
+        {
+          "id": "dynamic_eq.frequency",
+          "label": {
+            "vi": "Tần số",
+            "en": "Frequency"
+          },
+          "tooltip": {
+            "vi": "Tần số: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Frequency: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 1000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dynamic_eq.q",
+          "label": {
+            "vi": "Q",
+            "en": "Q"
+          },
+          "tooltip": {
+            "vi": "Q: 0.1–18 ratio; ngoài phạm vi bị từ chối.",
+            "en": "Q: 0.1–18 ratio; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ratio",
+          "min": 0.1,
+          "max": 18,
+          "step": 0.1,
+          "default": 2,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dynamic_eq.threshold",
+          "label": {
+            "vi": "Ngưỡng",
+            "en": "Threshold"
+          },
+          "tooltip": {
+            "vi": "Ngưỡng: -80–0 dBFS; ngoài phạm vi bị từ chối.",
+            "en": "Threshold: -80–0 dBFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBFS",
+          "min": -80,
+          "max": 0,
+          "step": 0.1,
+          "default": -20,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dynamic_eq.ratio",
+          "label": {
+            "vi": "Tỷ lệ",
+            "en": "Ratio"
+          },
+          "tooltip": {
+            "vi": "Tỷ lệ: 1–10 :1; ngoài phạm vi bị từ chối.",
+            "en": "Ratio: 1–10 :1; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": ":1",
+          "min": 1,
+          "max": 10,
+          "step": 0.1,
+          "default": 2,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dynamic_eq.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 12,
+          "step": 0.1,
+          "default": 4,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dynamic_eq.direction",
+          "label": {
+            "vi": "Hướng",
+            "en": "Direction"
+          },
+          "tooltip": {
+            "vi": "Hướng — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Direction — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "cut",
+            "boost"
+          ],
+          "default": "cut",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dynamic_eq.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 1–250 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 1–250 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 1,
+          "max": 250,
+          "step": 1,
+          "default": 15,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dynamic_eq.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 2000,
+          "step": 1,
+          "default": 120,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dynamic_eq.detector",
+          "label": {
+            "vi": "Detector",
+            "en": "Detector"
+          },
+          "tooltip": {
+            "vi": "Detector — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Detector — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "band_rms",
+            "band_peak",
+            "external"
+          ],
+          "default": "band_rms",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dynamic_eq.source",
+          "label": {
+            "vi": "Nguồn sidechain",
+            "en": "Sidechain source"
+          },
+          "tooltip": {
+            "vi": "Nguồn sidechain",
+            "en": "Sidechain source"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "routing_node",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "compressor",
+      "artboards": [
+        11
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "custom envelope or verified adapter",
+      "parameters": [
+        {
+          "id": "compressor.threshold",
+          "label": {
+            "vi": "Ngưỡng",
+            "en": "Threshold"
+          },
+          "tooltip": {
+            "vi": "Ngưỡng: -80–0 dBFS; ngoài phạm vi bị từ chối.",
+            "en": "Threshold: -80–0 dBFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBFS",
+          "min": -80,
+          "max": 0,
+          "step": 0.1,
+          "default": -18,
+          "autoRange": [
+            -36,
+            -8
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "compressor.ratio",
+          "label": {
+            "vi": "Tỷ lệ nén",
+            "en": "Ratio"
+          },
+          "tooltip": {
+            "vi": "Tỷ lệ nén: 1–20 :1; ngoài phạm vi bị từ chối.",
+            "en": "Ratio: 1–20 :1; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": ":1",
+          "min": 1,
+          "max": 20,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": [
+            1.2,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "compressor.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 0.1–250 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 0.1–250 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 250,
+          "step": 0.1,
+          "default": 20,
+          "autoRange": [
+            10,
+            40
+          ],
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "compressor.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 2000,
+          "step": 1,
+          "default": 100,
+          "autoRange": [
+            50,
+            300
+          ],
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "compressor.knee",
+          "label": {
+            "vi": "Knee",
+            "en": "Knee"
+          },
+          "tooltip": {
+            "vi": "Knee: 0–24 dB; ngoài phạm vi bị từ chối.",
+            "en": "Knee: 0–24 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 24,
+          "step": 0.1,
+          "default": 6,
+          "autoRange": [
+            0,
+            12
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "compressor.makeup",
+          "label": {
+            "vi": "Bù gain",
+            "en": "Makeup gain"
+          },
+          "tooltip": {
+            "vi": "Bù gain: -12–18 dB; ngoài phạm vi bị từ chối.",
+            "en": "Makeup gain: -12–18 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -12,
+          "max": 18,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            -2,
+            3
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "compressor.lookahead",
+          "label": {
+            "vi": "Lookahead",
+            "en": "Lookahead"
+          },
+          "tooltip": {
+            "vi": "Lookahead: 0–20 ms; ngoài phạm vi bị từ chối.",
+            "en": "Lookahead: 0–20 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0,
+          "max": 20,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            0,
+            5
+          ],
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "compressor.detector",
+          "label": {
+            "vi": "Detector",
+            "en": "Detector"
+          },
+          "tooltip": {
+            "vi": "Detector — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Detector — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "peak",
+            "rms"
+          ],
+          "default": "rms",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "compressor.stereoLink",
+          "label": {
+            "vi": "Liên kết stereo",
+            "en": "Stereo link"
+          },
+          "tooltip": {
+            "vi": "Liên kết stereo: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Stereo link: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": [
+            100,
+            100
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "compressor.dryWet",
+          "label": {
+            "vi": "Dry/Wet",
+            "en": "Dry/Wet"
+          },
+          "tooltip": {
+            "vi": "Dry/Wet: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Dry/Wet: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "multiband",
+      "artboards": [
+        80
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "LR crossover + linked compressors",
+      "parameters": [
+        {
+          "id": "multiband.bands",
+          "label": {
+            "vi": "Số dải",
+            "en": "Band count"
+          },
+          "tooltip": {
+            "vi": "Số dải — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Band count — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "4",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.crossover1",
+          "label": {
+            "vi": "Crossover 1",
+            "en": "Crossover 1"
+          },
+          "tooltip": {
+            "vi": "Crossover 1: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Crossover 1: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 120,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.crossover2",
+          "label": {
+            "vi": "Crossover 2",
+            "en": "Crossover 2"
+          },
+          "tooltip": {
+            "vi": "Crossover 2: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Crossover 2: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 1000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.crossover3",
+          "label": {
+            "vi": "Crossover 3",
+            "en": "Crossover 3"
+          },
+          "tooltip": {
+            "vi": "Crossover 3: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Crossover 3: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 5000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.threshold",
+          "label": {
+            "vi": "Ngưỡng",
+            "en": "Threshold"
+          },
+          "tooltip": {
+            "vi": "Ngưỡng: -80–0 dBFS; ngoài phạm vi bị từ chối.",
+            "en": "Threshold: -80–0 dBFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBFS",
+          "min": -80,
+          "max": 0,
+          "step": 0.1,
+          "default": -18,
+          "autoRange": [
+            -36,
+            -8
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.ratio",
+          "label": {
+            "vi": "Tỷ lệ nén",
+            "en": "Ratio"
+          },
+          "tooltip": {
+            "vi": "Tỷ lệ nén: 1–20 :1; ngoài phạm vi bị từ chối.",
+            "en": "Ratio: 1–20 :1; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": ":1",
+          "min": 1,
+          "max": 20,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": [
+            1.2,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 0.1–250 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 0.1–250 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 250,
+          "step": 0.1,
+          "default": 20,
+          "autoRange": [
+            10,
+            40
+          ],
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 2000,
+          "step": 1,
+          "default": 100,
+          "autoRange": [
+            50,
+            300
+          ],
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.knee",
+          "label": {
+            "vi": "Knee",
+            "en": "Knee"
+          },
+          "tooltip": {
+            "vi": "Knee: 0–24 dB; ngoài phạm vi bị từ chối.",
+            "en": "Knee: 0–24 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 24,
+          "step": 0.1,
+          "default": 6,
+          "autoRange": [
+            0,
+            12
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.makeup",
+          "label": {
+            "vi": "Bù gain",
+            "en": "Makeup gain"
+          },
+          "tooltip": {
+            "vi": "Bù gain: -12–18 dB; ngoài phạm vi bị từ chối.",
+            "en": "Makeup gain: -12–18 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -12,
+          "max": 18,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            -2,
+            3
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.lookahead",
+          "label": {
+            "vi": "Lookahead",
+            "en": "Lookahead"
+          },
+          "tooltip": {
+            "vi": "Lookahead: 0–20 ms; ngoài phạm vi bị từ chối.",
+            "en": "Lookahead: 0–20 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0,
+          "max": 20,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            0,
+            5
+          ],
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.detector",
+          "label": {
+            "vi": "Detector",
+            "en": "Detector"
+          },
+          "tooltip": {
+            "vi": "Detector — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Detector — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "peak",
+            "rms"
+          ],
+          "default": "rms",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.stereoLink",
+          "label": {
+            "vi": "Liên kết stereo",
+            "en": "Stereo link"
+          },
+          "tooltip": {
+            "vi": "Liên kết stereo: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Stereo link: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": [
+            100,
+            100
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.dryWet",
+          "label": {
+            "vi": "Dry/Wet",
+            "en": "Dry/Wet"
+          },
+          "tooltip": {
+            "vi": "Dry/Wet: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Dry/Wet: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "multiband.bandEnabled",
+          "label": {
+            "vi": "Bật dải",
+            "en": "Band enabled"
+          },
+          "tooltip": {
+            "vi": "Bật dải",
+            "en": "Band enabled"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "instancePolicy": "global crossovers strictly increasing, band parameters keyed by bandId; audition solo not persisted in recipe; unused crossovers disabled",
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "deesser",
+      "artboards": [
+        81
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "split/wideband detector",
+      "parameters": [
+        {
+          "id": "deesser.low",
+          "label": {
+            "vi": "Tần số thấp",
+            "en": "Low frequency"
+          },
+          "tooltip": {
+            "vi": "Tần số thấp: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Low frequency: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 4000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deesser.high",
+          "label": {
+            "vi": "Tần số cao",
+            "en": "High frequency"
+          },
+          "tooltip": {
+            "vi": "Tần số cao: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "High frequency: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 10000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deesser.frequency",
+          "label": {
+            "vi": "Tần số trung tâm",
+            "en": "Center frequency"
+          },
+          "tooltip": {
+            "vi": "Tần số trung tâm: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Center frequency: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 5800,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deesser.threshold",
+          "label": {
+            "vi": "Ngưỡng",
+            "en": "Threshold"
+          },
+          "tooltip": {
+            "vi": "Ngưỡng: -80–0 dBFS; ngoài phạm vi bị từ chối.",
+            "en": "Threshold: -80–0 dBFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBFS",
+          "min": -80,
+          "max": 0,
+          "step": 0.1,
+          "default": -24,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deesser.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 12,
+          "step": 0.1,
+          "default": 4,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deesser.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 0.1–30 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 0.1–30 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 30,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deesser.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–200 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–200 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 200,
+          "step": 1,
+          "default": 80,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deesser.mode",
+          "label": {
+            "vi": "Kiểu",
+            "en": "Mode"
+          },
+          "tooltip": {
+            "vi": "Kiểu — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Mode — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "split_band",
+            "wideband"
+          ],
+          "default": "split_band",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "gate",
+      "artboards": [
+        82
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "custom envelope",
+      "parameters": [
+        {
+          "id": "gate.threshold",
+          "label": {
+            "vi": "Ngưỡng",
+            "en": "Threshold"
+          },
+          "tooltip": {
+            "vi": "Ngưỡng: -90–0 dBFS; ngoài phạm vi bị từ chối.",
+            "en": "Threshold: -90–0 dBFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBFS",
+          "min": -90,
+          "max": 0,
+          "step": 0.1,
+          "default": -42,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "gate.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–80 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–80 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 80,
+          "step": 0.1,
+          "default": 12,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "gate.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 0.1–100 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 0.1–100 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 100,
+          "step": 0.1,
+          "default": 5,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "gate.hold",
+          "label": {
+            "vi": "Hold",
+            "en": "Hold"
+          },
+          "tooltip": {
+            "vi": "Hold: 0–1000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Hold: 0–1000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "default": 40,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "gate.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 2000,
+          "step": 1,
+          "default": 150,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "gate.hysteresis",
+          "label": {
+            "vi": "Hysteresis",
+            "en": "Hysteresis"
+          },
+          "tooltip": {
+            "vi": "Hysteresis: 0–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Hysteresis: 0–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 12,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "expander",
+      "artboards": [
+        82
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "custom envelope",
+      "parameters": [
+        {
+          "id": "expander.threshold",
+          "label": {
+            "vi": "Ngưỡng",
+            "en": "Threshold"
+          },
+          "tooltip": {
+            "vi": "Ngưỡng: -90–0 dBFS; ngoài phạm vi bị từ chối.",
+            "en": "Threshold: -90–0 dBFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBFS",
+          "min": -90,
+          "max": 0,
+          "step": 0.1,
+          "default": -42,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "expander.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–80 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–80 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 80,
+          "step": 0.1,
+          "default": 12,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "expander.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 0.1–100 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 0.1–100 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 100,
+          "step": 0.1,
+          "default": 5,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "expander.hold",
+          "label": {
+            "vi": "Hold",
+            "en": "Hold"
+          },
+          "tooltip": {
+            "vi": "Hold: 0–1000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Hold: 0–1000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "default": 40,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "expander.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 2000,
+          "step": 1,
+          "default": 150,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "expander.hysteresis",
+          "label": {
+            "vi": "Hysteresis",
+            "en": "Hysteresis"
+          },
+          "tooltip": {
+            "vi": "Hysteresis: 0–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Hysteresis: 0–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 12,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "expander.ratio",
+          "label": {
+            "vi": "Tỷ lệ",
+            "en": "Ratio"
+          },
+          "tooltip": {
+            "vi": "Tỷ lệ: 1–10 :1; ngoài phạm vi bị từ chối.",
+            "en": "Ratio: 1–10 :1; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": ":1",
+          "min": 1,
+          "max": 10,
+          "step": 0.1,
+          "default": 2,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "transient",
+      "artboards": [
+        83
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "dual envelope",
+      "parameters": [
+        {
+          "id": "transient.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: -100–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Attack: -100–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "transient.sustain",
+          "label": {
+            "vi": "Sustain",
+            "en": "Sustain"
+          },
+          "tooltip": {
+            "vi": "Sustain: -100–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Sustain: -100–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "transient.sensitivity",
+          "label": {
+            "vi": "Độ nhạy",
+            "en": "Sensitivity"
+          },
+          "tooltip": {
+            "vi": "Độ nhạy: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Sensitivity: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "transient.dryWet",
+          "label": {
+            "vi": "Dry/Wet",
+            "en": "Dry/Wet"
+          },
+          "tooltip": {
+            "vi": "Dry/Wet: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Dry/Wet: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "transient.outputGain",
+          "label": {
+            "vi": "Gain đầu ra",
+            "en": "Output gain"
+          },
+          "tooltip": {
+            "vi": "Gain đầu ra: -12–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Output gain: -12–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -12,
+          "max": 12,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "parallel_compression",
+      "artboards": [
+        90
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "PDC dry/wet",
+      "parameters": [
+        {
+          "id": "parallel_compression.threshold",
+          "label": {
+            "vi": "Ngưỡng",
+            "en": "Threshold"
+          },
+          "tooltip": {
+            "vi": "Ngưỡng: -80–0 dBFS; ngoài phạm vi bị từ chối.",
+            "en": "Threshold: -80–0 dBFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBFS",
+          "min": -80,
+          "max": 0,
+          "step": 0.1,
+          "default": -18,
+          "autoRange": [
+            -36,
+            -8
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.ratio",
+          "label": {
+            "vi": "Tỷ lệ nén",
+            "en": "Ratio"
+          },
+          "tooltip": {
+            "vi": "Tỷ lệ nén: 1–20 :1; ngoài phạm vi bị từ chối.",
+            "en": "Ratio: 1–20 :1; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": ":1",
+          "min": 1,
+          "max": 20,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": [
+            1.2,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 0.1–250 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 0.1–250 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 250,
+          "step": 0.1,
+          "default": 20,
+          "autoRange": [
+            10,
+            40
+          ],
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 2000,
+          "step": 1,
+          "default": 100,
+          "autoRange": [
+            50,
+            300
+          ],
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.knee",
+          "label": {
+            "vi": "Knee",
+            "en": "Knee"
+          },
+          "tooltip": {
+            "vi": "Knee: 0–24 dB; ngoài phạm vi bị từ chối.",
+            "en": "Knee: 0–24 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 24,
+          "step": 0.1,
+          "default": 6,
+          "autoRange": [
+            0,
+            12
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.makeup",
+          "label": {
+            "vi": "Bù gain",
+            "en": "Makeup gain"
+          },
+          "tooltip": {
+            "vi": "Bù gain: -12–18 dB; ngoài phạm vi bị từ chối.",
+            "en": "Makeup gain: -12–18 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -12,
+          "max": 18,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            -2,
+            3
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.lookahead",
+          "label": {
+            "vi": "Lookahead",
+            "en": "Lookahead"
+          },
+          "tooltip": {
+            "vi": "Lookahead: 0–20 ms; ngoài phạm vi bị từ chối.",
+            "en": "Lookahead: 0–20 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0,
+          "max": 20,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            0,
+            5
+          ],
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.detector",
+          "label": {
+            "vi": "Detector",
+            "en": "Detector"
+          },
+          "tooltip": {
+            "vi": "Detector — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Detector — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "peak",
+            "rms"
+          ],
+          "default": "rms",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.stereoLink",
+          "label": {
+            "vi": "Liên kết stereo",
+            "en": "Stereo link"
+          },
+          "tooltip": {
+            "vi": "Liên kết stereo: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Stereo link: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": [
+            100,
+            100
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.dryWet",
+          "label": {
+            "vi": "Dry/Wet",
+            "en": "Dry/Wet"
+          },
+          "tooltip": {
+            "vi": "Dry/Wet: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Dry/Wet: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "parallel_compression.source",
+          "label": {
+            "vi": "Nguồn",
+            "en": "Source"
+          },
+          "tooltip": {
+            "vi": "Nguồn",
+            "en": "Source"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "routing_node",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "sidechain",
+      "artboards": [
+        91,
+        15
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "external linked detector",
+      "parameters": [
+        {
+          "id": "sidechain.threshold",
+          "label": {
+            "vi": "Ngưỡng",
+            "en": "Threshold"
+          },
+          "tooltip": {
+            "vi": "Ngưỡng: -80–0 dBFS; ngoài phạm vi bị từ chối.",
+            "en": "Threshold: -80–0 dBFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBFS",
+          "min": -80,
+          "max": 0,
+          "step": 0.1,
+          "default": -18,
+          "autoRange": [
+            -36,
+            -8
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "sidechain.ratio",
+          "label": {
+            "vi": "Tỷ lệ nén",
+            "en": "Ratio"
+          },
+          "tooltip": {
+            "vi": "Tỷ lệ nén: 1–20 :1; ngoài phạm vi bị từ chối.",
+            "en": "Ratio: 1–20 :1; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": ":1",
+          "min": 1,
+          "max": 20,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": [
+            1.2,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "sidechain.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 0.1–250 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 0.1–250 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 250,
+          "step": 0.1,
+          "default": 20,
+          "autoRange": [
+            10,
+            40
+          ],
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "sidechain.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 2000,
+          "step": 1,
+          "default": 100,
+          "autoRange": [
+            50,
+            300
+          ],
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "sidechain.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 12,
+          "step": 0.1,
+          "default": 4,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "sidechain.highPass",
+          "label": {
+            "vi": "High-pass",
+            "en": "High-pass"
+          },
+          "tooltip": {
+            "vi": "High-pass: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "High-pass: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 180,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "sidechain.lowPass",
+          "label": {
+            "vi": "Low-pass",
+            "en": "Low-pass"
+          },
+          "tooltip": {
+            "vi": "Low-pass: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Low-pass: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 7000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "sidechain.source",
+          "label": {
+            "vi": "Nguồn detector",
+            "en": "Detector source"
+          },
+          "tooltip": {
+            "vi": "Nguồn detector",
+            "en": "Detector source"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "routing_node",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "sidechain.lookahead",
+          "label": {
+            "vi": "Lookahead",
+            "en": "Lookahead"
+          },
+          "tooltip": {
+            "vi": "Lookahead: 0–20 ms; ngoài phạm vi bị từ chối.",
+            "en": "Lookahead: 0–20 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0,
+          "max": 20,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "spectral_masking",
+      "artboards": [
+        15,
+        134
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "ERB bands / dynamic EQ",
+      "parameters": [
+        {
+          "id": "spectral_masking.source",
+          "label": {
+            "vi": "Nguồn ưu tiên",
+            "en": "Priority source"
+          },
+          "tooltip": {
+            "vi": "Nguồn ưu tiên",
+            "en": "Priority source"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "routing_node",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "spectral_masking.low",
+          "label": {
+            "vi": "Dải thấp",
+            "en": "Low band"
+          },
+          "tooltip": {
+            "vi": "Dải thấp: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Low band: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 1000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "spectral_masking.high",
+          "label": {
+            "vi": "Dải cao",
+            "en": "High band"
+          },
+          "tooltip": {
+            "vi": "Dải cao: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "High band: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 4000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "spectral_masking.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–6 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–6 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 6,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "spectral_masking.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 1–250 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 1–250 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 1,
+          "max": 250,
+          "step": 1,
+          "default": 20,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "spectral_masking.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 2000,
+          "step": 1,
+          "default": 150,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "gain_rider",
+      "artboards": [
+        16,
+        128
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "bounded slow envelope",
+      "parameters": [
+        {
+          "id": "gain_rider.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–6 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–6 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 6,
+          "step": 0.1,
+          "default": 2,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "gain_rider.smoothing",
+          "label": {
+            "vi": "Độ mượt",
+            "en": "Smoothing"
+          },
+          "tooltip": {
+            "vi": "Độ mượt: 50–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Smoothing: 50–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 50,
+          "max": 2000,
+          "step": 1,
+          "default": 250,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "noise_reduction",
+      "artboards": [
+        12,
+        140
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "spectral gate / Wiener",
+      "parameters": [
+        {
+          "id": "noise_reduction.profile",
+          "label": {
+            "vi": "Noise profile",
+            "en": "Noise profile"
+          },
+          "tooltip": {
+            "vi": "Noise profile — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Noise profile — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "auto",
+            "selection"
+          ],
+          "default": "auto",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "noise_reduction.region",
+          "label": {
+            "vi": "Vùng nhiễu",
+            "en": "Noise region"
+          },
+          "tooltip": {
+            "vi": "Vùng nhiễu",
+            "en": "Noise region"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "region",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "noise_reduction.reduction",
+          "label": {
+            "vi": "Giảm nhiễu",
+            "en": "Reduction"
+          },
+          "tooltip": {
+            "vi": "Giảm nhiễu: 0–18 dB; ngoài phạm vi bị từ chối.",
+            "en": "Reduction: 0–18 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 18,
+          "step": 0.1,
+          "default": 4,
+          "autoRange": [
+            0,
+            6
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "noise_reduction.smoothing",
+          "label": {
+            "vi": "Độ mượt",
+            "en": "Smoothing"
+          },
+          "tooltip": {
+            "vi": "Độ mượt: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Smoothing: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "noise_reduction.strength",
+          "label": {
+            "vi": "Cường độ",
+            "en": "Strength"
+          },
+          "tooltip": {
+            "vi": "Cường độ: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Strength: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "dehum",
+      "artboards": [
+        12,
+        141
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "adaptive notch",
+      "parameters": [
+        {
+          "id": "dehum.mode",
+          "label": {
+            "vi": "Chế độ",
+            "en": "Mode"
+          },
+          "tooltip": {
+            "vi": "Chế độ — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Mode — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "auto",
+            "50",
+            "60",
+            "custom"
+          ],
+          "default": "auto",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dehum.frequency",
+          "label": {
+            "vi": "Tần số",
+            "en": "Frequency"
+          },
+          "tooltip": {
+            "vi": "Tần số: 20–200 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Frequency: 20–200 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 200,
+          "step": 0.1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dehum.q",
+          "label": {
+            "vi": "Q",
+            "en": "Q"
+          },
+          "tooltip": {
+            "vi": "Q: 2–80 ratio; ngoài phạm vi bị từ chối.",
+            "en": "Q: 2–80 ratio; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ratio",
+          "min": 2,
+          "max": 80,
+          "step": 0.1,
+          "default": 20,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dehum.harmonics",
+          "label": {
+            "vi": "Số họa âm",
+            "en": "Harmonics"
+          },
+          "tooltip": {
+            "vi": "Số họa âm: 0–8 count; ngoài phạm vi bị từ chối.",
+            "en": "Harmonics: 0–8 count; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "count",
+          "min": 0,
+          "max": 8,
+          "step": 1,
+          "default": 3,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dehum.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–36 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–36 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 36,
+          "step": 0.1,
+          "default": 12,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "declick",
+      "artboards": [
+        12,
+        142
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "robust outlier/interpolation",
+      "parameters": [
+        {
+          "id": "declick.sensitivity",
+          "label": {
+            "vi": "Độ nhạy",
+            "en": "Sensitivity"
+          },
+          "tooltip": {
+            "vi": "Độ nhạy: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Sensitivity: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "declick.maxDuration",
+          "label": {
+            "vi": "Độ dài tối đa",
+            "en": "Max duration"
+          },
+          "tooltip": {
+            "vi": "Độ dài tối đa: 0.1–20 ms; ngoài phạm vi bị từ chối.",
+            "en": "Max duration: 0.1–20 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 20,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "declick.amount",
+          "label": {
+            "vi": "Mức xử lý",
+            "en": "Amount"
+          },
+          "tooltip": {
+            "vi": "Mức xử lý: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Amount: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "decrackle",
+      "artboards": [
+        12,
+        142
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "robust outlier/interpolation",
+      "parameters": [
+        {
+          "id": "decrackle.sensitivity",
+          "label": {
+            "vi": "Độ nhạy",
+            "en": "Sensitivity"
+          },
+          "tooltip": {
+            "vi": "Độ nhạy: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Sensitivity: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "decrackle.maxDuration",
+          "label": {
+            "vi": "Độ dài tối đa",
+            "en": "Max duration"
+          },
+          "tooltip": {
+            "vi": "Độ dài tối đa: 0.1–20 ms; ngoài phạm vi bị từ chối.",
+            "en": "Max duration: 0.1–20 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 20,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "decrackle.amount",
+          "label": {
+            "vi": "Mức xử lý",
+            "en": "Amount"
+          },
+          "tooltip": {
+            "vi": "Mức xử lý: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Amount: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "declip",
+      "artboards": [
+        12,
+        143
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "verified reconstruction",
+      "parameters": [
+        {
+          "id": "declip.detectOnly",
+          "label": {
+            "vi": "Chỉ phát hiện",
+            "en": "Detect only"
+          },
+          "tooltip": {
+            "vi": "Chỉ phát hiện",
+            "en": "Detect only"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "declip.threshold",
+          "label": {
+            "vi": "Ngưỡng clip",
+            "en": "Clipping threshold"
+          },
+          "tooltip": {
+            "vi": "Ngưỡng clip: -6–0 dBFS; ngoài phạm vi bị từ chối.",
+            "en": "Clipping threshold: -6–0 dBFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBFS",
+          "min": -6,
+          "max": 0,
+          "step": 0.1,
+          "default": -0.1,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "declip.strength",
+          "label": {
+            "vi": "Cường độ",
+            "en": "Strength"
+          },
+          "tooltip": {
+            "vi": "Cường độ: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Strength: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "declip.headroom",
+          "label": {
+            "vi": "Headroom",
+            "en": "Headroom"
+          },
+          "tooltip": {
+            "vi": "Headroom: 0–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Headroom: 0–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 12,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "dc_offset",
+      "artboards": [
+        12,
+        145
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "stateful low HP",
+      "parameters": [
+        {
+          "id": "dc_offset.cutoff",
+          "label": {
+            "vi": "Tần số cắt",
+            "en": "Cutoff"
+          },
+          "tooltip": {
+            "vi": "Tần số cắt: 1–15 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Cutoff: 1–15 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 1,
+          "max": 15,
+          "step": 0.1,
+          "default": 5,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "deplosive",
+      "artboards": [
+        12,
+        144
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "low-frequency detector",
+      "parameters": [
+        {
+          "id": "deplosive.sensitivity",
+          "label": {
+            "vi": "Độ nhạy",
+            "en": "Sensitivity"
+          },
+          "tooltip": {
+            "vi": "Độ nhạy: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Sensitivity: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deplosive.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 12,
+          "step": 0.1,
+          "default": 4,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deplosive.attack",
+          "label": {
+            "vi": "Attack",
+            "en": "Attack"
+          },
+          "tooltip": {
+            "vi": "Attack: 0.1–100 ms; ngoài phạm vi bị từ chối.",
+            "en": "Attack: 0.1–100 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0.1,
+          "max": 100,
+          "step": 0.1,
+          "default": 5,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "deplosive.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 10–500 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 10–500 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 10,
+          "max": 500,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "breath",
+      "artboards": [
+        12,
+        144
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "activity gain envelope",
+      "parameters": [
+        {
+          "id": "breath.amount",
+          "label": {
+            "vi": "Mức xử lý",
+            "en": "Amount"
+          },
+          "tooltip": {
+            "vi": "Mức xử lý: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Amount: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "breath.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 12,
+          "step": 0.1,
+          "default": 4,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "breath.region",
+          "label": {
+            "vi": "Vùng",
+            "en": "Region"
+          },
+          "tooltip": {
+            "vi": "Vùng",
+            "en": "Region"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "region",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "dereverb",
+      "artboards": [
+        12,
+        145
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "optional verified adapter, unavailable until tested",
+      "parameters": [
+        {
+          "id": "dereverb.strength",
+          "label": {
+            "vi": "Cường độ",
+            "en": "Strength"
+          },
+          "tooltip": {
+            "vi": "Cường độ: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Strength: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "dereverb.decay",
+          "label": {
+            "vi": "Decay",
+            "en": "Decay"
+          },
+          "tooltip": {
+            "vi": "Decay: 0.1–5 s; ngoài phạm vi bị từ chối.",
+            "en": "Decay: 0.1–5 s; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "s",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "default": 0.5,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "pitch",
+      "artboards": [
+        13,
+        60
+      ],
+      "scopes": [
+        "track"
+      ],
+      "backend": "pYIN/CREPE + verified pitch renderer",
+      "parameters": [
+        {
+          "id": "pitch.key",
+          "label": {
+            "vi": "Giọng",
+            "en": "Key"
+          },
+          "tooltip": {
+            "vi": "Giọng — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Key — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "auto",
+            "C",
+            "C#",
+            "D",
+            "D#",
+            "E",
+            "F",
+            "F#",
+            "G",
+            "G#",
+            "A",
+            "A#",
+            "B"
+          ],
+          "default": "auto",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "pitch.scale",
+          "label": {
+            "vi": "Thang âm",
+            "en": "Scale"
+          },
+          "tooltip": {
+            "vi": "Thang âm — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Scale — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "auto",
+            "major",
+            "minor",
+            "chromatic",
+            "custom"
+          ],
+          "default": "auto",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "pitch.a4",
+          "label": {
+            "vi": "Tuning A4",
+            "en": "A4 tuning"
+          },
+          "tooltip": {
+            "vi": "Tuning A4: 415–466 Hz; ngoài phạm vi bị từ chối.",
+            "en": "A4 tuning: 415–466 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 415,
+          "max": 466,
+          "step": 0.1,
+          "default": 440,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "pitch.strength",
+          "label": {
+            "vi": "Cường độ",
+            "en": "Strength"
+          },
+          "tooltip": {
+            "vi": "Cường độ: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Strength: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 25,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "pitch.retune",
+          "label": {
+            "vi": "Retune",
+            "en": "Retune"
+          },
+          "tooltip": {
+            "vi": "Retune: 20–500 ms; ngoài phạm vi bị từ chối.",
+            "en": "Retune: 20–500 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 20,
+          "max": 500,
+          "step": 1,
+          "default": 80,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "pitch.maxShift",
+          "label": {
+            "vi": "Giới hạn dịch",
+            "en": "Max shift"
+          },
+          "tooltip": {
+            "vi": "Giới hạn dịch: 0–1200 cents; ngoài phạm vi bị từ chối.",
+            "en": "Max shift: 0–1200 cents; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "cents",
+          "min": 0,
+          "max": 1200,
+          "step": 1,
+          "default": 50,
+          "autoRange": [
+            0,
+            50
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "pitch.preserveFormant",
+          "label": {
+            "vi": "Giữ formant",
+            "en": "Preserve formant"
+          },
+          "tooltip": {
+            "vi": "Giữ formant",
+            "en": "Preserve formant"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "pitch.preserveVibrato",
+          "label": {
+            "vi": "Giữ vibrato",
+            "en": "Preserve vibrato"
+          },
+          "tooltip": {
+            "vi": "Giữ vibrato",
+            "en": "Preserve vibrato"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "pitch.region",
+          "label": {
+            "vi": "Vùng",
+            "en": "Region"
+          },
+          "tooltip": {
+            "vi": "Vùng",
+            "en": "Region"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "region",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "timing",
+      "artboards": [
+        88,
+        123
+      ],
+      "scopes": [
+        "track"
+      ],
+      "backend": "verified local stretch",
+      "parameters": [
+        {
+          "id": "timing.stretch",
+          "label": {
+            "vi": "Time stretch",
+            "en": "Time stretch"
+          },
+          "tooltip": {
+            "vi": "Time stretch: 50–200 %; ngoài phạm vi bị từ chối.",
+            "en": "Time stretch: 50–200 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 50,
+          "max": 200,
+          "step": 0.1,
+          "default": 100,
+          "autoRange": [
+            95,
+            105
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "timing.preserveFormant",
+          "label": {
+            "vi": "Giữ formant",
+            "en": "Preserve formant"
+          },
+          "tooltip": {
+            "vi": "Giữ formant",
+            "en": "Preserve formant"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "timing.region",
+          "label": {
+            "vi": "Vùng",
+            "en": "Region"
+          },
+          "tooltip": {
+            "vi": "Vùng",
+            "en": "Region"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "region",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "offset_phase",
+      "artboards": [
+        87,
+        32,
+        88
+      ],
+      "scopes": [
+        "track"
+      ],
+      "backend": "sample offset / polarity",
+      "parameters": [
+        {
+          "id": "offset_phase.source",
+          "label": {
+            "vi": "Nguồn liên quan",
+            "en": "Related source"
+          },
+          "tooltip": {
+            "vi": "Nguồn liên quan",
+            "en": "Related source"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "routing_node",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "offset_phase.offsetFrames",
+          "label": {
+            "vi": "Offset",
+            "en": "Offset"
+          },
+          "tooltip": {
+            "vi": "Offset: -96000–96000 frames; ngoài phạm vi bị từ chối.",
+            "en": "Offset: -96000–96000 frames; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "frames",
+          "min": -96000,
+          "max": 96000,
+          "step": 1,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "offset_phase.polarity",
+          "label": {
+            "vi": "Cực tính",
+            "en": "Polarity"
+          },
+          "tooltip": {
+            "vi": "Cực tính — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Polarity — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "normal",
+            "invert_left",
+            "invert_right",
+            "invert_all"
+          ],
+          "default": "normal",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "offset_phase.autoAlign",
+          "label": {
+            "vi": "Tự căn phase",
+            "en": "Auto align"
+          },
+          "tooltip": {
+            "vi": "Tự căn phase",
+            "en": "Auto align"
+          },
+          "type": "boolean",
+          "default": false,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "saturation",
+      "artboards": [
+        84
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "oversampled waveshaping",
+      "parameters": [
+        {
+          "id": "saturation.mode",
+          "label": {
+            "vi": "Kiểu",
+            "en": "Mode"
+          },
+          "tooltip": {
+            "vi": "Kiểu — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Mode — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "clean",
+            "soft_clip",
+            "tube",
+            "tape",
+            "exciter"
+          ],
+          "default": "soft_clip",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "saturation.drive",
+          "label": {
+            "vi": "Drive",
+            "en": "Drive"
+          },
+          "tooltip": {
+            "vi": "Drive: 0–24 dB; ngoài phạm vi bị từ chối.",
+            "en": "Drive: 0–24 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 24,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            0,
+            3
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "saturation.dryWet",
+          "label": {
+            "vi": "Dry/Wet",
+            "en": "Dry/Wet"
+          },
+          "tooltip": {
+            "vi": "Dry/Wet: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Dry/Wet: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "saturation.outputGain",
+          "label": {
+            "vi": "Gain đầu ra",
+            "en": "Output gain"
+          },
+          "tooltip": {
+            "vi": "Gain đầu ra: -18–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Output gain: -18–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -18,
+          "max": 12,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "saturation.oversampling",
+          "label": {
+            "vi": "Oversampling",
+            "en": "Oversampling"
+          },
+          "tooltip": {
+            "vi": "Oversampling — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Oversampling — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "4",
+            "8"
+          ],
+          "default": "2",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "saturation.gainMatch",
+          "label": {
+            "vi": "Bù gain",
+            "en": "Gain match"
+          },
+          "tooltip": {
+            "vi": "Bù gain",
+            "en": "Gain match"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "reverb",
+      "artboards": [
+        14
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "shared algorithmic/IR return",
+      "parameters": [
+        {
+          "id": "reverb.type",
+          "label": {
+            "vi": "Không gian",
+            "en": "Space"
+          },
+          "tooltip": {
+            "vi": "Không gian — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Space — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "room",
+            "plate",
+            "hall",
+            "chamber"
+          ],
+          "default": "room",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reverb.preDelay",
+          "label": {
+            "vi": "Pre-delay",
+            "en": "Pre-delay"
+          },
+          "tooltip": {
+            "vi": "Pre-delay: 0–200 ms; ngoài phạm vi bị từ chối.",
+            "en": "Pre-delay: 0–200 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "default": 25,
+          "autoRange": [
+            10,
+            60
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reverb.decay",
+          "label": {
+            "vi": "Decay",
+            "en": "Decay"
+          },
+          "tooltip": {
+            "vi": "Decay: 0.1–10 s; ngoài phạm vi bị từ chối.",
+            "en": "Decay: 0.1–10 s; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "s",
+          "min": 0.1,
+          "max": 10,
+          "step": 0.1,
+          "default": 1.2,
+          "autoRange": [
+            0.4,
+            2.5
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reverb.damping",
+          "label": {
+            "vi": "Damping",
+            "en": "Damping"
+          },
+          "tooltip": {
+            "vi": "Damping: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Damping: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 45,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reverb.highPass",
+          "label": {
+            "vi": "High-pass",
+            "en": "High-pass"
+          },
+          "tooltip": {
+            "vi": "High-pass: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "High-pass: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 180,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reverb.lowPass",
+          "label": {
+            "vi": "Low-pass",
+            "en": "Low-pass"
+          },
+          "tooltip": {
+            "vi": "Low-pass: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Low-pass: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 7000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reverb.send",
+          "label": {
+            "vi": "Send",
+            "en": "Send"
+          },
+          "tooltip": {
+            "vi": "Send: -60–0 dB; ngoài phạm vi bị từ chối.",
+            "en": "Send: -60–0 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -60,
+          "max": 0,
+          "step": 0.1,
+          "default": -18,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reverb.dryWet",
+          "label": {
+            "vi": "Dry/Wet",
+            "en": "Dry/Wet"
+          },
+          "tooltip": {
+            "vi": "Dry/Wet: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Dry/Wet: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reverb.ducking",
+          "label": {
+            "vi": "Ducking",
+            "en": "Ducking"
+          },
+          "tooltip": {
+            "vi": "Ducking",
+            "en": "Ducking"
+          },
+          "type": "boolean",
+          "default": false,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reverb.duckSource",
+          "label": {
+            "vi": "Nguồn duck",
+            "en": "Duck source"
+          },
+          "tooltip": {
+            "vi": "Nguồn duck",
+            "en": "Duck source"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "routing_node",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "delay",
+      "artboards": [
+        85
+      ],
+      "scopes": [
+        "track",
+        "bus"
+      ],
+      "backend": "stateful delay line",
+      "parameters": [
+        {
+          "id": "delay.sync",
+          "label": {
+            "vi": "Đồng bộ tempo",
+            "en": "Tempo sync"
+          },
+          "tooltip": {
+            "vi": "Đồng bộ tempo",
+            "en": "Tempo sync"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.note",
+          "label": {
+            "vi": "Nhịp",
+            "en": "Note"
+          },
+          "tooltip": {
+            "vi": "Nhịp — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Note — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "1/1",
+            "1/2",
+            "1/4",
+            "1/8",
+            "1/8d",
+            "1/8t",
+            "1/16"
+          ],
+          "default": "1/8d",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.time",
+          "label": {
+            "vi": "Thời gian",
+            "en": "Time"
+          },
+          "tooltip": {
+            "vi": "Thời gian: 1–2000 ms; ngoài phạm vi bị từ chối.",
+            "en": "Time: 1–2000 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 1,
+          "max": 2000,
+          "step": 1,
+          "default": 375,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.feedback",
+          "label": {
+            "vi": "Feedback",
+            "en": "Feedback"
+          },
+          "tooltip": {
+            "vi": "Feedback: 0–90 %; ngoài phạm vi bị từ chối.",
+            "en": "Feedback: 0–90 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 90,
+          "step": 1,
+          "default": 20,
+          "autoRange": [
+            0,
+            30
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.stereoMode",
+          "label": {
+            "vi": "Stereo",
+            "en": "Stereo mode"
+          },
+          "tooltip": {
+            "vi": "Stereo — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Stereo mode — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "mono",
+            "stereo",
+            "ping_pong"
+          ],
+          "default": "stereo",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.highPass",
+          "label": {
+            "vi": "High-pass",
+            "en": "High-pass"
+          },
+          "tooltip": {
+            "vi": "High-pass: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "High-pass: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 180,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.lowPass",
+          "label": {
+            "vi": "Low-pass",
+            "en": "Low-pass"
+          },
+          "tooltip": {
+            "vi": "Low-pass: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Low-pass: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 7000,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.dryWet",
+          "label": {
+            "vi": "Dry/Wet",
+            "en": "Dry/Wet"
+          },
+          "tooltip": {
+            "vi": "Dry/Wet: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Dry/Wet: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.send",
+          "label": {
+            "vi": "Send",
+            "en": "Send"
+          },
+          "tooltip": {
+            "vi": "Send: -60–0 dB; ngoài phạm vi bị từ chối.",
+            "en": "Send: -60–0 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -60,
+          "max": 0,
+          "step": 0.1,
+          "default": -18,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.ducking",
+          "label": {
+            "vi": "Ducking",
+            "en": "Ducking"
+          },
+          "tooltip": {
+            "vi": "Ducking",
+            "en": "Ducking"
+          },
+          "type": "boolean",
+          "default": false,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "delay.duckSource",
+          "label": {
+            "vi": "Nguồn duck",
+            "en": "Duck source"
+          },
+          "tooltip": {
+            "vi": "Nguồn duck",
+            "en": "Duck source"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "routing_node",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "stereo",
+      "artboards": [
+        86
+      ],
+      "scopes": [
+        "track",
+        "bus",
+        "master"
+      ],
+      "backend": "mid/side transform",
+      "parameters": [
+        {
+          "id": "stereo.width",
+          "label": {
+            "vi": "Độ rộng",
+            "en": "Width"
+          },
+          "tooltip": {
+            "vi": "Độ rộng: 0–150 %; ngoài phạm vi bị từ chối.",
+            "en": "Width: 0–150 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 150,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "stereo.balance",
+          "label": {
+            "vi": "Cân bằng",
+            "en": "Balance"
+          },
+          "tooltip": {
+            "vi": "Cân bằng: -1–1 normalized; ngoài phạm vi bị từ chối.",
+            "en": "Balance: -1–1 normalized; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "normalized",
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "stereo.midGain",
+          "label": {
+            "vi": "Mid gain",
+            "en": "Mid gain"
+          },
+          "tooltip": {
+            "vi": "Mid gain: -12–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Mid gain: -12–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -12,
+          "max": 12,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "stereo.sideGain",
+          "label": {
+            "vi": "Side gain",
+            "en": "Side gain"
+          },
+          "tooltip": {
+            "vi": "Side gain: -12–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Side gain: -12–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -12,
+          "max": 12,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "stereo.monoBass",
+          "label": {
+            "vi": "Mono bass",
+            "en": "Mono bass"
+          },
+          "tooltip": {
+            "vi": "Mono bass",
+            "en": "Mono bass"
+          },
+          "type": "boolean",
+          "default": false,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "stereo.bassCutoff",
+          "label": {
+            "vi": "Tần số mono bass",
+            "en": "Mono bass cutoff"
+          },
+          "tooltip": {
+            "vi": "Tần số mono bass: 20–20000 Hz; ngoài phạm vi bị từ chối.",
+            "en": "Mono bass cutoff: 20–20000 Hz; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "Hz",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "log",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "limiter",
+      "artboards": [
+        89
+      ],
+      "scopes": [
+        "master",
+        "track",
+        "bus"
+      ],
+      "backend": "verified oversampled TP limiter",
+      "parameters": [
+        {
+          "id": "limiter.ceiling",
+          "label": {
+            "vi": "Ceiling",
+            "en": "Ceiling"
+          },
+          "tooltip": {
+            "vi": "Ceiling: -6–-0.1 dBTP; ngoài phạm vi bị từ chối.",
+            "en": "Ceiling: -6–-0.1 dBTP; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dBTP",
+          "min": -6,
+          "max": -0.1,
+          "step": 0.1,
+          "default": -1,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "limiter.inputGain",
+          "label": {
+            "vi": "Gain đầu vào",
+            "en": "Input gain"
+          },
+          "tooltip": {
+            "vi": "Gain đầu vào: -24–24 dB; ngoài phạm vi bị từ chối.",
+            "en": "Input gain: -24–24 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": -24,
+          "max": 24,
+          "step": 0.1,
+          "default": 0,
+          "autoRange": [
+            -6,
+            12
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "limiter.lookahead",
+          "label": {
+            "vi": "Lookahead",
+            "en": "Lookahead"
+          },
+          "tooltip": {
+            "vi": "Lookahead: 1–20 ms; ngoài phạm vi bị từ chối.",
+            "en": "Lookahead: 1–20 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 1,
+          "max": 20,
+          "step": 0.1,
+          "default": 5,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "limiter.release",
+          "label": {
+            "vi": "Release",
+            "en": "Release"
+          },
+          "tooltip": {
+            "vi": "Release: 20–500 ms; ngoài phạm vi bị từ chối.",
+            "en": "Release: 20–500 ms; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "ms",
+          "min": 20,
+          "max": 500,
+          "step": 1,
+          "default": 100,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "limiter.adaptiveRelease",
+          "label": {
+            "vi": "Release tự động",
+            "en": "Adaptive release"
+          },
+          "tooltip": {
+            "vi": "Release tự động",
+            "en": "Adaptive release"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "limiter.oversampling",
+          "label": {
+            "vi": "Oversampling",
+            "en": "Oversampling"
+          },
+          "tooltip": {
+            "vi": "Oversampling — chỉ chọn giá trị backend hỗ trợ.",
+            "en": "Oversampling — only supported values are selectable."
+          },
+          "type": "string",
+          "enum": [
+            "2",
+            "4",
+            "8"
+          ],
+          "default": "4",
+          "control": "select",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "limiter.range",
+          "label": {
+            "vi": "Mức giảm tối đa",
+            "en": "Maximum reduction"
+          },
+          "tooltip": {
+            "vi": "Mức giảm tối đa: 0–12 dB; ngoài phạm vi bị từ chối.",
+            "en": "Maximum reduction: 0–12 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 12,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": [
+            0,
+            4
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "loudness",
+      "artboards": [
+        17,
+        89
+      ],
+      "scopes": [
+        "master"
+      ],
+      "backend": "BS.1770 measurement / gain",
+      "parameters": [
+        {
+          "id": "loudness.targetLUFS",
+          "label": {
+            "vi": "Âm lượng mục tiêu",
+            "en": "Loudness target"
+          },
+          "tooltip": {
+            "vi": "Âm lượng mục tiêu: -30–-6 LUFS; ngoài phạm vi bị từ chối.",
+            "en": "Loudness target: -30–-6 LUFS; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "LUFS",
+          "min": -30,
+          "max": -6,
+          "step": 0.1,
+          "default": -14,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": false,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    },
+    {
+      "id": "reference",
+      "artboards": [
+        34,
+        17
+      ],
+      "scopes": [
+        "master"
+      ],
+      "backend": "bounded spectral matching",
+      "parameters": [
+        {
+          "id": "reference.referenceId",
+          "label": {
+            "vi": "Nhạc tham chiếu",
+            "en": "Reference audio"
+          },
+          "tooltip": {
+            "vi": "Nhạc tham chiếu",
+            "en": "Reference audio"
+          },
+          "type": [
+            "string",
+            "null"
+          ],
+          "reference": "asset",
+          "default": null,
+          "control": "picker",
+          "automatable": false,
+          "lockable": true,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reference.strength",
+          "label": {
+            "vi": "Cường độ matching",
+            "en": "Matching strength"
+          },
+          "tooltip": {
+            "vi": "Cường độ matching: 0–100 %; ngoài phạm vi bị từ chối.",
+            "en": "Matching strength: 0–100 %; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "autoRange": null,
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reference.maxCorrection",
+          "label": {
+            "vi": "Hiệu chỉnh tối đa",
+            "en": "Max correction"
+          },
+          "tooltip": {
+            "vi": "Hiệu chỉnh tối đa: 0–6 dB; ngoài phạm vi bị từ chối.",
+            "en": "Max correction: 0–6 dB; out-of-range values are rejected."
+          },
+          "type": "number",
+          "unit": "dB",
+          "min": 0,
+          "max": 6,
+          "step": 0.1,
+          "default": 3,
+          "autoRange": [
+            0,
+            3
+          ],
+          "scale": "linear",
+          "automatable": true,
+          "lockable": true,
+          "control": "slider_number",
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        },
+        {
+          "id": "reference.preserveDynamics",
+          "label": {
+            "vi": "Giữ độ động",
+            "en": "Preserve dynamics"
+          },
+          "tooltip": {
+            "vi": "Giữ độ động",
+            "en": "Preserve dynamics"
+          },
+          "type": "boolean",
+          "default": true,
+          "control": "toggle",
+          "automatable": false,
+          "lockable": true,
+          "dependsOn": null,
+          "invalidates": "target_dsp"
+        }
+      ],
+      "modes": [
+        "auto",
+        "manual",
+        "off"
+      ],
+      "validation": "finite; reject outside limits, unsupported capability, conflicting locks; frequency ≤ min(20000,0.45*Fs) for filter nodes; Off keeps PDC; values are engineering proposals, not measured quality",
+      "backendStatus": "requires_implementation_and_validation",
+      "automationPolicy": "parameter flag AND adapter supports smooth update; no automation of graph/latency/consent fields"
+    }
+  ],
+  "nonRenderControls": [
+    "solo",
+    "bandSolo",
+    "detectorListen",
+    "residualListen",
+    "monoPreview",
+    "meters"
+  ],
+  "unitPolicy": "numeric SI/units; positive attenuation magnitude; intensity 0–100; no NaN; locks keyed by full parameter path including bandId"
+}

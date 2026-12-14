@@ -1,0 +1,146 @@
+{
+  "balanced": {
+    "weights": {
+      "masking": 0.2,
+      "balance": 0.2,
+      "dynamics": 0.15,
+      "tonal": 0.15,
+      "artifact": 0.15,
+      "preservation": 0.15
+    },
+    "maxBroadEqDb": 3,
+    "maxBusPeakGrDb": 3,
+    "maxLimiterPeakGrDb": 3,
+    "widthMaxPct": 110,
+    "targetPolicy": "intent_then_safe_target",
+    "hardGatesUnchanged": true
+  },
+  "warm": {
+    "weights": {
+      "masking": 0.15,
+      "balance": 0.15,
+      "dynamics": 0.15,
+      "tonal": 0.22,
+      "artifact": 0.15,
+      "preservation": 0.18
+    },
+    "maxBroadEqDb": 3,
+    "maxBusPeakGrDb": 2,
+    "maxLimiterPeakGrDb": 3,
+    "widthMaxPct": 105,
+    "targetPolicy": "intent_then_safe_target",
+    "hardGatesUnchanged": true
+  },
+  "bright": {
+    "weights": {
+      "masking": 0.2,
+      "balance": 0.15,
+      "dynamics": 0.12,
+      "tonal": 0.23,
+      "artifact": 0.15,
+      "preservation": 0.15
+    },
+    "maxBroadEqDb": 3,
+    "maxBusPeakGrDb": 2,
+    "maxLimiterPeakGrDb": 3,
+    "widthMaxPct": 105,
+    "targetPolicy": "intent_then_safe_target",
+    "hardGatesUnchanged": true
+  },
+  "punchy": {
+    "weights": {
+      "masking": 0.17,
+      "balance": 0.17,
+      "dynamics": 0.25,
+      "tonal": 0.13,
+      "artifact": 0.13,
+      "preservation": 0.15
+    },
+    "maxBroadEqDb": 3,
+    "maxBusPeakGrDb": 2,
+    "maxLimiterPeakGrDb": 2,
+    "widthMaxPct": 105,
+    "targetPolicy": "intent_then_safe_target",
+    "hardGatesUnchanged": true
+  },
+  "wide": {
+    "weights": {
+      "masking": 0.15,
+      "balance": 0.15,
+      "dynamics": 0.15,
+      "tonal": 0.15,
+      "artifact": 0.15,
+      "preservation": 0.25
+    },
+    "maxBroadEqDb": 2,
+    "maxBusPeakGrDb": 2,
+    "maxLimiterPeakGrDb": 2,
+    "widthMaxPct": 120,
+    "targetPolicy": "intent_then_safe_target",
+    "hardGatesUnchanged": true
+  },
+  "vocal_focus": {
+    "weights": {
+      "masking": 0.3,
+      "balance": 0.22,
+      "dynamics": 0.12,
+      "tonal": 0.12,
+      "artifact": 0.12,
+      "preservation": 0.12
+    },
+    "maxBroadEqDb": 3,
+    "maxBusPeakGrDb": 2,
+    "maxLimiterPeakGrDb": 3,
+    "widthMaxPct": 105,
+    "targetPolicy": "intent_then_safe_target",
+    "hardGatesUnchanged": true
+  },
+  "natural": {
+    "weights": {
+      "masking": 0.12,
+      "balance": 0.13,
+      "dynamics": 0.2,
+      "tonal": 0.1,
+      "artifact": 0.15,
+      "preservation": 0.3
+    },
+    "maxBroadEqDb": 1.5,
+    "maxBusPeakGrDb": 1.5,
+    "maxLimiterPeakGrDb": 1.5,
+    "widthMaxPct": 102,
+    "targetPolicy": "intent_then_safe_target",
+    "hardGatesUnchanged": true
+  },
+  "reference_match": {
+    "weights": {
+      "masking": 0.12,
+      "balance": 0.13,
+      "dynamics": 0.15,
+      "tonal": 0.3,
+      "artifact": 0.15,
+      "preservation": 0.15
+    },
+    "maxBroadEqDb": 3,
+    "maxBusPeakGrDb": 2,
+    "maxLimiterPeakGrDb": 3,
+    "widthMaxPct": 110,
+    "targetPolicy": "intent_then_safe_target",
+    "hardGatesUnchanged": true
+  },
+  "custom": {
+    "weights": {
+      "masking": 0.2,
+      "balance": 0.2,
+      "dynamics": 0.15,
+      "tonal": 0.15,
+      "artifact": 0.15,
+      "preservation": 0.15
+    },
+    "maxBroadEqDb": 3,
+    "maxBusPeakGrDb": 3,
+    "maxLimiterPeakGrDb": 3,
+    "widthMaxPct": 110,
+    "targetPolicy": "intent_then_safe_target",
+    "hardGatesUnchanged": true
+  }
+}

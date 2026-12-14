@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="0" width="240" height="900" rx="0" fill="#F6F6F6"/>
+<line x1="240" y1="0" x2="240" y2="900" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<circle cx="20" cy="23" r="6" fill="#FF6058"/>
+<circle cx="38" cy="23" r="6" fill="#FFBD2E"/>
+<circle cx="56" cy="23" r="6" fill="#28C840"/>
+<g transform="translate(204 14) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16"/></g>
+<g transform="translate(18 61) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="53" y="80" font-size="18" font-weight="600" fill="#171717" text-anchor="start">Audio Studio</text>
+<g transform="translate(21 104) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="51" y="120" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Dự án mới</text>
+<g transform="translate(21 145) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></g>
+<text x="51" y="161" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Tìm kiếm dự án</text>
+<g transform="translate(21 186) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></g>
+<text x="51" y="202" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Hàng đợi xử lý</text>
+<text x="20" y="260" font-size="12" font-weight="500" fill="#666666" text-anchor="start">Hôm nay</text>
+<text x="20" y="295" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Summer Night</text>
+<text x="20" y="332" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Acoustic Session</text>
+<text x="20" y="369" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Bản master 03</text>
+<text x="20" y="419" font-size="12" font-weight="500" fill="#666666" text-anchor="start">7 ngày trước</text>
+<text x="20" y="454" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Vocal Demo 02</text>
+<text x="20" y="491" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Instrumental Master</text>
+<line x1="16" y1="788" x2="224" y2="788" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<circle cx="24" cy="814" r="4" fill="#28764B"/>
+<text x="37" y="819" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Xử lý trên thiết bị</text>
+<rect x="10" y="836" width="220" height="39" rx="7" fill="#ECECEC"/>
+<g transform="translate(20 846) scale(0.8333333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g>
+<text x="51" y="862" font-size="14" font-weight="600" fill="#171717" text-anchor="start">Cài đặt</text>
+<g transform="translate(205 847) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="268" y="35" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Cài đặt</text>
+<text x="268" y="56" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Thiết lập ứng dụng · Lưu tự động</text>
+<line x1="240" y1="72" x2="1440" y2="72" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Chung</text>
+<text x="364" y="105" font-size="14" font-weight="600" fill="#171717" text-anchor="start">Model AI</text>
+<line x1="364" y1="119" x2="452" y2="119" stroke="#171717" stroke-width="2" stroke-linecap="round"/>
+<text x="476" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Hiệu năng</text>
+<text x="591" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Âm thanh &amp; xuất file</text>
+<text x="779" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Lưu trữ</text>
+<text x="879" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Chẩn đoán</text>
+<line x1="240" y1="121" x2="1440" y2="121" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="160" font-size="21" font-weight="600" fill="#171717" text-anchor="start">Thư viện model AI</text>
+<text x="268" y="184" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Tải và quản lý model chạy cục bộ. Không cần cài bằng Terminal.</text>
+<rect x="1154" y="143" width="258" height="38" rx="8" fill="#171717"/>
+<g transform="translate(1166 153.5) scale(0.7083333333333334)" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g>
+<text x="1190" y="167.0" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="start">Tải bộ model khuyến nghị</text>
+<rect x="268" y="202" width="1144" height="42" rx="7" fill="#F7F7F7"/>
+<g transform="translate(280 214) scale(0.7083333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></g>
+<text x="306" y="228" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Tìm model…</text>
+<text x="748" y="228" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Tất cả model</text>
+<g transform="translate(836 214) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="1398" y="228" font-size="12" font-weight="400" fill="#666666" text-anchor="end">8 model · trạng thái minh họa</text>
+<text x="304" y="273" font-size="12" font-weight="500" fill="#666666" text-anchor="start">Model / chức năng</text>
+<text x="760" y="273" font-size="12" font-weight="500" fill="#666666" text-anchor="start">Dung lượng</text>
+<text x="928" y="273" font-size="12" font-weight="500" fill="#666666" text-anchor="start">Backend</text>
+<text x="1058" y="273" font-size="12" font-weight="500" fill="#666666" text-anchor="start">Trạng thái</text>
+<text x="1242" y="273" font-size="12" font-weight="500" fill="#666666" text-anchor="start">Hành động</text>
+<line x1="268" y1="286" x2="1412" y2="286" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(273 306) scale(0.875)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="304" y="309" font-size="15" font-weight="500" fill="#171717" text-anchor="start">HTDemucs MLX</text>
+<text x="304" y="329" font-size="12" font-weight="400" fill="#666666" text-anchor="start">4 nhóm stem</text>
+<text x="760" y="320" font-size="13" font-weight="400" fill="#171717" text-anchor="start">160 MiB</text>
+<text x="928" y="320" font-size="12" font-weight="400" fill="#666666" text-anchor="start">MLX</text>
+<g transform="translate(1058 305) scale(0.7083333333333334)" fill="none" stroke="#28764B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="1081" y="319" font-size="12" font-weight="500" fill="#28764B" text-anchor="start">Sẵn sàng</text>
+<rect x="1230" y="299" width="144" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1302.0" y="321.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Chi tiết</text>
+<g transform="translate(1390 308) scale(0.7083333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<line x1="268" y1="347" x2="1412" y2="347" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(273 367) scale(0.875)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="304" y="370" font-size="15" font-weight="500" fill="#171717" text-anchor="start">Mel-Band RoFormer</text>
+<text x="304" y="390" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Vocal / instrumental</text>
+<text x="760" y="381" font-size="13" font-weight="400" fill="#171717" text-anchor="start">64 MiB</text>
+<text x="928" y="381" font-size="12" font-weight="400" fill="#666666" text-anchor="start">MLX</text>
+<text x="1058" y="380" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Chưa cài</text>
+<rect x="1230" y="360" width="144" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(1242 368.5) scale(0.7083333333333334)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g>
+<text x="1266" y="382.0" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Tải xuống</text>
+<g transform="translate(1390 369) scale(0.7083333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<line x1="268" y1="408" x2="1412" y2="408" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(273 428) scale(0.875)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="304" y="431" font-size="15" font-weight="500" fill="#171717" text-anchor="start">BS-RoFormer-SW</text>
+<text x="304" y="451" font-size="12" font-weight="400" fill="#666666" text-anchor="start">6 nhóm stem nâng cao</text>
+<text x="760" y="442" font-size="13" font-weight="400" fill="#171717" text-anchor="start">667 MiB</text>
+<text x="928" y="442" font-size="12" font-weight="400" fill="#666666" text-anchor="start">MLX</text>
+<text x="1058" y="441" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Chưa cài</text>
+<rect x="1230" y="421" width="144" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(1242 429.5) scale(0.7083333333333334)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g>
+<text x="1266" y="443.0" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Tải xuống</text>
+<g transform="translate(1390 430) scale(0.7083333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<line x1="268" y1="469" x2="1412" y2="469" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(273 489) scale(0.875)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="304" y="492" font-size="15" font-weight="500" fill="#171717" text-anchor="start">YAMNet Lite</text>
+<text x="304" y="512" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Nhận diện âm thanh</text>
+<text x="760" y="503" font-size="13" font-weight="400" fill="#171717" text-anchor="start">4 MB</text>
+<text x="928" y="503" font-size="12" font-weight="400" fill="#666666" text-anchor="start">LiteRT</text>
+<g transform="translate(1058 488) scale(0.7083333333333334)" fill="none" stroke="#28764B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="1081" y="502" font-size="12" font-weight="500" fill="#28764B" text-anchor="start">Sẵn sàng</text>
+<rect x="1230" y="482" width="144" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1302.0" y="504.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Chi tiết</text>
+<g transform="translate(1390 491) scale(0.7083333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<line x1="268" y1="530" x2="1412" y2="530" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(273 550) scale(0.875)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="304" y="553" font-size="15" font-weight="500" fill="#171717" text-anchor="start">Basic Pitch</text>
+<text x="304" y="573" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Nhận diện nốt nhạc</text>
+<text x="760" y="564" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Theo phiên bản</text>
+<text x="928" y="564" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Core ML</text>
+<text x="1058" y="563" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Chưa cài</text>
+<rect x="1230" y="543" width="144" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(1242 551.5) scale(0.7083333333333334)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g>
+<text x="1266" y="565.0" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Tải xuống</text>
+<g transform="translate(1390 552) scale(0.7083333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<line x1="268" y1="591" x2="1412" y2="591" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(273 611) scale(0.875)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="304" y="614" font-size="15" font-weight="500" fill="#171717" text-anchor="start">CREPE Tiny</text>
+<text x="304" y="634" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Cao độ vocal</text>
+<text x="760" y="625" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Theo phiên bản</text>
+<text x="928" y="625" font-size="12" font-weight="400" fill="#666666" text-anchor="start">CPU / ML</text>
+<text x="1058" y="624" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Chưa cài</text>
+<rect x="1230" y="604" width="144" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<g transform="translate(1242 612.5) scale(0.7083333333333334)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g>
+<text x="1266" y="626.0" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Tải xuống</text>
+<g transform="translate(1390 613) scale(0.7083333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<line x1="268" y1="652" x2="1412" y2="652" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(273 672) scale(0.875)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="304" y="675" font-size="15" font-weight="500" fill="#171717" text-anchor="start">DeepFilterNet</text>
+<text x="304" y="695" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Khử nhiễu thử nghiệm</text>
+<text x="760" y="686" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Theo phiên bản</text>
+<text x="928" y="686" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Kiểm tra</text>
+<text x="1058" y="685" font-size="12" font-weight="400" fill="#986319" text-anchor="start">Thử nghiệm</text>
+<rect x="1230" y="665" width="144" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1302.0" y="687.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Chi tiết</text>
+<g transform="translate(1390 674) scale(0.7083333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<line x1="268" y1="713" x2="1412" y2="713" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(273 733) scale(0.875)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="304" y="736" font-size="15" font-weight="500" fill="#171717" text-anchor="start">FxNorm-Automix</text>
+<text x="304" y="756" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Mixing 4 stem thử nghiệm</text>
+<text x="760" y="747" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Theo phiên bản</text>
+<text x="928" y="747" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Kiểm tra</text>
+<text x="1058" y="746" font-size="12" font-weight="400" fill="#986319" text-anchor="start">Chưa xác minh</text>
+<rect x="1230" y="726" width="144" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1302.0" y="748.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Kiểm tra</text>
+<g transform="translate(1390 735) scale(0.7083333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>
+<line x1="268" y1="774" x2="1412" y2="774" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(270 791) scale(0.75)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v7M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></g>
+<text x="296" y="805" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Chỉ tải vào RAM khi cần. Model chưa tương thích hoặc chưa xác minh không được kích hoạt.</text>
+<text x="268" y="849" font-size="13" font-weight="500" fill="#171717" text-anchor="start">Tự giải phóng model sau xử lý</text>
+<rect x="1376" y="835" width="36" height="20" rx="10" fill="#171717"/>
+<circle cx="1402" cy="845" r="7" fill="#FFFFFF"/>
+<rect width="1440" height="900" fill="#111111" opacity="0.25"/>
+<rect x="340.0" y="250.0" width="760" height="400" rx="13" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+<text x="364.0" y="288.0" font-size="21" font-weight="600" fill="#171717" text-anchor="start">Đang tải model</text>
+<g transform="translate(1057.0 270.0) scale(0.8333333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+<text x="364.0" y="315.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Không nạp model vào RAM trong quá trình tải. Có thể tạm dừng hoặc hủy.</text>
+<line x1="364.0" y1="583.0" x2="1076.0" y2="583.0" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="364.0" y="370.0" font-size="17" font-weight="600" fill="#171717" text-anchor="start">BS-RoFormer-SW</text>
+<text x="364.0" y="397.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">427 / 667 MiB · 64% · 8 MiB/s (minh họa)</text>
+<rect x="364.0" y="415.0" width="712" height="9" rx="4" fill="#E4E4E4"/>
+<rect x="364.0" y="415.0" width="455.68" height="9" rx="4" fill="#171717"/>
+<text x="364.0" y="453.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Tiếp theo: xác minh checksum → cài → kiểm thử inference</text>
+<rect x="946.0" y="599.0" width="130" height="36" rx="8" fill="#171717"/>
+<text x="1011.0" y="622.0" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">Tạm dừng</text>
+<rect x="826.0" y="599.0" width="110" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="881.0" y="622.0" font-size="13" font-weight="500" fill="#171717" text-anchor="middle">Hủy tải</text>
+</svg>

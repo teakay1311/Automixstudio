@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="0" width="240" height="900" rx="0" fill="#F6F6F6"/>
+<line x1="240" y1="0" x2="240" y2="900" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<circle cx="20" cy="23" r="6" fill="#FF6058"/>
+<circle cx="38" cy="23" r="6" fill="#FFBD2E"/>
+<circle cx="56" cy="23" r="6" fill="#28C840"/>
+<g transform="translate(204 14) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16"/></g>
+<g transform="translate(18 61) scale(1.0416666666666667)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></g>
+<text x="53" y="80" font-size="18" font-weight="600" fill="#171717" text-anchor="start">Audio Studio</text>
+<g transform="translate(21 104) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="51" y="120" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Dự án mới</text>
+<g transform="translate(21 145) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></g>
+<text x="51" y="161" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Tìm kiếm dự án</text>
+<g transform="translate(21 186) scale(0.7916666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></g>
+<text x="51" y="202" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Hàng đợi xử lý</text>
+<text x="20" y="260" font-size="12" font-weight="500" fill="#666666" text-anchor="start">Hôm nay</text>
+<text x="20" y="295" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Summer Night</text>
+<text x="20" y="332" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Acoustic Session</text>
+<text x="20" y="369" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Bản master 03</text>
+<text x="20" y="419" font-size="12" font-weight="500" fill="#666666" text-anchor="start">7 ngày trước</text>
+<text x="20" y="454" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Vocal Demo 02</text>
+<text x="20" y="491" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Instrumental Master</text>
+<line x1="16" y1="788" x2="224" y2="788" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<circle cx="24" cy="814" r="4" fill="#28764B"/>
+<text x="37" y="819" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Xử lý trên thiết bị</text>
+<rect x="10" y="836" width="220" height="39" rx="7" fill="#ECECEC"/>
+<g transform="translate(20 846) scale(0.8333333333333334)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g>
+<text x="51" y="862" font-size="14" font-weight="600" fill="#171717" text-anchor="start">Cài đặt</text>
+<g transform="translate(205 847) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+<text x="268" y="35" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Cài đặt</text>
+<text x="268" y="56" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Thiết lập ứng dụng · Lưu tự động</text>
+<line x1="240" y1="72" x2="1440" y2="72" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Chung</text>
+<text x="364" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Model AI</text>
+<text x="476" y="105" font-size="14" font-weight="400" fill="#666666">Plugin</text>
+<text x="564" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Hiệu năng</text>
+<text x="679" y="105" font-size="14" font-weight="600" fill="#171717" text-anchor="start">Âm thanh &amp; xuất file</text>
+<line x1="679" y1="119" x2="843" y2="119" stroke="#171717" stroke-width="2" stroke-linecap="round"/>
+<text x="867" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Lưu trữ</text>
+<text x="967" y="105" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Chẩn đoán</text>
+<line x1="240" y1="121" x2="1440" y2="121" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="160" font-size="21" font-weight="600" fill="#171717" text-anchor="start">Âm thanh &amp; xuất file</text>
+<text x="268" y="184" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Thiết bị nghe, chất lượng project và cấu hình xuất mặc định.</text>
+<text x="268" y="227" font-size="15" font-weight="500" fill="#171717" text-anchor="start">Thiết bị phát</text>
+<text x="268" y="248" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Chọn đầu ra để nghe thử A/B.</text>
+<line x1="268" y1="266" x2="1412" y2="266" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<rect x="1140" y="217" width="272" height="36" rx="7" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1153" y="240" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Mặc định hệ thống</text>
+<g transform="translate(1386 227) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="268" y="293" font-size="15" font-weight="500" fill="#171717" text-anchor="start">Sample rate dự án</text>
+<text x="268" y="314" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Giữ chất lượng nguồn khi có thể.</text>
+<line x1="268" y1="332" x2="1412" y2="332" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<rect x="1140" y="283" width="272" height="36" rx="7" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1153" y="306" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Theo nguồn / 48 kHz</text>
+<g transform="translate(1386 293) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="268" y="359" font-size="15" font-weight="500" fill="#171717" text-anchor="start">Buffer phát lại</text>
+<text x="268" y="380" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Tự cân bằng độ trễ và độ ổn định.</text>
+<line x1="268" y1="398" x2="1412" y2="398" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<rect x="1140" y="349" width="272" height="36" rx="7" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1153" y="372" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Tự động</text>
+<g transform="translate(1386 359) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="268" y="425" font-size="15" font-weight="500" fill="#171717" text-anchor="start">Định dạng mặc định</text>
+<text x="268" y="446" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Áp dụng khi mở hộp thoại xuất file.</text>
+<line x1="268" y1="464" x2="1412" y2="464" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<rect x="1140" y="415" width="272" height="36" rx="7" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1153" y="438" font-size="13" font-weight="400" fill="#171717" text-anchor="start">WAV 24-bit</text>
+<g transform="translate(1386 425) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="268" y="491" font-size="15" font-weight="500" fill="#171717" text-anchor="start">Loudness</text>
+<text x="268" y="512" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Tự chọn theo nội dung và mục tiêu.</text>
+<line x1="268" y1="530" x2="1412" y2="530" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<rect x="1140" y="481" width="272" height="36" rx="7" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1153" y="504" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Tự động</text>
+<g transform="translate(1386 491) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="268" y="557" font-size="15" font-weight="500" fill="#171717" text-anchor="start">True Peak tối đa</text>
+<text x="268" y="578" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Kiểm tra lại sau khi xuất.</text>
+<line x1="268" y1="596" x2="1412" y2="596" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<rect x="1140" y="547" width="272" height="36" rx="7" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1153" y="570" font-size="13" font-weight="400" fill="#171717" text-anchor="start">−1 dBTP</text>
+<g transform="translate(1386 557) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="268" y="623" font-size="15" font-weight="500" fill="#171717" text-anchor="start">Dither khi xuất PCM</text>
+<text x="268" y="644" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Chỉ khi lượng tử hóa phù hợp.</text>
+<line x1="268" y1="662" x2="1412" y2="662" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<rect x="1140" y="613" width="272" height="36" rx="7" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1153" y="636" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Tự động</text>
+<g transform="translate(1386 623) scale(0.6666666666666666)" fill="none" stroke="#666666" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="268" y="689" font-size="15" font-weight="500" fill="#171717" text-anchor="start">Kiểm tra file sau mã hóa</text>
+<text x="268" y="710" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Giải mã và kiểm tra tính toàn vẹn.</text>
+<line x1="268" y1="728" x2="1412" y2="728" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<rect x="1376" y="685" width="36" height="20" rx="10" fill="#171717"/>
+<circle cx="1402" cy="695" r="7" fill="#FFFFFF"/>
+<line x1="268" y1="825" x2="1412" y2="825" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(268 844) scale(0.7083333333333334)" fill="none" stroke="#28764B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="293" y="858" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Thiết lập được lưu tự động</text>
+<text x="1412" y="858" font-size="12" font-weight="400" fill="#666666" text-anchor="end">Áp dụng cho cấu hình ứng dụng</text>
+<rect x="268" y="203" width="1144" height="691" rx="0" fill="#FFFFFF"/>
+<text x="268" y="231" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Thiết bị phát</text>
+<text x="1080" y="231" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="212" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="233" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Mặc định hệ thống</text>
+<g transform="translate(1388 220) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="256" x2="1412" y2="256" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="281" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Sample rate dự án</text>
+<text x="1080" y="281" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="262" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="283" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Theo nguồn</text>
+<g transform="translate(1388 270) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="306" x2="1412" y2="306" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="331" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Buffer phát lại</text>
+<text x="1080" y="331" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="312" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="333" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Tự động</text>
+<g transform="translate(1388 320) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="356" x2="1412" y2="356" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="381" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Định dạng mặc định</text>
+<text x="1080" y="381" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="362" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="383" font-size="12" font-weight="400" fill="#171717" text-anchor="start">WAV 24-bit</text>
+<g transform="translate(1388 370) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="406" x2="1412" y2="406" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="431" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Kênh xuất</text>
+<text x="1080" y="431" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="412" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="433" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Stereo</text>
+<g transform="translate(1388 420) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="456" x2="1412" y2="456" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="481" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Chất lượng MP3</text>
+<text x="1080" y="481" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="462" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="483" font-size="12" font-weight="400" fill="#171717" text-anchor="start">320 kbps</text>
+<g transform="translate(1388 470) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="506" x2="1412" y2="506" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="531" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Chất lượng AAC</text>
+<text x="1080" y="531" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="512" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="533" font-size="12" font-weight="400" fill="#171717" text-anchor="start">256 kbps</text>
+<g transform="translate(1388 520) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="556" x2="1412" y2="556" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="581" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Loudness / True Peak</text>
+<text x="1080" y="581" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="562" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="583" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Auto / −1 dBTP</text>
+<g transform="translate(1388 570) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="606" x2="1412" y2="606" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="631" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Dither PCM</text>
+<text x="1080" y="631" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="612" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="633" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Tự động</text>
+<g transform="translate(1388 620) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="656" x2="1412" y2="656" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="681" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Kiểm tra sau mã hóa</text>
+<rect x="1376" y="669" width="36" height="20" rx="10" fill="#171717"/>
+<circle cx="1402" cy="679" r="7" fill="#FFFFFF"/>
+<line x1="268" y1="706" x2="1412" y2="706" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<text x="268" y="731" font-size="14" font-weight="500" fill="#171717" text-anchor="start">Xuất nhanh</text>
+<text x="1080" y="731" font-size="13" font-weight="500" fill="#171717" text-anchor="start"></text>
+<rect x="1258" y="712" width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+<text x="1270" y="733" font-size="12" font-weight="400" fill="#171717" text-anchor="start">Dùng thiết lập gần nhất</text>
+<g transform="translate(1388 720) scale(0.625)" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<line x1="268" y1="756" x2="1412" y2="756" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<line x1="268" y1="825" x2="1412" y2="825" stroke="#E4E4E4" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(268 844) scale(0.7083333333333334)" fill="none" stroke="#28764B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></g>
+<text x="294" y="858" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Thiết lập được lưu tự động</text>
+</svg>
