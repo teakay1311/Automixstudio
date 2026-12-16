@@ -20,6 +20,21 @@ _QUOTED_NAME = re.compile(
 )
 
 
+_TARGETS = {
+    "vocal": ("vocal", "giong", "voice"),
+    "bass": ("bass", "am tram", "low-end", "low end"),
+    "space": ("khong gian", "space", "reverb"),
+    "punch": ("luc", "punch", "transient", "dong"),
+}
+_DESCRIPTIONS = {
+    "vocal": ("ro", "clear", "clarity", "sang"),
+    "bass": ("manh", "strong"),
+    "space": ("rong", "hep", "wider", "narrower"),
+    "punch": ("manh", "strong"),
+}
+_NOUN = re.compile(r"\b(?:" + "|".join(re.escape(word) for words in _TARGETS.values() for word in words) + r")\b")
+
+
 def parse_intent(text: str, current_goals: dict[str, int] | None = None) -> dict[str, Any]:
     """Parse VI/EN intent deterministically without LLM or shell execution."""
     goals = {"vocal": 50, "bass": 50, "space": 50, "punch": 50}
@@ -52,8 +67,95 @@ def parse_intent(text: str, current_goals: dict[str, int] | None = None) -> dict
 
     # Keep decimal separators inside numbers so invalid fractional percentages
     # are rejected as a whole rather than interpreted as two instructions.
-    separators = r"\b(?:va|and|nhung|but)\b|[;!?。！？…\r\n]|[.,](?!\d)|(?<=[^\d\s])[.,]"
-    clauses = [c.strip() for c in re.split(separators, norm) if c.strip()]
+    # Split the whole connector before "dong" can be read as a punch request.
+    separators = r"\b(?:va|and|nhung|but|roi|dong\s+thoi)\b|[;!?。！？…\r\n]|[.,](?!\d)|(?<=[^\d\s])[.,]"
+    # Keep a prohibition with its verb when a second request has no punctuation.
+    keep = ("keep", "giu nguyen", "khong doi", "khong thay doi", "dung doi", "dung thay doi",
+            "do not change", "don't change", "no change")
+    action = re.compile(
+        r"\b(?:" + "|".join(keep) + r"|(?:(?:khong|dung|do not|don't|not|no)\s+)?"
+        r"(?:tang|giam|bot|increase|decrease|reduce|more|less))\b"
+    )
+    def described(fragment):
+        return any(has(fragment, names) and has(fragment, _DESCRIPTIONS[goal])
+                   for goal, names in _TARGETS.items()) or has(fragment, (*_DESCRIPTIONS["space"], "lon hon", "louder", "to hon"))
+
+    clauses = []
+    # Carry a keep instruction across a list of bare names only. A new
+    # description or absolute value belongs to its own target.
+    parts = re.split("(" + separators + ")", norm)
+    # "Giảm đồng thời bass và punch" shares the verb (including negation)
+    # across targets with trailing modifiers. A separate value or description
+    # belongs to its own target.
+    intensity = r"(?:nhe|manh|rat manh)"
+    for i in range(1, len(parts), 2):
+        if not re.fullmatch(r"dong\s+thoi", parts[i]):
+            continue
+        verb = parts[i-1].strip()
+        direction = re.fullmatch(rf"((?:(?:khong|dung)\s+)?(?:tang|giam|bot))(?:\s+{intensity})?", verb)
+        if not direction:
+            continue
+        for j in range(i+1, len(parts), 2):
+            if j > i+1 and parts[j-1] not in ("va", "and", ","):
+                break
+            target = parts[j].strip()
+            noun = _NOUN.match(target)
+            if not noun:
+                break
+            # Keep a post-noun intensity in its own clause, but ignore it
+            # when deciding whether the shared verb reaches the next noun.
+            rest = target[noun.end():].strip()
+            modifier = re.match(rf"^{intensity}\b", rest)
+            if modifier:
+                rest = rest[modifier.end():].strip()
+            # Polite suffixes do not end a shared instruction or its veto.
+            suffix = re.sub(re.escape(marker) + r"\d+" + re.escape(marker), "", rest).strip()
+            if re.fullmatch(r"(?:(?:hon|cho toi|giup toi|giup minh|mot chut|xuong|nhe)(?:\s+|$))*", suffix):
+                rest = ""
+            if j > i+1 and rest and not action.match(rest):
+                # Only a value or description on this noun ends the group.
+                # A following noun can have its own value ("punch cho vocal 65%").
+                following = _NOUN.search(rest)
+                current = noun.group() + " " + (rest[:following.start()] if following else rest)
+                if "%" in current or described(current):
+                    break
+            parts[i-1] = ""
+            parts[j] = f"{direction[1] if modifier else verb} {target}"
+            if rest:
+                if (not action.search(rest) and "%" not in rest
+                        and not _NOUN.search(rest) and not described(noun.group() + " " + rest)):
+                    return ambiguous(noun.group())
+                break
+    for i in range(0, len(parts), 2):
+        part = parts[i].strip()
+        if not part:
+            continue
+        if i and parts[i-1] in ("va", "and", ",") and clauses and has(clauses[-1], keep):
+            name = _NOUN.match(part)
+            if name:
+                rest = part[name.end():].strip()
+                # A value or description on the *next* noun ends the list.
+                # A value directly on this noun (e.g. "vocal 65%") belongs to it.
+                target = re.sub(r"^cho\s+", "", rest)
+                if not rest or action.match(rest) or (_NOUN.match(target) and ("%" in target or described(target))):
+                    clauses[-1] += " " + name.group()
+                    if not rest:
+                        continue
+                    part = target
+        starts = [m.start() for m in action.finditer(part)]
+        prefix = part[:starts[0]] if starts else ""
+        split_at = 0 if "%" in prefix or described(prefix) else 1
+        boundaries = [0, *starts[split_at:], len(part)]
+        for a, b in zip(boundaries, boundaries[1:]):
+            nouns = [m.start() for m in _NOUN.finditer(part, a, b)]
+            start = a
+            for pos, end in zip(nouns[1:], nouns[2:] + [b]):
+                fragment = part[pos:end]
+                if "%" in fragment or described(fragment):
+                    clauses.append(part[start:pos].strip())
+                    start = pos
+            if part[start:b].strip():
+                clauses.append(part[start:b].strip())
     changes: list[dict[str, Any]] = []
     style_target: str | None = None
     loudness_delta = 0
@@ -66,10 +168,7 @@ def parse_intent(text: str, current_goals: dict[str, int] | None = None) -> dict
 
     for clause in clauses:
         negation_text = clause.replace("khong gian", "space").replace("not only", "also")
-        no_change = has(negation_text, (
-            "khong doi", "khong thay doi", "dung doi", "dung thay doi",
-            "do not change", "don't change", "no change",
-        ))
+        no_change = has(negation_text, keep)
         constrained = no_change or has(negation_text, (
             "khong", "dung", "do not", "don't", "not", "no increase", "no decrease",
         ))
@@ -88,18 +187,20 @@ def parse_intent(text: str, current_goals: dict[str, int] | None = None) -> dict
             continue
 
         matched = False
-        vocal = has(clause, ("vocal", "giong", "voice"))
+        vocal = has(clause, _TARGETS["vocal"])
         # Scope the direction to the voice, not to another target such as harshness.
         vocal_adjustment = re.search(
             r"\b(?:tang|giam|bot|increase|reduce|decrease|less|more)\s+"
-            r"(?:in\s+)?(?:(?:nhe|manh|slightly|the)\s+)?(?:vocal|giong|voice)\b", clause
+            r"(?:in\s+)?(?:(?:nhe|manh|rat manh|slightly|the)\s+)?(?:vocal|giong|voice)\b", clause
         )
         targets = {
-            "vocal": vocal and (no_change or absolute is not None or vocal_adjustment or has(clause, ("ro", "clear", "clarity", "sang"))),
-            "bass": has(clause, ("bass", "am tram", "low-end", "low end")),
-            "space": has(clause, ("rong", "hep", "khong gian", "wider", "narrower", "space", "reverb")),
-            "punch": has(clause, ("luc", "punch", "transient", "dong")),
+            "vocal": vocal and (no_change or absolute is not None or vocal_adjustment or has(clause, _DESCRIPTIONS["vocal"])),
+            "bass": has(clause, _TARGETS["bass"]),
+            "space": has(clause, _TARGETS["space"] + _DESCRIPTIONS["space"]),
+            "punch": has(clause, _TARGETS["punch"]),
         }
+        if absolute is not None and sum(map(bool, targets.values())) != 1:
+            return ambiguous("percentage")
         for goal, targeted in targets.items():
             if not targeted:
                 continue

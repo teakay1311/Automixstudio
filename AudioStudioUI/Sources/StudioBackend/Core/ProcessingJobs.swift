@@ -229,11 +229,36 @@ extension ProcessingExportCoordinator {
             return resp
         case "processing.acceptSafeLoudness":
             return try await db.requestTransaction(request) { store in
-                try store.execute("UPDATE jobs SET document=json_set(document,'$.acceptedSafeLoudness',1) WHERE id=?", params: [.text(id)])
-                if let pid = request.projectId, let safeLUFS = job.document["achievedLUFS"]?.number {
-                    try store.execute("UPDATE projects SET document=json_set(document,'$.intent.loudness.targetLUFS',?) WHERE id=?", params: [.double(safeLUFS), .text(pid)])
-                }
-                return ["jobId": id, "acceptedSafeLoudness": "true", "state": job.state]
+                guard let pid = request.projectId else { throw DatabaseError.scopeMismatch }
+                let current = try store.renderJob(id, projectID: pid)
+                let result = current.document["result"]
+                let master = result?["master"]
+                guard ["completed", "partial"].contains(current.state),
+                      current.document["publication"]?.string == "committed",
+                      current.document["spec"]?["projectId"]?.string == pid,
+                      let revision = current.document["spec"]?["revision"]?.integer,
+                      request.expectedRevision == nil || request.expectedRevision == Int(revision),
+                      let version = current.document["versionId"]?.string,
+                      result?["versionId"]?.string == version,
+                      result?["snapshotHash"]?.string == current.snapshotHash,
+                      result?["qcOverall"]?.string != "FAIL",
+                      master?["steppedDown"] == .bool(true),
+                      let safe = master?["safeLoudnessTargetLUFS"]?.number, (-30 ... -6).contains(safe),
+                      let measured = master?["achievedLUFS"]?.number, abs(measured - safe) <= 0.5
+                else { throw DatabaseError.invalidMutation("processing.verifiedBaselineArtifactRequired") }
+                let project = try store.projectIntent(projectID: pid)
+                guard var loudness = project.intent["loudness"]?.object else { throw DatabaseError.scopeMismatch }
+                loudness["mode"] = .string("custom")
+                loudness["targetLUFS"] = .number(safe)
+                let json = try CanonicalJSON.serialize(JSONValue.object(loudness).foundation)
+                let next = try store.mutateProject(projectID: pid, expectedRevision: Int(revision), checks: [
+                    ("SELECT 1 FROM projects WHERE id=? AND json_extract(document,'$.currentVersionId')=?",
+                     [.text(pid), .text(version)])
+                ], statements: [
+                    ("UPDATE projects SET document=json_set(document,'$.intent.loudness',json(?)) WHERE id=?", [.text(json), .text(pid)]),
+                    ("UPDATE jobs SET document=json_set(document,'$.acceptedSafeLoudness',1) WHERE id=?", [.text(id)])
+                ])
+                return ["jobId": id, "acceptedSafeLoudness": "true", "state": current.state, "revision": String(next)]
             }
         case "processing.reviewStems":
             return try await db.requestTransaction(request) { store in

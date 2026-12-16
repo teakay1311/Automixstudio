@@ -24,7 +24,7 @@ def _make_tone(sr: int = 48000, dur_s: float = 1.5, freq: float = 440.0, amp: fl
 def test_mixer_masking_and_bounded_optimizer() -> None:
     sr = 48000
     vocal = _make_tone(sr, 1.5, 1200.0, 0.3)
-    guitar = _make_tone(sr, 1.5, 1250.0, 0.32)  # Masks vocal around 1.2 kHz
+    guitar = _make_tone(sr, 1.5, 1250.0, 0.60)  # Masks vocal around 1.2 kHz
     tracks = [
         {"id": "t_vox", "pcm": vocal, "role": "lead_vocal", "gainDB": 0.0, "pan": 0.0},
         {"id": "t_gtr", "pcm": guitar, "role": "guitar", "gainDB": 0.0, "pan": 0.2},

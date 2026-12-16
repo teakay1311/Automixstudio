@@ -13,7 +13,8 @@ W_TOKEN = 0.40
 W_CLASSIFIER = 0.30
 W_ACOUSTIC = 0.20
 W_CONTEXT = 0.10
-ROLE_IDS = set(json.loads((Path(__file__).resolve().parent.parent / "registries/role_profiles.json").read_text()))
+ROLE_PROFILES = json.loads((Path(__file__).resolve().parent.parent / "registries/role_profiles.json").read_text())
+ROLE_IDS = set(ROLE_PROFILES)
 
 TOKEN_ALIASES: dict[str, str] = {
     "vox": "lead_vocal",

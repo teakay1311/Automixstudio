@@ -150,6 +150,26 @@ def _envelope_follower(mono: np.ndarray, sr: int, attack_ms: float, release_ms: 
     return np.interp(np.arange(n, dtype=np.float64), centers, env_b)
 
 
+def _detector(samples, sr, detector, lookahead_ms=0):
+    # Offline lookahead advances only the control signal. Audio stays on the project clock.
+    values = np.abs(samples)
+    if detector in ("rms", "band_rms"):
+        window = max(1, round(sr * 0.01))
+        np.square(values, out=values)
+        sums = np.cumsum(values, axis=-1, dtype=np.float64)
+        # Walk backwards to retain prefix values without duplicating a full song.
+        for stop in range(sums.shape[-1], window, -65536):
+            start = max(window, stop - 65536)
+            sums[..., start:stop] -= sums[..., start-window:stop-window].copy()
+        sums /= window
+        np.maximum(sums, 0, out=sums)
+        values = np.sqrt(sums, out=sums)
+    ahead = round(sr * lookahead_ms / 1000)
+    if ahead:
+        values = maximum_filter1d(values, ahead + 1, origin=-((ahead + 1) // 2), mode="constant")
+    return values
+
+
 def _compress_array(
     arr: np.ndarray,
     sr: int,
@@ -162,16 +182,20 @@ def _compress_array(
     key: np.ndarray | None = None,
     knee_db: float = 0.0,
     stereo_link: float = 100.0,
+    detector: str = "peak",
+    lookahead_ms: float = 0,
+    max_gr_db: float = math.inf,
 ) -> np.ndarray:
     src = _aligned_key(key, arr) if key is not None else arr
     link = float(np.clip(stereo_link / 100.0, 0.0, 1.0))
-    linked_det = np.mean(np.abs(src), axis=0)
+    levels = _detector(src, sr, detector, lookahead_ms)
+    linked_det = np.max(levels, axis=0)
     k = max(0.0, float(knee_db))
     slope = 1.0 - 1.0 / max(1.0, ratio)
     if arr.shape[0] > 1 and link < 0.999 and src.shape[0] == arr.shape[0]:
         wet = np.empty_like(arr, dtype=np.float32)
         for ch in range(arr.shape[0]):
-            ch_det = link * linked_det + (1.0 - link) * np.abs(src[ch])
+            ch_det = link * linked_det + (1.0 - link) * levels[ch]
             env = _envelope_follower(ch_det, sr, attack_ms, release_ms)
             env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
             if k > 0.1:
@@ -179,10 +203,11 @@ def _compress_array(
                 over = np.where(diff <= -k * 0.5, 0.0, np.where(diff >= k * 0.5, diff, ((diff + k * 0.5) ** 2) / (2.0 * k)))
             else:
                 over = np.maximum(0.0, env_db - thresh_db)
-            gr_db = -over * slope
+            gr_db = -np.minimum(over * slope, max_gr_db)
             gain = (10.0 ** ((gr_db + makeup_db) / 20.0)).astype(np.float32)
             wet[ch] = arr[ch] * gain
     else:
+        del levels
         env = _envelope_follower(linked_det, sr, attack_ms, release_ms)
         env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
         if k > 0.1:
@@ -190,7 +215,7 @@ def _compress_array(
             over = np.where(diff <= -k * 0.5, 0.0, np.where(diff >= k * 0.5, diff, ((diff + k * 0.5) ** 2) / (2.0 * k)))
         else:
             over = np.maximum(0.0, env_db - thresh_db)
-        gr_db = -over * slope
+        gr_db = -np.minimum(over * slope, max_gr_db)
         gain = (10.0 ** ((gr_db + makeup_db) / 20.0)).astype(np.float32)
         wet = arr * gain[None, :]
     w = float(np.clip(dry_wet, 0.0, 1.0))
@@ -229,7 +254,8 @@ def _lookahead_limiter(
     release_ms: float = 50.0,
     oversampling: int = 1,
     adaptive_release: bool = False,
-) -> tuple[np.ndarray, int]:
+    max_gr_db: float = math.inf,
+) -> tuple[np.ndarray, float]:
     """Lookahead peak envelope limiter with block-accelerated gain smoothing and strict ceiling guard."""
     g_in = np.float32(10.0 ** (float(input_gain_db) / 20.0))
     driven = arr * g_in
@@ -239,18 +265,28 @@ def _lookahead_limiter(
     n = driven.shape[1]
     if n == 0:
         return driven.astype(np.float32), 0
-    os_factor = int(oversampling) if int(oversampling) in (2, 4) else 1
+    os_factor = int(oversampling) if int(oversampling) in (2, 4, 8) else 1
     if os_factor > 1 and n >= 8:
         up = resample_poly(driven, os_factor, 1, axis=1)
-        up_peak = np.max(np.abs(up), axis=0)[: n * os_factor]
+        np.abs(up, out=up)
+        up_peak = np.max(up, axis=0)[: n * os_factor]
+        del up
         if len(up_peak) < n * os_factor:
             up_peak = np.pad(up_peak, (0, n * os_factor - len(up_peak)))
         peak_env = np.max(up_peak.reshape(n, os_factor), axis=1).astype(np.float64)
+        del up_peak
     else:
         peak_env = np.max(np.abs(driven), axis=0).astype(np.float64)
 
+    # Trim the input uniformly if the requested drive would exceed the dynamic budget.
+    if math.isfinite(max_gr_db):
+        trim = min(1.0, ceil_lin * 10 ** (max_gr_db / 20) / max(float(peak_env.max()), 1e-12))
+        if trim < 1:
+            driven *= trim
+            peak_env *= trim
     la_peak = maximum_filter1d(peak_env, size=la_samples, origin=-(la_samples // 2), mode="constant", cval=0.0)
     desired_gain = np.minimum(1.0, ceil_lin / np.maximum(la_peak, 1e-12))
+    del la_peak, peak_env
 
     eff_rel_ms = float(release_ms)
     if adaptive_release:
@@ -284,7 +320,16 @@ def _lookahead_limiter(
         gain = np.minimum(np.interp(np.arange(n, dtype=np.float64), centers, gain_b), desired_gain)
 
     out = (driven * gain.astype(np.float32)[None, :]).astype(np.float32)
-    return np.clip(out, -ceil_lin, ceil_lin).astype(np.float32), 0
+    return np.clip(out, -ceil_lin, ceil_lin).astype(np.float32), float(-20 * np.log10(gain.min()))
+
+
+def _return_level(wet, kind, params, raw, key, sr):
+    # An insert without an explicit send already has its input level set by routing.
+    if kind + ".send" in raw or "send" in raw:
+        wet = wet * 10 ** (params[kind + ".send"] / 20)
+    if params[kind + ".ducking"] and key is not None:
+        wet = _compress_array(wet, sr, -18, 3, 20, 150, key=key, max_gr_db=4)
+    return wet
 
 
 def _feedback_delay(arr: np.ndarray, delay: int, feedback: float) -> np.ndarray:
@@ -335,6 +380,26 @@ def _phase_vocoder_stretch(x_mono: np.ndarray, rate: float, n_fft: int = 2048, h
     padded = np.zeros(target_n, dtype=np.float32)
     padded[: len(y)] = y.astype(np.float32)
     return padded
+
+
+def timing_segment(n, raw_params, perms):
+    """Use the same consent, region and rounding in the EQ planner and the DSP."""
+    p = clamp_params("timing", raw_params)
+    if not perms.get("timing", False):
+        return None
+    stretch = float(_p(p, "timing.stretch", default=100.0)) / 100.0
+    if abs(stretch - 1.0) < 1e-3:
+        return None
+    region = perms.get("timing_region") if isinstance(perms.get("timing_region"), dict) else raw_params.get("timing.region")
+    s_idx, e_idx = 0, n
+    if isinstance(region, dict):
+        s_idx = max(0, min(n, int(region.get("startFrame", 0))))
+        e_idx = max(s_idx, min(n, int(region.get("endFrame", n))))
+        if e_idx - s_idx < 64:
+            return None
+    seg_n = e_idx - s_idx
+    new_seg_n = max(1, int(round(seg_n * stretch)))
+    return s_idx, e_idx, new_seg_n, stretch
 
 
 def apply_effect(
@@ -406,16 +471,23 @@ def apply_effect(
         if abs(max_range) < 1e-4:
             return arr.copy(), 0
         # Envelope-following dynamic bell: blend dry & full-cut band according to band envelope
-        key_src = _aligned_key(sidechain_pcm, arr) if sidechain_pcm is not None else arr
+        detector = p.get("dynamic_eq.detector", "band_peak")
+        external = effect_id == "spectral_masking" or detector == "external"
+        if detector == "external" and sidechain_pcm is None:
+            return arr.copy(), 0
+        key_src = _aligned_key(sidechain_pcm, arr) if external and sidechain_pcm is not None else arr
         lo_band = max(20.0, min(0.42 * sr, f0 / 1.4))
         hi_band = min(0.45 * sr, max(lo_band + 20.0, f0 * 1.4))
         if hi_band <= lo_band:
             return arr.copy(), 0
         sos_bp = butter(2, [lo_band / (0.5 * sr), hi_band / (0.5 * sr)], btype="bandpass", output="sos")
-        det_band = sosfilt(sos_bp, np.mean(key_src, axis=0))
+        det_band = np.max(_detector(sosfilt(sos_bp, key_src, axis=1), sr, detector), axis=0)
         env = _envelope_follower(det_band, sr, att, rel)
         env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
         depth = np.clip((env_db - thresh_db) / 12.0, 0.0, 1.0).astype(np.float32)
+        if effect_id == "dynamic_eq":
+            slope = 1 - 1 / max(1, p["dynamic_eq.ratio"])
+            depth = np.clip((env_db - thresh_db) * slope / abs(max_range), 0, 1).astype(np.float32)
         b, a = _rbj_biquad(sr, f0, max_range, q, ftype="bell")
         cut_sig = lfilter(b, a, arr, axis=1).astype(np.float32)
         return (arr * (1.0 - depth[None, :]) + cut_sig * depth[None, :]).astype(np.float32), 0
@@ -431,14 +503,14 @@ def apply_effect(
         link = float(_p(p, f"{pref}.stereoLink", default=100.0))
         dw_raw = float(_p(p, f"{pref}.dryWet", "mix", "dryWet", default=100.0 if effect_id == "compressor" else 35.0))
         dw = dw_raw / 100.0
-        return _compress_array(arr, sr, thresh, ratio, att, rel, makeup_db=makeup, dry_wet=dw, knee_db=knee, stereo_link=link), 0
+        return _compress_array(arr, sr, thresh, ratio, att, rel, makeup_db=makeup, dry_wet=dw,
+                               knee_db=knee, stereo_link=link, detector=p[f"{pref}.detector"],
+                               lookahead_ms=p[f"{pref}.lookahead"]), 0
 
     if effect_id == "multiband":
         dw = float(_p(p, "multiband.dryWet", default=100.0)) / 100.0
         if not bool(_p(p, "multiband.bandEnabled", default=True)) or dw <= 0:
             return arr.copy(), 0
-        c1 = max(40.0, min(0.4 * sr, float(_p(p, "multiband.crossover1", default=200.0))))
-        c2 = max(c1 + 100.0, min(0.45 * sr, float(_p(p, "multiband.crossover2", default=3500.0))))
         thresh = float(_p(p, "multiband.threshold", default=-20.0))
         ratio = max(1.0, float(_p(p, "multiband.ratio", default=2.5)))
         att = float(_p(p, "multiband.attack", default=10.0))
@@ -446,19 +518,29 @@ def apply_effect(
         makeup = float(_p(p, "multiband.makeup", default=0.0))
         knee = float(_p(p, "multiband.knee", default=0.0))
         link = float(_p(p, "multiband.stereoLink", default=100.0))
-        # Linkwitz-Riley 4th order (cascaded 2nd-order Butterworth)
-        sos_lp1 = butter(2, c1 / (0.5 * sr), btype="lowpass", output="sos")
-        sos_hp1 = butter(2, c1 / (0.5 * sr), btype="highpass", output="sos")
-        sos_lp2 = butter(2, c2 / (0.5 * sr), btype="lowpass", output="sos")
-        sos_hp2 = butter(2, c2 / (0.5 * sr), btype="highpass", output="sos")
-        low = sosfilt(sos_lp1, sosfilt(sos_lp1, arr, axis=1), axis=1).astype(np.float32)
-        rest = sosfilt(sos_hp1, sosfilt(sos_hp1, arr, axis=1), axis=1).astype(np.float32)
-        mid = sosfilt(sos_lp2, sosfilt(sos_lp2, rest, axis=1), axis=1).astype(np.float32)
-        high = sosfilt(sos_hp2, sosfilt(sos_hp2, rest, axis=1), axis=1).astype(np.float32)
-        low_c = _compress_array(low, sr, thresh, ratio, att * 1.5, rel * 1.5, makeup_db=makeup, knee_db=knee, stereo_link=link)
-        mid_c = _compress_array(mid, sr, thresh, ratio, att, rel, makeup_db=makeup, knee_db=knee, stereo_link=link)
-        high_c = _compress_array(high, sr, thresh, ratio, max(2.0, att * 0.5), max(30.0, rel * 0.7), makeup_db=makeup, knee_db=knee, stereo_link=link)
-        return ((1.0 - dw) * arr + dw * (low_c + mid_c + high_c)).astype(np.float32), 0
+        count = int(p["multiband.bands"])
+        cuts = [p[f"multiband.crossover{i}"] for i in range(1, count)]
+        if any(a >= b for a, b in zip(cuts, cuts[1:])):
+            raise ValueError("multiband.invalidCrossover")
+        cuts = [f for f in cuts if f < sr / 2]
+        # Complementary zero-phase LR4 bands sum to the original, including at partial wet.
+        from scipy.signal import sosfiltfilt
+        previous = np.zeros_like(arr)
+        wet = np.zeros_like(arr)
+        for i, cutoff in enumerate([*cuts, None]):
+            if cutoff is None:
+                low = arr
+            else:
+                sos = butter(2, cutoff, fs=sr, output="sos")
+                low = sosfiltfilt(sos, arr, axis=1, padlen=min(9, arr.shape[1] - 1)).astype(np.float32)
+            band = low - previous
+            previous = low
+            attack = att * 1.5 if i == 0 else max(2, att * 0.5) if cutoff is None else att
+            release = rel * 1.5 if i == 0 else max(30, rel * 0.7) if cutoff is None else rel
+            wet += _compress_array(band, sr, thresh, ratio, attack, release, makeup_db=makeup,
+                                   knee_db=knee, stereo_link=link, detector=p["multiband.detector"],
+                                   lookahead_ms=p["multiband.lookahead"])
+        return ((1 - dw) * arr + dw * wet).astype(np.float32), 0
 
     if effect_id == "deesser":
         center_f = _p(p, "deesser.frequency", default=None)
@@ -519,12 +601,19 @@ def apply_effect(
         return (arr * ((1.0 - dw) + dw * gain[None, :]) * output).astype(np.float32), 0
 
     if effect_id == "sidechain":
-        key = sidechain_pcm if sidechain_pcm is not None else arr
+        if sidechain_pcm is None:
+            return arr.copy(), 0
+        low, high = p["sidechain.highPass"], min(p["sidechain.lowPass"], 0.49 * sr)
+        if low >= high:
+            return arr.copy(), 0
+        key = sosfilt(butter(2, [max(1, low), high], fs=sr, btype="bandpass", output="sos"),
+                      _aligned_key(sidechain_pcm, arr), axis=1)
         thresh = float(_p(p, "sidechain.threshold", default=-22.0))
         ratio = max(1.0, float(_p(p, "sidechain.ratio", default=3.0)))
         att = float(_p(p, "sidechain.attack", default=5.0))
         rel = float(_p(p, "sidechain.release", default=120.0))
-        return _compress_array(arr, sr, thresh, ratio, att, rel, key=key), 0
+        return _compress_array(arr, sr, thresh, ratio, att, rel, key=key, max_gr_db=p["sidechain.range"],
+                               lookahead_ms=p["sidechain.lookahead"]), 0
 
     if effect_id == "gain_rider":
         max_rng = abs(float(_p(p, "gain_rider.range", default=4.0)))
@@ -564,6 +653,14 @@ def apply_effect(
 
     if effect_id == "dehum":
         f0 = float(_p(p, "dehum.frequency", default=50.0))
+        hum_mode = p["dehum.mode"]
+        if hum_mode in ("50", "60"):
+            f0 = float(hum_mode)
+        elif hum_mode == "auto" and arr.shape[1] >= sr // 5 and (
+                "dehum.mode" in raw_params or "dehum.frequency" not in raw_params):
+            sample = arr[:, :sr * 2]
+            spectrum = np.sum(abs(np.fft.rfft(sample * np.hanning(sample.shape[1]))), axis=0)
+            f0 = max((50, 60), key=lambda hz: spectrum[round(hz * sample.shape[1] / sr)])
         q = float(_p(p, "dehum.q", default=20.0))
         n_harm = int(max(1, min(6, _p(p, "dehum.harmonics", default=3))))
         reduction = max(0, float(_p(p, "dehum.range", default=12)))
@@ -642,9 +739,10 @@ def apply_effect(
         rng_db = -abs(float(_p(p, "deplosive.range", default=6.0)))
         sos_lp = butter(2, 120.0 / (0.5 * sr), btype="lowpass", output="sos")
         lows = sosfilt(sos_lp, arr, axis=1).astype(np.float32)
-        env = _envelope_follower(np.mean(np.abs(lows), axis=0), sr, 3.0, 50.0)
+        env = _envelope_follower(np.mean(np.abs(lows), axis=0), sr, p["deplosive.attack"], p["deplosive.release"])
         env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
-        red = np.clip(-(env_db + 18.0), rng_db, 0.0)
+        threshold = -18.0 - (p["deplosive.sensitivity"] - 50) * 0.36
+        red = np.clip(threshold - env_db, rng_db, 0.0)
         gain = (10.0 ** (red / 20.0)).astype(np.float32)
         return ((arr - lows) + lows * gain[None, :]).astype(np.float32), 0
 
@@ -669,7 +767,7 @@ def apply_effect(
         if arr.shape[1] < 4:
             return arr.copy(), 0
         strength = float(_p(p, "dereverb.strength", "amount", default=40.0)) / 100.0
-        decay_p = float(np.clip(_p(p, "dereverb.decay", default=75.0), 10.0, 95.0)) / 100.0
+        seconds = float(p["dereverb.decay"])
         if strength < 1e-3:
             return arr.copy(), 0
         # Spectral late-tail decay suppression
@@ -679,7 +777,7 @@ def apply_effect(
             _, _, Z = stft(arr[ch], fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
             mag = np.abs(Z)
             late = np.zeros_like(mag)
-            decay = decay_p
+            decay = math.exp(-(nperseg - nperseg // 2) / (sr * seconds))
             for t_i in range(1, mag.shape[1]):
                 late[:, t_i] = decay * late[:, t_i - 1] + (1.0 - decay) * mag[:, t_i - 1]
             gain = np.clip(1.0 - strength * 0.65 * (late / np.maximum(mag, 1e-12)), 0.25, 1.0)
@@ -772,21 +870,11 @@ def apply_effect(
         return out, 0
 
     if effect_id == "timing":
-        if not perms.get("timing", False):
-            return arr.copy(), 0
-        stretch = float(_p(p, "timing.stretch", default=100.0)) / 100.0
-        if abs(stretch - 1.0) < 1e-3:
-            return arr.copy(), 0
         n = arr.shape[1]
-        region = perms.get("timing_region") if isinstance(perms.get("timing_region"), dict) else raw_params.get("timing.region")
-        s_idx, e_idx = 0, n
-        if isinstance(region, dict):
-            s_idx = max(0, min(n, int(region.get("startFrame", 0))))
-            e_idx = max(s_idx, min(n, int(region.get("endFrame", n))))
-            if e_idx - s_idx < 64:
-                return arr.copy(), 0
-        seg_n = e_idx - s_idx
-        new_seg_n = max(1, int(round(seg_n * stretch)))
+        segment = timing_segment(n, raw_params, perms)
+        if segment is None:
+            return arr.copy(), 0
+        s_idx, e_idx, new_seg_n, stretch = segment
         seg_out = np.empty((arr.shape[0], new_seg_n), dtype=np.float32)
         for ch in range(arr.shape[0]):
             stretched = _phase_vocoder_stretch(arr[ch, s_idx:e_idx], rate=stretch)
@@ -825,8 +913,10 @@ def apply_effect(
         sat_mode = str(_p(p, "saturation.mode", default="tape")).lower()
         if drive <= 1e-4 or dw <= 1e-4:
             return (arr * output).astype(np.float32), 0
-        # 4x oversampled saturation with mode shaping & RMS gain matching (`T05-01`)
-        up = resample_poly(arr, 4, 1, axis=1)
+        factor = int(p["saturation.oversampling"])
+        if factor not in (1, 2, 4, 8):
+            raise ValueError("saturation.invalidOversampling")
+        up = resample_poly(arr, factor, 1, axis=1)
         k = 1.0 + drive * 0.08
         if sat_mode == "tube":
             wet_up = np.tanh(up * k + 0.12 * (up ** 2)) / math.tanh(k)
@@ -836,7 +926,7 @@ def apply_effect(
             wet_up = (up * k) / (1.0 + np.abs(up * k))
         else:
             wet_up = np.tanh(up * k) / math.tanh(k)
-        wet = resample_poly(wet_up, 1, 4, axis=1)[:, : arr.shape[1]].astype(np.float32)
+        wet = resample_poly(wet_up, 1, factor, axis=1)[:, : arr.shape[1]].astype(np.float32)
         if bool(_p(p, "saturation.gainMatch", default=True)):
             rms_in = float(np.sqrt(np.mean(arr ** 2))) + 1e-9
             rms_w = float(np.sqrt(np.mean(wet ** 2))) + 1e-9
@@ -878,6 +968,7 @@ def apply_effect(
             if pre < arr.shape[1]:
                 shifted[:, pre:] = wet[:, :-pre]
             wet = shifted
+        wet = _return_level(wet, effect_id, p, raw_params, sidechain_pcm, sr)
         return ((1.0 - dw) * arr + dw * wet.astype(np.float32)).astype(np.float32), 0
 
     if effect_id == "delay":
@@ -913,6 +1004,7 @@ def apply_effect(
         if lp_hz >= 500.0 and lp_hz < 0.45 * sr and arr.shape[1] >= 8:
             sos_lp = butter(2, lp_hz / (0.5 * sr), btype="lowpass", output="sos")
             wet = sosfilt(sos_lp, wet, axis=1)
+        wet = _return_level(wet, effect_id, p, raw_params, sidechain_pcm, sr)
         return ((1.0 - dw) * arr + dw * wet.astype(np.float32)).astype(np.float32), 0
 
     if effect_id == "stereo":
@@ -966,6 +1058,9 @@ def apply_effect(
         os_raw = _p(p, "limiter.oversampling", default=1)
         os_val = int(str(os_raw).lower().replace("x", "")) if str(os_raw).lower().replace("x", "").isdigit() else 1
         adapt = bool(_p(p, "limiter.adaptiveRelease", default=False))
-        return _lookahead_limiter(arr, sr, ceil_db, input_gain_db=in_gain, lookahead_ms=la_ms, release_ms=rel_ms, oversampling=os_val, adaptive_release=adapt)
+        limited, _ = _lookahead_limiter(arr, sr, ceil_db, input_gain_db=in_gain, lookahead_ms=la_ms,
+                                        release_ms=rel_ms, oversampling=os_val, adaptive_release=adapt,
+                                        max_gr_db=p["limiter.range"])
+        return limited, 0
 
     raise ValueError(f"Unknown DSP effect group: {effect_id}")

@@ -49,6 +49,37 @@ final class QueueRecoveryRegressionTests: XCTestCase {
         _ = owner
     }
 
+    func testSafeTargetUsesPublishedJobAndCannotOverwriteANewerRevision() async throws {
+        let (db, router) = try fixture()
+        let created = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: "A",
+            idempotencyKey: "create", jsonPayload: ["name": .string("QA"), "type": .string("beat_vocal")]))
+        XCTAssertTrue(created.ok)
+        let coordinator = try ProcessingExportCoordinator(db: db, bridge: AudioEngineBridge(db: db))
+        await coordinator.registerHandlers(on: router)
+        let hash = String(repeating: "a", count: 64)
+        let doc = """
+        {"spec":{"revision":0,"projectId":"A"},"versionId":"v","publication":"committed",
+         "result":{"versionId":"v","snapshotHash":"\(hash)","qcOverall":"WARN",
+                   "master":{"steppedDown":true,"achievedLUFS":-16.2,"safeLoudnessTargetLUFS":-16}}}
+        """
+        try await db.execute("INSERT INTO snapshots VALUES(?,'A',0,'{}')", params: [.text(hash)])
+        try await db.execute("INSERT INTO jobs VALUES('j',?,NULL,'partial',0,?)", params: [.text(hash), .text(doc)])
+        try await db.execute("UPDATE projects SET document=json_set(document,'$.currentVersionId','v') WHERE id='A'")
+        let request = IPCRequestEnvelope(command: "processing.acceptSafeLoudness", projectId: "A",
+            idempotencyKey: "accept", jsonPayload: ["jobId": .string("j")])
+        for _ in 0..<2 {
+            let response = await router.dispatch(request)
+            XCTAssertTrue(response.ok, response.error?.messageKey ?? "")
+        }
+        let stale = await router.dispatch(IPCRequestEnvelope(command: "processing.acceptSafeLoudness", projectId: "A",
+            idempotencyKey: "stale", jsonPayload: ["jobId": .string("j")]))
+        XCTAssertFalse(stale.ok)
+        let saved = try await db.projectIntent(projectID: "A")
+        XCTAssertEqual(saved.revision, 1)
+        XCTAssertEqual(saved.intent["loudness"]?["targetLUFS"]?.number, -16)
+        try await coordinator.shutdown()
+    }
+
     func testB16CancelWaitingAndUnownedPausingJobsEndsInCancelled() async throws {
         let (db, router) = try fixture()
         let created = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: "A", idempotencyKey: UUID().uuidString, jsonPayload: ["name": .string("QA"), "type": .string("beat_vocal")]))

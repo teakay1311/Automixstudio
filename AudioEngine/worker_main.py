@@ -15,10 +15,10 @@ from .ai_adapters import verify_local_model_sha256
 from .analyzer import extract_features
 from .decision import detect_issues_and_plan
 from .dsp import apply_effect
-from .exporter import export_audio
+from .exporter import _protect_sources, _temporary_output, export_audio
 from .intent_parser import parse_intent
 from .io_engine import compute_waveform_pyramid, decode_float32_pcm
-from .mastering import MASTERING_PROFILES, master_audio
+from .mastering import MASTERING_PROFILES, master_audio, require_publishable_target
 from .mixer import mix_tracks
 from .plugin_probe import discover_plugins, probe_plugin_with_worker, resolve_plugin_worker
 from .qc import run_qc
@@ -152,10 +152,15 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any]:
             target_lufs_override=msg.get("targetLUFS"),
             tp_max_override=msg.get("tpMaxDB"),
         )
-        out_path = msg["outputPath"]
-        os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-        sf.write(out_path, res["pcm"].T, sr, format="WAV", subtype="FLOAT")
         qc_res = run_qc(res["pcm"], sr, target_lufs=res["safeLoudnessTargetLUFS"], tp_max_db=res["tpMaxDB"])
+        require_publishable_target(res, qc_res)
+        out_path = msg["outputPath"]
+        _protect_sources(out_path, [msg["inputPath"]] + ([msg["referencePath"]] if msg.get("referencePath") else []))
+        parent = os.path.dirname(os.path.abspath(out_path))
+        os.makedirs(parent, exist_ok=True)
+        with _temporary_output(parent, ".wav") as temp:
+            sf.write(temp, res["pcm"].T, sr, format="WAV", subtype="FLOAT")
+            os.replace(temp, out_path)
         return {
             "ok": True,
             "outputPath": out_path,

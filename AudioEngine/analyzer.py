@@ -32,7 +32,7 @@ def measure_true_peak_dbtp(pcm: np.ndarray, sr: int, oversample: int = 4) -> flo
         return -120.0
     arr = pcm if pcm.ndim == 2 else pcm[None, :]
     up = resample_poly(arr, oversample, 1, axis=1)
-    peak = float(np.max(np.abs(up)))
+    peak = float(max(up.max(), -up.min()))
     return float(20.0 * math.log10(max(peak, 1e-12)))
 
 
@@ -58,17 +58,25 @@ def measure_loudness_bs1770(pcm: np.ndarray, sr: int) -> dict[str, Any]:
     if not math.isfinite(integrated):
         return {"integratedLUFS": None, "reason": "gated_silence", "shortTermMaxLUFS": None, "lraLU": None}
 
-    # Short-term 3s windows
-    win = int(3.0 * sr)
-    hop = max(1, int(0.5 * sr))
-    st_vals = []
-    if arr.shape[0] >= win:
-        for start in range(0, arr.shape[0] - win + 1, hop):
-            v = float(meter.integrated_loudness(arr[start : start + win]))
-            if math.isfinite(v):
-                st_vals.append(v)
-    st_max = max(st_vals) if st_vals else integrated
-    lra = float(np.percentile(st_vals, 95) - np.percentile(st_vals, 10)) if len(st_vals) >= 3 else None
+    # Ungated short-term energy, not integrated loudness per window.
+    st_max = lra = None
+    if len(arr) >= 3 * sr:
+        hop = max(1, round(sr / 10))
+        energy = np.zeros(len(arr), dtype=np.float64)
+        for channel in arr.T:
+            weighted = channel.astype(np.float64)
+            for stage in meter._filters.values():
+                weighted = stage.apply_filter(weighted)
+            energy += weighted * weighted
+        cumulative = np.concatenate(([0.0], np.cumsum(energy)))
+        powers = (cumulative[3 * sr::hop] - cumulative[:-3 * sr:hop]) / (3 * sr)
+        absolute = powers[powers >= 10 ** ((-70 + 0.691) / 10)]
+        if absolute.size:
+            st_max = float(-0.691 + 10 * np.log10(absolute.max()))
+            gated = absolute[absolute >= absolute.mean() * 0.01]
+            if gated.size >= 3:
+                low, high = np.percentile(10 * np.log10(gated), [10, 95], method="nearest")
+                lra = float(high - low)
 
     return {
         "integratedLUFS": integrated,
@@ -95,10 +103,10 @@ def _extract_features(pcm: np.ndarray, sr: int, scope_id: str, *, _decision_only
     true_peak_dbtp = None if _decision_only else measure_true_peak_dbtp(arr, sr)
     sample_peak = float(np.max(np.abs(arr))) if arr.size else 0.0
     sample_peak_db = float(20.0 * math.log10(max(sample_peak, 1e-12)))
-    rms_val = float(np.sqrt(np.mean(mono ** 2))) if mono.size else 0.0
+    rms_val = float(np.sqrt(np.mean(arr ** 2, dtype=np.float64)))
     rms_db = float(20.0 * math.log10(max(rms_val, 1e-12)))
     crest_db = float(sample_peak_db - rms_db)
-    dc_offset = float(np.mean(mono)) if mono.size else 0.0
+    dc_offset = float(max(np.mean(arr, axis=1, dtype=np.float64), key=abs))
 
     correlation = 1.0
     mono_loss_db = 0.0

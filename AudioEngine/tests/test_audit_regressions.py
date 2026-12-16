@@ -316,13 +316,17 @@ def test_V5_pitch_phase_vocoder_shifts_frequency_and_preserves_length():
 def test_V5_mixer_masking_confidence_applies_only_on_time_overlap():
     sr = 48000
     vocal = tone(seconds=1.0, frequency=1200.0)
-    guitar = tone(seconds=1.0, frequency=1250.0)
+    # The masker must exceed the 0.30 threshold, not merely overlap in time.
+    guitar = 2 * tone(seconds=1.0, frequency=1250.0)
     overlap_res = mix_tracks([
         {"id": "v", "pcm": vocal, "role": "lead_vocal", "offsetFrames": 0},
         {"id": "g", "pcm": guitar, "role": "guitar", "offsetFrames": 0},
     ], sr, quality_mode="Fast")
     assert any(f.get("confidence", 0) >= 0.8 for f in overlap_res["maskingFindings"])
-    assert any(e.get("type") == "parametric_eq" and e.get("origin") == "measured_plan" for e in overlap_res["appliedEffects"])
+    # A simultaneous resonance repair must not be doubled by another cut.
+    repairs = [e for e in overlap_res["appliedEffects"] if e["targetId"] == "g"
+               and e.get("type") in ("dynamic_eq", "parametric_eq") and e.get("origin") == "measured_plan"]
+    assert len(repairs) == 1
     disjoint_res = mix_tracks([
         {"id": "v", "pcm": vocal, "role": "lead_vocal", "offsetFrames": 0},
         {"id": "g", "pcm": guitar, "role": "guitar", "offsetFrames": sr},

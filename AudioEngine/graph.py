@@ -8,7 +8,7 @@ from typing import Any
 
 import numpy as np
 
-from .dsp import apply_effect, pan_and_gain
+from .dsp import _envelope_follower, apply_effect, pan_and_gain
 from scipy.signal import lfilter
 
 
@@ -218,6 +218,116 @@ def _slice_sidechain_padded(sidechain: np.ndarray | None, start: int, end: int) 
     return chunk
 
 
+def resolve_parameters(node, proposals, lanes):
+    """Resolve the same stored bands, locks and lanes for planning and rendering."""
+    kind = node["type"]
+    params = dict(node["params"])
+    bands = [b.get("params", b) for b in params.get("bands", [])] if kind == "parametric_eq" else []
+    active = [lane for lane in lanes if lane["effectId"] == node["id"]
+              and lane.get("mode") != "off" and lane.get("points")]
+    if node["mode"] == "auto":
+        locks = node.get("paramLocks", ())
+        for proposal in proposals:
+            if proposal["effect"] != kind:
+                continue
+            updates = {k: v for k, v in proposal["params"].items() if k not in locks}
+            if kind == "parametric_eq":
+                updates.update({k: v for k, v in params.items() if k in locks and k != "bands"})
+                bands.append(updates)
+            else:
+                params.update(updates)
+    return params, bands, active
+
+
+BLOCK_SIZE = 1024
+CROSSFADE = 64
+
+
+def timing_parameters(parameters, lanes, frames, sr):
+    return {**parameters, **{lane["targetParam"]: float(automation_envelope(lane, frames, sr)[frames // 2])
+                             for lane in lanes}}
+
+
+def automation_blocks(parameters, lanes, frames, sr):
+    envelopes = {lane["targetParam"]: automation_envelope(lane, frames, sr) for lane in lanes}
+    for pos in range(0, frames, BLOCK_SIZE):
+        end = min(frames, pos + BLOCK_SIZE)
+        mid = (pos + end) // 2
+        block = {**parameters, **{key: float(env[mid]) for key, env in envelopes.items()}}
+        yield max(0, pos - CROSSFADE), pos, end, block
+
+
+def _process_blocks(kind, pcm, sr, parameters, lanes, mode, sidechain, permissions, schedule):
+    out = np.zeros_like(pcm, dtype=np.float32)
+    latency = 0
+    if not lanes and schedule is not None:
+        # A different node's automation can constrain a static effect. Keep
+        # its detector and filter continuous until the limit actually changes.
+        _, amounts = schedule
+        changes = np.flatnonzero(np.diff(amounts)) + 1
+        positions = np.r_[0, changes * BLOCK_SIZE, pcm.shape[1]]
+        blocks = ((max(0, pos - CROSSFADE), pos, end, dict(parameters))
+                  for pos, end in zip(positions, positions[1:]))
+    else:
+        blocks = automation_blocks(parameters, lanes, pcm.shape[1], sr)
+    for start, pos, end, block in blocks:
+        if schedule is not None:
+            key, amounts = schedule
+            block[key] = float(amounts[pos // BLOCK_SIZE])
+        key_pcm = _slice_sidechain_padded(sidechain, start, end)
+        wet, delay = apply_effect(kind, pcm[:, start:end], sr, block, mode=mode,
+                                  sidechain_pcm=key_pcm, permissions=permissions)
+        latency = max(latency, int(delay))
+        overlap = pos - start
+        if overlap:
+            ramp = np.linspace(0., 1., overlap, dtype=np.float32)
+            out[:, start:pos] = out[:, start:pos] * (1 - ramp) + wet[:, :overlap] * ramp
+        out[:, pos:end] = wet[:, overlap:overlap + end - pos]
+    return out, latency
+
+
+def _planned_eq(action, identity, params):
+    """Per-node automation stays private to the graph, including in effect traces."""
+    entry = action.get("eqAmounts", {}).get(identity)
+    if entry is None:
+        return params, None
+    key, amounts = entry
+    peak = float(amounts[np.argmax(np.abs(amounts))])
+    return {**params, key: peak}, entry if np.any(amounts != peak) else None
+
+
+def _mask_filter(pcm, sr, action):
+    """Process contiguous equal-budget runs. The global peak is for the trace only."""
+    params = action["params"]
+    if "maskCuts" not in action:
+        return apply_effect(action["effect"], pcm, sr, params)[0]
+    cuts = action["maskCuts"]
+    hop = max(1, round(sr * .05))
+    fade = min(hop // 2, max(1, round(sr * .02)))
+    changes = np.flatnonzero(np.diff(cuts)) + 1
+    # Finish a reduction by the tighter boundary. Start an increase only after it.
+    finish_before = cuts[changes] < cuts[changes - 1]
+    if "maskLimit" in action:
+        # Switch while the gate is still closed, so reopening uses only its attack.
+        finish_before |= action["maskLimit"][changes - 1] == 0
+    starts = changes * hop - finish_before * fade
+    wet = np.empty_like(pcm)
+    for i, (frame, start, stop) in enumerate(zip(
+            np.r_[0, changes], np.r_[0, starts], np.r_[starts + fade, pcm.shape[1]])):
+        # Warm the new biquad with preceding input, without restarting the detector.
+        begin = max(0, start - 2 * hop)
+        stop = min(stop, pcm.shape[1])
+        local = {**params, "parametric_eq.gain": -float(cuts[frame])}
+        segment = apply_effect(action["effect"], pcm[:, begin:stop], sr, local)[0][:, start-begin:]
+        overlap = min(fade, stop - start) if i else 0
+        if overlap:
+            ramp = np.linspace(0., 1., overlap, dtype=np.float32)
+            previous = wet[:, start:start+overlap]
+            previous += (segment[:, :overlap] - previous) * ramp
+        wet[:, start+overlap:stop] = segment[:, overlap:]
+    return wet
+
+
 def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]], lanes: list[dict[str, Any]],
                           actions: list[dict[str, Any]] | None = None, sidechain: np.ndarray | None = None,
                           permissions: dict[str, bool] | None = None,
@@ -226,38 +336,67 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
     current = pcm
     latency = 0
     applied = []
-    proposals = actions or []
+    proposals = []
+    for action in actions or []:
+        if "maskFrames" not in action:
+            proposals.append(action)
+            continue
+        # Keep temporal control data out of persisted parameter dictionaries and traces.
+        wet = _mask_filter(current, sr, action)
+        key = np.repeat(action["maskFrames"], max(1, round(sr * .05)))[:current.shape[1]]
+        depth = _envelope_follower(key, sr, 20, 150).astype(np.float32)
+        if "maskLimit" in action:
+            # Constrain release as well as attack when automation consumes headroom.
+            hop = max(1, round(sr * .05))
+            limits = action["maskLimit"]
+            limit = np.repeat(limits, hop)[:len(depth)]
+            # Fade down before a tighter boundary instead of stepping at it.
+            fade = min(hop, max(1, round(sr * .02)))
+            for i in np.flatnonzero(np.diff(limits) < 0):
+                end = (i + 1) * hop
+                limit[end-fade:end] = np.linspace(limits[i], limits[i+1], fade)
+            np.minimum(depth, limit, out=depth)
+        current = current + (wet - current) * depth
+        applied.append({"type": action["effect"], "params": action["params"], "origin": "measured_plan"})
     represented = {node["type"] for node in chain}
     for action in proposals:
         if action["effect"] not in represented:
-            current, delay = apply_effect(action["effect"], current, sr, action["params"], sidechain_pcm=sidechain, permissions=permissions)
+            params, schedule = _planned_eq(action, None, action["params"])
+            if schedule is None:
+                current, delay = apply_effect(action["effect"], current, sr, params, sidechain_pcm=sidechain, permissions=permissions)
+            else:
+                current, delay = _process_blocks(action["effect"], current, sr, params, [], "auto",
+                                                 sidechain, permissions, schedule)
             latency += delay
-            applied.append({"type": action["effect"], "params": action["params"], "origin": action.get("origin", "measured_plan")})
+            applied.append({"type": action["effect"], "params": params, "origin": action.get("origin", "measured_plan")})
     for node in chain:
         mode = node["mode"]
         if mode == "off":
             continue
         kind = node["type"]
-        parameters = dict(node["params"])
-        matching = [p for p in proposals if p["effect"] == kind]
-        active_lanes = [lane for lane in lanes if lane["effectId"] == node["id"] and lane.get("mode") != "off" and lane.get("points")]
+        parameters, fixed_eq_bands, active_lanes = resolve_parameters(node, proposals, lanes)
         if mode == "auto":
-            if kind != "external_plugin" and not matching and not parameters and not active_lanes:
+            if (kind != "external_plugin" and not parameters and not active_lanes
+                    and not any(action["effect"] == kind for action in proposals)):
                 continue
-            if kind != "parametric_eq":
-                for proposal in matching:
-                    parameters.update({key: value for key, value in proposal["params"].items() if key not in node["paramLocks"]})
         elif mode != "manual":
             raise ValueError("effect.invalidMode")
         node_delay = 0
-        fixed_eq_bands = []
+        schedule = None
+        matching = [a for a in proposals if a["effect"] == kind] if mode == "auto" else []
+        if kind == "dynamic_eq" and matching:
+            parameters, schedule = _planned_eq(matching[-1], node["id"], parameters)
         if kind == "parametric_eq":
-            fixed_eq_bands = [band.get("params", band) for band in parameters.get("bands", [])]
-            if mode == "auto":
-                locked_overrides = {key: value for key, value in parameters.items() if key in node["paramLocks"] and key != "bands"}
-                fixed_eq_bands += [{**{key: value for key, value in proposal["params"].items() if key not in node["paramLocks"]}, **locked_overrides} for proposal in matching]
-            for band in fixed_eq_bands:
-                current, band_delay = apply_effect(kind, current, sr, band, mode=mode, permissions=permissions)
+            stored = len(fixed_eq_bands) - len(matching)
+            for i, band in enumerate(fixed_eq_bands):
+                curve = None
+                if i >= stored:
+                    band, curve = _planned_eq(matching[i - stored], node["id"], band)
+                    fixed_eq_bands[i] = band
+                if curve is None:
+                    current, band_delay = apply_effect(kind, current, sr, band, mode=mode, permissions=permissions)
+                else:
+                    current, band_delay = _process_blocks(kind, current, sr, band, [], mode, None, permissions, curve)
                 node_delay += int(band_delay)
         if fixed_eq_bands and not active_lanes:
             pass
@@ -314,7 +453,7 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
                 key_pcm=sidechain,
             )
             node_delay = int(p_delay)
-        elif active_lanes:
+        elif active_lanes or schedule is not None:
             # Wet/dry controls mix an uninterrupted effect response. Any other
             # automated delay/reverb parameter runs statefully across the full buffer
             # so delay lines are never erased at block boundaries.
@@ -407,38 +546,12 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
                 node_delay = 0
             elif kind == "timing":
                 # Variable-length time-stretch cannot be sliced block-by-block; evaluate at midpoint.
-                envelopes = {lane["targetParam"]: automation_envelope(lane, current.shape[1], sr) for lane in active_lanes}
-                mid_idx = max(0, current.shape[1] // 2)
-                blk_params = dict(parameters)
-                for target_param, env_arr in envelopes.items():
-                    blk_params[target_param] = float(env_arr[min(mid_idx, len(env_arr) - 1)])
+                blk_params = timing_parameters(parameters, active_lanes, current.shape[1], sr)
                 current, delay = apply_effect(kind, current, sr, blk_params, mode=mode, sidechain_pcm=sidechain, permissions=permissions)
                 node_delay = int(delay)
             else:
-                envelopes = {lane["targetParam"]: automation_envelope(lane, current.shape[1], sr) for lane in active_lanes}
-                n_frames = current.shape[1]
-                block_sz = 1024
-                xfade = 64
-                out_buf = np.zeros_like(current, dtype=np.float32)
-                pos = 0
-                while pos < n_frames:
-                    end = min(n_frames, pos + block_sz)
-                    ov_start = max(0, pos - xfade) if pos > 0 else 0
-                    overlap = pos - ov_start
-                    mid_idx = min(n_frames - 1, (pos + end) // 2)
-                    blk_params = dict(parameters)
-                    for target_param, env_arr in envelopes.items():
-                        blk_params[target_param] = float(env_arr[mid_idx])
-                    sc_blk = _slice_sidechain_padded(sidechain, ov_start, end)
-                    proc_ov, b_delay = apply_effect(kind, current[:, ov_start:end], sr, blk_params, mode=mode, sidechain_pcm=sc_blk, permissions=permissions)
-                    node_delay = max(node_delay, int(b_delay))
-                    if overlap > 0 and proc_ov.shape[1] >= overlap:
-                        ramp_w = np.linspace(0.0, 1.0, overlap, dtype=np.float32)[None, :]
-                        out_buf[:, ov_start:pos] = out_buf[:, ov_start:pos] * (1.0 - ramp_w) + proc_ov[:, :overlap] * ramp_w
-                    seg_len = end - pos
-                    out_buf[:, pos:end] = proc_ov[:, overlap : overlap + seg_len]
-                    pos = end
-                current = out_buf
+                current, node_delay = _process_blocks(kind, current, sr, parameters, active_lanes,
+                                                      mode, sidechain, permissions, schedule)
         else:
             current, delay = apply_effect(kind, current, sr, parameters, mode=mode, sidechain_pcm=sidechain, permissions=permissions)
             node_delay = int(delay)
@@ -446,8 +559,26 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
         if kind != "external_plugin" and int(node.get("latencySamples", 0)) != node_delay:
             raise ValueError("effect.declaredLatencyMismatch")
         trace_params = {"bands": fixed_eq_bands} if (kind == "parametric_eq" and fixed_eq_bands) else parameters
+        if kind == "dynamic_eq" and matching:
+            peak = matching[-1].get("rangePeaks", {}).get(node["id"])
+            if peak is not None:
+                trace_params = {**parameters, "dynamic_eq.range": peak}
         applied.append({"id": node["id"], "type": kind, "mode": mode, "params": trace_params})
     return current, latency, applied
+
+
+def track_gain_db(node, chain, lanes, vocal_boost_db):
+    """Effective fader gain shared by masking analysis and the audio graph."""
+    gain = float(node.get("gainDb", node.get("gainDB", 0)))
+    if node.get("role") in ("lead_vocal", "dialog", "narration"):
+        protected = any(fx["type"] == "gain" and (
+            fx["mode"] != "auto" or "gain.db" in fx.get("paramLocks", []) or
+            any(lane["effectId"] == fx["id"] and lane["targetParam"] == "gain.db"
+                and lane.get("mode") != "off" and lane.get("points") for lane in lanes)
+        ) for fx in chain)
+        if not protected:
+            gain += vocal_boost_db
+    return gain
 
 
 def render_processing_graph(tracks: list[dict[str, Any]], sr: int, buses: list[dict[str, Any]],
@@ -524,9 +655,7 @@ def render_processing_graph(tracks: list[dict[str, Any]], sr: int, buses: list[d
         )
         latency += effect_latency
         pre_fader[identity] = current, latency
-        gain = float(node.get("gainDb", node.get("gainDB", 0)))
-        if identity in track_ids and node.get("role") in ("lead_vocal", "dialog", "narration"):
-            gain += vocal_boost_db
+        gain = track_gain_db(node, chain, lanes, vocal_boost_db if identity in track_ids else 0)
         outputs[identity] = pan_and_gain(current, gain, float(node.get("pan", 0))), latency
         trace.extend({**effect, "targetId":identity} for effect in applied)
     combined, latency = delay_compensate_branches([outputs[identity] for identity in roots])

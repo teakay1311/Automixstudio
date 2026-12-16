@@ -1786,7 +1786,7 @@ final class StudioBackendController {
         intentActionToken=token
         let applying=command=="intent.apply"
         let text=extraPayload["text"] ?? ""
-        let editedGoals=state.liveIntentGoalsDirty ? state.liveIntentGoals : nil
+        var editedGoals: [String: Int]?
         if applying { state.liveIntentApplying=true }
         defer { if projectSelectionToken==selection && intentActionToken==token { state.liveIntentApplying=false } }
         do {
@@ -1796,17 +1796,23 @@ final class StudioBackendController {
                 guard projectSelectionToken == selection, intentActionToken == token else { return }
                 guard current.revision == revision else { state.toastMessage = "project.staleRevision"; return }
                 draft = current.intent
-            } else if applying,let json=state.liveIntentDraftJSON,state.liveIntentSourceText==text,state.liveIntentDraftRevision==revision,state.liveIntentStatus=="INTENT_OK" || state.liveIntentStatus=="DRAFT_CHANGED" {
+            } else if applying,state.liveProjectId==pid,let json=state.liveIntentDraftJSON,state.liveIntentSourceText==text,state.liveIntentDraftRevision==revision,state.liveIntentStatus=="INTENT_OK" || state.liveIntentStatus=="DRAFT_CHANGED" {
+                // Slider edits belong only to this draft. New text uses persisted goals.
+                if state.liveIntentGoalsDirty { editedGoals=state.liveIntentGoals }
                 draft=try JSONValue.decode(Data(json.utf8))
             } else {
                 let input=text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty
                     ? ["vocal","bass","space","punch"].map { "\($0) \(state.liveIntentGoals[$0] ?? 50)%" }.joined(separator:", ") : text
                 let parsed=await router.dispatch(IPCRequestEnvelope(command:"intent.parse",projectId:pid,jsonPayload:["text":.string(input),"locale":.string(state.language == .vi ? "vi":"en")]))
                 guard projectSelectionToken==selection,intentActionToken==token else { return }
+                guard activeProjectRevision==revision else { state.toastMessage="project.staleRevision";return }
                 guard parsed.ok,let json=parsed.result?["intentJson"] else { state.toastMessage=parsed.error?.messageKey ?? "intent.parseFailed";return }
                 let status=parsed.result?["status"] ?? "INTENT_UNSUPPORTED"
+                guard status == "INTENT_OK" else {
+                    state.toastMessage = "Yêu cầu cần làm rõ: \(status)"
+                    return
+                }
                 try state.setIntentDraft(json:json,status:status,sourceText:text,revision:revision)
-                guard !applying || status=="INTENT_OK" else { state.toastMessage="Yêu cầu cần làm rõ: \(status)";return }
                 draft=try JSONValue.decode(Data(json.utf8))
             }
             guard projectSelectionToken==selection,intentActionToken==token else { return }

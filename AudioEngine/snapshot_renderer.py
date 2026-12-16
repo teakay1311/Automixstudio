@@ -1,6 +1,8 @@
 """Execute a frozen native project snapshot, preserving source bytes and task scope."""
 from __future__ import annotations
 import hashlib
+import os
+from contextlib import ExitStack
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -8,10 +10,10 @@ from .ai_adapters import run_separation_or_fallback, verify_local_model_sha256
 from .canonical_json import canonical_sha256
 from .decision import detect_issues_and_plan
 from .analyzer import analyze_audio
-from .exporter import _protect_sources
+from .exporter import _protect_sources, _publish_exclusive, _temporary_output
 from .graph import render_processing_graph
 from .io_engine import MAX_PROJECT_SECONDS, compute_waveform_pyramid, decode_float32_pcm
-from .mastering import master_audio
+from .mastering import master_audio, require_publishable_target
 from .mixer import _preview_fader_mix, _preview_track, mix_tracks
 from .qc import run_qc
 
@@ -211,27 +213,58 @@ def render_snapshot(
     out.mkdir(parents=True, exist_ok=True)
     protected = list(sources.values())
     outputs = []
-    def save(kind, pcm):
-        path = out / (kind + ".wav")
-        _protect_sources(str(path), protected)
-        if path.exists():
-            raise ValueError("processing.outputAlreadyExists")
-        sf.write(path, pcm.T, sr, format="WAV", subtype="FLOAT")
-        info = sf.info(path)
-        if kind == "baseline":
-            return {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                    "frames": info.frames, "rate": info.samplerate, "channels": info.channels}
-        peaks64 = [round(max(abs(lo), abs(hi)), 5) for lo, hi in compute_waveform_pyramid(pcm, bins=64)]
-        outputs.append({"type":kind,"path":str(path),"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
-                        "frames":info.frames,"rate":info.samplerate,"channels":info.channels,"bytes":path.stat().st_size,
-                        "peaks64":peaks64})
-    def paired_baseline(length):
-        if not include_preview_baseline or not isinstance(preview_region, dict):
-            return {}
-        original = _preview_baseline(snapshot, baseline_tracks, sr, start, length)
-        if original.shape != (2, length) or not np.isfinite(original).all():
-            raise ValueError("processing.invalidPreviewRegion")
-        return {"previewBaseline": save("baseline", original)}
+
+    def publish(items, length):
+        baseline = {}
+        if include_preview_baseline and isinstance(preview_region, dict):
+            original = _preview_baseline(snapshot, baseline_tracks, sr, start, length)
+            if original.shape != (2, length) or not np.isfinite(original).all():
+                raise ValueError("processing.invalidPreviewRegion")
+            items.append(("baseline", original))
+        for kind, _ in items:
+            path = out / (kind + ".wav")
+            _protect_sources(str(path), protected)
+            if os.path.lexists(path):
+                raise ValueError("processing.outputAlreadyExists")
+
+        # Stage all bytes and metadata first. Keep descriptors open through rollback
+        # so a replacement at the same path can never be mistaken for our inode.
+        with ExitStack() as stack:
+            staged = []
+            for kind, pcm in items:
+                path = out / (kind + ".wav")
+                temp = stack.enter_context(_temporary_output(str(out), ".wav"))
+                sf.write(temp, pcm.T, sr, format="WAV", subtype="FLOAT")
+                info = sf.info(temp)
+                if (info.frames, info.channels, info.samplerate) != (pcm.shape[1], pcm.shape[0], sr):
+                    raise ValueError("processing.invalidWorkerResult")
+                metadata = {"path": str(path), "sha256": hashlib.sha256(Path(temp).read_bytes()).hexdigest(),
+                            "frames": info.frames, "rate": info.samplerate, "channels": info.channels}
+                if kind == "baseline":
+                    baseline["previewBaseline"] = metadata
+                else:
+                    peaks = [round(max(abs(lo), abs(hi)), 5) for lo, hi in compute_waveform_pyramid(pcm, bins=64)]
+                    outputs.append({**metadata, "type": kind, "bytes": os.path.getsize(temp), "peaks64": peaks})
+                staged.append((temp, path, os.lstat(temp)))
+            published = []
+            try:
+                for temp, path, identity in staged:
+                    try:
+                        _publish_exclusive(temp, str(path))
+                    except FileExistsError as exc:
+                        raise ValueError("processing.outputAlreadyExists") from exc
+                    published.append((path, identity))
+            except BaseException as error:
+                for path, identity in published:
+                    try:
+                        if os.path.samestat(identity, path.lstat()):
+                            path.unlink()
+                    except FileNotFoundError:
+                        pass
+                    except OSError as cleanup:
+                        error.add_note(f"Rollback failed for {path}: {cleanup}")
+                raise
+        return baseline
 
     if task == "separate_only":
         sep_path = None
@@ -264,11 +297,12 @@ def render_snapshot(
         if preroll:
             src_pcm = src_pcm[:, preroll:]
         sep_res = run_separation_or_fallback(src_pcm, sr, model_path=sep_path, expected_sha256=sep_sha)
+        stems = []
         for stem_name, stem_pcm in sep_res["stems"].items():
             st = stem_pcm if stem_pcm.ndim == 2 else np.vstack([stem_pcm, stem_pcm])
-            save(f"stem_{stem_name}", st.astype(np.float32))
+            stems.append((f"stem_{stem_name}", st.astype(np.float32, copy=False)))
         qc = run_qc(src_pcm, sr, target_lufs=-14.0, tp_max_db=intent["loudness"]["maxTruePeakDBTP"])
-        return {**paired_baseline(src_pcm.shape[1]), "ok":True,"snapshotHash":expected,"task":task,"outputs":outputs,"qc":qc,
+        return {**publish(stems, src_pcm.shape[1]), "ok":True,"snapshotHash":expected,"task":task,"outputs":outputs,"qc":qc,
                 "achievedLUFS":qc.get("integratedLUFS"),"truePeakDBTP":qc.get("truePeakDBTP"),
                 "mix":{"candidatesEvaluated":0,"separationMode":sep_res.get("mode")},"master":{}}
     effective_plugin_auto = bool(snapshot.get("effectivePluginAutoEnabled", True)) if ("effectivePluginAutoEnabled" in snapshot) else True
@@ -311,8 +345,9 @@ def render_snapshot(
     if project_context and task == "mix_only":
         # The full candidate is no longer needed while QC measures this slice.
         del mixed, mix_result["pcm"]
+    pending = []
     if task != "master_only":
-        save("restored_audio" if task == "restore_only" else "mix", result_pcm)
+        pending.append(("restored_audio" if task == "restore_only" else "mix", result_pcm))
     target = intent["loudness"]["targetLUFS"]
     ceiling = intent["loudness"]["maxTruePeakDBTP"]
     master = None
@@ -321,9 +356,11 @@ def render_snapshot(
                               reference_pcm=reference, reference_strength=reference_strength, **reference_options)
         result_pcm = publication_window(master["pcm"])
         target = master["safeLoudnessTargetLUFS"]
-        save("master", result_pcm)
+        pending.append(("master", result_pcm))
     qc = run_qc(result_pcm, sr, target_lufs=target if target is not None else -14, tp_max_db=ceiling)
-    return {**paired_baseline(result_pcm.shape[1]), "ok":True,"snapshotHash":expected,"task":task,"outputs":outputs,"qc":qc,
+    if master is not None and preview_region is None:
+        require_publishable_target(master, qc)
+    return {**publish(pending, result_pcm.shape[1]), "ok":True,"snapshotHash":expected,"task":task,"outputs":outputs,"qc":qc,
             "achievedLUFS":qc.get("integratedLUFS"),"truePeakDBTP":qc.get("truePeakDBTP"),
             "mix":{k:v for k,v in mix_result.items() if k != "pcm"},
             "master":{k:v for k,v in (master or {}).items() if k != "pcm"}}
