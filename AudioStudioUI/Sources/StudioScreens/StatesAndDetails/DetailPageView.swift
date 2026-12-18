@@ -18,6 +18,12 @@ public struct DetailPageView: View {
         unreadOnly ? state.liveNotifications.filter { !$0.read } : state.liveNotifications
     }
 
+    var primaryActionTitle: String {
+        state.t(!StudioRenderEnvironment.isSnapshotMode && spec.id == .a129_routing_editor ? "Lưu Routing" : spec.primaryAction)
+    }
+
+    var secondaryActionTitle: String? { spec.secondaryAction.map { state.t($0) } }
+
     public var body: some View {
         let projectSubtitle: String = {
             if StudioRenderEnvironment.isSnapshotMode {
@@ -46,7 +52,9 @@ public struct DetailPageView: View {
                 Rectangle().fill(StudioColors.line).frame(height: 1)
 
                 VStack(spacing: 0) {
-                    if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a133_presets {
+                    if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a129_routing_editor {
+                        LiveRoutingRows(state: state)
+                    } else if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a133_presets {
                         LivePresetRows(state:state)
                     } else if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a127_effect_locks {
                         if state.liveEffects.isEmpty {
@@ -60,11 +68,11 @@ public struct DetailPageView: View {
                             Rectangle().fill(StudioColors.line).frame(height: 1)
                         } else {
                             ForEach(state.liveEffects) { eff in
-                                let paramKeys = eff.params.keys.sorted()
-                                let displayKeys = paramKeys.isEmpty ? [eff.type] : paramKeys
+                                let paramKeys = eff.type == "external_plugin" ? eff.params.keys.sorted() : (StudioRegistryStore.shared.dsp?.effects.first { $0.id == eff.type }?.parameters.map(\.id).sorted() ?? eff.params.keys.sorted())
+                                let displayKeys = paramKeys
                                 ForEach(displayKeys, id: \.self) { pKey in
                                     let isLocked = eff.nativeParamLocks.contains(pKey) || eff.pluginLocked
-                                    let pVal = eff.params[pKey] ?? eff.mode
+                                    let pVal = eff.params[pKey] ?? StudioRegistryStore.shared.dsp?.effects.first(where: { $0.id == eff.type })?.parameters.first(where: { $0.id == pKey })?.defaultText ?? "—"
                                     HStack {
                                         VStack(alignment: .leading, spacing: 4) {
                                             Text("\(eff.type) · \(pKey)")
@@ -79,6 +87,7 @@ public struct DetailPageView: View {
                                             if eff.type == "external_plugin" {
                                                 state.dispatchPluginUIAction("plugin.ui.setLocks", payload: [
                                                     "effectId": eff.id,
+                                                    "parameterPath": pKey,
                                                     "locked": isLocked ? "false" : "true"
                                                 ])
                                             } else {
@@ -88,7 +97,7 @@ public struct DetailPageView: View {
                                                     "locked": isLocked ? "false" : "true"
                                                 ])
                                             }
-                                        }
+                                        }.disabled(eff.pluginLocked || eff.nativeReadOnlyParameters.contains(pKey))
                                     }
                                     .frame(height: 67)
                                     Rectangle().fill(StudioColors.line).frame(height: 1)
@@ -178,7 +187,7 @@ public struct DetailPageView: View {
                                 }
                             }
                         }
-                        StudioButton(spec.primaryAction, kind: .primary, width: 240, height: 38) {
+                        StudioButton(primaryActionTitle, kind: .primary, width: 240, height: 38) {
                             state.unreadNotifications = 0
                             state.dispatchAction("notification.readAll")
                         }
@@ -188,16 +197,39 @@ public struct DetailPageView: View {
         } footer: {
             if !spec.isNotificationCenter {
                 StudioTransportFooter(
-                    primaryTitle: spec.primaryAction,
-                    secondaryTitle: spec.secondaryAction,
+                    primaryTitle: primaryActionTitle,
+                    secondaryTitle: secondaryActionTitle,
                     isPlaying: state.isPlaying,
                     seekProgress: StudioRenderEnvironment.isSnapshotMode ? 0.33 : state.livePlayheadProgress,
                     timeLabel: StudioRenderEnvironment.isSnapshotMode ? "01:24 / 04:12" : state.liveTimeLabel ?? "00:00 / 00:00",
                     onTogglePlay: { state.togglePlayback() },
                     onSeek: { state.seekPlayback(to: $0) },
-                    onPrimary: { if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a133_presets { state.activeDialog = .a115_save_preset } }
+                    onSecondary: { Self.performSecondary(spec.id, state: state) },
+                    onPrimary: { Self.performPrimary(spec.id, state: state) }
                 )
             }
         }
     }
+    @MainActor static func performPrimary(_ id: ArtboardID, state: StudioUIState) {
+        guard !StudioRenderEnvironment.isSnapshotMode else { return }
+        switch id {
+        case .a133_presets: state.activeDialog = .a115_save_preset
+        case .a129_routing_editor: LiveRoutingRows.save(state)
+        case .a127_effect_locks: state.dispatchAction("project.save")
+        default: break
+        }
+    }
+
+    @MainActor static func performSecondary(_ id: ArtboardID, state: StudioUIState) {
+        guard !StudioRenderEnvironment.isSnapshotMode else { return }
+        switch id {
+        case .a133_presets: state.dispatchAction("preset.import")
+        case .a127_effect_locks: state.undo()
+        case .a129_routing_editor:
+            if let error = LiveRoutingRows.validationError(state) { state.showError(error) }
+            else { state.toastMessage = state.t("Tuyến âm thanh hợp lệ.") }
+        default: break
+        }
+    }
+
 }

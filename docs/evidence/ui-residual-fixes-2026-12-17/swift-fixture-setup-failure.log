@@ -1,0 +1,214 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[1 / 5] AudioStudioAppTests-product
+[2 / 5] AudioStudioAppTests-product
+[5 / 8] AudioStudioAppTests-product
+[11 / 13] AudioStudioAppTests-product
+[20 / 32] StudioFixtures-product
+[20 / 32] StudioSnapshotTests-product
+[30 / 43] StudioUITests-product
+[33 / 43] StudioSnapshotTests-product
+[43 / 56] StudioUITests-product
+[46 / 57] StudioBackendTests-product
+[48 / 57] StudioBackendTests-product
+[49 / 57] StudioUITests-product
+[52 / 59] StudioSnapshotTests-product
+[54 / 62] StudioUITests-product
+[56 / 62] StudioBackendTests-product
+[58 / 62] StudioBackendTests-product
+Build complete! (9,01 giây)
+Test Suite 'Selected tests' started at 2026-12-17 20:47:07.499.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 20:47:07.500.
+Test Suite 'FollowupRoutingAndNoticeTests' started at 2026-12-17 20:47:07.500.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testBackgroundReadsPreservePendingMutationNotice]' started.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testBackgroundReadsPreservePendingMutationNotice]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testExistingFootersDispatchSaveUndoAndPresetImport]' started.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testExistingFootersDispatchSaveUndoAndPresetImport]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testLegacyEdgesHydrateCanonicalizeAndRetainDraft]' started.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testLegacyEdgesHydrateCanonicalizeAndRetainDraft]' passed (0.001 seconds).
+Test Suite 'FollowupRoutingAndNoticeTests' passed at 2026-12-17 20:47:07.504.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'PostReviewPresentationTests' started at 2026-12-17 20:47:07.504.
+Test Case '-[StudioUITests.PostReviewPresentationTests testCancelledExportRetryKeepsOriginAndOldCallbackCannotCancelNewAttempt]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testCancelledExportRetryKeepsOriginAndOldCallbackCannotCancelNewAttempt]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportCompletionPreservesNewNoticeAndCurrentRenderStaleness]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportCompletionPreservesNewNoticeAndCurrentRenderStaleness]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportSuccessAndFailureReturnToWorkingScreenAndClearActiveID]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportSuccessAndFailureReturnToWorkingScreenAndClearActiveID]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testLateCancellationNoticeStillBelongsToTheSameExport]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testLateCancellationNoticeStillBelongsToTheSameExport]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testNavigationProjectChangeAndNewerExportOwnTheirPresentation]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testNavigationProjectChangeAndNewerExportOwnTheirPresentation]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingCycleAndLockedOrMissingTargetsNeverDispatch]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingCycleAndLockedOrMissingTargetsNeverDispatch]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingPartialNoticeTranslatesAndRetainsError]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingPartialNoticeTranslatesAndRetainsError]' passed (0.000 seconds).
+Test Suite 'PostReviewPresentationTests' passed at 2026-12-17 20:47:07.506.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'RenderAndLocaleTests' started at 2026-12-17 20:47:07.506.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' passed (0.014 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' passed (0.001 seconds).
+Test Suite 'RenderAndLocaleTests' passed at 2026-12-17 20:47:07.525.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.018 (0.019) seconds
+Test Suite 'RoutingDraftRecoveryTests' started at 2026-12-17 20:47:07.525.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' passed (0.001 seconds).
+Test Suite 'RoutingDraftRecoveryTests' passed at 2026-12-17 20:47:07.532.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 20:47:07.532.
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.029 (0.032) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:47:07.532.
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.029 (0.033) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:47:07.638.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 20:47:07.639.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 20:47:07.639.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:47:07.639.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:47:07.744.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 20:47:07.745.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 20:47:07.745.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:47:07.745.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:47:07.850.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 20:47:07.851.
+Test Suite 'NoticeAndAnalysisTests' started at 2026-12-17 20:47:07.852.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:157: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertEqual failed: ("Optional("Chưa có file âm thanh để phân tích.")") is not equal to ("Optional("Không thể hoàn tất thao tác. Hãy xem Chẩn đoán để biết chi tiết.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:158: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:157: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertEqual failed: ("Optional("Chưa có file âm thanh để phân tích.")") is not equal to ("Optional("Không thể hoàn tất thao tác. Hãy xem Chẩn đoán để biết chi tiết.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:158: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertTrue failed
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' failed (0.580 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:137: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("Optional("Chưa có file âm thanh để phân tích.")") is not equal to ("Optional("Tệp âm thanh nguồn đã thay đổi; hãy kiểm tra lại tệp.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:138: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:141: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("Chưa có file âm thanh để phân tích.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:137: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("Optional("No audio file to analyze.")") is not equal to ("Optional("The source audio file changed. Check the file and try again.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:138: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:141: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("No audio file to analyze.")")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' failed (0.273 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:175: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection] : XCTAssertEqual failed: ("Optional("A")") is not equal to ("Optional("B")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:175: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection] : XCTAssertEqual failed: ("overview(StudioFixtures.ArtboardID.a03_multitrack)") is not equal to ("mixer")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:176: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection] : XCTAssertEqual failed: ("Optional("Chưa có file âm thanh để phân tích.")") is not equal to ("Optional("Project B")")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' failed (0.130 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:65: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:66: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess] : XCTAssertEqual failed: ("Optional("Chưa có file âm thanh để phân tích.")") is not equal to ("Optional("Không thể phân tích âm thanh.")")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' failed (0.133 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("0") is not equal to ("1")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' failed (1.054 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:92: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("[]") is not equal to ("["track-A", "track-new"]")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:105: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("[]") is not equal to ("[[StudioBackend.SQLiteValue.text("track-A"), StudioBackend.SQLiteValue.text("asset-A"), StudioBackend.SQLiteValue.text("A"), StudioBackend.SQLiteValue.text("A")], [StudioBackend.SQLiteValue.text("track-new"), StudioBackend.SQLiteValue.text("asset-new"), StudioBackend.SQLiteValue.text("A"), StudioBackend.SQLiteValue.text("A")]]")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:92: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("[]") is not equal to ("["track-A", "track-new"]")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:105: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("[]") is not equal to ("[[StudioBackend.SQLiteValue.text("track-A"), StudioBackend.SQLiteValue.text("asset-A"), StudioBackend.SQLiteValue.text("A"), StudioBackend.SQLiteValue.text("A")], [StudioBackend.SQLiteValue.text("track-new"), StudioBackend.SQLiteValue.text("asset-new"), StudioBackend.SQLiteValue.text("A"), StudioBackend.SQLiteValue.text("A")]]")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:92: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("[]") is not equal to ("["track-new", "track-A"]")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:105: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("[]") is not equal to ("[[StudioBackend.SQLiteValue.text("track-A"), StudioBackend.SQLiteValue.text("asset-A"), StudioBackend.SQLiteValue.text("A"), StudioBackend.SQLiteValue.text("A")], [StudioBackend.SQLiteValue.text("track-new"), StudioBackend.SQLiteValue.text("asset-new"), StudioBackend.SQLiteValue.text("A"), StudioBackend.SQLiteValue.text("A")]]")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:92: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("[]") is not equal to ("["track-new", "track-A"]")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:105: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertEqual failed: ("[]") is not equal to ("[[StudioBackend.SQLiteValue.text("track-A"), StudioBackend.SQLiteValue.text("asset-A"), StudioBackend.SQLiteValue.text("A"), StudioBackend.SQLiteValue.text("A")], [StudioBackend.SQLiteValue.text("track-new"), StudioBackend.SQLiteValue.text("asset-new"), StudioBackend.SQLiteValue.text("A"), StudioBackend.SQLiteValue.text("A")]]")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' failed (0.564 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController] : XCTAssertEqual failed: ("0") is not equal to ("1")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' failed (0.131 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo] : XCTAssertEqual failed: ("0") is not equal to ("1")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' failed (0.131 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:23: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:125: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice] : XCTAssertEqual failed: ("[]") is not equal to ("["track-A", "track-new"]")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' failed (0.138 seconds).
+Test Suite 'NoticeAndAnalysisTests' failed at 2026-12-17 20:47:10.989.
+	 Executed 9 tests, with 45 failures (0 unexpected) in 3.136 (3.137) seconds
+Test Suite 'SaveCompletionTests' started at 2026-12-17 20:47:10.989.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness]' passed (0.146 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testInspectFailureDoesNotReportSuccessfulSynchronization]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testInspectFailureDoesNotReportSuccessfulSynchronization]' passed (0.131 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace]' passed (0.795 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyStaleAndHistoricalSelectionsStayStale]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyStaleAndHistoricalSelectionsStayStale]' passed (0.267 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testMalformedRefreshCannotReplaceANewerNotice]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testMalformedRefreshCannotReplaceANewerNotice]' passed (0.133 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewerRevisionHydratesWithoutRestoringOldStaleState]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewerRevisionHydratesWithoutRestoringOldStaleState]' passed (0.129 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewNoticeAndChangedPresentationArePreserved]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewNoticeAndChangedPresentationArePreserved]' passed (0.264 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRealSavePreservesStoredRenderStateAndDoesNotAddUndoEntry]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRealSavePreservesStoredRenderStateAndDoesNotAddUndoEntry]' passed (0.133 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces]' passed (0.551 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState]' passed (0.522 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump]' passed (1.308 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringHistoryAwaitCannotApplyOldCompletion]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringHistoryAwaitCannotApplyOldCompletion]' passed (0.138 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringInspectAndSwitchBackCannotApplyOldCompletion]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringInspectAndSwitchBackCannotApplyOldCompletion]' passed (0.253 seconds).
+Test Suite 'SaveCompletionTests' passed at 2026-12-17 20:47:15.761.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 4.771 (4.773) seconds
+Test Suite 'AudioStudioAppTests.xctest' failed at 2026-12-17 20:47:15.761.
+	 Executed 22 tests, with 45 failures (0 unexpected) in 7.907 (7.910) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 20:47:15.762.
+	 Executed 22 tests, with 45 failures (0 unexpected) in 7.907 (7.911) seconds
+Note: Some test targets reported failures:
+  - AudioStudioAppTests (XCTest)

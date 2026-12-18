@@ -1,0 +1,51 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[7 / 16] AudioStudioAppTests-product
+[9 / 18] AudioStudioAppTests-product
+[13 / 17] AudioStudioAppTests-product
+[15 / 17] AudioStudioAppTests-product
+[23 / 26] StudioUITests-product
+Build complete! (2,02 giây)
+Test Suite 'Selected tests' started at 2026-12-17 20:56:46.759.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 20:56:46.760.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 20:56:46.760.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:56:46.760.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:56:46.857.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 20:56:46.857.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 20:56:46.857.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:56:46.857.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:56:46.958.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 20:56:46.959.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 20:56:46.959.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:56:46.959.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:56:47.033.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 20:56:47.034.
+Test Suite 'ResidualImportReviewTests' started at 2026-12-17 20:56:47.034.
+Test Case '-[AudioStudioAppTests.ResidualImportReviewTests testMappedFallbackControlRetainsReadableErrorAndLinkedData]' started.
+Test Case '-[AudioStudioAppTests.ResidualImportReviewTests testMappedFallbackControlRetainsReadableErrorAndLinkedData]' passed (0.301 seconds).
+Test Case '-[AudioStudioAppTests.ResidualImportReviewTests testRealImportMissingSourceDoesNotExposeRawKey]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/ResidualImportReviewTests.swift:41: error: -[AudioStudioAppTests.ResidualImportReviewTests testRealImportMissingSourceDoesNotExposeRawKey] : XCTAssertFalse failed - The real backend permission/source error must be human-readable in the import summary
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/ResidualImportReviewTests.swift:41: error: -[AudioStudioAppTests.ResidualImportReviewTests testRealImportMissingSourceDoesNotExposeRawKey] : XCTAssertFalse failed - The real backend permission/source error must be human-readable in the import summary
+Test Case '-[AudioStudioAppTests.ResidualImportReviewTests testRealImportMissingSourceDoesNotExposeRawKey]' failed (0.555 seconds).
+Test Suite 'ResidualImportReviewTests' failed at 2026-12-17 20:56:47.891.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 0.857 (0.857) seconds
+Test Suite 'AudioStudioAppTests.xctest' failed at 2026-12-17 20:56:47.891.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 0.857 (0.857) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 20:56:47.891.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 0.857 (0.858) seconds
+REVIEW_IMPORT_ERROR MAPPED_CONTROL Tiếng Việt MESSAGE Đã nhập 0 tệp. Lỗi: removed-before-import.wav: Không thể nhập tệp âm thanh. DB_PATH /private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent/import-review-DB3716F1-1445-45C2-BFB5-CA0E362D645E
+REVIEW_IMPORT_ERROR MAPPED_CONTROL English MESSAGE Files imported: 0. Errors: removed-before-import.wav: Could not import the audio file. DB_PATH /private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent/import-review-7B4CE5B8-D626-4644-95B5-686A690434EE
+REVIEW_IMPORT_ERROR REAL_MISSING_SOURCE Tiếng Việt MESSAGE Đã nhập 0 tệp. Lỗi: removed-before-import.wav: asset.permissionRequired DB_PATH /private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent/import-review-DD6836A1-DA51-43BC-9781-718A96B1E50E
+REVIEW_IMPORT_ERROR REAL_MISSING_SOURCE English MESSAGE Files imported: 0. Errors: removed-before-import.wav: asset.permissionRequired DB_PATH /private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent/import-review-5D54E403-974F-411D-B462-0B35B90B9E11
+Note: Some test targets reported failures:
+  - AudioStudioAppTests (XCTest)

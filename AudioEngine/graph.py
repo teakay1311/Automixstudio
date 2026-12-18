@@ -8,7 +8,7 @@ from typing import Any
 
 import numpy as np
 
-from .dsp import _envelope_follower, apply_effect, pan_and_gain
+from .dsp import _envelope_follower, apply_effect, apply_time_effect, pan_and_gain
 from scipy.signal import lfilter
 
 
@@ -431,19 +431,19 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
             ]
             resolved_state_b64 = pin.get("stateBase64")
             state_path = runtime_src.get("statePath")
-            if not resolved_state_b64 and state_path:
+            if resolved_state_b64 is None and state_path:
                 sp = Path(state_path)
                 try:
                     resolved_state_b64 = base64.b64encode(sp.read_bytes()).decode("ascii")
                 except OSError as exc:
                     raise ValueError("plugin.stateMissing") from exc
-            if pin.get("stateArtifactId") or resolved_state_b64:
+            if pin.get("stateArtifactId") or resolved_state_b64 is not None:
                 import hashlib
                 try:
                     state_bytes = base64.b64decode(resolved_state_b64 or "", validate=True)
                 except ValueError as exc:
                     raise ValueError("plugin.stateInvalid") from exc
-                if not resolved_state_b64 or hashlib.sha256(state_bytes).hexdigest() != pin.get("stateHash"):
+                if resolved_state_b64 is None or hashlib.sha256(state_bytes).hexdigest() != pin.get("stateHash"):
                     raise ValueError("plugin.stateHashMismatch")
             current, p_delay = process_plugin_node(
                 current, sr, worker_bin, plugin_path,
@@ -451,87 +451,16 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
                 params=native_params or None,
                 state_b64=resolved_state_b64,
                 key_pcm=sidechain,
+                **({"native_id": runtime_src["nativeId"]} if runtime_src.get("nativeId") else {}),
             )
             node_delay = int(p_delay)
         elif active_lanes or schedule is not None:
             # Wet/dry controls mix an uninterrupted effect response. Any other
             # automated delay/reverb parameter runs statefully across the full buffer
             # so delay lines are never erased at block boundaries.
-            if kind in ("delay", "reverb") and all(lane["targetParam"] == kind + ".dryWet" for lane in active_lanes):
-                wet, node_delay = apply_effect(kind, current, sr, {**parameters, kind + ".dryWet": 100}, mode=mode, permissions=permissions)
-                amount = np.clip(automation_envelope(active_lanes[-1], current.shape[1], sr) / 100, 0, 1)[None, :]
-                current = ((1 - amount) * current + amount * wet).astype(np.float32)
-            elif kind == "delay":
+            if kind in ("delay", "reverb"):
                 envelopes = {lane["targetParam"]: automation_envelope(lane, current.shape[1], sr) for lane in active_lanes}
-                n_frames = current.shape[1]
-                src_f64 = current.astype(np.float64)
-                wet = np.zeros_like(src_f64)
-                time_env = envelopes.get("delay.time")
-                fb_env = envelopes.get("delay.feedback")
-                dw_env = envelopes.get("delay.dryWet")
-                base_time = float(parameters.get("delay.time", 250.0))
-                base_fb = float(parameters.get("delay.feedback", 30.0))
-                base_dw = float(parameters.get("delay.dryWet", 20.0))
-                step = 256
-                for pos in range(0, n_frames, step):
-                    end = min(n_frames, pos + step)
-                    mid = (pos + end) // 2
-                    t_ms = float(np.clip(time_env[mid] if time_env is not None else base_time, 1.0, 2000.0))
-                    fb = float(np.clip((fb_env[mid] if fb_env is not None else base_fb) / 100.0, 0.0, 0.85))
-                    d = max(1, int(round(t_ms * 0.001 * sr)))
-                    sub = pos
-                    while sub < end:
-                        sub_end = min(end, sub + d)
-                        if sub >= d:
-                            wet[:, sub:sub_end] = src_f64[:, sub - d : sub_end - d] + fb * wet[:, sub - d : sub_end - d]
-                        elif sub_end > d:
-                            valid = sub_end - d
-                            wet[:, d:sub_end] = src_f64[:, :valid] + fb * wet[:, :valid]
-                        sub = sub_end
-                amount = np.clip((dw_env if dw_env is not None else np.full(n_frames, base_dw)) / 100.0, 0.0, 1.0)[None, :]
-                current = ((1.0 - amount) * src_f64 + amount * wet).astype(np.float32)
-                node_delay = 0
-            elif kind == "reverb":
-                envelopes = {lane["targetParam"]: automation_envelope(lane, current.shape[1], sr) for lane in active_lanes}
-                n_frames = current.shape[1]
-                src_f64 = current.astype(np.float64)
-                dec_env = envelopes.get("reverb.decay")
-                dw_env = envelopes.get("reverb.dryWet")
-                pre_env = envelopes.get("reverb.preDelay")
-                base_dec = float(parameters.get("reverb.decay", 1.2))
-                base_dw = float(parameters.get("reverb.dryWet", 20.0))
-                base_pre = float(parameters.get("reverb.preDelay", 15.0))
-                rev_type = str(parameters.get("reverb.type", "room")).lower()
-                type_scale = {"room": 1.0, "plate": 0.82, "chamber": 1.15, "hall": 1.45}.get(rev_type, 1.0)
-                comb_ms = [m * type_scale for m in (29.7, 37.1, 41.1, 43.7)]
-                wet = np.zeros_like(src_f64)
-                step = 256
-                for d_ms in comb_ms:
-                    d = max(1, int(round(d_ms * 0.001 * sr)))
-                    cb = np.zeros_like(src_f64)
-                    for pos in range(0, n_frames, step):
-                        end = min(n_frames, pos + step)
-                        mid = (pos + end) // 2
-                        dec_s = float(np.clip(dec_env[mid] if dec_env is not None else base_dec, 0.1, 8.0))
-                        g = min(0.85, 10.0 ** (-3.0 * (d_ms * 0.001) / max(0.1, dec_s)))
-                        sub = pos
-                        while sub < end:
-                            sub_end = min(end, sub + d)
-                            if sub >= d:
-                                cb[:, sub:sub_end] = src_f64[:, sub - d : sub_end - d] + g * cb[:, sub - d : sub_end - d]
-                            elif sub_end > d:
-                                valid = sub_end - d
-                                cb[:, d:sub_end] = src_f64[:, :valid] + g * cb[:, :valid]
-                            sub = sub_end
-                    wet += cb * 0.25
-                pre_ms = float(np.mean(pre_env)) if pre_env is not None else base_pre
-                pre = max(0, int(round(pre_ms * 0.001 * sr)))
-                if 0 < pre < n_frames:
-                    shifted = np.zeros_like(wet)
-                    shifted[:, pre:] = wet[:, :-pre]
-                    wet = shifted
-                amount = np.clip((dw_env if dw_env is not None else np.full(n_frames, base_dw)) / 100.0, 0.0, 1.0)[None, :]
-                current = ((1.0 - amount) * src_f64 + amount * wet).astype(np.float32)
+                current = apply_time_effect(kind, current, sr, parameters, sidechain_pcm=sidechain, envelopes=envelopes)
                 node_delay = 0
             elif kind == "gain" and all(lane["targetParam"] in ("gain.db", "gain.pan") for lane in active_lanes):
                 envelopes = {lane["targetParam"]: automation_envelope(lane, current.shape[1], sr) for lane in active_lanes}

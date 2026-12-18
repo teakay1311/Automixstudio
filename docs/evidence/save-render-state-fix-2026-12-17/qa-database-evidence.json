@@ -1,0 +1,161 @@
+[
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/save-completion-BD3DFFDC-9581-4729-99D1-FEBDAE5BB427/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        1,
+        "false",
+        0,
+        "fresh-version"
+      ]
+    ],
+    "versions": [
+      [
+        "fresh-version",
+        "A",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "{}"
+      ]
+    ],
+    "jobs": [
+      [
+        "render-after-save",
+        "completed",
+        "{\"spec\":{\"projectId\":\"A\",\"revision\":1},\"result\":{\"qcOverall\":\"PASS\"},\"publication\":\"committed\",\"versionId\":\"fresh-version\"}"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/save-completion-4B606A0A-E12A-4E1A-B820-0A4FFB46CB58/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        4,
+        null,
+        null,
+        null
+      ]
+    ],
+    "versions": [
+      [
+        "v",
+        "A",
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "{\"version\":{\"projectRevision\":0}}"
+      ]
+    ],
+    "jobs": [],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/save-completion-CEAE3605-DECC-4EB5-BAA5-BC4BC30B5DC4/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        1,
+        "false",
+        0,
+        "fresh-version"
+      ]
+    ],
+    "versions": [
+      [
+        "fresh-version",
+        "A",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "{}"
+      ]
+    ],
+    "jobs": [
+      [
+        "render-after-save",
+        "completed",
+        "{\"spec\":{\"projectId\":\"A\",\"revision\":1},\"result\":{\"qcOverall\":\"PASS\"},\"publication\":\"committed\",\"versionId\":\"fresh-version\"}"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/save-completion-5856975D-5317-407B-A349-DEF48E961F61/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        1,
+        "false",
+        0,
+        "fresh-version"
+      ]
+    ],
+    "versions": [
+      [
+        "fresh-version",
+        "A",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "{}"
+      ]
+    ],
+    "jobs": [
+      [
+        "render-after-save",
+        "completed",
+        "{\"spec\":{\"projectId\":\"A\",\"revision\":1},\"result\":{\"qcOverall\":\"PASS\"},\"publication\":\"committed\",\"versionId\":\"fresh-version\"}"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/save-completion-AC0A21C8-04EC-4793-8BEA-6540638A3E35/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        1,
+        "false",
+        0,
+        "fresh-version"
+      ]
+    ],
+    "versions": [
+      [
+        "fresh-version",
+        "A",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "{}"
+      ]
+    ],
+    "jobs": [
+      [
+        "render-after-save",
+        "completed",
+        "{\"spec\":{\"projectId\":\"A\",\"revision\":1},\"result\":{\"qcOverall\":\"PASS\"},\"publication\":\"committed\",\"versionId\":\"fresh-version\"}"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  }
+]

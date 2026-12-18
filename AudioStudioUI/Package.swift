@@ -55,6 +55,11 @@ let package = Package(
             ]
         ),
         .testTarget(
+            name: "AudioStudioAppTests",
+            dependencies: ["AudioStudioApp", "StudioBackend", "StudioFixtures"],
+            path: "Tests/AudioStudioAppTests"
+        ),
+        .testTarget(
             name: "StudioUITests",
             dependencies: ["StudioDesignSystem", "StudioFixtures", "StudioScreens"],
             path: "Tests/StudioUITests"
@@ -66,7 +71,7 @@ let package = Package(
         ),
         .testTarget(
             name: "StudioBackendTests",
-            dependencies: ["StudioBackend", "StudioFixtures", "StudioDesignSystem"],
+            dependencies: ["StudioBackend", "StudioFixtures", "StudioDesignSystem", "StudioScreens"],
             path: "Tests/StudioBackendTests"
         )
     ]

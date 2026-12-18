@@ -1,0 +1,607 @@
+--- a/AudioStudioUI/Package.swift
++++ b/AudioStudioUI/Package.swift
+@@ -55,6 +55,11 @@
+             ]
+         ),
+         .testTarget(
++            name: "AudioStudioAppTests",
++            dependencies: ["AudioStudioApp", "StudioBackend", "StudioFixtures"],
++            path: "Tests/AudioStudioAppTests"
++        ),
++        .testTarget(
+             name: "StudioUITests",
+             dependencies: ["StudioDesignSystem", "StudioFixtures", "StudioScreens"],
+             path: "Tests/StudioUITests"
+--- a/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
++++ b/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
+@@ -573,26 +573,32 @@
+             return
+         case "project.save":
+             guard let pid = activeProjectId else { state.toastMessage = state.t("Chưa chọn dự án để lưu."); return }
++            let requestedRevision = activeProjectRevision, route = state.currentRoute
+             let selectedVersion = state.liveSelectedVersionID
+             let wasStale = state.liveRenderStale, wasHistorical = state.viewingHistoricalVersion
+             let resp = await router.dispatch(IPCRequestEnvelope(
+                 command: "project.save",
+                 projectId: pid,
+-                expectedRevision: activeProjectRevision,
++                expectedRevision: requestedRevision,
+                 idempotencyKey: UUID().uuidString,
+                 jsonPayload: ["projectId": .string(pid)]
+             ))
+-            guard projectSelectionToken == selection else { return }
++            guard activeProjectId == pid, projectSelectionToken == selection else { return }
+             if resp.ok {
+-                if let rev = resp.result?["revision"].flatMap(Int.init) { activeProjectRevision = rev }
+-                await refreshCurrentProject(state: state)
+-                if state.liveProjectRevision == activeProjectRevision,
++                guard let committedRevision = resp.result?["revision"].flatMap(Int.init) else {
++                    state.showError("project.saveFailed", owner: toastOwner); return
++                }
++                guard activeProjectRevision == requestedRevision else { return }
++                activeProjectRevision = committedRevision
++                let refreshed = await refreshCurrentProject(state: state, noticeOwner: toastOwner)
++                guard refreshed, activeProjectId == pid, state.liveProjectId == pid, projectSelectionToken == selection,
++                      activeProjectRevision == committedRevision, state.liveProjectRevision == committedRevision else { return }
++                if state.currentRoute == route,
+                    state.liveSelectedVersionID == selectedVersion, state.viewingHistoricalVersion == wasHistorical {
+                     state.liveRenderStale = wasStale
+                     if case .results = state.currentRoute { state.currentRoute = .results(stale: wasStale) }
+                 }
+-                await refreshHistory(state: state)
+-                state.toastMessage = state.t("Đã lưu dự án.")
++                if state.ownsToastOperation(toastOwner) { state.toastMessage = state.t("Đã lưu dự án.") }
+             } else {
+                 state.showError(resp.error?.messageKey ?? "project.saveFailed", owner: toastOwner)
+             }
+@@ -2235,7 +2241,7 @@
+         guard let db,let pid=activeProjectId else { return }
+         let selection=projectSelectionToken
+         let history=await db.draftHistory(projectID:pid)
+-        guard projectSelectionToken==selection else { return }
++        guard activeProjectId==pid,projectSelectionToken==selection else { return }
+         state.undoStack=history.undo;state.redoStack=history.redo
+     }
+ 
+@@ -2263,17 +2269,19 @@
+         await refreshHistory(state:state)
+     }
+ 
+-    @discardableResult private func refreshCurrentProject(state:StudioUIState) async -> Bool {
++    @discardableResult private func refreshCurrentProject(state:StudioUIState, noticeOwner:Int? = nil) async -> Bool {
+         guard let router,let id=activeProjectId else { return false }
+         let selection=projectSelectionToken
++        let owner = noticeOwner ?? state.captureToastOperation()
+         let response=await router.dispatch(IPCRequestEnvelope(command:"project.inspect",projectId:id,jsonPayload:["projectId":.string(id)]))
+-        guard projectSelectionToken==selection,response.ok,let graph=response.result?["graphJson"],let revision=response.result?["revision"].flatMap(Int.init),revision>=activeProjectRevision else { return false }
++        guard activeProjectId==id,projectSelectionToken==selection,response.ok,let graph=response.result?["graphJson"],let revision=response.result?["revision"].flatMap(Int.init),revision>=activeProjectRevision else { return false }
+         do {
+             try state.hydrateLiveProject(id:id,name:response.result?["name"] ?? state.selectedProjectName,graphJSON:graph,resetPresentation:false)
+             activeProjectRevision=revision
+             await refreshHistory(state:state)
+-            return true
+-        } catch { state.showError(error.localizedDescription) }
++            return activeProjectId==id && projectSelectionToken==selection && state.liveProjectId==id
++                && state.liveProjectRevision==activeProjectRevision && activeProjectRevision>=revision
++        } catch { state.showError(error.localizedDescription, owner: owner) }
+         return false
+     }
+ 
+@@ -2694,3 +2702,14 @@
+         state.unreadNotifications = unread
+     }
+ }
++
++#if DEBUG
++// Internal dependency injection for controller regressions; absent from release builds.
++extension StudioBackendController {
++    func configureForTesting(router: IPCCommandRouter, db: DatabaseStore? = nil, projectID: String, revision: Int) {
++        self.router = router; self.db = db
++        activeProjectId = projectID; activeProjectRevision = revision
++        projectSelectionToken = UUID()
++    }
++}
++#endif
+--- a/AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift
++++ b/AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift
+@@ -380,6 +380,7 @@
+             defer { lease.closeOnce() }
+             try inTransaction {
+                 let current = try exportDocument(id)
++                guard !["completed", "partial", "failed"].contains(current["state"]?.string ?? "") else { return }
+                 let cancelled = current["state"] == .string("cancelled")
+                 if !cancelled { try advanceExport(id, to: "failed") }
+                 let message = cancelled ? "export.cancelled" : "export.interrupted"
+@@ -388,27 +389,69 @@
+                 try storeDedupResponse(sessionID: session, idempotencyKey: key, requestHash: hash, responseJSON: String(decoding:JSONEncoder().encode(response),as:UTF8.self))
+             }
+         }
+-        let pending = try query("SELECT id,document FROM jobs WHERE state IN ('completed','partial') AND json_extract(document,'$.outputExport.state')='queued' LIMIT 1000")
+-        for row in pending {
+-            guard case .text(let jobID) = row[0], case .text(let raw) = row[1], let job = try? JSONValue.decode(Data(raw.utf8)), let exportID = job["outputExport"]?["exportId"]?.string else { continue }
+-            let request = IPCRequestEnvelope(command:"export.start",idempotencyKey:"auto-export-" + jobID)
+-            guard let lease = try? exportOperationLease(request) else { continue }
+-            defer { lease.closeOnce() }
+-            if try query("SELECT id FROM exports WHERE id=?", params:[.text(exportID)]).isEmpty,
+-               let pid = job["spec"]?["projectId"]?.string,
+-               let versionID = job["outputExport"]?["versionId"]?.string,
+-               var spec = job["outputRequirements"]?["spec"]?.object {
+-                spec["versionId"] = .string(versionID)
+-                let interrupted = IPCRequestEnvelope(command:"export.start",projectId:pid,idempotencyKey:"auto-export-" + jobID,
+-                    jsonPayload:["exportId":.string(exportID),"versionId":.string(versionID),"spec":.object(spec)])
+-                _ = try admitExport(interrupted,id:exportID,versionID:versionID,spec:.object(spec))
+-                _ = try finishExportAttempt(interrupted,id:exportID,error:"export.interrupted")
+-            }
+-            let state = (try? exportDocument(exportID)["state"]?.string) ?? "failed"
+-            let terminal = ["completed","cancelled","failed"].contains(state) ? state : "failed"
+-            try execute("UPDATE jobs SET document=json_set(document,'$.outputExport.state',?,'$.outputExport.error',?) WHERE id=? AND json_extract(document,'$.outputExport.state')='queued'",params:[.text(terminal),terminal == "completed" ? .null : .text("export.interrupted"),.text(jobID)])
+-        }
+-
++        var cursor: Int64 = 0
++        while true {
++            let pending = try query("""
++                SELECT rowid,id FROM jobs WHERE rowid>? AND state IN ('completed','partial') AND (
++                    json_extract(document,'$.outputExport.state')='queued' OR (
++                        json_type(document,'$.outputExport') IS NULL AND json_extract(document,'$.publication')='committed'
++                        AND json_extract(document,'$.outputRequirements.enabled')=1))
++                ORDER BY rowid LIMIT 1000
++                """, params:[.int(cursor)])
++            guard !pending.isEmpty else { break }
++            for row in pending {
++                guard case .int(let rowID) = row[0], case .text(let jobID) = row[1] else { continue }
++                cursor = rowID
++                do { try recoverQueuedAutoExport(jobID: jobID) }
++                catch DatabaseError.scopeMismatch { NSLog("Auto-export recovery scope mismatch: %@", jobID) }
++                catch DatabaseError.invalidMutation(let reason) { NSLog("Auto-export recovery skipped %@: %@", jobID, reason) }
++                catch DatabaseError.casConflict(let entity, _) { NSLog("Auto-export recovery conflict %@: %@", jobID, entity) }
++            }
++        }
++    }
++
++    private func recoverQueuedAutoExport(jobID: String) throws {
++        let key = "auto-export-" + jobID, exportID = "auto-" + jobID
++        let lockRequest = IPCRequestEnvelope(command:"export.start",idempotencyKey:key)
++        guard let lease = try? exportOperationLease(lockRequest) else { return }
++        defer { lease.closeOnce() }
++        try inTransaction {
++            let job = try renderJob(jobID), output = job.document["outputExport"]
++            guard ["completed","partial"].contains(job.state),
++                  output?["state"] == .string("queued") || (output == nil && job.document["publication"] == .string("committed")) else { return }
++            guard job.document["outputRequirements"]?["enabled"] == .bool(true),
++                  let pid = job.document["spec"]?["projectId"]?.string,
++                  let versionID = job.document["versionId"]?.string,
++                  output == nil || (output?["exportId"] == .string(exportID) && output?["versionId"] == .string(versionID)),
++                  var spec = job.document["outputRequirements"]?["spec"]?.object,
++                  !(try query("SELECT v.id FROM render_versions v JOIN snapshots s ON s.hash=v.snapshot_hash WHERE v.id=? AND v.project_id=? AND v.snapshot_hash=? AND s.project_id=?",params:[.text(versionID),.text(pid),.text(job.snapshotHash),.text(pid)])).isEmpty else { throw DatabaseError.scopeMismatch }
++            spec["versionId"] = .string(versionID)
++            let request = IPCRequestEnvelope(command:"export.start",projectId:pid,idempotencyKey:key,
++                jsonPayload:["exportId":.string(exportID),"versionId":.string(versionID),"spec":.object(spec)])
++            let hash = try request.semanticHash()
++            let cached = try lookupDedupResponse(sessionID:request.sessionId,idempotencyKey:key,requestHash:hash)
++            let exists = !(try query("SELECT id FROM exports WHERE id=?",params:[.text(exportID)])).isEmpty
++            if !exists {
++                guard cached == nil else { throw DatabaseError.invalidMutation("export.idempotencyConflict") }
++                guard try admitExport(request,id:exportID,versionID:versionID,spec:.object(spec)) == nil else {
++                    throw DatabaseError.invalidMutation("export.idempotencyConflict")
++                }
++            }
++            var document = try exportDocument(exportID,projectID:pid)
++            guard document["versionId"] == .string(versionID), document["spec"] == .object(spec),
++                  document["_operation"]?["session"] == .string(request.sessionId),
++                  document["_operation"]?["key"] == .string(key), document["_operation"]?["hash"] == .string(hash) else {
++                throw DatabaseError.invalidMutation("export.idempotencyConflict")
++            }
++            if !["completed","partial","cancelled","failed"].contains(document["state"]?.string ?? "") {
++                guard cached == nil else { throw DatabaseError.invalidMutation("export.idempotencyConflict") }
++                _ = try finishExportAttempt(request,id:exportID,error:"export.interrupted")
++                document = try exportDocument(exportID,projectID:pid)
++            }
++            let operation: JSONValue = .object(["exportId":.string(exportID),"versionId":.string(versionID),
++                "state":document["state"] ?? .string("failed"),"error":document["error"] ?? .null])
++            try execute("UPDATE jobs SET document=json_set(document,'$.outputExport',json(?)) WHERE id=?",params:[.text(try CanonicalJSON.serialize(operation.foundation)),.text(jobID)])
++        }
+     }
+ }
+ 
+--- a/NativeWorkers/tests/identity_selection.cpp
++++ b/NativeWorkers/tests/identity_selection.cpp
+@@ -1,24 +1,30 @@
+ #define main workerProgramMain
+ #include "../PluginWorker/src/main.cpp"
+ #undef main
+-#include <cassert>
+-int main() {
++#include <cstring>
++static int checks = 0;
++#define CHECK(condition) do { ++checks; if (!(condition)) { std::cerr << "IDENTITY_CHECK_FAILED: " #condition << std::endl; return 73; } } while (false)
++int main(int argc, char** argv) {
++    if (argc == 2 && std::strcmp(argv[1], "--negative-control") == 0) {
++        CHECK(false);
++    }
+     juce::OwnedArray<juce::PluginDescription> d;
+     auto* a = d.add(new juce::PluginDescription());
+     a->name="Class A"; a->fileOrIdentifier="/tmp/Fixture.vst3"; a->pluginFormatName="VST3"; a->uniqueId=1;
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","Fixture","/tmp/Fixture.vst3")==0);
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","Fixture",a->createIdentifierString())==0);
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","Wrong",a->createIdentifierString())==-1);
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","","unknown")==-1);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","Fixture","/tmp/Fixture.vst3")==0);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","Fixture",a->createIdentifierString())==0);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","Wrong",a->createIdentifierString())==-1);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","","unknown")==-1);
+     auto* b = d.add(new juce::PluginDescription(*a)); b->name="Class B"; b->uniqueId=2;
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","","")==-1);
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","Class A","/tmp/Fixture.vst3")==-1);
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","Class A","")==0);
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","Class B",b->createIdentifierString())==1);
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","Fixture",b->createIdentifierString())==-1);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","","")==-1);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","Class A","/tmp/Fixture.vst3")==-1);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","Class A","")==0);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","Class B",b->createIdentifierString())==1);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","Fixture",b->createIdentifierString())==-1);
+     b->name="Class A";
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","Class A","")==-2);
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","Class A","")==-2);
+     b->uniqueId=1;
+-    assert(selectDescription(d,"/tmp/Fixture.vst3","Class A",a->createIdentifierString())==-2);
+-    std::cout << "PASS 11 singleton/multiclass identity and ambiguity assertions" << std::endl;
++    CHECK(selectDescription(d,"/tmp/Fixture.vst3","Class A",a->createIdentifierString())==-2);
++    if (checks != 11) return 74;
++    std::cout << "PASS IDENTITY_CHECKS_EXECUTED=" << checks << std::endl;
+ }
+--- a/NativeWorkers/tests/run_identity_selection.py
++++ b/NativeWorkers/tests/run_identity_selection.py
+@@ -13,6 +13,9 @@
+ source = Path(__file__).with_name("identity_selection.cpp").resolve()
+ row = next(row for row in json.loads((build / "compile_commands.json").read_text())
+            if row["file"].endswith("/PluginWorker/src/main.cpp"))
++worker_source = source.parent.parent / "PluginWorker/src/main.cpp"
++if Path(row["file"]).resolve() != worker_source.resolve():
++    raise SystemExit("Compile database does not belong to this source checkout")
+ with tempfile.TemporaryDirectory(prefix="automix-native-identity-") as directory:
+     output = Path(directory)
+     args = shlex.split(row["command"])
+@@ -20,7 +23,19 @@
+     args[args.index("-c") + 1] = str(source)
+     subprocess.run(args, cwd=row["directory"], check=True)
+     args = shlex.split((build / "CMakeFiles/PluginWorker.dir/link.txt").read_text())
++    if sum(arg.endswith("PluginWorker/src/main.cpp.o") for arg in args) != 1:
++        raise SystemExit("Expected exactly one worker main object in link command")
+     args = [str(output / "identity.o") if arg.endswith("PluginWorker/src/main.cpp.o") else arg for arg in args]
+     args[args.index("-o") + 1] = str(output / "identity")
+     subprocess.run(args, cwd=build, check=True)
+-    subprocess.run([str(output / "identity")], check=True)
++    negative = subprocess.run([str(output / "identity"), "--negative-control"], capture_output=True, text=True)
++    if negative.returncode != 73 or "IDENTITY_CHECK_FAILED: false" not in negative.stderr:
++        raise SystemExit(f"Negative control did not fail as expected: {negative.returncode} {negative.stderr}")
++    positive = subprocess.run([str(output / "identity")], capture_output=True, text=True)
++    if positive.returncode != 0:
++        sys.stderr.write(positive.stderr)
++        raise SystemExit(positive.returncode)
++    if positive.stdout.strip() != "PASS IDENTITY_CHECKS_EXECUTED=11":
++        raise SystemExit("Positive control did not execute all 11 checks")
++    print("PASS negative control: exit=73")
++    print(positive.stdout, end="")
+--- /dev/null
++++ b/AudioStudioUI/Tests/StudioBackendTests/ExportRecoveryCompletionTests.swift
+@@ -0,0 +1,168 @@
++import Foundation
++import XCTest
++@testable import StudioBackend
++import StudioFixtures
++
++@MainActor
++final class ExportRecoveryCompletionTests: XCTestCase {
++    private let snapshot = String(repeating: "a", count: 64)
++
++    private func fixture() async throws -> (DatabaseStore, IPCCommandRouter, URL) {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent("export-recovery-\(UUID().uuidString)")
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
++        let router = try IPCCommandRouter(db: db, backupDirectory: root.appendingPathComponent("backups"))
++        let response = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: "A", idempotencyKey: "create", jsonPayload: ["name": .string("Recovery"), "type": .string("multitrack")]))
++        XCTAssertTrue(response.ok)
++        try await db.execute("INSERT INTO snapshots VALUES(?,'A',0,'{}')", params: [.text(snapshot)])
++        try await db.execute("INSERT INTO render_versions VALUES('version','A',?,NULL,'{}')", params: [.text(snapshot)])
++        return (db, router, root)
++    }
++
++    private func seed(_ db: DatabaseStore, id: String = "job", state: String = "completed", enabled: Bool = true, publication: Bool = true, version: String = "version", spec: JSONValue? = nil) async throws {
++        let spec = spec ?? .object(["outputTypes": .array([.string("master")]), "format": .string("wav"), "rate": .integer(48000), "channels": .integer(2), "bitDepth": .integer(24), "destinationToken": .string("frozen-token"), "filename": .string("automatic.wav"), "collisionPolicy": .string("ask")])
++        var doc: [String: JSONValue] = ["spec": .object(["projectId": .string("A")]), "versionId": .string(version), "outputRequirements": .object(["enabled": .bool(enabled), "spec": spec])]
++        if publication { doc["publication"] = .string("committed") }
++        try await db.execute("INSERT INTO jobs VALUES(?,?,NULL,?,0,?)", params: [.text(id), .text(snapshot), .text(state), .text(try CanonicalJSON.serialize(JSONValue.object(doc).foundation))])
++    }
++
++    private func request(_ db: DatabaseStore, id: String = "job") async throws -> IPCRequestEnvelope {
++        let job = try await db.renderJob(id)
++        var spec = try XCTUnwrap(job.document["outputRequirements"]?["spec"]?.object)
++        spec["versionId"] = .string("version")
++        return IPCRequestEnvelope(command: "export.start", projectId: "A", idempotencyKey: "auto-export-" + id,
++            jsonPayload: ["exportId": .string("auto-" + id), "versionId": .string("version"), "spec": .object(spec)])
++    }
++
++    func testUnclaimedRecoveryIsDurableIdempotentAndPreservesRenderData() async throws {
++        let (db, _, root) = try await fixture()
++        try await seed(db)
++        let versions = try await db.query("SELECT * FROM render_versions")
++        let projects = try await db.query("SELECT * FROM projects")
++        try await db.recoverInterruptedExports()
++        let job = try await db.renderJob("job"), attempt = try await db.exportDocument("auto-job")
++        XCTAssertEqual(job.state, "completed")
++        XCTAssertEqual(job.document["outputExport"]?["state"], .string("failed"))
++        XCTAssertEqual(attempt["error"], .string("export.interrupted"))
++        XCTAssertEqual(attempt["spec"]?["destinationToken"], .string("frozen-token"))
++        XCTAssertEqual(attempt["spec"]?["versionId"], .string("version"))
++        let before = try await db.query("SELECT * FROM request_dedup ORDER BY rowid")
++        let reopened = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
++        try await reopened.recoverInterruptedExports()
++        let after = try await db.query("SELECT * FROM request_dedup ORDER BY rowid")
++        let exports = try await db.query("SELECT count(*) FROM exports")
++        let versionsAfter = try await db.query("SELECT * FROM render_versions"), projectsAfter = try await db.query("SELECT * FROM projects")
++        XCTAssertEqual(before, after); XCTAssertEqual(exports, [[.int(1)]])
++        XCTAssertEqual(versions, versionsAfter); XCTAssertEqual(projects, projectsAfter)
++        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("automatic.wav").path))
++        let integrity = try await db.query("PRAGMA integrity_check"), foreignKeys = try await db.query("PRAGMA foreign_key_check")
++        XCTAssertEqual(integrity, [[.text("ok")]]); XCTAssertTrue(foreignKeys.isEmpty)
++    }
++
++    func testRecoveryRollsBackTheWholeAttemptWhenJobProjectionFails() async throws {
++        let (db, _, _) = try await fixture(); try await seed(db)
++        try await db.execute("CREATE TRIGGER reject_projection BEFORE UPDATE ON jobs BEGIN SELECT RAISE(ABORT,'projection failure'); END")
++        do { try await db.recoverInterruptedExports(); XCTFail("Expected failed transaction") } catch { }
++        let exports = try await db.query("SELECT * FROM exports")
++        let dedup = try await db.query("SELECT * FROM request_dedup WHERE idempotency_key='auto-export-job'")
++        let job = try await db.renderJob("job")
++        XCTAssertTrue(exports.isEmpty); XCTAssertTrue(dedup.isEmpty); XCTAssertNil(job.document["outputExport"])
++        try await db.execute("DROP TRIGGER reject_projection")
++        try await db.recoverInterruptedExports()
++        let recovered = try await db.exportDocument("auto-job")
++        XCTAssertEqual(recovered["state"], .string("failed"))
++    }
++
++    func testEligibilityAndNonPassingQCDoNotLoseOrInventRequests() async throws {
++        let (db, _, _) = try await fixture()
++        try await seed(db, id: "disabled", enabled: false)
++        try await seed(db, id: "uncommitted", publication: false)
++        try await seed(db, id: "wrong-version", version: "missing")
++        try await seed(db, id: "malformed", spec: .string("invalid"))
++        for qc in ["WARN", "FAIL"] {
++            try await seed(db, id: qc, state: "partial")
++            try await db.execute("UPDATE jobs SET document=json_set(document,'$.result.qcOverall',?) WHERE id=?", params: [.text(qc), .text(qc)])
++        }
++        try await db.recoverInterruptedExports()
++        let ids = try await db.query("SELECT id FROM exports ORDER BY id")
++        XCTAssertEqual(ids, [[.text("auto-FAIL")], [.text("auto-WARN")]])
++        for qc in ["WARN", "FAIL"] {
++            let job = try await db.renderJob(qc)
++            XCTAssertEqual(job.state, "partial"); XCTAssertEqual(job.document["outputExport"]?["state"], .string("failed"))
++        }
++    }
++
++    func testTerminalOutcomesAndDedupAreNeverReplacedWithInterruption() async throws {
++        let (db, _, _) = try await fixture()
++        for terminal in ["completed", "partial", "cancelled", "failed"] {
++            try await seed(db, id: terminal)
++            _ = try await db.claimQueuedAutoExport(jobID: terminal, versionID: "version")
++            let req = try await request(db, id: terminal)
++            _ = try await db.admitExport(req, id: "auto-" + terminal, versionID: "version", spec: try XCTUnwrap(req.jsonPayload?["spec"]))
++            try await db.execute("UPDATE exports SET document=json_set(document,'$.state',?,'$.error','original-outcome') WHERE id=?", params: [.text(terminal), .text("auto-" + terminal)])
++            let response = terminal == "completed" || terminal == "partial"
++                ? IPCResponseEnvelope.success(requestId: "old", result: ["state": terminal])
++                : IPCResponseEnvelope.failure(requestId: "old", code: "EXPORT_FAILED", messageKey: "original-outcome")
++            try await db.storeDedupResponse(sessionID: req.sessionId, idempotencyKey: "auto-export-" + terminal, requestHash: req.semanticHash(), responseJSON: String(decoding: JSONEncoder().encode(response), as: UTF8.self))
++        }
++        let before = try await db.query("SELECT * FROM exports ORDER BY id"), dedupBefore = try await db.query("SELECT * FROM request_dedup ORDER BY rowid")
++        try await db.recoverInterruptedExports()
++        let after = try await db.query("SELECT * FROM exports ORDER BY id"), dedupAfter = try await db.query("SELECT * FROM request_dedup ORDER BY rowid")
++        XCTAssertEqual(before, after); XCTAssertEqual(dedupBefore, dedupAfter)
++        for terminal in ["completed", "partial", "cancelled", "failed"] {
++            let job = try await db.renderJob(terminal)
++            XCTAssertEqual(job.document["outputExport"]?["state"], .string(terminal))
++            XCTAssertEqual(job.document["outputExport"]?["error"], .string("original-outcome"))
++        }
++    }
++
++    func testBusyLeaseAndMalformedFirstPageDoNotStarveLaterJobs() async throws {
++        let (db, _, _) = try await fixture(); try await seed(db, id: "busy")
++        let held = try await db.exportOperationLease(IPCRequestEnvelope(command: "export.start", idempotencyKey: "auto-export-busy"))
++        defer { held.closeOnce() }
++        try await seed(db, id: "malformed", spec: .string("invalid"))
++        let doc = try await db.renderJob("malformed").document
++        try await db.execute("""
++            WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x<1000)
++            INSERT INTO jobs SELECT 'malformed-'||x,?,NULL,'completed',0,? FROM n
++            """, params: [.text(snapshot), .text(try CanonicalJSON.serialize(doc.foundation))])
++        try await seed(db, id: "after-page")
++        try await db.recoverInterruptedExports()
++        let ids = try await db.query("SELECT id FROM exports")
++        XCTAssertEqual(ids, [[.text("auto-after-page")]])
++        held.closeOnce()
++        try await db.recoverInterruptedExports()
++        let busy = try await db.exportDocument("auto-busy")
++        XCTAssertEqual(busy["state"], .string("failed"))
++    }
++
++    func testConflictingInitialAttemptIsPreservedWithoutBlockingOtherJobs() async throws {
++        let (db, _, _) = try await fixture(); try await seed(db)
++        let req = IPCRequestEnvelope(command: "export.start", projectId: "A", idempotencyKey: "another-key", jsonPayload: [:])
++        _ = try await db.admitExport(req, id: "auto-job", versionID: "version", spec: .object([:]))
++        let before = try await db.exportDocument("auto-job")
++        try await seed(db, id: "valid")
++        try await db.recoverInterruptedExports()
++        let after = try await db.exportDocument("auto-job"), valid = try await db.exportDocument("auto-valid")
++        let job = try await db.renderJob("job")
++        XCTAssertEqual(before["_operation"], after["_operation"]); XCTAssertNil(job.document["outputExport"])
++        XCTAssertEqual(valid["state"], .string("failed"))
++    }
++
++    func testManualRetryUsesRecoveredParentAndFrozenVersionAfterProjectChanges() async throws {
++        let (db, router, root) = try await fixture(); try await seed(db)
++        try await db.recoverInterruptedExports()
++        let parent = try await db.exportDocument("auto-job")
++        try await db.execute("UPDATE projects SET document=json_set(document,'$.currentVersionId','new-version','$.renderStale',json('true')) WHERE id='A'")
++        let token = await router.securityStore.registerExportDestination(root.appendingPathComponent("automatic.wav"))
++        let coordinator = try ProcessingExportCoordinator(db: db, bridge: AudioEngineBridge(db: db))
++        await coordinator.registerHandlers(on: router)
++        let response = await router.dispatch(IPCRequestEnvelope(sessionId: "retry-session", command: "export.retry", projectId: "A", idempotencyKey: "retry-recovered", jsonPayload: ["exportId": .string("auto-job"), "destinationToken": .string(token)]))
++        XCTAssertFalse(response.ok, "Missing QC/output must still prevent export")
++        let children = try await db.query("SELECT version_id,json_extract(document,'$.parentExportId'),json_extract(document,'$.spec.filename'),json_extract(document,'$._operation.session'),json_extract(document,'$._operation.key') FROM exports WHERE id<>'auto-job'")
++        XCTAssertEqual(children, [[.text("version"), .text("auto-job"), .text("automatic.wav"), .text("retry-session"), .text("retry-child-retry-recovered")]])
++        let parentAfter = try await db.exportDocument("auto-job"), job = try await db.renderJob("job")
++        XCTAssertEqual(parent, parentAfter); XCTAssertEqual(job.document["outputExport"]?["exportId"], .string("auto-job"))
++        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("automatic.wav").path))
++        try await coordinator.shutdown()
++    }
++}
+--- /dev/null
++++ b/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift
+@@ -0,0 +1,148 @@
++import Foundation
++import XCTest
++@testable import AudioStudioApp
++import StudioBackend
++import StudioFixtures
++
++#if DEBUG
++@MainActor
++final class SaveCompletionTests: XCTestCase {
++    private func fixture() async throws -> (DatabaseStore, IPCCommandRouter, StudioBackendController, StudioUIState) {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent("save-completion-\(UUID().uuidString)")
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
++        let router = try IPCCommandRouter(db: db, backupDirectory: root.appendingPathComponent("backups"))
++        let created = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: "A", idempotencyKey: "create", jsonPayload: ["name": .string("A"), "type": .string("multitrack")]))
++        XCTAssertTrue(created.ok)
++        let controller = StudioBackendController(), state = StudioUIState()
++        state.liveProjectId = "A"; state.liveProjectRevision = 2; state.liveRenderStale = false
++        controller.configureForTesting(router: router, db: db, projectID: "A", revision: 2)
++        return (db, router, controller, state)
++    }
++
++    nonisolated private static func graph(revision: Int, stale: Bool = true) -> String {
++        "{\"projects\":[{\"id\":\"A\",\"name\":\"A\",\"type\":\"multitrack\",\"sample_rate\":48000,\"revision\":\(revision),\"document\":\"{\\\"renderStale\\\":\(stale)}\"}]}"
++    }
++
++    private func stubSave(_ router: IPCCommandRouter) async {
++        await router.registerHandler(for: "project.save") { request in
++            .success(requestId: request.requestId, result: ["revision": "3"])
++        }
++    }
++
++    func testSwitchDuringInspectAndSwitchBackCannotApplyOldCompletion() async throws {
++        for returnToA in [false, true] {
++            let (db, router, controller, state) = try await fixture()
++            await stubSave(router)
++            await router.registerHandler(for: "project.inspect") { request in
++                await MainActor.run {
++                    controller.configureForTesting(router: router, db: db, projectID: "B", revision: 3)
++                    if returnToA { controller.configureForTesting(router: router, db: db, projectID: "A", revision: 3) }
++                    state.liveProjectId = returnToA ? "A" : "B"; state.liveProjectRevision = 3
++                    state.liveRenderStale = true; state.toastMessage = "New context"
++                }
++                return .success(requestId: request.requestId, result: ["revision": "3", "graphJson": "{}"])
++            }
++            await controller.handleUICommand("project.save", state: state)
++            XCTAssertEqual(state.liveProjectId, returnToA ? "A" : "B")
++            XCTAssertTrue(state.liveRenderStale); XCTAssertEqual(state.toastMessage, "New context")
++        }
++    }
++
++    func testSwitchDuringHistoryAwaitCannotApplyOldCompletion() async throws {
++        let (db, router, controller, state) = try await fixture(); await stubSave(router)
++        let entered = AsyncStream<Void>.makeStream(), release = DispatchSemaphore(value: 0)
++        defer { release.signal() }
++        await router.registerHandler(for: "project.inspect") { request in
++            Task.detached {
++                do {
++                    try await db.inTransaction {
++                        entered.continuation.yield(())
++                        _ = release.wait(timeout: .now() + 10)
++                    }
++                } catch { entered.continuation.finish() }
++            }
++            guard await entered.stream.first(where: { _ in true }) != nil else {
++                return .failure(requestId: request.requestId, code: "TEST_TIMEOUT", messageKey: "project.saveFailed")
++            }
++            return .success(requestId: request.requestId, result: ["revision": "3", "graphJson": Self.graph(revision: 3)])
++        }
++        let save = Task { await controller.handleUICommand("project.save", state: state) }
++        let deadline = ContinuousClock.now + .seconds(5)
++        while state.liveProjectRevision != 3 && ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(5)) }
++        XCTAssertEqual(state.liveProjectRevision, 3, "Save must reach hydration before the history barrier is released")
++        controller.configureForTesting(router: router, db: db, projectID: "B", revision: 3)
++        state.liveProjectId = "B"; state.liveRenderStale = true; state.toastMessage = "B context"
++        release.signal()
++        await save.value
++        XCTAssertEqual(state.liveProjectId, "B"); XCTAssertTrue(state.liveRenderStale)
++        XCTAssertEqual(state.toastMessage, "B context")
++    }
++
++    func testNewerRevisionHydratesWithoutRestoringOldStaleState() async throws {
++        let (_, router, controller, state) = try await fixture(); await stubSave(router)
++        await router.registerHandler(for: "project.inspect") { request in
++            .success(requestId: request.requestId, result: ["revision": "4", "graphJson": Self.graph(revision: 4)])
++        }
++        await controller.handleUICommand("project.save", state: state)
++        XCTAssertEqual(state.liveProjectRevision, 4); XCTAssertEqual(controller.activeProjectRevision, 4)
++        XCTAssertTrue(state.liveRenderStale); XCTAssertNil(state.toastMessage)
++    }
++
++    func testNewNoticeAndChangedPresentationArePreserved() async throws {
++        for selectedVersion in [nil, "historical-version"] as [String?] {
++            let (_, router, controller, state) = try await fixture(); await stubSave(router)
++            await router.registerHandler(for: "project.inspect") { request in
++                await MainActor.run {
++                    _ = state.beginToastOperation(); state.toastMessage = "Newer action"
++                    state.liveSelectedVersionID = selectedVersion
++                    state.updateRenderStatus(selectedID: selectedVersion, currentID: "current-version", invalidated: true, projectRevision: 3, versionRevision: 2)
++                    state.currentRoute = .results(stale: true)
++                }
++                return .success(requestId: request.requestId, result: ["revision": "3", "graphJson": Self.graph(revision: 3)])
++            }
++            await controller.handleUICommand("project.save", state: state)
++            XCTAssertEqual(state.toastMessage, "Newer action"); XCTAssertTrue(state.liveRenderStale)
++            XCTAssertEqual(state.currentRoute, .results(stale: true))
++        }
++    }
++
++    func testInspectFailureDoesNotReportSuccessfulSynchronization() async throws {
++        let (_, router, controller, state) = try await fixture(); await stubSave(router)
++        await router.registerHandler(for: "project.inspect") { request in
++            .failure(requestId: request.requestId, code: "READ_FAILED", messageKey: "project.saveFailed")
++        }
++        await controller.handleUICommand("project.save", state: state)
++        XCTAssertNotEqual(state.toastMessage, state.t("Đã lưu dự án."))
++        XCTAssertEqual(state.liveProjectRevision, 2)
++    }
++
++    func testMalformedRefreshCannotReplaceANewerNotice() async throws {
++        let (_, router, controller, state) = try await fixture(); await stubSave(router)
++        await router.registerHandler(for: "project.inspect") { request in
++            await MainActor.run { _ = state.beginToastOperation(); state.toastMessage = "Newer notice" }
++            return .success(requestId: request.requestId, result: ["revision": "3", "graphJson": "{}"])
++        }
++        await controller.handleUICommand("project.save", state: state)
++        XCTAssertEqual(state.toastMessage, "Newer notice")
++    }
++
++    func testRealSavePreservesStoredRenderStateAndDoesNotAddUndoEntry() async throws {
++        let (db, router, controller, state) = try await fixture()
++        try await db.execute("UPDATE projects SET document=json_set(document,'$.renderStale',json('true')) WHERE id='A'")
++        let archive = try await db.projectArchive(projectID: "A")
++        try state.hydrateLiveProject(id: "A", name: "A", graphJSON: archive.json())
++        controller.configureForTesting(router: router, db: db, projectID: "A", revision: 0)
++        let before = try await db.query("SELECT document FROM projects WHERE id='A'")
++        await controller.handleUICommand("project.save", state: state)
++        let after = try await db.query("SELECT document,revision FROM projects WHERE id='A'")
++        guard case .text(let beforeJSON) = before.first?.first, case .text(let afterJSON) = after.first?.first else { return XCTFail("Missing project document") }
++        var beforeDocument = try XCTUnwrap(JSONValue.decode(Data(beforeJSON.utf8)).object)
++        var afterDocument = try XCTUnwrap(JSONValue.decode(Data(afterJSON.utf8)).object)
++        beforeDocument.removeValue(forKey: "revision"); afterDocument.removeValue(forKey: "revision")
++        XCTAssertEqual(afterDocument, beforeDocument)
++        XCTAssertEqual(after.first?.last, .int(1)); XCTAssertEqual(state.liveProjectRevision, 1)
++        XCTAssertTrue(state.liveRenderStale); XCTAssertEqual(state.toastMessage, state.t("Đã lưu dự án."))
++        XCTAssertTrue(state.undoStack.isEmpty); XCTAssertTrue(state.redoStack.isEmpty)
++    }
++}
++#endif

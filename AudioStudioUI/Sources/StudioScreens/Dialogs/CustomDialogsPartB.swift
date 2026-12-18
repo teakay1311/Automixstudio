@@ -9,7 +9,7 @@ public struct CustomDialogsPartB: View {
     @State private var presetName = ""
     @State private var autoTimeText = "01:12.000"
     @State private var autoValueText = "+0,8 dB"
-    @State private var batchModeLabel = "Thông minh"
+    @State private var batchModeLabel = ""
     @State private var batchStyleSelection: String? = nil
     @State private var batchAutoExport: Bool? = nil
 
@@ -238,15 +238,17 @@ public struct CustomDialogsPartB: View {
             let editingJob = StudioRenderEnvironment.isSnapshotMode
                 ? nil
                 : (state.queueJobs.first(where: { $0.id == state.liveEditingQueueJobID }) ?? state.queueJobs.first(where: { $0.kind == .audio && $0.runtimeState == "queued" }))
-            let activeStyle = batchStyleSelection ?? state.liveSelectedMasteringProfile
+            let frozen = state.liveQueuedIntentJSON.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] } ?? [:]
+            let frozenMode = ["fast":"Nhanh", "smart":"Thông minh", "professional":"Chuyên nghiệp"][frozen["mode"] as? String ?? "smart"] ?? "Thông minh"
+            let activeStyle = batchStyleSelection ?? (frozen["styleTarget"] as? String ?? "balanced")
             ModalBackdropContainer(state: state, backdrop: .overview, width: 800, height: 490, sidebarWidth: sidebarWidth) {
                 VStack(alignment: .leading, spacing: 14) {
                     header("Chỉnh công việc hàng đợi", "Chỉ thay snapshot của tác vụ đang chờ; tác vụ đang chạy không đổi.")
                     StudioControlRow(label: "Dự án", value: StudioRenderEnvironment.isSnapshotMode ? "Acoustic Session" : (editingJob?.title ?? state.selectedProjectName))
-                    StudioControlRow(label: "Công việc", value: StudioRenderEnvironment.isSnapshotMode ? "Mix & Master" : (editingJob?.subtitle ?? "Mix & Master"))
+                    StudioControlRow(label: "Công việc", value: StudioRenderEnvironment.isSnapshotMode ? "Mix & Master" : (["mix_master":"Mix & Master", "mix_only":"Chỉ Mixing", "master_only":"Chỉ Mastering", "restore_only":"Chỉ phục hồi", "separate_only":"Chỉ tách nhạc"][frozen["task"] as? String ?? "mix_master"] ?? "Mix & Master"))
                     StudioControlRow(
                         label: "Chế độ",
-                        value: StudioRenderEnvironment.isSnapshotMode ? "Thông minh" : batchModeLabel,
+                        value: StudioRenderEnvironment.isSnapshotMode ? "Thông minh" : (batchModeLabel.isEmpty ? frozenMode : batchModeLabel),
                         kind: .select,
                         options: StudioRenderEnvironment.isSnapshotMode ? [] : ["Nhanh", "Thông minh", "Chuyên nghiệp"],
                         onSelectOption: { batchModeLabel = $0 }
@@ -258,7 +260,7 @@ public struct CustomDialogsPartB: View {
                         options: StudioRenderEnvironment.isSnapshotMode ? [] : ["balanced", "warm", "bright", "punchy", "wide", "vocal_focus", "natural", "reference_match", "custom"],
                         onSelectOption: { batchStyleSelection = $0 }
                     )
-                    let autoExportOn = batchAutoExport ?? state.dialogCheckboxValues["batch.autoExport", default: false]
+                    let autoExportOn = batchAutoExport ?? state.liveQueuedAutoExport
                     StudioControlRow(label: "Xuất tự động", value: autoExportOn ? "Bật" : "Tắt", kind: .toggle) { on in
                         batchAutoExport = on
                     }
@@ -267,7 +269,7 @@ public struct CustomDialogsPartB: View {
                     HStack(spacing: 10) {
                         Spacer()
                         StudioButton("Hủy", kind: .secondary, width: 100, height: 36) {
-                            batchAutoExport = nil
+                            batchAutoExport = nil; batchModeLabel = ""; batchStyleSelection = nil
                             state.liveEditingQueueJobID = nil
                             state.activeDialog = nil
                         }
@@ -278,25 +280,23 @@ public struct CustomDialogsPartB: View {
                             } else {
                                 let jid = editingJob?.id ?? state.liveEditingQueueJobID ?? state.liveActiveJobID ?? ""
                                 state.liveEditingQueueJobID = nil
-                                let canonicalMode: String = switch batchModeLabel {
+                                let canonicalMode: String = switch (batchModeLabel.isEmpty ? frozenMode : batchModeLabel) {
                                 case "Nhanh": "fast"
                                 case "Chuyên nghiệp": "professional"
                                 default: "smart"
-                                }
-                                if let changedAuto = batchAutoExport {
-                                    state.dialogCheckboxValues["batch.autoExport"] = changedAuto
-                                    state.dispatchAction("settings.update", payload: ["path": "openResultOnCompletion", "value": changedAuto ? "true" : "false"])
-                                    batchAutoExport = nil
                                 }
                                 state.dispatchAction("queue.saveJob", payload: [
                                     "jobId": jid,
                                     "mode": canonicalMode,
                                     "styleTarget": activeStyle,
+                                    "autoExport": autoExportOn ? "true" : "false",
                                 ])
+                                batchAutoExport = nil; batchModeLabel = ""; batchStyleSelection = nil
                             }
                         }
                     }
                 }.padding(24).frame(height: 490)
+                .onAppear { batchAutoExport = nil; batchModeLabel = ""; batchStyleSelection = nil }
             }
 
         case .a139_export_restored:

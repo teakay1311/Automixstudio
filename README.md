@@ -7,7 +7,7 @@
 <p align="center">Ghép giọng hát với nhạc nền, cân chỉnh từng track và hoàn thiện bản nhạc ngay trên máy Mac.</p>
 
 <p align="center">
-  <a href="https://github.com/teakay1311/Automixstudio/releases/latest/download/AutoMixStudio-6.1.1-arm64.dmg"><strong>Tải AutoMixStudio 6.1.1 cho Mac</strong></a> ·
+  <a href="https://github.com/teakay1311/Automixstudio/releases/latest/download/AutoMixStudio-6.1.2-arm64.dmg"><strong>Tải AutoMixStudio 6.1.2 cho Mac</strong></a> ·
   <a href="https://github.com/teakay1311/Automixstudio/releases/latest">Xem bản phát hành</a>
 </p>
 
@@ -23,7 +23,7 @@
 
 ## Cài đặt
 
-1. [Tải tệp DMG](https://github.com/teakay1311/Automixstudio/releases/latest/download/AutoMixStudio-6.1.1-arm64.dmg) và mở tệp vừa tải.
+1. [Tải tệp DMG](https://github.com/teakay1311/Automixstudio/releases/latest/download/AutoMixStudio-6.1.2-arm64.dmg) và mở tệp vừa tải.
 2. Kéo **AutoMixStudio** vào **Applications** (Ứng dụng).
 3. Mở **AutoMixStudio** trong Applications.
 
@@ -49,4 +49,4 @@ Bản này được ký cục bộ (ad hoc), chưa được Apple công chứng.
 
 ## Mã nguồn và giấy phép
 
-Mã do dự án phát hành theo [Apache License 2.0](LICENSE). JUCE, pluginval và các thư viện đi kèm có [giấy phép riêng](THIRD_PARTY_NOTICES.md). Xem [hướng dẫn build](docs/BUILD.md) và [mã nguồn đi kèm bản phát hành](https://github.com/teakay1311/Automixstudio/releases/tag/v6.1.1).
+Mã do dự án phát hành theo [Apache License 2.0](LICENSE). JUCE, pluginval và các thư viện đi kèm có [giấy phép riêng](THIRD_PARTY_NOTICES.md). Xem [hướng dẫn build](docs/BUILD.md) và [mã nguồn đi kèm bản phát hành](https://github.com/teakay1311/Automixstudio/releases/tag/v6.1.2).

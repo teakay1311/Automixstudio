@@ -1,0 +1,42 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "status": "modified",
+    "insertions": 442,
+    "deletions": 159,
+    "review_status": "reviewed",
+    "reason": "Read complete HEAD diff, latest source changes, shared Swift rule and concrete callers; fresh matched-source regression and independent runtime probe"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "status": "modified",
+    "insertions": 237,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Read complete HEAD diff, latest source changes, shared Swift rule and concrete callers; fresh matched-source regression and independent runtime probe"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "status": "modified",
+    "insertions": 106,
+    "deletions": 5,
+    "review_status": "reviewed",
+    "reason": "Read complete HEAD diff, latest source changes, shared Swift rule and concrete callers; fresh matched-source regression and independent runtime probe"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 39,
+    "deletions": 23,
+    "review_status": "reviewed",
+    "reason": "Read complete HEAD diff, latest source changes, shared Swift rule and concrete callers; fresh matched-source regression and independent runtime probe"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+    "status": "modified",
+    "insertions": 41,
+    "deletions": 9,
+    "review_status": "reviewed",
+    "reason": "Read complete HEAD diff, latest source changes, shared Swift rule and concrete callers; fresh matched-source regression and independent runtime probe"
+  }
+]

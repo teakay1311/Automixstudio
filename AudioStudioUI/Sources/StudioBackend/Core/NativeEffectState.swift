@@ -21,10 +21,7 @@ enum NativeEffectState {
         func validate(_ patch: [String: JSONValue]) throws {
             for (key, value) in patch {
                 guard let parameter = definitions[key] else { throw DatabaseError.invalidMutation("effect.unknownParameter") }
-                var schema: [String: JSONValue] = [:]
-                for field in ["type", "enum"] { schema[field] = parameter[field] }
-                schema["minimum"] = parameter["min"]; schema["maximum"] = parameter["max"]
-                try JSONSchemaValidator(root: .object(schema)).validate(value)
+                try NativeParameterSchema.validate(value, definition: parameter)
             }
         }
         try validate(params.filter { $0.key != "bands" })
@@ -152,5 +149,20 @@ enum ExternalPluginEffectState {
             "tailPolicy": .string(tail),
             "pluginPin": .object(normalizedPin),
         ]
+    }
+}
+
+/// Preserve nested object constraints instead of weakening structured parameters to free JSON.
+enum NativeParameterSchema {
+    static func validate(_ value: JSONValue, definition: JSONValue) throws {
+        var schema: [String: JSONValue] = [:]
+        for field in ["type", "enum", "properties", "required", "additionalProperties"] { schema[field] = definition[field] }
+        schema["minimum"] = definition["min"]; schema["maximum"] = definition["max"]
+        try JSONSchemaValidator(root: .object(schema)).validate(value)
+        if definition["reference"] == .string("region"), value.object != nil {
+            guard let start = value["startFrame"]?.integer, let end = value["endFrame"]?.integer, start < end else {
+                throw DatabaseError.invalidMutation("effect.invalidRegion")
+            }
+        }
     }
 }

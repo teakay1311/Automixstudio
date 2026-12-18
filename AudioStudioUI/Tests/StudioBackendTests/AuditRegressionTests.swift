@@ -49,16 +49,24 @@ extension AuditRegressionTests {
             XCTAssertFalse(failed.ok)
             XCTAssertFalse(FileManager.default.fileExists(atPath:destination.path), "Failed DB publication must not leave an apparently completed export")
             let rows = try await db.query("SELECT count(*) FROM exports WHERE version_id=?", params:[.text(version)])
-            XCTAssertEqual(rows[0][0], .int(0), "Export history and replay response must commit together")
+            XCTAssertEqual(rows[0][0], .int(failure == "request_dedup" ? 1 : 0), "An admitted attempt remains in history; no completed export may survive failed publication")
             let dedup = try await db.query("SELECT count(*) FROM request_dedup WHERE idempotency_key='export-publication'")
             XCTAssertEqual(dedup[0][0], .int(0))
             XCTAssertEqual(try CanonicalJSON.sha256Hex(fileAt:source), sourceHash)
             try await db.execute("DROP TRIGGER qa_export_failure")
-            let success = await router.dispatch(request)
+            let nextRequest: IPCRequestEnvelope
+            if failure == "request_dedup" {
+                let interrupted = await router.dispatch(request)
+                XCTAssertFalse(interrupted.ok, "Replaying an interrupted key must never encode twice")
+                let attempts = try await db.query("SELECT id FROM exports WHERE version_id=?",params:[.text(version)])
+                guard case .text(let parent) = attempts.first?.first else { return XCTFail("Missing admitted attempt") }
+                nextRequest = IPCRequestEnvelope(command:"export.retry",projectId:"A",idempotencyKey:"retry-publication",jsonPayload:["exportId":.string(parent)])
+            } else { nextRequest = request }
+            let success = await router.dispatch(nextRequest)
             XCTAssertTrue(success.ok, success.error?.messageKey ?? "")
-            let replay = await router.dispatch(request)
+            let replay = await router.dispatch(nextRequest)
             XCTAssertEqual(replay.result, success.result)
-            let committed = try await db.query("SELECT count(*) FROM exports WHERE version_id=?", params:[.text(version)])
+            let committed = try await db.query("SELECT count(*) FROM exports WHERE version_id=? AND json_extract(document,'$.state')='completed'", params:[.text(version)])
             XCTAssertEqual(committed[0][0], .int(1))
             let temporary = try FileManager.default.contentsOfDirectory(atPath: root.path).filter { $0.hasPrefix(".automix-export-") }
             XCTAssertTrue(temporary.isEmpty)
@@ -763,7 +771,8 @@ extension AuditRegressionTests {
         let changed=await router.dispatch(export("changed.wav"));XCTAssertFalse(changed.ok)
         XCTAssertFalse(FileManager.default.fileExists(atPath:destination.appendingPathComponent("changed.wav").path))
         XCTAssertEqual(try CanonicalJSON.sha256Hex(fileAt:source),sourceHash)
-        let count=try await db.query("SELECT count(*) FROM exports WHERE version_id=?",params:[.text(versionID)]);XCTAssertEqual(count[0][0],.int(1))
+        let count=try await db.query("SELECT count(*) FROM exports WHERE version_id=? AND json_extract(document,'$.state')='completed'",params:[.text(versionID)]);XCTAssertEqual(count[0][0],.int(1))
+        let failedAttempts=try await db.query("SELECT count(*) FROM exports WHERE version_id=? AND json_extract(document,'$.state')='failed'",params:[.text(versionID)]);XCTAssertEqual(failedAttempts[0][0],.int(2))
         try await processor.shutdown()
     }
 }

@@ -1,0 +1,20 @@
+{
+  "AudioStudioUI/Sources": {
+    "files": 125,
+    "missing": [],
+    "extra": [],
+    "mismatch": []
+  },
+  "AudioStudioUI/Tests": {
+    "files": 45,
+    "missing": [],
+    "extra": [],
+    "mismatch": []
+  },
+  "NativeWorkers/tests": {
+    "files": 2,
+    "missing": [],
+    "extra": [],
+    "mismatch": []
+  }
+}

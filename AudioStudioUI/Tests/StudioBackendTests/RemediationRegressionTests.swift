@@ -935,7 +935,7 @@ final class RemediationRegressionTests: XCTestCase {
             let timingOn = EffectParamCodec.buildGroupedParams(spec: timingSpec, store: store, keyFor: { $0.id }, sliders: [:], toggles: ["Chỉnh biểu diễn": true], selects: [:])
             XCTAssertNotNil(timingOn["timing"]?["timing.stretch"])
             XCTAssertNotNil(timingOn["timing"]?["timing.preserveFormant"])
-            XCTAssertNotNil(timingOn["timing"]?["timing.region"])
+            if let region = timingOn["timing"]?["timing.region"] { XCTAssertTrue(region is NSNull || region is [String:Int], "A region must be structured or null, never a label") }
 
             // H-08: a13_pitch_timing Key / scale options include "Auto" + keys, and "Auto" encodes key="auto" cleanly
             let keyOpts = EffectParamCodec.selectOptions(for: selectParam(.a13_pitch_timing, "Key / scale"), entry: nil, artboardID: .a13_pitch_timing)

@@ -1,0 +1,10 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+    "start_line": 272,
+    "end_line": 273,
+    "category": "bug",
+    "severity": "low",
+    "content": "[P3] Giữ lý do từ chối cân độ to khi bỏ measurement. Với cặp PCM đo được nhưng lệch quá 12 dB, bridge trả reason=range. Nhánh này đặt measurement=nil cho mọi result có reason, khiến loudnessReason ở dòng 212 thành unmeasured; controller chuyển giá trị đó vào UI, hiển thị Chưa đủ dữ liệu thay cho cảnh báo chênh lệch vượt giới hạn an toàn (cả VI/EN). Cùng probe với baseline trước R1/R2 báo đúng. Gain vẫn unity và byte âm thanh không đổi. Giữ failure reason độc lập với cache gain, hoặc giữ descriptor lỗi không thể được dùng như measurement ready; thêm ca đo thật qua player đến UI."
+  }
+]

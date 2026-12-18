@@ -8,6 +8,17 @@ P=Path(__file__).parent
 D=json.loads((P/'contracts/plugin_domain.schema.json').read_text()); REC=json.loads((P/'registries/capability_recipes.json').read_text())['recipes']; AL={x['canonicalId']:x for x in json.loads((P/'registries/parameter_aliases.json').read_text())['entries']}
 def require(ok,msg):
     if not ok: raise ValueError(msg)
+def number(x):
+    if isinstance(x,bool) or not isinstance(x,(int,float)):return False
+    try:return math.isfinite(x)
+    except (OverflowError,TypeError):return False
+def same_value(a,b):
+    return (type(a) is bool)==(type(b) is bool) and a==b
+def fixed_value(a,v):
+    ar=a['autoRange']
+    if a['type']=='number':return number(v) and (ar[0]<=v<=ar[1] if ar is not None else same_value(v,a['default']))
+    if a['type']=='boolean':return type(v) is bool and same_value(v,a['default'])
+    return a['enum'] is not None and any(same_value(v,x) for x in a['enum'])
 def finite(x):
     if isinstance(x,float): require(math.isfinite(x),'nonfinite')
     elif isinstance(x,dict):
@@ -36,7 +47,7 @@ def mapping(m,descriptors):
     if m['status']=='verified':
         require(m['nativeParamId'] in descriptors,'missing native descriptor');n=descriptors[m['nativeParamId']];require(not any(n[k] for k in ('hidden','meter','readOnly')),'not writable');require(lo is not None or bool(allowed),'empty safe domain'); ar=p['autoRange'];
         if p['type']=='number':require(ar is not None and lo is not None and ar[0]<=lo<=hi<=ar[1],'outside canonical auto range')
-        if p['enum'] is not None:require(bool(allowed) and all(x in p['enum'] for x in allowed),'outside canonical enum')
+        if p['enum'] is not None:require(bool(allowed) and all(any(same_value(x,y) for y in p['enum']) for x in allowed),'outside canonical enum')
         if p['type']=='boolean':require(bool(allowed) and all(type(x) is bool for x in allowed),'not boolean domain')
     for dep in m['requires']:condition(dep,descriptors)
 def samples(m):
@@ -55,7 +66,7 @@ def profile(p,records,installation=None):
         require(p['environment']['externalStateKnown'] and p['environment']['pluginvalHash'] is not None,'environment incomplete');rec=REC[cap['effectType']];require(rec['autoEnabled'],'no numerical auto recipe');base=cap['baseline'];require(all(k in des for k in base['nativeParams']),'unknown baseline param')
         maps=[m for m in cap['mappings'] if m['status']=='verified'];keys=[m['canonicalId'] for m in maps];require(len(keys)==len(set(keys)),'release one band/slot per capability');require(len({m['nativeParamId'] for m in maps})==len(maps),'ambiguous native write');fixed=cap['fixedCanonical'];require(set(fixed)<=set(rec['fixedAllowed']) and not(set(fixed)&set(keys)),'invalid fixed setting');require(set(rec['required'])<=set(keys)|set(fixed),'required mapping absent')
         for key,value in fixed.items():
-            a=AL[key];ar=a['autoRange'];require((isinstance(value,(int,float)) and ((ar is not None and ar[0]<=value<=ar[1]) or (ar is None and value==a['default']))) or (a['enum'] is not None and value in a['enum']),'fixed value outside range')
+            require(fixed_value(AL[key],value),'fixed value outside range')
         for ctx in cap['contexts']:
             require(ctx['channels']==ctx['mainInputChannels']==ctx['outputChannels'],'unverified channel conversion');
             for c in ctx['modeConditions']:condition(c,des)
@@ -69,7 +80,7 @@ def profile(p,records,installation=None):
             for m in maps:
                 require(set(m['evidenceIds'])<=set(cap['evidenceIds']),'mapping evidence not in capability');mk=m['canonicalId']
                 for sample in samples(m):
-                    rows=[e for e in subset if e['evidenceId'] in m['evidenceIds'] and e['metricId']=='mapping_roundtrip_normalized' and e['mappingKey']==mk and e['canonicalValue']==sample];threshold=rec['metrics']['mapping_roundtrip_normalized'];require({0,1}<={e['repeatIndex'] for e in rows if e['outcome']=='pass' and e['expected']==threshold} and all(e['outcome']=='pass' and e['expected']==threshold for e in rows),'missing mapping measurement '+mk)
+                    rows=[e for e in subset if e['evidenceId'] in m['evidenceIds'] and e['metricId']=='mapping_roundtrip_normalized' and e['mappingKey']==mk and same_value(e['canonicalValue'],sample)];threshold=rec['metrics']['mapping_roundtrip_normalized'];require({0,1}<={e['repeatIndex'] for e in rows if e['outcome']=='pass' and e['expected']==threshold} and all(e['outcome']=='pass' and e['expected']==threshold for e in rows),'missing mapping measurement '+mk)
     return True
 
 def eligible_configuration(p,records,installation,capability_id,context,values,configuration_evidence):
@@ -81,9 +92,9 @@ def eligible_configuration(p,records,installation,capability_id,context,values,c
     require(cap is not None and context in cap['contexts'],'context not verified')
     maps={m['canonicalId']:m for m in cap['mappings'] if m['status']=='verified'}
     require(set(values)==set(maps)|set(cap['fixedCanonical']),'incomplete candidate vector')
-    require(all(values[k]==v for k,v in cap['fixedCanonical'].items()),'fixed setting altered')
+    require(all(same_value(values[k],v) for k,v in cap['fixedCanonical'].items()),'fixed setting altered')
     for k,m in maps.items():
-        d=m['domain'];v=values[k];require(v in d['allowedValues'] if d['allowedValues'] else isinstance(v,(int,float)) and d['min']<=v<=d['max'],'candidate outside domain')
+        d=m['domain'];v=values[k];require(any(same_value(v,x) for x in d['allowedValues']) if d['allowedValues'] else number(v) and d['min']<=v<=d['max'],'candidate outside domain')
     key=digest({'profileHash':p['profileHash'],'capabilityId':capability_id,'context':context,'values':values})
     rec=REC[cap['effectType']]; required=set(rec['metrics'])-{'mapping_roundtrip_normalized','pluginval_exit','host_smoke','state_roundtrip'}
     for metric in required:

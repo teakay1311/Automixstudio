@@ -1,0 +1,1517 @@
+--- a/AudioEngine/worker_main.py
++++ b/AudioEngine/worker_main.py
+@@ -12,12 +12,12 @@
+ import soundfile as sf
+ 
+ from .ai_adapters import verify_local_model_sha256
+-from .analyzer import extract_features
++from .analyzer import extract_features, measure_loudness_bs1770
+ from .decision import detect_issues_and_plan
+ from .dsp import apply_effect
+ from .exporter import _protect_sources, _temporary_output, export_audio
+ from .intent_parser import parse_intent
+-from .io_engine import compute_waveform_pyramid, decode_float32_pcm
++from .io_engine import compute_waveform_pyramid, decode_float32_pcm, sha256_file
+ from .mastering import MASTERING_PROFILES, master_audio, require_publishable_target
+ from .mixer import mix_tracks
+ from .plugin_probe import discover_plugins, probe_plugin_with_worker, rebind_profile_state, resolve_plugin_worker
+@@ -55,6 +55,43 @@
+     sys.stdout.buffer.flush()
+ 
+ 
++def _measure_playback_pair(msg: dict[str, Any]) -> dict[str, Any]:
++    """Read-only monitor measurements; never analyze/mutate a project or write PCM."""
++    sources = msg.get("sources")
++    if not isinstance(sources, list) or len(sources) != 2 or not all(isinstance(source, dict) for source in sources):
++        raise ValueError("playback.invalidPair")
++
++    def read(index, gain=0.0):
++        source = sources[index]
++        if not isinstance(source, dict) or not isinstance(source.get("sha256"), str) or len(source["sha256"]) != 64:
++            raise ValueError("playback.invalidPair")
++        pcm, rate, info = decode_float32_pcm(source["path"])
++        if (info.sha256 != source["sha256"] or rate != source.get("rate")
++                or info.frames != source.get("frames") or info.channels != source.get("channels")):
++            raise ValueError("playback.pairChanged")
++        if gain:
++            pcm *= np.float32(10 ** (gain / 20))
++        return measure_loudness_bs1770(pcm, rate)["integratedLUFS"]
++
++    if any(sources[0].get(key) != sources[1].get(key) for key in ("rate", "frames", "channels")):
++        return {"ok": True, "status": "unavailable", "reason": "format"}
++    levels = [read(0), read(1)]
++    if any(value is None or not np.isfinite(value) for value in levels):
++        return {"ok": True, "status": "unavailable", "reason": "unmeasured"}
++    target = min(levels)
++    gains = [target - level for level in levels]
++    if min(gains) < -12:
++        return {"ok": True, "status": "unavailable", "reason": "range"}
++    # Recheck only the attenuated side; the other side is already measured at unity.
++    for index, gain in enumerate(gains):
++        if gain and ((level := read(index, gain)) is None or not np.isfinite(level) or abs(level - target) > 0.1):
++            return {"ok": True, "status": "unavailable", "reason": "unmeasured"}
++    if any(sha256_file(source["path"]) != source["sha256"] for source in sources):
++        raise ValueError("playback.pairChanged")
++    return {"ok": True, "status": "ready", "method": "bs1770_pair_v1",
++            "lufsA": levels[0], "lufsB": levels[1], "gainA": gains[0], "gainB": gains[1]}
++
++
+ def handle_request(msg: dict[str, Any]) -> dict[str, Any]:
+     expected_tok = os.environ.get("AUDIOSTUDIO_LAUNCH_TOKEN")
+     if expected_tok and msg.get("launchToken") != expected_tok:
+@@ -63,6 +100,8 @@
+     op = msg.get("op", "")
+     if op == "hello":
+         return {"ok": True, "version": "6.0", "seq": msg.get("seq", 0)}
++    if op == "playback.measurePair":
++        return _measure_playback_pair(msg)
+     if op == "asset.import":
+         pcm, sr, info = decode_float32_pcm(msg["path"], target_sr=msg.get("targetSR"))
+         wave = compute_waveform_pyramid(pcm)
+--- a/AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift
++++ b/AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift
+@@ -185,7 +185,8 @@
+                 } else if state.activePluginModal != nil {
+                     state.activePluginModal = nil
+                 } else if state.activeDialog != nil {
+-                    state.activeDialog = nil
++                    if state.activeDialog == .a31_track_classify { state.cancelRoleDraft() }
++                    else { state.activeDialog = nil }
+                 }
+             }
+             .onAppear {
+--- a/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
++++ b/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
+@@ -84,7 +84,21 @@
+     private var applicationSettingsRevision = 0
+     private var applicationSettingsDocument: JSONValue?
+     private let meterLifetime = MeterLifetime()
+-    deinit { meterLifetime.cancel() }
++    private let loudnessLifetime = MeterLifetime()
++    private var loudnessTask: Task<Void, Never>?
++    private var loudnessRequest: PlaybackLoudnessRequest?
++    private var loudnessGeneration: UUID?
++    private struct PendingRoleProcessing {
++        let context: UUID
++        let selection: UUID
++        let project: String
++        let intent: JSONValue
++        let baseIntent: JSONValue
++        let profile: String
++        let revision: Int
++    }
++    private var pendingRoleProcessing: PendingRoleProcessing?
++    deinit { meterLifetime.cancel(); loudnessLifetime.cancel() }
+ 
+     private var activePluginEditorSessionID: String?
+ 
+@@ -295,7 +309,54 @@
+         state.isPlaying = meter.isPlaying
+         state.livePlaybackTotalFrames = meter.totalFrames
+         state.livePlayheadProgress = meter.totalFrames > 0 ? Double(meter.currentFrame) / Double(meter.totalFrames) : 0
+-        state.liveTimeLabel = nil
++        let rate = max(1, meter.sampleRate)
++        state.liveTimeLabel = "\(Self.formatMMSS(Double(meter.currentFrame) / rate)) / \(Self.formatMMSS(Double(meter.totalFrames) / rate))"
++        if loudnessGeneration != player.fileGeneration {
++            loudnessLifetime.cancel()
++            if let previous = loudnessRequest { player.cancelLoudnessMeasurement(previous) }
++            loudnessGeneration = player.fileGeneration; loudnessRequest = nil
++        }
++        if let bridge = audioBridge, let project = activeProjectId,
++           let request = player.beginLoudnessMeasurement() {
++            loudnessRequest = request
++            let generation = player.fileGeneration, selection = projectSelectionToken
++            let version = player.previewProjectID == nil ? state.liveSelectedVersionID : nil
++            let resources = resourceManager
++            let task = Task { @MainActor [weak self, weak state] in
++                var acquired = false
++                do {
++                    if let resources {
++                        while !acquired {
++                            try Task.checkCancellation()
++                            acquired = await resources.acquireHeavyJobSlot()
++                            if !acquired { try await Task.sleep(for: .milliseconds(250)) }
++                        }
++                    }
++                    if let resources, await resources.evaluatePressure() != .normal {
++                        throw DatabaseError.invalidMutation("playback.resourcePressure")
++                    }
++                    let budgetGB = self?.applicationSettingsDocument?["performance"]?["budgetGB"]?.integer ?? 4
++                    let budget = max(4, min(8, budgetGB)) * 1_073_741_824
++                    let result = try await bridge.measurePlaybackPair(request, projectID: project, versionID: version, memoryBudgetBytes: budget)
++                    if acquired { await resources?.releaseHeavyJobSlot(); acquired = false }
++                    try Task.checkCancellation()
++                    guard let self, let state, self.projectSelectionToken == selection,
++                          player.fileGeneration == generation else { player.cancelLoudnessMeasurement(request); return }
++                    player.finishLoudnessMeasurement(request, result: result)
++                    self.syncPlayback(state)
++                } catch {
++                    if acquired { await resources?.releaseHeavyJobSlot() }
++                    if Task.isCancelled { player.cancelLoudnessMeasurement(request); return }
++                    guard let self, let state, self.projectSelectionToken == selection,
++                          player.fileGeneration == generation else { player.cancelLoudnessMeasurement(request); return }
++                    player.finishLoudnessMeasurement(request, result: .unavailable)
++                    self.syncPlayback(state)
++                }
++            }
++            loudnessTask = task; loudnessLifetime.replace(task)
++        }
++        state.liveLoudnessStatus = player.loudnessStatus
++        state.liveLoudnessReason = player.loudnessReason
+     }
+ 
+     private static func formatMMSS(_ sec: Double) -> String {
+@@ -438,6 +499,11 @@
+     func handleUICommand(_ command: String, extraPayload: [String: String] = [:], state: StudioUIState,
+                          reviewedModel: [String: String]? = nil) async {
+         guard let router else { return }
++        if command == "track.setRoles", let context = extraPayload["roleConfirmation"] {
++            guard state.liveRoleContext?.uuidString == context, state.activeDialog == .a31_track_classify else { return }
++            await confirmRoleDraft(neutral: extraPayload["neutral"] == "true", state: state)
++            return
++        }
+         let toastOwner = noticeOwner(for: command, payload: extraPayload, state: state)
+         let selection = projectSelectionToken
+ 
+@@ -562,6 +628,7 @@
+                     try player.loadPreview(response: resp, projectID: pid, revision: revision, sampleRate: rate,
+                         startFrame: body["region"]?["startFrame"]?.integer ?? 0,
+                         endFrame: body["region"]?["endFrame"]?.integer, startPlayback: true)
++                    player.selectMatchedAB(.processed, enabled: state.isLoudnessMatched, timeSync: state.isTimeSynced)
+                     syncPlayback(state)
+                     state.toastMessage = state.t("Đang phát bản nghe thử nhanh.")
+                 } catch {
+@@ -1749,7 +1816,8 @@
+             if ["project.saveCopy", "project.relink", "project.inspect"].contains(mapped.command), let pid = commandProject { body["projectId"] = .string(pid) }
+             request=IPCRequestEnvelope(command:mapped.command,projectId:commandProject,expectedRevision:activeProjectRevision,idempotencyKey:UUID().uuidString,jsonPayload:body)
+         }
+-        let scoped = player?.scopePlayback(request) ?? request
++        var scoped = player?.scopePlayback(request) ?? request
++        if mapped.command == "playback.selectAB" { scoped.nativeLoudnessMatching = state.isLoudnessMatched }
+         let requiresFeedback = mapped.command == "appUpdate.check" || mapped.command == "runtime.install"
+         let noticeRevision = requiresFeedback ? state.beginManualNotice() : nil
+         let resp = await router.dispatch(scoped)
+@@ -2070,13 +2138,123 @@
+         } catch { if projectSelectionToken==selection && intentActionToken==token { state.showError(error.localizedDescription) } }
+     }
+ 
++    private func roleChoices(_ graph: JSONValue) throws -> [LiveRoleChoice] {
++        try (graph["tracks"]?.array ?? []).compactMap { row in
++            guard let id = row["id"]?.string, let raw = row["document"]?.string else { throw DatabaseError.scopeMismatch }
++            let doc = try JSONValue.decode(Data(raw.utf8))
++            if doc["renderMute"] == .bool(true) || doc["muted"] == .bool(true) || doc["muted"]?.integer == 1 { return nil }
++            return LiveRoleChoice(id: id, name: doc["name"]?.string ?? id,
++                role: doc["role"]?.string ?? "other", locked: doc["roleLocked"] == .bool(true) || doc["roleLocked"]?.integer == 1)
++        }
++    }
++
++    private func reloadRoleDraft(state: StudioUIState) async throws {
++        guard let db, let pid = activeProjectId, pid == state.liveRoleProjectID else { throw DatabaseError.scopeMismatch }
++        let context = state.liveRoleContext, selection = projectSelectionToken
++        let graph = try JSONValue.decode(Data(try await db.projectArchive(projectID: pid).json().utf8))
++        guard activeProjectId == pid, projectSelectionToken == selection, state.liveRoleContext == context else { throw DatabaseError.scopeMismatch }
++        let choices = try roleChoices(graph), ids = Set(choices.map(\.id))
++        state.liveRoleDraft = state.liveRoleDraft.filter { ids.contains($0.key) }
++        state.liveRoleEdited.formIntersection(ids)
++        for row in choices where state.liveRoleDraft[row.id] == nil { state.liveRoleDraft[row.id] = row.role }
++        state.liveRoleChoices = choices
++        state.liveRoleRevision = graph["projects"]?.array?.first?["revision"]?.integer.flatMap(Int.init(exactly:))
++    }
++
++    /// Returns immediately after opening the dialog; never hold mutationTail for user input.
++    func prepareRoleConfirmation(intent: JSONValue, profile: String, state: StudioUIState) async throws -> Bool {
++        guard let db, let pid = activeProjectId, ["mix_only", "mix_master"].contains(intent["task"]?.string ?? "") else { return false }
++        if state.activeDialog == .a31_track_classify, state.liveRoleProjectID == pid { return true }
++        let selection = projectSelectionToken, revision = activeProjectRevision
++        let graph = try JSONValue.decode(Data(try await db.projectArchive(projectID: pid).json().utf8))
++        guard projectSelectionToken == selection, activeProjectId == pid else { throw DatabaseError.scopeMismatch }
++        guard graph["projects"]?.array?.first?["type"] == .string("beat_vocal") else { return false }
++        let choices = try roleChoices(graph)
++        guard choices.contains(where: { !$0.locked }) else { return false }
++        let current = try await db.projectIntent(projectID: pid)
++        guard projectSelectionToken == selection, activeProjectRevision == revision, current.revision == revision,
++              graph["projects"]?.array?.first?["revision"]?.integer == Int64(revision) else {
++            throw DatabaseError.invalidMutation("project.staleRevision")
++        }
++        try ProjectIntent.validate(intent, repoRoot: RegistryLoader.locateRepoRoot())
++        let registry = try JSONValue.decode(Data(contentsOf: RegistryLoader.locateRepoRoot().appendingPathComponent("registries/role_profiles.json")))
++        let context = UUID()
++        state.liveRoleChoices = choices; state.liveRoleDraft = Dictionary(uniqueKeysWithValues: choices.map { ($0.id,$0.role) })
++        state.liveRoleEdited = []; state.liveRoleOptions = registry.object?.keys.sorted() ?? []
++        state.liveRoleProjectID = pid; state.liveRoleRevision = revision; state.liveRoleContext = context
++        state.liveRoleApplying = false; state.liveRoleCommitted = false; state.liveRoleMessage = nil
++        pendingRoleProcessing = PendingRoleProcessing(context: context, selection: selection, project: pid,
++            intent: intent, baseIntent: current.intent, profile: profile, revision: revision)
++        state.activeDialog = .a31_track_classify
++        return true
++    }
++
++    private func confirmRoleDraft(neutral: Bool, state: StudioUIState) async {
++        guard let router, let db, let pid = activeProjectId, state.liveRoleProjectID == pid,
++              let context = state.liveRoleContext, let revision = state.liveRoleRevision, !state.liveRoleApplying else { return }
++        let selection = projectSelectionToken
++        state.liveRoleApplying = true; state.liveRoleMessage = nil
++        defer { if state.liveRoleContext == context { state.liveRoleApplying = false } }
++        do {
++            if !state.liveRoleCommitted {
++                let edits: [JSONValue] = state.liveRoleChoices.filter { !$0.locked }.map { row in
++                    let role = neutral && !state.liveRoleEdited.contains(row.id) ? "other" : state.liveRoleDraft[row.id] ?? row.role
++                    return .object(["trackId": .string(row.id), "role": .string(role)])
++                }
++                if !edits.isEmpty {
++                    let response = await router.dispatch(IPCRequestEnvelope(command: "track.setRoles", projectId: pid,
++                        expectedRevision: revision, idempotencyKey: UUID().uuidString, jsonPayload: ["roles": .array(edits)]))
++                    guard projectSelectionToken == selection, state.liveRoleContext == context else { return }
++                    guard response.ok, let next = response.result?["revision"].flatMap(Int.init) else {
++                        if await refreshCurrentProject(state: state) { try await reloadRoleDraft(state: state) }
++                        if state.liveRoleContext == context {
++                            state.liveRoleMessage = "Dự án hoặc vai trò đã thay đổi. Các lựa chọn còn hợp lệ được giữ lại; hãy kiểm tra và xác nhận lại."
++                        }
++                        return
++                    }
++                    activeProjectRevision = next; state.liveRoleRevision = next
++                }
++                state.liveRoleCommitted = true
++            }
++            guard await refreshCurrentProject(state: state), projectSelectionToken == selection,
++                  state.liveRoleContext == context else {
++                if state.liveRoleContext == context { state.liveRoleMessage = "Đã lưu vai trò, nhưng chưa tải lại dự án. Hãy tải lại." }
++                return
++            }
++            let current = try await db.projectIntent(projectID: pid)
++            guard projectSelectionToken == selection, state.liveRoleContext == context else { return }
++            let pending = pendingRoleProcessing
++            if let pending, pending.context == context {
++                guard pending.selection == selection, pending.project == pid, current.intent == pending.baseIntent,
++                      current.revision == activeProjectRevision else {
++                    state.liveRoleMessage = "Đã lưu vai trò. Ý đồ xử lý đã thay đổi; hãy đóng hộp thoại và thực hiện lại thao tác."
++                    return
++                }
++                try ProjectIntent.validate(pending.intent, repoRoot: RegistryLoader.locateRepoRoot())
++                if state.liveIntentDraftRevision == pending.revision { state.liveIntentDraftRevision = current.revision }
++            }
++            pendingRoleProcessing = nil
++            state.liveRoleApplying = false; state.cancelRoleDraft()
++            if let pending, pending.context == context {
++                let json = try CanonicalJSON.serialize(pending.intent.foundation)
++                await runMixAndMaster(state: state, profile: pending.profile, intentJSON: json)
++            }
++        } catch {
++            if projectSelectionToken == selection, state.liveRoleContext == context {
++                state.liveRoleMessage = state.liveRoleCommitted
++                    ? "Đã lưu vai trò, nhưng chưa tải lại dự án. Hãy tải lại."
++                    : "Không thể lưu vai trò. Các lựa chọn chưa lưu được giữ lại."
++            }
++        }
++    }
++
+     func runMixAndMaster(state: StudioUIState, profile: String = "balanced", intentJSON:String? = nil) async {
+         guard let router else { return }
+         guard !state.liveTracks.isEmpty else {
+             state.toastMessage = state.t("Hãy nhập ít nhất 1 tệp âm thanh trước khi Mix & Master.")
+             return
+         }
+-        guard let projectId=activeProjectId, processingCoordinator != nil, let db else { return }
++        guard let projectId=activeProjectId, let db else { return }
+         let selection = projectSelectionToken
+         state.toastMessage = state.t("Đang xếp lịch xử lý") + " (\(profile))…"
+         let toastOwner = state.captureToastOperation()
+@@ -2097,6 +2275,16 @@
+             state.showError("processing.intentUnavailable", owner: toastOwner)
+             return
+         }
++        do {
++            if try await prepareRoleConfirmation(intent: resolvedIntent, profile: profile, state: state) {
++                if state.ownsToastOperation(toastOwner) { state.toastMessage = nil }
++                return
++            }
++        } catch {
++            if projectSelectionToken == selection { state.showError(error.localizedDescription, owner: toastOwner) }
++            return
++        }
++        guard processingCoordinator != nil, projectSelectionToken == selection else { return }
+         let request = IPCRequestEnvelope(
+             command: "processing.start",
+             projectId: projectId,
+@@ -2245,7 +2433,7 @@
+                                          invalidated: root["renderStale"]?.bool, projectRevision: Int(revision),
+                                          versionRevision: version?["projectRevision"]?.integer.flatMap(Int.init(exactly:)))
+                 state.liveMixResult = LiveMixResultItem(versionId: id, mixPath: files.original ?? "", masterPath: files.processed ?? "", achievedLUFS: result["achievedLUFS"]?.foundation as? Double, truePeakDBTP: result["truePeakDBTP"]?.foundation as? Double, qcOverall: result["qcOverall"]?.string ?? "not_measured", profile: result["master"]?["profile"]?.string ?? "")
+-                player.selectAB(stream, loudnessMatchDB: state.playbackMatchDB, timeSync: state.isTimeSynced)
++                player.selectMatchedAB(stream, enabled: state.isLoudnessMatched, timeSync: state.isTimeSynced)
+                 syncPlayback(state)
+                 let outputsObj = result["outputs"]?.object ?? [:]
+                 let extractPeaks: (JSONValue?) -> [Double] = { entry in
+@@ -2272,6 +2460,7 @@
+ 
+     private func openProject(id: String, state: StudioUIState) async {
+         guard let router else { return }
++        pendingRoleProcessing = nil
+         let token = UUID(); projectSelectionToken = token
+         state.toastMessage = nil
+         await pluginCoordinator?.cancelNativeEditors()
+@@ -2792,8 +2981,10 @@
+ #if DEBUG
+ // Internal dependency injection for controller regressions; absent from release builds.
+ extension StudioBackendController {
+-    func configureForTesting(router: IPCCommandRouter, db: DatabaseStore? = nil, projectID: String, revision: Int) {
++    func configureForTesting(router: IPCCommandRouter, db: DatabaseStore? = nil, projectID: String, revision: Int,
++                             processingCoordinator: ProcessingExportCoordinator? = nil) {
+         self.router = router; self.db = db
++        self.processingCoordinator = processingCoordinator
+         activeProjectId = projectID; activeProjectRevision = revision
+         projectSelectionToken = UUID()
+     }
+--- a/AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
++++ b/AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
+@@ -15,6 +15,45 @@
+     public let totalFrames: AVAudioFramePosition
+     public let sampleRate: Double
+     public let isPlaying: Bool
++}
++
++public struct PlaybackLoudnessRequest: Sendable {
++    let id: UUID
++    let pairID: UUID
++    let sources: [Source]
++    let lease: PluginHostLease?
++
++    struct Source: Sendable {
++        let url: URL
++        let frames: Int64
++        let rate: Int
++        let channels: Int
++        let identity: String
++        var sha256: String? = nil
++
++        static func identity(at url: URL) throws -> String {
++            let a = try FileManager.default.attributesOfItem(atPath: url.path)
++            guard let inode = a[.systemFileNumber] as? NSNumber,
++                  let device = a[.systemNumber] as? NSNumber,
++                  let size = a[.size] as? NSNumber, let date = a[.modificationDate] as? Date else {
++                throw DatabaseError.integrityCheckFailed("playback.pairChanged")
++            }
++            return "\(device):\(inode):\(size):\(date.timeIntervalSince1970)"
++        }
++
++        @MainActor init(_ file: AVAudioFile) throws {
++            url = file.url; frames = file.length
++            rate = Int(file.processingFormat.sampleRate); channels = Int(file.processingFormat.channelCount)
++            identity = try Self.identity(at: url)
++        }
++    }
++}
++
++public struct PlaybackLoudnessMeasurement: Sendable {
++    let gainA: Double
++    let gainB: Double
++    let reason: String?
++    public static let unavailable = Self(gainA: 0, gainB: 0, reason: "unmeasured")
+ }
+ 
+ /// Real-time non-blocking Core Audio playback & A/B monitor service (`CORE-03`).
+@@ -36,6 +75,20 @@
+         let original: AVAudioFile?
+         let processed: AVAudioFile?
+         var side: PlaybackStreamKind = .processed
++        let id = UUID()
++        var sources: [PlaybackLoudnessRequest.Source] = []
++        var status = "pending"
++        var measurement: PlaybackLoudnessMeasurement?
++        var measurementID: UUID?
++        var legacyGainDB: Double = 0
++
++        @MainActor init(original: AVAudioFile?, processed: AVAudioFile?, side: PlaybackStreamKind = .processed) {
++            self.original = original; self.processed = processed; self.side = side
++            if let original, let processed,
++               let a = try? PlaybackLoudnessRequest.Source(original),
++               let b = try? PlaybackLoudnessRequest.Source(processed) { sources = [a,b] }
++            else { status = "unavailable" }
++        }
+     }
+     private var primary = Pair(original: nil, processed: nil)
+     private var audition: AVAudioFile?
+@@ -63,7 +116,9 @@
+     private var seekScope: TransportScope?
+     private var regionGeneration = UUID()
+     private var monitorGainLinear: Float = 1.0
+-    public private(set) var loudnessMatchGainDB: Double = 0.0
++    public var loudnessMatchGainDB: Double { comparison.legacyGainDB }
++    public private(set) var usesNativeMatching = false
++    private var matchingEnabled = true
+     private var currentBufferFrames: Int = 512
+     private var underrunTimestamps: [Date] = []
+     private var lastMeterTapTime: Date?
+@@ -140,12 +195,60 @@
+         auditionTrackID = nil
+         auditionToken = UUID()
+         comparisonToken = UUID()
+-        loudnessMatchGainDB = 0
+         activate(nil)
+     }
+ 
+     // Solo occupies the A node, but it is not the version's verified A.
+-    private var comparison: Pair { preview?.pair ?? primary }
++    private var comparison: Pair {
++        get { preview?.pair ?? primary }
++        set { if preview != nil { preview?.pair = newValue } else { primary = newValue } }
++    }
++    public var loudnessStatus: String { preview == nil && audition != nil ? "unavailable" : comparison.status }
++    public var loudnessReason: String { preview == nil && audition != nil ? "solo" : comparison.measurement?.reason ?? "unmeasured" }
++
++    public func beginLoudnessMeasurement() -> PlaybackLoudnessRequest? {
++        guard preview != nil || audition == nil else { return nil }
++        if comparison.status == "ready", comparison.sources.contains(where: {
++            (try? PlaybackLoudnessRequest.Source.identity(at: $0.url)) != $0.identity
++        }) {
++            comparison.measurement = .unavailable; comparison.status = "unavailable"
++            applyABGains(animated: isPlaying)
++        }
++        guard comparison.status == "pending" else { return nil }
++        let token = UUID()
++        comparison.status = "measuring"
++        comparison.measurementID = token
++        return PlaybackLoudnessRequest(id: token, pairID: comparison.id, sources: comparison.sources, lease: preview?.lease)
++    }
++
++    public func cancelLoudnessMeasurement(_ request: PlaybackLoudnessRequest) {
++        if primary.measurementID == request.id && primary.status == "measuring" { primary.status = "pending"; primary.measurementID = nil }
++        if preview?.pair.measurementID == request.id && preview?.pair.status == "measuring" { preview?.pair.status = "pending"; preview?.pair.measurementID = nil }
++    }
++
++    public func finishLoudnessMeasurement(_ request: PlaybackLoudnessRequest, result: PlaybackLoudnessMeasurement) {
++        let result = result.reason == nil && (![result.gainA,result.gainB].allSatisfy(\.isFinite)
++            || result.gainA < -12 || result.gainB < -12 || result.gainA > 0 || result.gainB > 0)
++            ? .unavailable : result
++        let status = result.reason == nil ? "ready" : "unavailable"
++        if primary.measurementID == request.id && primary.status == "measuring" { primary.measurement = result; primary.status = status }
++        if preview?.pair.measurementID == request.id && preview?.pair.status == "measuring" { preview?.pair.measurement = result; preview?.pair.status = status }
++        if comparison.id == request.pairID { applyABGains(animated: isPlaying) }
++    }
++
++    public var matchingGains: (a: Double, b: Double) {
++        guard !(preview == nil && audition != nil) else { return (0,0) }
++        if usesNativeMatching {
++            guard matchingEnabled, comparison.status == "ready", let m = comparison.measurement, m.reason == nil else { return (0,0) }
++            return (m.gainA,m.gainB)
++        }
++        return (0,comparison.legacyGainDB)
++    }
++
++    public func selectMatchedAB(_ stream: PlaybackStreamKind, enabled: Bool, timeSync: Bool? = nil) {
++        usesNativeMatching = true; matchingEnabled = enabled
++        selectAB(stream, timeSync: timeSync)
++    }
+     public var selectedStream: PlaybackStreamKind { comparison.side }
+     public var hasOriginal: Bool { comparison.original != nil }
+     public var hasProcessed: Bool { comparison.processed != nil }
+@@ -299,6 +402,10 @@
+         try installPreview(a: a, b: b, projectID: projectID, sampleRate: sampleRate,
+                            startFrame: startFrame, endFrame: endFrame, originalOffsetFrames: startFrame)
+         preview?.lease = pair.lease
++        if preview?.pair.sources.count == 2 {
++            preview?.pair.sources[0].sha256 = pair.baselineHash
++            preview?.pair.sources[1].sha256 = pair.processedHash
++        }
+         if startPlayback {
+             do { try play() }
+             catch {
+@@ -522,10 +629,13 @@
+         } else if (stream == .original && hasOriginal) || (stream == .processed && hasProcessed) {
+             primary.side = stream
+         }
+-        if let loudnessMatchDB { self.loudnessMatchGainDB = loudnessMatchDB }
++        if let loudnessMatchDB, loudnessMatchDB.isFinite {
++            usesNativeMatching = false
++            comparison.legacyGainDB = loudnessMatchDB
++        }
+         if let timeSync { timeSyncEnabled = timeSync }
+         guard preview != nil || audition == nil else { return }
+-        if !timeSyncEnabled && isPlaying && preview == nil {
++        if !timeSyncEnabled && isPlaying && preview == nil && (!usesNativeMatching || oldSide != audibleStream) {
+             try? seek(toFrame: 0)
+         } else if isPlaying, oldSide != audibleStream, let requestedSelection {
+             // A sync-on switch already beyond the shorter side's end keeps
+@@ -619,9 +729,11 @@
+     private func applyABGains(animated: Bool = false) {
+         abFadeTask?.cancel()
+         abFadeTask = nil
+-        let matchScale = min(max(Float(pow(10.0, loudnessMatchGainDB / 20.0)), 0.05), 2.0)
+-        let targetA: Float = audibleStream == .original ? 1.0 : 0.0
+-        let targetB: Float = audibleStream == .original ? 0.0 : matchScale
++        let gains = matchingGains
++        let scaleA = min(max(Float(pow(10.0, gains.a / 20.0)), 0.05), 2.0)
++        let scaleB = min(max(Float(pow(10.0, gains.b / 20.0)), 0.05), 2.0)
++        let targetA: Float = audibleStream == .original ? scaleA : 0.0
++        let targetB: Float = audibleStream == .original ? 0.0 : scaleB
+         guard animated else {
+             mixerA.outputVolume = targetA
+             mixerB.outputVolume = targetB
+--- a/AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift
++++ b/AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift
+@@ -124,7 +124,13 @@
+                 guard player.isCurrentPlayback(req) else { throw DatabaseError.scopeMismatch }
+                 let matchDB = req.jsonPayload?["loudnessMatchDB"]?.number ?? req.payload["loudnessMatchDB"].flatMap(Double.init) ?? player.loudnessMatchGainDB
+                 let timeSync = req.jsonPayload?["timeSync"]?.bool ?? req.payload["timeSync"].map { $0 != "false" } ?? player.timeSyncEnabled
+-                player.selectAB(stream, loudnessMatchDB: matchDB, timeSync: timeSync)
++                if let enabled = req.nativeLoudnessMatching {
++                    player.selectMatchedAB(stream, enabled: enabled, timeSync: timeSync)
++                } else if player.usesNativeMatching {
++                    player.selectAB(stream, timeSync: timeSync)
++                } else {
++                    player.selectAB(stream, loudnessMatchDB: matchDB, timeSync: timeSync)
++                }
+                 let side = player.hasOriginal || player.hasProcessed ? player.selectedStream : stream
+                 return .success(requestId: req.requestId, result: ["stream": side.rawValue, "loudnessMatchDB": String(matchDB), "timeSync": String(timeSync)])
+             }
+--- a/AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift
++++ b/AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift
+@@ -70,6 +70,67 @@
+     public func callWorkerData(jsonData: Data, timeoutSeconds: TimeInterval = 30.0) async throws -> Data {
+         try await ensureWorkerRunning()
+         return try await worker.sendAndReceiveData(jsonData: jsonData, timeoutSeconds: timeoutSeconds)
++    }
++
++    /// Native-only, read-only measurement of the installed, verified playback pair.
++    public func measurePlaybackPair(_ request: PlaybackLoudnessRequest, projectID: String,
++                                    versionID: String?, memoryBudgetBytes: Int64 = 4 * 1_073_741_824) async throws -> PlaybackLoudnessMeasurement {
++        let sources = request.sources
++        guard sources.count == 2 else { return .init(gainA: 0, gainB: 0, reason: "unmeasured") }
++        // The existing meter decodes a whole side. Reserve room for its filter/energy arrays;
++        // oversized pairs remain playable at unity instead of risking worker memory pressure.
++        guard memoryBudgetBytes > 0, sources.allSatisfy({
++            Double($0.frames) * Double($0.channels) * 4 * 10 <= Double(memoryBudgetBytes)
++        }) else { return .unavailable }
++        if let versionID {
++            let paths = try await db.verifiedVersionAudioOutputs(versionID: versionID, projectID: projectID)
++            guard paths.original == sources[0].url.path, paths.processed == sources[1].url.path else {
++                throw DatabaseError.scopeMismatch
++            }
++        } else if sources.contains(where: { $0.sha256 == nil }) {
++            return .init(gainA: 0, gainB: 0, reason: "unmeasured")
++        }
++        var hashes: [String] = []
++        var descriptors: [[String: Any]] = []
++        for source in sources {
++            try Task.checkCancellation()
++            guard try PlaybackLoudnessRequest.Source.identity(at: source.url) == source.identity else {
++                throw DatabaseError.integrityCheckFailed("playback.pairChanged")
++            }
++            let hash = try CanonicalJSON.sha256Hex(fileAt: source.url)
++            guard source.sha256 == nil || source.sha256 == hash else { throw DatabaseError.integrityCheckFailed("playback.pairChanged") }
++            hashes.append(hash)
++            descriptors.append(["path": source.url.path, "sha256": hash, "frames": source.frames,
++                                "rate": source.rate, "channels": source.channels])
++        }
++        // Cancellation stops only this measurement, never an import/analysis exchange.
++        let session = independentWorkerSession()
++        let responseData: Data
++        do {
++            responseData = try await session.callWorkerData(jsonData: encodeJSON(["op": "playback.measurePair", "sources": descriptors]), timeoutSeconds: 60)
++        } catch { await session.stopWorker(); throw error }
++        await session.stopWorker()
++        let response = try decodeJSON(responseData)
++        try Task.checkCancellation()
++        for (index, source) in sources.enumerated() {
++            guard try PlaybackLoudnessRequest.Source.identity(at: source.url) == source.identity,
++                  try CanonicalJSON.sha256Hex(fileAt: source.url) == hashes[index] else {
++                throw DatabaseError.integrityCheckFailed("playback.pairChanged")
++            }
++        }
++        guard response["ok"] as? Bool == true else { throw DatabaseError.invalidMutation("playback.measurementFailed") }
++        guard response["status"] as? String == "ready" else {
++            let reason = response["reason"] as? String ?? "unmeasured"
++            return .init(gainA: 0, gainB: 0, reason: ["format", "range", "unmeasured"].contains(reason) ? reason : "unmeasured")
++        }
++        guard response["method"] as? String == "bs1770_pair_v1",
++              let a = response["lufsA"] as? Double, let b = response["lufsB"] as? Double,
++              let ga = response["gainA"] as? Double, let gb = response["gainB"] as? Double,
++              [a,b,ga,gb].allSatisfy(\.isFinite), ga >= -12, gb >= -12, ga <= 0, gb <= 0,
++              abs(ga - (min(a,b)-a)) < 0.001, abs(gb - (min(a,b)-b)) < 0.001 else {
++            throw DatabaseError.invalidMutation("playback.measurementFailed")
++        }
++        return .init(gainA: ga, gainB: gb, reason: nil)
+     }
+ 
+     private nonisolated func encodeJSON(_ dict: [String: Any]) throws -> Data {
+--- a/AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift
++++ b/AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift
+@@ -14,6 +14,7 @@
+     var nativeIntentEdit: NativeIntentEdit? = nil
+     var nativeExportParentID: String? = nil
+     var nativePlaybackToken: UUID? = nil // native only, never serialized or persisted
++    package var nativeLoudnessMatching: Bool? = nil // native monitor preference, never a wire gain
+ 
+     public init(
+         requestId: String = UUID().uuidString,
+--- a/AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTransportFooter.swift
++++ b/AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTransportFooter.swift
+@@ -7,6 +7,7 @@
+     public let isPlaying: Bool
+     public let showAB: Bool
+     public let abSelected: String
++    public let abStatusText: String?
+     public let progressText: String?
+     public let progressValue: Double
+     public let seekProgress: Double
+@@ -25,6 +26,7 @@
+         isPlaying: Bool = false,
+         showAB: Bool = false,
+         abSelected: String = "B",
++        abStatusText: String? = nil,
+         progressText: String? = nil,
+         progressValue: Double = 0.62,
+         seekProgress: Double = 0.33,
+@@ -42,6 +44,7 @@
+         self.isPlaying = isPlaying
+         self.showAB = showAB
+         self.abSelected = abSelected
++        self.abStatusText = abStatusText
+         self.progressText = progressText
+         self.progressValue = progressValue
+         self.seekProgress = seekProgress
+@@ -88,10 +91,12 @@
+                         StudioButton("B", kind: abSelected == "B" ? .primary : .secondary, width: 42, height: 34) {
+                             onSelectAB?("B")
+                         }
+-                        Text(StudioStrings.t("Cùng loudness", language: lang))
++                        Text(abStatusText ?? StudioStrings.t("Cùng loudness", language: lang))
+                             .studioFont(11)
+                             .foregroundStyle(StudioColors.muted)
+                             .padding(.leading, 6)
++                            .lineLimit(2)
++                            .frame(maxWidth: abStatusText == nil ? nil : 200, alignment: .leading)
+                     }
+                 }
+ 
+--- a/AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
++++ b/AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
+@@ -43,6 +43,23 @@
+ 
+ public enum StudioStrings {
+     private static let enMap: [String: String] = [
++        "Đã tắt cân độ to": "Loudness matching off",
++        "Đã cân độ to hai bản": "Both versions are loudness matched",
++        "Đang đo độ to hai bản…": "Measuring both versions…",
++        "Chênh lệch quá lớn để cân độ to an toàn.": "The loudness difference exceeds the safe matching range.",
++        "Chưa đủ dữ liệu để cân độ to hai bản.": "Loudness matching is unavailable for this pair.",
++        "Vai trò": "Role",
++        "Khóa": "Locked",
++        "Xác nhận": "Confirm",
++        "Tải lại": "Reload",
++        "Xác nhận vai trò track": "Confirm track roles",
++        "Chỉ cần xác nhận những track có kết quả phân loại chưa chắc chắn.": "Confirm the roles of tracks that have not been confirmed yet.",
++        "Dùng trung tính": "Use neutral",
++        "Đang lưu…": "Saving…",
++        "Dự án hoặc vai trò đã thay đổi. Các lựa chọn còn hợp lệ được giữ lại; hãy kiểm tra và xác nhận lại.": "The project or roles changed. Valid choices were retained; review and confirm again.",
++        "Đã lưu vai trò, nhưng chưa tải lại dự án. Hãy tải lại.": "Roles were saved, but the project could not be refreshed. Reload to continue.",
++        "Đã lưu vai trò. Ý đồ xử lý đã thay đổi; hãy đóng hộp thoại và thực hiện lại thao tác.": "Roles were saved. Processing intent changed; close this dialog and start the action again.",
++        "Không thể lưu vai trò. Các lựa chọn chưa lưu được giữ lại.": "Could not save roles. Unsaved choices were retained.",
+         "Plugin không còn trong danh sách.": "Plugin is no longer in the list.",
+         "Không có thao tác để hoàn tác": "No action to undo",
+         "Không có thao tác để làm lại": "No action to redo",
+--- a/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
++++ b/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
+@@ -6,6 +6,16 @@
+     public let name:String
+     public let detail:String
+     public init(id:String,name:String,detail:String) { self.id=id;self.name=name;self.detail=detail }
++}
++
++public struct LiveRoleChoice: Identifiable, Sendable {
++    public let id: String
++    public let name: String
++    public let role: String
++    public let locked: Bool
++    public init(id: String, name: String, role: String, locked: Bool) {
++        self.id = id; self.name = name; self.role = role; self.locked = locked
++    }
+ }
+ 
+ public enum StudioRoute: Equatable, Sendable {
+@@ -347,9 +357,49 @@
+     public var abSelection: String = "B"
+     public var isLoudnessMatched: Bool = true
+     public var isTimeSynced: Bool = true
+-    public var playbackMatchDB: Double {
+-        guard isLoudnessMatched, let lufs = liveMixResult?.achievedLUFS else { return 0 }
+-        return (max(-12.0, min(12.0, -14.0 - lufs)) * 100).rounded() / 100
++    public var liveLoudnessStatus = "unavailable"
++    public var liveLoudnessReason = "unmeasured"
++    public var liveRoleChoices: [LiveRoleChoice] = []
++    public var liveRoleDraft: [String: String] = [:]
++    public var liveRoleEdited: Set<String> = []
++    public var liveRoleOptions: [String] = []
++    public var liveRoleProjectID: String?
++    public var liveRoleRevision: Int?
++    public var liveRoleContext: UUID?
++    public var liveRoleApplying = false
++    public var liveRoleCommitted = false
++    public var liveRoleMessage: String?
++    public func cancelRoleDraft() {
++        guard !liveRoleApplying else { return }
++        liveRoleChoices = []; liveRoleDraft = [:]; liveRoleEdited = []; liveRoleOptions = []
++        liveRoleProjectID = nil; liveRoleRevision = nil; liveRoleContext = nil
++        liveRoleCommitted = false; liveRoleMessage = nil
++        if activeDialog == .a31_track_classify { activeDialog = nil }
++    }
++    public func roleTitle(_ role: String) -> String {
++        let labels: [String: (String, String)] = [
++            "lead_vocal": ("Giọng chính", "Lead vocal"), "backing_vocal": ("Giọng bè", "Backing vocal"),
++            "harmony": ("Hòa bè", "Harmony"), "double_vocal": ("Giọng hát đôi", "Double vocal"), "adlib": ("Giọng điểm", "Ad-lib"),
++            "beat": ("Nhạc nền", "Beat"), "kick": ("Trống kick", "Kick"), "snare": ("Trống snare", "Snare"),
++            "hat": ("Hi-hat", "Hi-hat"), "cymbal": ("Chũm chọe", "Cymbal"), "tom": ("Trống tom", "Tom"),
++            "percussion": ("Bộ gõ", "Percussion"), "drum_kit": ("Bộ trống", "Drum kit"),
++            "electric_bass": ("Bass điện", "Electric bass"), "synth_bass": ("Bass tổng hợp", "Synth bass"), "sub_bass": ("Bass trầm", "Sub bass"),
++            "acoustic_guitar": ("Guitar mộc", "Acoustic guitar"), "electric_guitar": ("Guitar điện", "Electric guitar"),
++            "rhythm_guitar": ("Guitar đệm", "Rhythm guitar"), "lead_guitar": ("Guitar chính", "Lead guitar"),
++            "piano": ("Piano", "Piano"), "keys": ("Đàn phím", "Keys"), "organ": ("Organ", "Organ"),
++            "synth": ("Âm tổng hợp", "Synth"), "strings": ("Bộ dây", "Strings"), "brass": ("Kèn đồng", "Brass"),
++            "woodwinds": ("Kèn gỗ", "Woodwinds"), "fx": ("Hiệu ứng", "FX"), "ambience": ("Âm nền môi trường", "Ambience"),
++            "room": ("Âm phòng", "Room"), "other": ("Trung tính / khác", "Neutral / other")
++        ]
++        guard let pair = labels[role] else { return role.replacingOccurrences(of: "_", with: " ") }
++        return language == .en ? pair.1 : pair.0
++    }
++    public var playbackMatchDB: Double { 0 } // Legacy numeric callers do not represent a measured native pair.
++    public var loudnessStatusText: String {
++        if !isLoudnessMatched { return t("Đã tắt cân độ to") }
++        if liveLoudnessStatus == "ready" { return t("Đã cân độ to hai bản") }
++        if liveLoudnessStatus == "measuring" || liveLoudnessStatus == "pending" { return t("Đang đo độ to hai bản…") }
++        return t(liveLoudnessReason == "range" ? "Chênh lệch quá lớn để cân độ to an toàn." : "Chưa đủ dữ liệu để cân độ to hai bản.")
+     }
+     public var unreadNotifications: Int = StudioRenderEnvironment.isSnapshotMode ? 2 : 0
+ 
+@@ -823,6 +873,8 @@
+         liveRoutingSave = nil; cancelledExportOrigins.removeAll(); liveHasSeparationModel = false
+         livePlayheadProgress = 0; liveTimeLabel = nil; liveMeterPeakDB = -120
+         isPlaying = false; abSelection = "B"
++        liveLoudnessStatus = "unavailable"; liveLoudnessReason = "unmeasured"
++        liveRoleApplying = false; cancelRoleDraft()
+         trackMuteStates = [:]; trackSoloStates = [:]; trackFaderValues = [:]
+         effectCheckboxValues = [:]; effectSliderValues = [:]; dialogCheckboxValues = [:]
+         pendingResetEffectContext = nil; pendingResetEffectGroups = []
+--- a/AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift
++++ b/AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift
+@@ -131,6 +131,7 @@
+                 isPlaying: state.isPlaying,
+                 showAB: true,
+                 abSelected: state.abSelection,
++                abStatusText: StudioRenderEnvironment.isSnapshotMode ? nil : state.loudnessStatusText,
+                 seekProgress: StudioRenderEnvironment.isSnapshotMode ? 0.33 : state.livePlayheadProgress,
+                 timeLabel: StudioRenderEnvironment.isSnapshotMode ? "01:24 / 04:12" : state.liveTimeLabel ?? "00:00 / 00:00",
+                 onTogglePlay: { state.togglePlayback() },
+--- a/AudioStudioUI/Sources/StudioScreens/CoreFlows/ResultsWorkspaceView.swift
++++ b/AudioStudioUI/Sources/StudioScreens/CoreFlows/ResultsWorkspaceView.swift
+@@ -85,6 +85,10 @@
+                     Spacer()
+                 }
+                 .padding(.vertical, 4)
++                if !StudioRenderEnvironment.isSnapshotMode {
++                    Text(state.loudnessStatusText).studioFont(12).foregroundStyle(StudioColors.muted)
++                        .accessibilityLabel(state.loudnessStatusText)
++                }
+ 
+                 HStack(spacing: 0) {
+                     let metricItems: [(String, String)] = {
+@@ -160,6 +164,7 @@
+                 isPlaying: state.isPlaying,
+                 showAB: true,
+                 abSelected: state.abSelection,
++                abStatusText: StudioRenderEnvironment.isSnapshotMode ? nil : state.loudnessStatusText,
+                 seekProgress: StudioRenderEnvironment.isSnapshotMode ? 0.33 : state.livePlayheadProgress,
+                 timeLabel: StudioRenderEnvironment.isSnapshotMode ? "01:24 / 04:12" : state.liveTimeLabel ?? "00:00 / 00:00",
+                 onTogglePlay: { state.togglePlayback() },
+@@ -185,10 +190,8 @@
+     }
+ 
+     private func dispatchABSelection(side: String) {
+-        let matchDB = state.playbackMatchDB
+         state.dispatchAction("playback.selectAB", payload: [
+             "side": side,
+-            "loudnessMatchDB": String(format: "%.2f", matchDB),
+             "timeSync": state.isTimeSynced ? "true" : "false",
+         ])
+     }
+--- a/AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift
++++ b/AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift
+@@ -75,6 +75,11 @@
+             _advIntensity = State(initialValue: CGFloat(state.savedProcessingIntensity) / 100)
+             _refMatchStrength = State(initialValue: CGFloat(state.savedReferenceStrength) / 100)
+         }
++    }
++
++    private func submitRoleDraft(neutral: Bool) {
++        guard let context = state.liveRoleContext else { return }
++        state.dispatchAction("track.setRoles", payload: ["roleConfirmation": context.uuidString, "neutral": String(neutral)])
+     }
+ 
+     public var body: some View {
+@@ -111,14 +116,55 @@
+ 
+         case .a31_track_classify:
+             dialogFrame(title: "Xác nhận vai trò track", bodyText: "Chỉ cần xác nhận những track có kết quả phân loại chưa chắc chắn.", width: 820, height: 450, backdrop: .multi) {
+-                StudioControlRow(label: "Take_03.wav", value: "Giọng bè")
+-                StudioControlRow(label: "Take_04.wav", value: "Nhạc cụ khác")
+-                StudioControlRow(label: "Room.wav", value: "Ambience")
+-            } actions: {
+-                StudioButton("Dùng trung tính", kind: .secondary, width: 148, height: 36) { state.activeDialog = nil }
+-                StudioButton("Xác nhận", kind: .primary, width: 125, height: 36) {
+-                    state.activeDialog = nil
+-                    state.dispatchMockAction("import.confirmRoles", message: "Đã xác nhận vai trò track")
++                if StudioRenderEnvironment.isSnapshotMode {
++                    StudioControlRow(label: "Take_03.wav", value: "Giọng bè")
++                    StudioControlRow(label: "Take_04.wav", value: "Nhạc cụ khác")
++                    StudioControlRow(label: "Room.wav", value: "Ambience")
++                } else {
++                    ScrollView {
++                        VStack(spacing: 12) {
++                            ForEach(state.liveRoleChoices) { row in
++                                HStack {
++                                    Text(row.name).studioFont(14).foregroundStyle(StudioColors.ink)
++                                    Spacer()
++                                    Picker(state.t("Vai trò"), selection: Binding(
++                                        get: { row.locked ? row.role : state.liveRoleDraft[row.id] ?? row.role },
++                                        set: { state.liveRoleDraft[row.id] = $0; state.liveRoleEdited.insert(row.id) }
++                                    )) {
++                                        ForEach(state.liveRoleOptions, id: \.self) { role in Text(state.roleTitle(role)).tag(role) }
++                                    }
++                                    .labelsHidden().frame(width: 230)
++                                    .accessibilityLabel(state.t("Vai trò") + ": " + row.name)
++                                    .disabled(row.locked || state.liveRoleApplying || state.liveRoleCommitted)
++                                    if row.locked { Text(state.t("Khóa")).studioFont(12).foregroundStyle(StudioColors.muted) }
++                                }
++                            }
++                        }
++                    }
++                    if let message = state.liveRoleMessage {
++                        Text(state.t(message)).studioFont(12).foregroundStyle(StudioColors.red).fixedSize(horizontal: false, vertical: true)
++                    }
++                }
++            } actions: {
++                if StudioRenderEnvironment.isSnapshotMode {
++                    StudioButton("Dùng trung tính", kind: .secondary, width: 148, height: 36) { state.activeDialog = nil }
++                    StudioButton("Xác nhận", kind: .primary, width: 125, height: 36) {
++                        state.activeDialog = nil
++                        state.dispatchMockAction("import.confirmRoles", message: "Đã xác nhận vai trò track")
++                    }
++                } else {
++                    StudioButton(state.t("Hủy"), kind: .secondary, width: 95, height: 36, isDisabled: state.liveRoleApplying) { state.cancelRoleDraft() }
++                        .keyboardShortcut(.cancelAction)
++                    StudioButton(state.t("Dùng trung tính"), kind: .secondary, width: 148, height: 36,
++                                 isDisabled: state.liveRoleApplying || state.liveRoleCommitted || state.liveRoleContext == nil) {
++                        submitRoleDraft(neutral: true)
++                    }
++                    StudioButton(state.t(state.liveRoleCommitted ? "Tải lại" : (state.liveRoleApplying ? "Đang lưu…" : "Xác nhận")),
++                                 kind: .primary, width: 125, height: 36,
++                                 isDisabled: state.liveRoleApplying || state.liveRoleContext == nil) {
++                        submitRoleDraft(neutral: false)
++                    }
++                    .keyboardShortcut(.defaultAction)
+                 }
+             }
+ 
+@@ -413,14 +459,19 @@
+         ModalBackdropContainer(state: state, backdrop: backdrop, width: width, height: height, sidebarWidth: sidebarWidth) {
+             VStack(alignment: .leading, spacing: 14) {
+                 HStack {
+-                    Text(title).studioFont(21, weight: .semibold).foregroundStyle(StudioColors.ink)
++                    Text(artboard == .a31_track_classify ? state.t(title) : title).studioFont(21, weight: .semibold).foregroundStyle(StudioColors.ink)
+                     Spacer()
+-                    Button { state.activeDialog = nil } label: {
++                    Button {
++                        if artboard == .a31_track_classify && !StudioRenderEnvironment.isSnapshotMode { state.cancelRoleDraft() }
++                        else { state.activeDialog = nil }
++                    } label: {
+                         StudioIcon(.close, size: 20, color: StudioColors.muted)
+                     }.buttonStyle(.plain)
+                         .disabled(state.liveIntentApplying && (artboard == .a33_advanced_processing || artboard == .a34_reference))
+-                }
+-                Text(bodyText).studioFont(13).foregroundStyle(StudioColors.muted)
++                        .disabled(artboard == .a31_track_classify && state.liveRoleApplying)
++                        .accessibilityLabel(state.t("Đóng"))
++                }
++                Text(artboard == .a31_track_classify ? state.t(bodyText) : bodyText).studioFont(13).foregroundStyle(StudioColors.muted)
+                 content()
+                 Spacer(minLength: 0)
+                 Rectangle().fill(StudioColors.line).frame(height: 1)
+--- a/AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift
++++ b/AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift
+@@ -39,7 +39,8 @@
+             StudioColors.scrim
+                 .ignoresSafeArea()
+                 .onTapGesture {
+-                    state.activeDialog = nil
++                    if state.activeDialog == .a31_track_classify && !StudioRenderEnvironment.isSnapshotMode { state.cancelRoleDraft() }
++                    else { state.activeDialog = nil }
+                 }
+ 
+             dialogContent()
+--- a/AudioStudioUI/Tests/StudioBackendTests/ApprovedRemediationTests.swift
++++ b/AudioStudioUI/Tests/StudioBackendTests/ApprovedRemediationTests.swift
+@@ -306,6 +306,22 @@
+         let files = try await db.verifiedVersionAudioOutputs(versionID: version, projectID: pid)
+         let mix = try #require(files.original)
+         let masterPath = try #require(files.processed)
++        let monitorURLs = [source, URL(fileURLWithPath: mix), URL(fileURLWithPath: masterPath), destination]
++        let monitorHashes = try monitorURLs.map { try CanonicalJSON.sha256Hex(fileAt: $0) }
++        let monitorArchive = try await db.projectArchive(projectID: pid).json()
++        let monitor = await MainActor.run { AudioPlayerService() }
++        let measurementRequest = try await MainActor.run {
++            try monitor.loadFiles(originalURL: URL(fileURLWithPath: mix), processedURL: URL(fileURLWithPath: masterPath))
++            return try #require(monitor.beginLoudnessMeasurement())
++        }
++        let measured = try await bridge.measurePlaybackPair(measurementRequest, projectID: pid, versionID: version)
++        await MainActor.run {
++            monitor.finishLoudnessMeasurement(measurementRequest, result: measured)
++            for enabled in [true,false,true] { monitor.selectMatchedAB(.processed, enabled: enabled) }
++        }
++        #expect(try monitorURLs.map { try CanonicalJSON.sha256Hex(fileAt: $0) } == monitorHashes)
++        #expect(try await db.projectArchive(projectID: pid).json() == monitorArchive)
++        print("MONITOR_IMMUTABILITY_OK source mix master export revision", forward.revision, "measurement", measured.reason ?? "ready")
+         try await MainActor.run {
+             let player = AudioPlayerService()
+             try player.loadFiles(originalURL: URL(fileURLWithPath: mix), processedURL: URL(fileURLWithPath: masterPath))
+--- a/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift
++++ b/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift
+@@ -5,6 +5,34 @@
+ 
+ @MainActor
+ final class RenderAndLocaleTests: XCTestCase {
++    func testPairStatusAndRoleLabelsTranslateWithoutChangingDraft() {
++        let original = StudioRenderEnvironment.isSnapshotMode
++        defer { StudioRenderEnvironment.isSnapshotMode = original }
++        StudioRenderEnvironment.isSnapshotMode = false
++        let state = StudioUIState()
++        state.liveRoleDraft = ["lead": "harmony"]
++        for language in [StudioLanguage.vi, .en] {
++            state.language = language
++            XCTAssertEqual(state.roleTitle("lead_vocal"), language == .vi ? "Giọng chính" : "Lead vocal")
++            for status in ["pending", "measuring", "ready", "unavailable"] {
++                state.liveLoudnessStatus = status
++                XCTAssertFalse(state.loudnessStatusText.isEmpty)
++                if language == .en { XCTAssertFalse(state.loudnessStatusText.contains("độ to")) }
++            }
++            state.isLoudnessMatched = false
++            XCTAssertEqual(state.loudnessStatusText, language == .vi ? "Đã tắt cân độ to" : "Loudness matching off")
++            state.isLoudnessMatched = true
++            XCTAssertEqual(state.liveRoleDraft, ["lead": "harmony"])
++        }
++        for text in ["Xác nhận vai trò track", "Dùng trung tính", "Đang lưu…",
++                     "Dự án hoặc vai trò đã thay đổi. Các lựa chọn còn hợp lệ được giữ lại; hãy kiểm tra và xác nhận lại.",
++                     "Đã lưu vai trò, nhưng chưa tải lại dự án. Hãy tải lại.",
++                     "Đã lưu vai trò. Ý đồ xử lý đã thay đổi; hãy đóng hộp thoại và thực hiện lại thao tác.",
++                     "Không thể lưu vai trò. Các lựa chọn chưa lưu được giữ lại."] {
++            XCTAssertNotEqual(StudioStrings.t(text, language: .en), text)
++        }
++    }
++
+     func testMissingModelActionReusesDialogAndPreservesWorkingContext() {
+         let original = StudioRenderEnvironment.isSnapshotMode
+         defer { StudioRenderEnvironment.isSnapshotMode = original }
+--- a/AudioEngine/tests/test_playback_loudness_pair.py
++++ b/AudioEngine/tests/test_playback_loudness_pair.py
+@@ -0,0 +1,64 @@
++"""Monitor-only A/B measurements: real PCM, no project analysis or file writes."""
++import hashlib
++
++import numpy as np
++import pytest
++import soundfile as sf
++
++from AudioEngine.analyzer import measure_loudness_bs1770
++from AudioEngine.worker_main import handle_request
++
++
++def descriptor(path, amplitude, channels=2, seconds=1, rate=48000):
++    t = np.arange(round(rate * seconds)) / rate
++    signal = amplitude * np.sin(2 * np.pi * 440 * t)
++    sf.write(path, np.tile(signal[:, None], (1, channels)), rate, subtype="FLOAT")
++    return dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
++                frames=len(t), rate=rate, channels=channels)
++
++
++def measure(sources):
++    return handle_request(dict(op="playback.measurePair", sources=sources))
++
++
++@pytest.mark.parametrize("channels,rate", [(1, 44100), (2, 48000), (2, 96000)])
++@pytest.mark.parametrize("a,b", [(0.2, 0.1), (0.1, 0.2), (0.1, 0.1)])
++def test_matches_real_pair_and_preserves_bytes(tmp_path, channels, rate, a, b):
++    sources = [descriptor(tmp_path / "A.wav", a, channels, rate=rate),
++               descriptor(tmp_path / "B.wav", b, channels, rate=rate)]
++    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
++    result = measure(sources)
++    assert result["status"] == "ready" and result["method"] == "bs1770_pair_v1"
++    assert result["gainA"] == pytest.approx(min(0, 20 * np.log10(b / a)), abs=0.001)
++    assert result["gainB"] == pytest.approx(min(0, 20 * np.log10(a / b)), abs=0.001)
++    levels = []
++    for source, side in zip(sources, "AB"):
++        pcm, sr = sf.read(source["path"], dtype="float32", always_2d=True)
++        levels.append(measure_loudness_bs1770(pcm.T * 10 ** (result["gain" + side] / 20), sr)["integratedLUFS"])
++    assert abs(levels[0] - levels[1]) <= 0.1
++    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
++    print("PAIR", channels, rate, result, "postGainLU", abs(levels[0] - levels[1]))
++
++
++@pytest.mark.parametrize("a,b,seconds,reason", [(0, 0.1, 1, "unmeasured"),
++    (1e-7, 0.1, 1, "unmeasured"), (0.1, 0.2, 0.2, "unmeasured"), (0.001, 0.1, 1, "range")])
++def test_unavailable_never_reports_matched(tmp_path, a, b, seconds, reason):
++    result = measure([descriptor(tmp_path / "A.wav", a, seconds=seconds),
++                      descriptor(tmp_path / "B.wav", b, seconds=seconds)])
++    assert result == dict(ok=True, status="unavailable", reason=reason)
++
++
++def test_identity_format_and_nonfinite_are_rejected(tmp_path):
++    a = descriptor(tmp_path / "A.wav", 0.1)
++    b = descriptor(tmp_path / "B.wav", 0.2, channels=1)
++    assert measure([a, b])["reason"] == "format"
++    b = descriptor(tmp_path / "B.wav", 0.2)
++    with pytest.raises(ValueError, match="pairChanged"):
++        measure([a, {**b, "sha256": "0" * 64}])
++    sf.write(b["path"], np.full((48000, 2), np.nan), 48000, subtype="FLOAT")
++    b["sha256"] = hashlib.sha256((tmp_path / "B.wav").read_bytes()).hexdigest()
++    with pytest.raises(ValueError, match="non-finite"):
++        measure([a, b])
++    for invalid in ([], [a], [a, b, a], [None, a]):
++        with pytest.raises(ValueError, match="invalidPair"):
++            measure(invalid)
+--- a/AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift
++++ b/AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift
+@@ -0,0 +1,186 @@
++import AVFoundation
++import Foundation
++import Testing
++@testable import StudioBackend
++
++@MainActor
++struct PlaybackLoudnessPairTests {
++    @Test func nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() async throws {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let a = root.appendingPathComponent("A.wav"), b = root.appendingPathComponent("B.wav")
++        try BackendTestFixtures.writeProgram(to: a, seconds: 1, seed: 42)
++        try BackendTestFixtures.writeProgram(to: b, seconds: 1, seed: 42)
++        // Each render uses a fresh engine so a prior crossfade cannot affect the measurement.
++        func render(gain: Double) throws -> [Float] {
++            let engine = AVAudioEngine()
++            let playback = AudioPlayerService(engine: engine)
++            try playback.loadFiles(originalURL: a, processedURL: b)
++            let request = try #require(playback.beginLoudnessMeasurement())
++            playback.finishLoudnessMeasurement(request, result: .init(gainA: gain, gainB: 0, reason: nil))
++            playback.selectMatchedAB(.original, enabled: true)
++            let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2))
++            try engine.enableManualRenderingMode(.offline, format: format, maximumFrameCount: 1024)
++            defer { playback.stop(); engine.disableManualRenderingMode() }
++            let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 1024))
++            try playback.seek(toFrame: 12000)
++            try playback.play()
++            try #require(try engine.renderOffline(1024, to: buffer) == .success)
++            playback.selectMatchedAB(.original, enabled: false, timeSync: false)
++            #expect(playback.lastMeter.currentFrame >= 12000)
++            return Array(UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(buffer.frameLength)))
++        }
++        let unity = try render(gain: 0)
++        let attenuated = try render(gain: -6)
++        let scale = Float(pow(10, -6.0 / 20))
++        #expect(zip(unity, attenuated).map { abs($1 - $0 * scale) }.max()! < 0.00001)
++        #expect(unity.contains { abs($0) > 0.001 })
++    }
++
++    @Test func verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() async throws {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("test.sqlite"))
++        let router = try IPCCommandRouter(db: db, backupDirectory: root.appendingPathComponent("backups"))
++        let bridge = AudioEngineBridge(db: db)
++        let created = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: "P", idempotencyKey: "create",
++            jsonPayload: ["name": .string("Pair QA"), "type": .string("multitrack")]))
++        try #require(created.ok)
++        let artifacts = await db.artifactsRootURL()
++        try FileManager.default.createDirectory(at: artifacts, withIntermediateDirectories: true)
++        let a = artifacts.appendingPathComponent("A.wav"), b = artifacts.appendingPathComponent("B.wav")
++        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2))
++        for (url, amplitude) in [(a, Float(0.1)), (b, Float(0.2))] {
++            let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 48000))
++            buffer.frameLength = 48000
++            for channel in 0..<2 { for frame in 0..<48000 {
++                buffer.floatChannelData![channel][frame] = amplitude * sin(Float(frame) * 2 * .pi * 440 / 48000)
++            } }
++            try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
++        }
++        let hashes = try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) }
++        let snapshot = String(repeating: "a", count: 64)
++        let document = try CanonicalJSON.serialize(["version": ["id": "old", "projectId": "P", "snapshotHash": snapshot,
++            "task": "mix_master", "outputs": [["type": "mix", "artifactId": "A", "sha256": hashes[0]],
++                                              ["type": "master", "artifactId": "B", "sha256": hashes[1]]]]])
++        try await db.executeBatch([
++            ("INSERT INTO snapshots(hash,project_id,revision,document) VALUES(?,'P',0,'{}')", [.text(snapshot)]),
++            ("INSERT INTO render_versions(id,project_id,snapshot_hash,parent_id,document) VALUES('old','P',?,NULL,?)", [.text(snapshot), .text(document)]),
++            ("INSERT INTO artifacts(id,sha256,relative_path,kind,bytes,state) VALUES('A',?,'A.wav','mix',100,'ready')", [.text(hashes[0])]),
++            ("INSERT INTO artifacts(id,sha256,relative_path,kind,bytes,state) VALUES('B',?,'B.wav','master',100,'ready')", [.text(hashes[1])]),
++            ("INSERT INTO version_artifacts VALUES('old','A','mix')", []),
++            ("INSERT INTO version_artifacts VALUES('old','B','master')", [])])
++        let before = try await db.projectArchive(projectID: "P").json()
++        let player = AudioPlayerService()
++        try player.loadFiles(originalURL: a, processedURL: b)
++        let fullRequest = try #require(player.beginLoudnessMeasurement())
++        let overBudget = try await bridge.measurePlaybackPair(fullRequest, projectID: "P", versionID: "old", memoryBudgetBytes: 1)
++        #expect(overBudget.reason != nil && overBudget.gainA == 0 && overBudget.gainB == 0)
++        let measured = try await bridge.measurePlaybackPair(fullRequest, projectID: "P", versionID: "old")
++        #expect(measured.reason == nil && abs(measured.gainB + 6.0206) < 0.001 && measured.gainA == 0)
++        player.selectMatchedAB(.processed, enabled: true)
++        player.finishLoudnessMeasurement(fullRequest, result: measured)
++        for enabled in [false,true,false,true] { player.selectMatchedAB(.original, enabled: enabled) }
++        var legacy = IPCRequestEnvelope(command: "playback.selectAB", jsonPayload: ["side": .string("B"), "loudnessMatchDB": .number(8)])
++        // Native-only preference is never encoded or persisted in an IPC receipt.
++        legacy.nativeLoudnessMatching = true
++        let encoded = try JSONEncoder().encode(legacy)
++        #expect(!String(decoding: encoded, as: UTF8.self).contains("nativeLoudnessMatching"))
++        let queue = QueueManager(db: db, resourceManager: ResourceManager(), fsm: try StateMachineEngine())
++        await queue.registerPlaybackAndQueueHandlers(on: router, player: player)
++        let selected = await router.dispatch(legacy)
++        #expect(selected.ok && player.matchingGains.b < -6 && player.usesNativeMatching)
++        var previewResponse = IPCResponseEnvelope.success(requestId: "preview", result: ["snapshotHash": snapshot, "previewPath": b.path])
++        previewResponse.previewPair = .init(project: "P", revision: 0, snapshotHash: snapshot, start: 24000,
++            frames: 48000, rate: 48000, baseline: a, processed: b, baselineHash: hashes[0], processedHash: hashes[1])
++        try player.loadPreview(response: previewResponse, projectID: "P", revision: 0, sampleRate: 48000, startFrame: 24000, endFrame: 72000)
++        let preview = try #require(player.beginLoudnessMeasurement())
++        let excerpt = try await bridge.measurePlaybackPair(preview, projectID: "P", versionID: nil)
++        #expect(excerpt.reason == nil && abs(excerpt.gainB + 6.0206) < 0.001)
++        player.exitPreview()
++        #expect(player.matchingGains.b < -6)
++        #expect(try await db.projectArchive(projectID: "P").json() == before)
++        #expect(try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) } == hashes)
++        let badRequest = try #require({ () -> PlaybackLoudnessRequest? in
++            try player.loadFiles(originalURL: a, processedURL: b)
++            return player.beginLoudnessMeasurement()
++        }())
++        try FileManager.default.setAttributes([.modificationDate: Date().addingTimeInterval(10)], ofItemAtPath: b.path)
++        do { _ = try await bridge.measurePlaybackPair(badRequest, projectID: "P", versionID: "old"); Issue.record("Accepted changed file identity") }
++        catch { }
++        await bridge.stopWorker()
++        print("PAIR_BRIDGE_OK legacy-version preview read-only", measured.gainA, measured.gainB, "DB", (await db.dbURL).path)
++    }
++
++    @Test func nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() throws {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let a = root.appendingPathComponent("A.wav"), b = root.appendingPathComponent("B.wav")
++        try BackendTestFixtures.writeProgram(to: a, seconds: 1, seed: 42)
++        try BackendTestFixtures.writeProgram(to: b, seconds: 1, seed: 123)
++        let before = try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) }
++        let player = AudioPlayerService()
++        try player.loadFiles(originalURL: a, processedURL: b)
++        player.selectMatchedAB(.original, enabled: true)
++        #expect(player.matchingGains.a == 0 && player.matchingGains.b == 0)
++        let request = try #require(player.beginLoudnessMeasurement())
++        #expect(player.loudnessStatus == "measuring")
++        player.selectMatchedAB(.processed, enabled: false)
++        player.finishLoudnessMeasurement(request, result: .init(gainA: -6, gainB: 0, reason: nil))
++        #expect(player.matchingGains.a == 0 && player.matchingGains.b == 0)
++        player.selectMatchedAB(.original, enabled: true)
++        #expect(player.matchingGains.a == -6 && player.matchingGains.b == 0)
++        try player.seek(toFrame: 12000)
++        player.setSelectionLoop(6000...18000)
++        let clock = player.lastMeter.currentFrame, generation = player.fileGeneration
++        player.selectMatchedAB(.processed, enabled: true, timeSync: true)
++        #expect(player.lastMeter.currentFrame == clock && player.fileGeneration == generation)
++        #expect(player.matchingGains.a == -6 && player.matchingGains.b == 0)
++        try player.loadPreview(originalURL: a, processedURL: b, projectID: "P", sampleRate: 48000,
++                               startFrame: 0, endFrame: 48000, originalOffsetFrames: 0)
++        let preview = try #require(player.beginLoudnessMeasurement())
++        player.finishLoudnessMeasurement(preview, result: .init(gainA: 0, gainB: -3, reason: nil))
++        #expect(player.matchingGains.b == -3)
++        try player.setAuditionSource(a, trackID: "solo")
++        #expect(player.matchingGains.b == -3)
++        player.exitPreview()
++        #expect(player.matchingGains.a == 0 && player.matchingGains.b == 0)
++        try player.setAuditionSource(nil)
++        #expect(player.matchingGains.a == -6 && player.matchingGains.b == 0)
++        try player.loadFiles(originalURL: a, processedURL: b)
++        let next = try #require(player.beginLoudnessMeasurement())
++        player.finishLoudnessMeasurement(request, result: .init(gainA: 0, gainB: -9, reason: nil))
++        #expect(player.loudnessStatus == "measuring" && player.matchingGains.b == 0)
++        player.cancelLoudnessMeasurement(next)
++        player.finishLoudnessMeasurement(next, result: .init(gainA: 0, gainB: -9, reason: nil))
++        #expect(player.loudnessStatus == "pending")
++        let retry = try #require(player.beginLoudnessMeasurement())
++        player.finishLoudnessMeasurement(retry, result: .init(gainA: 1, gainB: 0, reason: nil))
++        #expect(player.loudnessStatus == "unavailable" && player.matchingGains.a == 0)
++        #expect(try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) } == before)
++        player.selectAB(.processed, loudnessMatchDB: -4)
++        #expect(player.matchingGains.b == -4 && !player.usesNativeMatching)
++        try player.loadFiles(originalURL: nil, processedURL: b)
++        player.selectMatchedAB(.processed, enabled: true)
++        #expect(player.loudnessStatus == "unavailable" && player.matchingGains.b == 0)
++    }
++
++    @Test func changedFileInvalidatesReadyMeasurement() throws {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let a = root.appendingPathComponent("A.wav"), b = root.appendingPathComponent("B.wav")
++        try BackendTestFixtures.writeProgram(to: a, seconds: 1, seed: 1)
++        try BackendTestFixtures.writeProgram(to: b, seconds: 1, seed: 2)
++        let player = AudioPlayerService()
++        try player.loadFiles(originalURL: a, processedURL: b)
++        player.selectMatchedAB(.processed, enabled: true)
++        let request = try #require(player.beginLoudnessMeasurement())
++        player.finishLoudnessMeasurement(request, result: .init(gainA: 0, gainB: -6, reason: nil))
++        try FileManager.default.setAttributes([.modificationDate: Date().addingTimeInterval(10)], ofItemAtPath: b.path)
++        #expect(player.beginLoudnessMeasurement() == nil)
++        #expect(player.loudnessStatus == "unavailable" && player.matchingGains.b == 0)
++    }
++}
+--- a/AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationTests.swift
++++ b/AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationTests.swift
+@@ -0,0 +1,235 @@
++import Foundation
++import AVFoundation
++import XCTest
++import Testing
++@testable import AudioStudioApp
++import StudioBackend
++import StudioFixtures
++
++#if DEBUG
++@MainActor
++struct RoleConfirmationTests {
++    private actor Requests {
++        var values: [IPCRequestEnvelope] = []
++        func record(_ request: IPCRequestEnvelope) { values.append(request) }
++    }
++
++    private func fixture(type: String = "beat_vocal") async throws -> (DatabaseStore, IPCCommandRouter, StudioBackendController, StudioUIState, Requests) {
++        let base = ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"].map { URL(fileURLWithPath: $0) } ?? FileManager.default.temporaryDirectory
++        let root = base.appendingPathComponent("roles-\(UUID().uuidString)")
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
++        let router = try IPCCommandRouter(db: db, backupDirectory: root.appendingPathComponent("backups"))
++        let bridge = AudioEngineBridge(db: db)
++        await bridge.registerHandlers(on: router)
++        let created = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: "A", idempotencyKey: "create", jsonPayload: ["name": .string("A"), "type": .string(type)]))
++        #expect(created.ok)
++        try await db.execute("INSERT INTO buses VALUES('master-A','A',NULL,'{\"name\":\"Master\",\"type\":\"master\"}')")
++        try await db.execute("INSERT INTO assets VALUES('asset-A','A',?,'qa-token','{\"path\":\"/qa/source.wav\",\"sampleRate\":48000}')", params: [.text(String(repeating: "a", count: 64))])
++        for (id, role, locked) in [("lead", "lead_vocal", false), ("beat", "beat", false), ("backing", "backing_vocal", true)] {
++            let document = try CanonicalJSON.serialize(["name": id, "role": role, "roleLocked": locked, "offsetFrames": 64, "gainDb": -3, "pan": 0.2, "analysis": ["role": ["role": role, "confidence": 0.5]]])
++            try await db.execute("INSERT INTO tracks VALUES(?,'A','asset-A','master-A',?)", params: [.text(id), .text(document)])
++        }
++        try await db.executeBatch([
++            ("INSERT INTO effects(id,project_id,target_track_id,document) VALUES('gain-A','A','lead',?)", [.text(#"{"effectType":"gain","mode":"manual","locked":true,"params":{"gain.db":-3}}"#)]),
++            ("INSERT INTO routing_edges VALUES('route-A','A',?)", [.text(#"{"sourceId":"lead","destId":"master-A","type":"audio","gainDb":0,"prePost":"post","enabled":true}"#)]),
++            ("INSERT INTO automation VALUES('lane-A','gain-A',?)", [.text(#"{"targetParam":"gain.db","points":[{"frame":0,"value":-3},{"frame":24000,"value":-3}],"smoothingMs":20}"#)])])
++        let state = StudioUIState(), controller = StudioBackendController()
++        try state.hydrateLiveProject(id: "A", name: "A", graphJSON: try await db.projectArchive(projectID: "A").json())
++        let coordinator = try ProcessingExportCoordinator(db: db, bridge: bridge)
++        controller.configureForTesting(router: router, db: db, projectID: "A", revision: 0, processingCoordinator: coordinator)
++        let requests = Requests()
++        await router.registerHandler(for: "processing.start") { request in
++            await requests.record(request)
++            // Record admission without running a renderer or creating a fake job.
++            return .failure(requestId: request.requestId, code: "QA_STOP", messageKey: "processing.failed")
++        }
++        return (db, router, controller, state, requests)
++    }
++
++    private func intent(_ db: DatabaseStore, task: String = "mix_only") async throws -> JSONValue {
++        var value = try await db.projectIntent(projectID: "A").intent.object!
++        value["task"] = .string(task); value["intensity"] = .integer(27)
++        return .object(value)
++    }
++
++    private func confirm(_ controller: StudioBackendController, _ state: StudioUIState, neutral: Bool = false, context: UUID? = nil) async throws {
++        let id = try XCTUnwrap(context ?? state.liveRoleContext)
++        await controller.handleUICommand("track.setRoles", extraPayload: ["roleConfirmation": id.uuidString, "neutral": String(neutral)], state: state)
++    }
++
++    @Test func testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() async throws {
++        let (db, _, controller, state, requests) = try await fixture()
++        let originalIntent = try await intent(db)
++        let before = try await db.projectArchive(projectID: "A")
++        #expect(before.tables["effects"]?.count == 1 && before.tables["automation"]?.count == 1 && before.tables["routing_edges"]?.count == 1)
++        let opened = try await controller.prepareRoleConfirmation(intent: originalIntent, profile: "balanced", state: state)
++        #expect(opened); #expect(state.liveRoleOptions.count == 31)
++        let context = try XCTUnwrap(state.liveRoleContext)
++        state.liveRoleDraft["lead"] = "harmony"; state.liveRoleEdited.insert("lead")
++        try await confirm(controller, state)
++        try await confirm(controller, state, context: context)
++        let after = try await db.projectArchive(projectID: "A")
++        for table in before.tables.keys where table != "projects" && table != "tracks" {
++            #expect(after.tables[table] == before.tables[table])
++        }
++        for row in try XCTUnwrap(after.tables["tracks"]) {
++            let old = try XCTUnwrap(before.tables["tracks"]?.first { $0["id"] == row["id"] })
++            #expect(row["asset_id"] == old["asset_id"]); #expect(row["bus_id"] == old["bus_id"])
++            guard case .text(let raw) = row["document"], case .text(let previous) = old["document"] else { return XCTFail() }
++            var doc = try JSONValue.decode(Data(raw.utf8)).object!, prior = try JSONValue.decode(Data(previous.utf8)).object!
++            #expect(doc.removeValue(forKey: "roleLocked") == .bool(true))
++            _ = prior.removeValue(forKey: "roleLocked"); _ = doc.removeValue(forKey: "role"); _ = prior.removeValue(forKey: "role")
++            #expect(doc == prior)
++        }
++        let saved = try await db.query("SELECT id,json_extract(document,'$.role') FROM tracks ORDER BY id")
++        #expect(saved == [[.text("backing"), .text("backing_vocal")], [.text("beat"), .text("beat")], [.text("lead"), .text("harmony")]])
++        let calls = await requests.values
++        #expect(calls.count == 1); #expect(calls.first?.expectedRevision == 1)
++        #expect(calls.first?.jsonPayload?["intent"] == originalIntent)
++        #expect(state.liveIntentDraftRevision == 1); #expect(state.activeDialog == nil)
++        #expect(try await db.projectIntent(projectID: "A").revision == 1)
++        #expect(try await db.query("PRAGMA integrity_check") == [[.text("ok")]])
++        #expect(try await db.query("PRAGMA foreign_key_check").isEmpty)
++        print("ROLE_LINKS_OK", (await db.dbURL).path, "resumeRevision", calls.first?.expectedRevision ?? -1)
++    }
++
++    @Test func testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() async throws {
++        let (db, _, controller, state, requests) = try await fixture()
++        let value = try await intent(db), before = try await db.projectArchive(projectID: "A").json()
++        await controller.runMixAndMaster(state: state, intentJSON: try CanonicalJSON.serialize(value.foundation))
++        #expect(state.toastMessage == nil)
++        let cancelled = try XCTUnwrap(state.liveRoleContext)
++        state.cancelRoleDraft()
++        try await confirm(controller, state, context: cancelled)
++        #expect(try await db.projectArchive(projectID: "A").json() == before)
++        #expect(await requests.values.isEmpty)
++        _ = try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)
++        state.liveRoleDraft["lead"] = "lead_vocal"; state.liveRoleEdited.insert("lead")
++        try await confirm(controller, state, neutral: true)
++        let roles = try await db.query("SELECT id,json_extract(document,'$.role'),json_extract(document,'$.roleLocked') FROM tracks ORDER BY id")
++        #expect(roles == [[.text("backing"), .text("backing_vocal"), .int(1)], [.text("beat"), .text("other"), .int(1)], [.text("lead"), .text("lead_vocal"), .int(1)]])
++        let reopened = try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)
++        #expect(!(reopened))
++    }
++
++    @Test func testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() async throws {
++        let (db, _, controller, state, requests) = try await fixture()
++        let value = try await intent(db)
++        _ = try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)
++        state.liveRoleDraft["lead"] = "harmony"; state.liveRoleEdited.insert("lead")
++        _ = try await db.mutateProject(projectID: "A", expectedRevision: 0, statements: [("DELETE FROM tracks WHERE id='beat'", [])])
++        try await confirm(controller, state)
++        #expect(state.liveRoleMessage != nil); #expect(state.liveRoleDraft["lead"] == "harmony")
++        #expect(state.liveRoleDraft["beat"] == nil); #expect(state.liveRoleRevision == 1)
++        #expect(await requests.values.isEmpty)
++        let locked = try await db.query("SELECT json_extract(document,'$.roleLocked') FROM tracks WHERE id='lead'")
++        #expect(locked == [[.int(0)]])
++        try await confirm(controller, state)
++        #expect(try await db.projectIntent(projectID: "A").revision == 2)
++        #expect(state.liveIntentDraftRevision == 2)
++        let calls = await requests.values
++        #expect(calls.count == 1); #expect(calls.first?.expectedRevision == 2)
++    }
++
++    @Test func testCommittedRefreshFailureRetriesOnlyRead() async throws {
++        let (db, router, controller, state, requests) = try await fixture()
++        let value = try await intent(db)
++        _ = try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)
++        await router.registerHandler(for: "project.inspect") { request in .failure(requestId: request.requestId, code: "QA_READ", messageKey: "operation.failed") }
++        try await confirm(controller, state)
++        #expect(state.liveRoleCommitted); #expect(state.liveRoleMessage != nil)
++        #expect(try await db.projectIntent(projectID: "A").revision == 1)
++        #expect(await requests.values.isEmpty)
++        await router.registerHandler(for: "project.inspect") { request in
++            .success(requestId: request.requestId, result: ["revision": "1", "graphJson": try await db.projectArchive(projectID: "A").json()])
++        }
++        try await confirm(controller, state)
++        #expect(try await db.projectIntent(projectID: "A").revision == 1)
++        #expect(await requests.values.count == 1)
++    }
++
++    @Test func testTaskProjectAndConfirmedDuetBypassGate() async throws {
++        for type in ["beat_vocal", "multitrack", "full_song"] {
++            let (db, _, controller, state, _) = try await fixture(type: type)
++            for task in ["master_only", "restore_only", "separate_only"] {
++                let value = try await intent(db, task: task)
++                #expect(!(try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)))
++            }
++            if type != "beat_vocal" {
++                let value = try await intent(db)
++                #expect(!(try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)))
++            }
++            try await db.execute("UPDATE tracks SET document=json_set(document,'$.role','lead_vocal','$.roleLocked',json('true'))")
++            let value = try await intent(db)
++            #expect(!(try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)))
++        }
++    }
++
++    @Test func testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() async throws {
++        let (db, router, _, _, requests) = try await fixture()
++        let before = try await db.projectArchive(projectID: "A").json()
++        let valid: JSONValue = .object(["trackId": .string("lead"), "role": .string("harmony")])
++        for invalid: JSONValue in [
++            .object(["trackId": .string("beat"), "role": .string("invalid")]),
++            .object(["trackId": .string("foreign-id"), "role": .string("beat")]), valid
++        ] {
++            let response = await router.dispatch(IPCRequestEnvelope(command: "track.setRoles", projectId: "A", expectedRevision: 0,
++                idempotencyKey: UUID().uuidString, jsonPayload: ["roles": .array([valid, invalid])]))
++            #expect(!response.ok)
++            #expect(try await db.projectArchive(projectID: "A").json() == before)
++        }
++        #expect(await requests.values.isEmpty)
++    }
++
++    @Test func testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() async throws {
++        let (db, router, controller, state, _) = try await fixture()
++        let path = (await db.dbURL).deletingLastPathComponent().appendingPathComponent("source.wav")
++        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1))
++        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 24000))
++        buffer.frameLength = 24000
++        for frame in 0..<24000 { buffer.floatChannelData![0][frame] = 0.1 * sin(Float(frame) * 2 * .pi * 440 / 48000) }
++        try AVAudioFile(forWriting: path, settings: format.settings).write(from: buffer)
++        let sourceHash = try CanonicalJSON.sha256Hex(fileAt: path)
++        let asset = try CanonicalJSON.serialize(["path": path.path, "sampleRate": 48000, "channels": 1, "frames": 24000])
++        try await db.execute("UPDATE assets SET sha256=?, document=?", params: [.text(sourceHash), .text(asset)])
++        let frozen = try ProjectSnapshot.build(archive: await db.projectArchive(projectID: "A"), intentJSON: nil)
++        try await db.execute("INSERT INTO snapshots(hash,project_id,revision,document) VALUES(?,'A',0,?)", params: [.text(frozen.hash), .text(frozen.json)])
++        let value = try await intent(db)
++        _ = try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)
++        state.liveRoleDraft["lead"] = "harmony"; state.liveRoleEdited.insert("lead")
++        try await confirm(controller, state, neutral: true)
++        let roles = try await db.query("SELECT id,json_extract(document,'$.role'),json_extract(document,'$.roleLocked') FROM tracks ORDER BY id")
++        let bridge = AudioEngineBridge(db: db)
++        await bridge.registerHandlers(on: router)
++        let analyzed = await router.dispatch(IPCRequestEnvelope(command: "analysis.run", projectId: "A", expectedRevision: 1, idempotencyKey: UUID().uuidString))
++        #expect(analyzed.ok)
++        #expect(try await db.query("SELECT id,json_extract(document,'$.role'),json_extract(document,'$.roleLocked') FROM tracks ORDER BY id") == roles)
++        let current = try ProjectSnapshot.build(archive: await db.projectArchive(projectID: "A"), intentJSON: nil)
++        let lead = try JSONValue.decode(Data(current.json.utf8))["tracks"]?.array?.first { $0["id"] == .string("lead") }
++        #expect(lead?["role"] == .string("harmony") && lead?["roleLocked"] == .bool(true))
++        #expect(try await db.query("SELECT document FROM snapshots WHERE hash=?", params: [.text(frozen.hash)]) == [[.text(frozen.json)]])
++        #expect(try CanonicalJSON.sha256Hex(fileAt: path) == sourceHash)
++        #expect(try await db.query("PRAGMA integrity_check") == [[.text("ok")]])
++        #expect(try await db.query("PRAGMA foreign_key_check").isEmpty)
++        await bridge.stopWorker()
++    }
++
++    @Test func testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() async throws {
++        let (db, router, controller, state, requests) = try await fixture()
++        let value = try await intent(db)
++        _ = try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)
++        let oldContext = try XCTUnwrap(state.liveRoleContext)
++        _ = try await db.mutateProject(projectID: "A", expectedRevision: 0, statements: [
++            ("UPDATE projects SET document=json_set(document,'$.intent.intensity',31) WHERE id='A'", [])])
++        try await confirm(controller, state)
++        try await confirm(controller, state)
++        #expect(state.liveRoleCommitted && state.liveRoleMessage != nil)
++        #expect(await requests.values.isEmpty)
++        #expect(state.liveRoleDraft["lead"] == "lead_vocal")
++        controller.configureForTesting(router: router, db: db, projectID: "B", revision: 0)
++        try await confirm(controller, state, context: oldContext)
++        #expect(await requests.values.isEmpty)
++        #expect(try await db.projectIntent(projectID: "A").revision == 2)
++    }
++}
++#endif
+--- a/AudioStudioUI/Tests/StudioBackendTests/PlaybackLayerTests.swift
++++ b/AudioStudioUI/Tests/StudioBackendTests/PlaybackLayerTests.swift
+@@ -96,7 +96,8 @@
+         let ui = StudioUIState()
+         ui.liveMixResult = LiveMixResultItem(versionId: "v", mixPath: "", masterPath: "b", achievedLUFS: -8,
+                                              truePeakDBTP: nil, qcOverall: "PASS", profile: "")
+-        #expect(ui.playbackMatchDB == -6)
++        // A master-only LUFS value is not a measured A/B pair, regardless of the -14 target.
++        #expect(ui.playbackMatchDB == 0 && ui.liveLoudnessStatus == "unavailable")
+         ui.isLoudnessMatched = false
+         #expect(ui.playbackMatchDB == 0)
+     }

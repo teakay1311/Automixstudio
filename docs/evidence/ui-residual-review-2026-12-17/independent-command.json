@@ -1,0 +1,25 @@
+{
+  "args": [
+    "swift",
+    "test",
+    "--disable-sandbox",
+    "--cache-path",
+    "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+    "--filter",
+    "ResidualImportReviewTests"
+  ],
+  "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+  "qa_root": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent",
+  "exit": 1,
+  "methods": 2,
+  "passed": 1,
+  "failed": 1,
+  "assertion_failures": 2,
+  "real_backend_missing_source": true,
+  "GUI_or_worker_DSP_exercised": false,
+  "environment": {
+    "AUTOMIX_QA_ROOT": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent",
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache",
+    "CLANG_MODULE_CACHE_PATH": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache"
+  }
+}

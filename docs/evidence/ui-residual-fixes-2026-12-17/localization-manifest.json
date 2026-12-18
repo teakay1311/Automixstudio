@@ -1,0 +1,62 @@
+{
+  "enMap": {
+    "added": {
+      "Plugin không còn trong danh sách.": "Plugin is no longer in the list.",
+      "Không có thao tác để hoàn tác": "No action to undo",
+      "Không có thao tác để làm lại": "No action to redo",
+      "Chưa chọn vùng thời gian": "No time region selected",
+      "Dự án chưa có tuyến âm thanh.": "The project has no audio routes.",
+      "Đánh dấu đã đọc": "Mark as read",
+      "Quay lại Model AI": "Back to AI Models",
+      "Lưu thông số": "Save parameters",
+      "Lưu Routing": "Save Routing",
+      "Kiểm tra routing": "Validate routing",
+      "Sao lưu ngay": "Back up now",
+      "Lưu cấu hình mới": "Save new preset",
+      "Nhập cấu hình": "Import preset",
+      "Xử lý theo kế hoạch": "Process according to plan",
+      "Quay lại kết quả": "Back to results",
+      "Đóng hướng dẫn": "Close guide",
+      "Áp dụng ngôn ngữ": "Apply language",
+      "Đã hoàn tất phân tích âm thanh.": "Audio analysis completed.",
+      "Đã nhập %@ tệp.": "Files imported: %@.",
+      "Lỗi:": "Errors:",
+      "Chọn thư mục xuất stem": "Choose stem export folder",
+      "Đã nhập cấu hình.": "Preset imported.",
+      "Đã xuất báo cáo: %@": "Report exported: %@",
+      "Đã xuất báo cáo QC của phiên bản đã chọn.": "QC report for the selected version exported."
+    },
+    "changed_existing": {},
+    "removed": []
+  },
+  "errorMapVI": {
+    "added": {
+      "analysis.projectRequired": "Chọn dự án trước khi phân tích âm thanh.",
+      "analysis.sourceMissing": "Thiếu đường dẫn tệp âm thanh nguồn.",
+      "analysis.noTracks": "Dự án chưa có track để phân tích.",
+      "analysis.sourceChanged": "Tệp âm thanh nguồn đã thay đổi; hãy kiểm tra lại tệp.",
+      "analysis.alreadyRunning": "Lượt phân tích này đang chạy.",
+      "analysis.cancelled": "Đã hủy phân tích âm thanh.",
+      "asset.import.failed": "Không thể nhập tệp âm thanh.",
+      "plugin.scanFailed": "Không thể quét plugin.",
+      "diagnostics.exportFailed": "Không thể xuất báo cáo chẩn đoán."
+    },
+    "changed_existing": {},
+    "removed": []
+  },
+  "errorMapEN": {
+    "added": {
+      "analysis.projectRequired": "Select a project before analyzing audio.",
+      "analysis.sourceMissing": "The source audio file path is missing.",
+      "analysis.noTracks": "The project has no tracks to analyze.",
+      "analysis.sourceChanged": "The source audio file changed. Check the file and try again.",
+      "analysis.alreadyRunning": "This analysis request is already running.",
+      "analysis.cancelled": "Audio analysis cancelled.",
+      "asset.import.failed": "Could not import the audio file.",
+      "plugin.scanFailed": "Could not scan the plugin.",
+      "diagnostics.exportFailed": "Could not export the diagnostic report."
+    },
+    "changed_existing": {},
+    "removed": []
+  }
+}

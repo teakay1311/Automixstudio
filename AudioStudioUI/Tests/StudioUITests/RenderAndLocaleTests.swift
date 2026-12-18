@@ -5,6 +5,123 @@ import StudioDesignSystem
 
 @MainActor
 final class RenderAndLocaleTests: XCTestCase {
+    func testPairStatusAndRoleLabelsTranslateWithoutChangingDraft() {
+        let original = StudioRenderEnvironment.isSnapshotMode
+        defer { StudioRenderEnvironment.isSnapshotMode = original }
+        StudioRenderEnvironment.isSnapshotMode = false
+        let state = StudioUIState()
+        state.liveRoleDraft = ["lead": "harmony"]
+        for language in [StudioLanguage.vi, .en] {
+            state.language = language
+            XCTAssertEqual(state.roleTitle("lead_vocal"), language == .vi ? "Giọng chính" : "Lead vocal")
+            for status in ["pending", "measuring", "verificationPending", "verifying", "verificationFailed", "ready", "unavailable"] {
+                state.liveLoudnessStatus = status
+                XCTAssertFalse(state.loudnessStatusText.isEmpty)
+                if language == .en { XCTAssertFalse(state.loudnessStatusText.contains("độ to")) }
+            }
+            state.isLoudnessMatched = false
+            XCTAssertEqual(state.loudnessStatusText, language == .vi ? "Đã tắt cân độ to" : "Loudness matching off")
+            state.isLoudnessMatched = true
+            XCTAssertEqual(state.liveRoleDraft, ["lead": "harmony"])
+        }
+        for text in ["Xác nhận vai trò track", "Dùng trung tính", "Đang lưu…",
+                     "Dự án hoặc vai trò đã thay đổi. Các lựa chọn còn hợp lệ được giữ lại; hãy kiểm tra và xác nhận lại.",
+                     "Đã lưu vai trò, nhưng chưa tải lại dự án. Hãy tải lại.",
+                     "Đã lưu vai trò. Ý đồ xử lý đã thay đổi; hãy đóng hộp thoại và thực hiện lại thao tác.",
+                     "Không thể lưu vai trò. Các lựa chọn chưa lưu được giữ lại.",
+                     "Chưa tải lại được vai trò. Các lựa chọn chưa lưu được giữ lại; hãy tải lại."] {
+            XCTAssertNotEqual(StudioStrings.t(text, language: .en), text)
+        }
+    }
+
+    func testMissingModelActionReusesDialogAndPreservesWorkingContext() {
+        let original = StudioRenderEnvironment.isSnapshotMode
+        defer { StudioRenderEnvironment.isSnapshotMode = original }
+        StudioRenderEnvironment.isSnapshotMode = false
+        let state = StudioUIState()
+        state.liveProjectId = "A"; state.liveProjectRevision = 7; state.liveSelectedVersionID = "version-A"
+        state.liveTracks = [.init(id: "track-A", assetId: "asset-A", name: "A", path: "/qa/A.wav")]
+        state.liveRoutingDestinations = ["track-A": "group-A"]
+        state.liveTask = "separate_only"; state.currentRoute = .overview(.a03_multitrack)
+        let route = state.currentRoute
+        var commands: [(String, [String: String])] = []
+        state.liveCommandHandler = { commands.append(($0, $1)) }
+        let view = OverviewWorkspaceView(state: state, variant: .a03_multitrack)
+        for language in [StudioLanguage.vi, .en, .vi] {
+            state.language = language
+            XCTAssertEqual(view.primaryActionTitle, language == .en ? "Download model" : "Tải model")
+            view.performPrimaryAction()
+            XCTAssertEqual(state.activeDialog, .a39_model_download)
+            XCTAssertTrue(commands.isEmpty)
+            state.activeDialog = nil
+            XCTAssertEqual(state.currentRoute, route)
+            XCTAssertEqual(state.liveProjectId, "A"); XCTAssertEqual(state.liveProjectRevision, 7)
+            XCTAssertEqual(state.liveSelectedVersionID, "version-A")
+            XCTAssertEqual(state.liveRoutingDestinations, ["track-A": "group-A"])
+            XCTAssertEqual(state.liveTask, "separate_only")
+        }
+        state.liveHasSeparationModel = true
+        view.performPrimaryAction()
+        XCTAssertEqual(commands.last?.0, "processing.start")
+        XCTAssertEqual(commands.last?.1, ["profile": "balanced"])
+        state.liveHasSeparationModel = false; state.liveTask = "mix_only"
+        view.performPrimaryAction()
+        XCTAssertEqual(commands.count, 2)
+        state.liveTask = "separate_only"; state.liveActiveJobID = "running"
+        view.performPrimaryAction()
+        XCTAssertEqual(state.activeDialog, .a46_cancel_job); XCTAssertEqual(commands.count, 2)
+        StudioRenderEnvironment.isSnapshotMode = true
+        let snapshot = OverviewWorkspaceView(state: state, variant: .a05_missing_model)
+        XCTAssertEqual(snapshot.primaryActionTitle, "Chờ lựa chọn model / DSP")
+        snapshot.performPrimaryAction()
+        XCTAssertEqual(state.currentRoute, .results(stale: false))
+    }
+
+    func testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction() throws {
+        let original = StudioRenderEnvironment.isSnapshotMode
+        defer { StudioRenderEnvironment.isSnapshotMode = original }
+        StudioRenderEnvironment.isSnapshotMode = false
+        let state = StudioUIState()
+        for spec in StateAndDetailFixtures.detailPages.values {
+            let view = DetailPageView(state: state, spec: spec)
+            state.language = .en
+            XCTAssertNotEqual(view.primaryActionTitle, spec.primaryAction)
+            XCTAssertEqual(view.secondaryActionTitle == nil, spec.secondaryAction == nil)
+            if let secondary = spec.secondaryAction { XCTAssertNotEqual(view.secondaryActionTitle, secondary) }
+            state.language = .vi
+            XCTAssertEqual(view.primaryActionTitle, spec.id == .a129_routing_editor ? "Lưu Routing" : spec.primaryAction)
+            XCTAssertEqual(view.secondaryActionTitle, spec.secondaryAction)
+        }
+        let routing = try XCTUnwrap(StateAndDetailFixtures.detailPages[.a129_routing_editor])
+        XCTAssertEqual(routing.primaryAction, "Thêm kết nối")
+        StudioRenderEnvironment.isSnapshotMode = true; state.language = .en
+        XCTAssertEqual(DetailPageView(state: state, spec: routing).primaryActionTitle, "Thêm kết nối")
+    }
+
+    func testResidualLabelsAndKnownErrorsHaveTranslations() {
+        let original = StudioRenderEnvironment.isSnapshotMode
+        defer { StudioRenderEnvironment.isSnapshotMode = original }
+        StudioRenderEnvironment.isSnapshotMode = false
+        let labels = [
+            "Plugin không còn trong danh sách.", "Không có thao tác để hoàn tác", "Không có thao tác để làm lại",
+            "Chưa chọn vùng thời gian", "Dự án chưa có tuyến âm thanh.", "Đánh dấu đã đọc", "Quay lại Model AI",
+            "Lưu thông số", "Lưu Routing", "Kiểm tra routing", "Sao lưu ngay", "Lưu cấu hình mới", "Nhập cấu hình",
+            "Xử lý theo kế hoạch", "Quay lại kết quả", "Đóng hướng dẫn", "Áp dụng ngôn ngữ",
+            "Đã hoàn tất phân tích âm thanh.", "Đã nhập %@ tệp.", "Lỗi:", "Chọn thư mục xuất stem"
+        ]
+        for label in labels {
+            XCTAssertEqual(StudioStrings.t(label, language: .vi), label)
+            XCTAssertNotEqual(StudioStrings.t(label, language: .en), label, label)
+        }
+        for key in ["analysis.projectRequired", "analysis.sourceMissing", "analysis.noTracks", "analysis.sourceChanged", "analysis.alreadyRunning", "analysis.cancelled", "asset.import.failed", "plugin.scanFailed", "diagnostics.exportFailed"] {
+            for language in [StudioLanguage.vi, .en] {
+                XCTAssertNotEqual(StudioStrings.localizeError(key, language: language), key)
+            }
+        }
+        StudioRenderEnvironment.isSnapshotMode = true
+        for label in labels { XCTAssertEqual(StudioStrings.t(label, language: .en), label) }
+    }
+
     func testManualFeedbackIsScopedToCommandAndStatus() {
         let state = StudioUIState()
         let first = state.beginManualNotice()
@@ -158,7 +275,7 @@ final class RenderAndLocaleTests: XCTestCase {
             XCTAssertEqual(commands.count, 1)
             let sent = try XCTUnwrap(commands.first)
             XCTAssertEqual(sent.0, "plugin.ui." + command)
-            XCTAssertEqual(sent.1, command.hasPrefix("job") ? ["jobId": "qa", "installationId": "qa"] : ["installationId": "qa"])
+            XCTAssertEqual(sent.1, ["installationId": "qa"])
         }
     }
 

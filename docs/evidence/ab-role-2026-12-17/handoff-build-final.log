@@ -1,0 +1,87 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[1 / 5] AudioStudioApp-product
+[2 / 5] AudioStudioApp-product
+[3 / 6] AudioStudioApp-product
+[5 / 9] AudioStudioApp
+[6 / 10] AudioStudioApp
+[10 / 13] AudioStudioApp
+[13 / 17] AudioStudioApp-product
+[15 / 18] AudioStudioApp-product
+[18 / 19] AudioStudioAppTests-product
+[20 / 20] StudioBackendTests-product
+Build complete! (68,34 giây)
+Test Suite 'Selected tests' started at 2026-12-17 22:29:23.111.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 22:29:23.112.
+Test Suite 'RenderAndLocaleTests' started at 2026-12-17 22:29:23.112.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' passed (0.006 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' passed (0.002 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' passed (0.002 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' passed (0.012 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' passed (0.001 seconds).
+Test Suite 'RenderAndLocaleTests' passed at 2026-12-17 22:29:23.138.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.025 (0.026) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 22:29:23.138.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.025 (0.026) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 22:29:23.138.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.025 (0.027) seconds
+Test Suite 'Selected tests' started at 2026-12-17 22:29:23.237.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 22:29:23.238.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 22:29:23.238.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 22:29:23.238.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 22:29:23.340.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 22:29:23.341.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 22:29:23.341.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 22:29:23.341.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 22:29:23.443.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 22:29:23.444.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-17 22:29:23.444.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 22:29:23.444.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RoleConfirmationTests started.
+◇ Test testTaskProjectAndConfirmedDuetBypassGate() started.
+◇ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() started.
+◇ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() started.
+◇ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() started.
+◇ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() started.
+◇ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() started.
+◇ Test testCommittedRefreshFailureRetriesOnlyRead() started.
+◇ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() started.
+✔ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() passed after 0.974 seconds.
+✔ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() passed after 1.662 seconds.
+✔ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() passed after 1.663 seconds.
+ROLE_LINKS_OK /private/tmp/AutoMixStudio-ABRole-noqilywe/qa-handoff/roles-17AE479A-490B-412B-8F1A-34A65C719E6C/studio.sqlite resumeRevision 1
+✔ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() passed after 1.736 seconds.
+✔ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() passed after 1.741 seconds.
+✔ Test testCommittedRefreshFailureRetriesOnlyRead() passed after 1.779 seconds.
+✔ Test testTaskProjectAndConfirmedDuetBypassGate() passed after 2.150 seconds.
+✔ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() passed after 2.684 seconds.
+✔ Suite RoleConfirmationTests passed after 2.684 seconds.
+✔ Test run with 8 tests in 1 suite passed after 2.684 seconds.

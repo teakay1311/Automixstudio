@@ -1,0 +1,110 @@
+[
+  {
+    "format": "VST3",
+    "good": {
+      "ok": true,
+      "name": "ValhallaFreqEcho",
+      "nativeId": "VST3-ValhallaFreqEcho-ef8faf7-39362615",
+      "manufacturer": "Valhalla DSP, LLC",
+      "version": "1.2.8",
+      "format": "VST3",
+      "numParameters": 9,
+      "latencySamples": 0,
+      "seq": 1,
+      "launchToken": "5ae56fac3388333c44a0064fb03e74cb"
+    },
+    "legacy": {
+      "ok": true,
+      "name": "ValhallaFreqEcho",
+      "nativeId": "VST3-ValhallaFreqEcho-ef8faf7-39362615",
+      "manufacturer": "Valhalla DSP, LLC",
+      "version": "1.2.8",
+      "format": "VST3",
+      "numParameters": 9,
+      "latencySamples": 0,
+      "seq": 2,
+      "launchToken": "5ae56fac3388333c44a0064fb03e74cb"
+    },
+    "exact": {
+      "ok": true,
+      "name": "ValhallaFreqEcho",
+      "nativeId": "VST3-ValhallaFreqEcho-ef8faf7-39362615",
+      "manufacturer": "Valhalla DSP, LLC",
+      "version": "1.2.8",
+      "format": "VST3",
+      "numParameters": 9,
+      "latencySamples": 0,
+      "seq": 3,
+      "launchToken": "5ae56fac3388333c44a0064fb03e74cb"
+    },
+    "bad": {
+      "ok": false,
+      "error": "PLUGIN_LOAD_FAILED",
+      "message": "Requested plugin identity was not found; a shell requires an exact class identity",
+      "seq": 4,
+      "launchToken": "5ae56fac3388333c44a0064fb03e74cb"
+    },
+    "conflict": {
+      "ok": false,
+      "error": "PLUGIN_LOAD_FAILED",
+      "message": "Requested plugin identity was not found; a shell requires an exact class identity",
+      "seq": 5,
+      "launchToken": "5ae56fac3388333c44a0064fb03e74cb"
+    },
+    "unchanged": true
+  },
+  {
+    "format": "AUv2",
+    "good": {
+      "ok": true,
+      "name": "ValhallaFreqEcho",
+      "nativeId": "AudioUnit-ValhallaFreqEcho-b335815f-48404a7e",
+      "manufacturer": "Valhalla DSP, LLC",
+      "version": "1.2.8",
+      "format": "AudioUnit",
+      "numParameters": 8,
+      "latencySamples": 0,
+      "seq": 1,
+      "launchToken": "88041e3fa2cc6c9981bc84d9ada9cfd3"
+    },
+    "legacy": {
+      "ok": true,
+      "name": "ValhallaFreqEcho",
+      "nativeId": "AudioUnit-ValhallaFreqEcho-b335815f-48404a7e",
+      "manufacturer": "Valhalla DSP, LLC",
+      "version": "1.2.8",
+      "format": "AudioUnit",
+      "numParameters": 8,
+      "latencySamples": 0,
+      "seq": 2,
+      "launchToken": "88041e3fa2cc6c9981bc84d9ada9cfd3"
+    },
+    "exact": {
+      "ok": true,
+      "name": "ValhallaFreqEcho",
+      "nativeId": "AudioUnit-ValhallaFreqEcho-b335815f-48404a7e",
+      "manufacturer": "Valhalla DSP, LLC",
+      "version": "1.2.8",
+      "format": "AudioUnit",
+      "numParameters": 8,
+      "latencySamples": 0,
+      "seq": 3,
+      "launchToken": "88041e3fa2cc6c9981bc84d9ada9cfd3"
+    },
+    "bad": {
+      "ok": false,
+      "error": "PLUGIN_LOAD_FAILED",
+      "message": "Requested plugin identity was not found; a shell requires an exact class identity",
+      "seq": 4,
+      "launchToken": "88041e3fa2cc6c9981bc84d9ada9cfd3"
+    },
+    "conflict": {
+      "ok": false,
+      "error": "PLUGIN_LOAD_FAILED",
+      "message": "Requested plugin identity was not found; a shell requires an exact class identity",
+      "seq": 5,
+      "launchToken": "88041e3fa2cc6c9981bc84d9ada9cfd3"
+    },
+    "unchanged": true
+  }
+]

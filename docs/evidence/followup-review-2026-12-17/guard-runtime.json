@@ -1,0 +1,8 @@
+{
+  "guard10": {
+    "parametric_eq.frequency": null,
+    "limiter.ceiling": null
+  },
+  "runtime_worker_sha256": "d3a9fcbb7772c3c40902fbeb1f97d860d3c6c464d4f837224b9ad199fb80d844",
+  "python_optimization": 0
+}

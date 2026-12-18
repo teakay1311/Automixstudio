@@ -1,0 +1,46 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[2 / 7] StudioBackendTests-product
+[4 / 9] StudioBackendTests-product
+[7 / 10] StudioBackendTests-product
+[9 / 13] StudioBackendTests-product
+Build complete! (14,67 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SelectionPlaybackRegressionTests started.
+◇ Suite PlaybackLayerTests started.
+◇ Test abAfterPauseAndResume(_:) started.
+◇ Test playSelectionBeginningAtEnd() started.
+◇ Test staleNativeCommandsCannotReinstallOldAudio() started.
+◇ Test previewFirstAndExplicitPreferences() started.
+◇ Test bOnlyAndNestedPreview(normalFirst:) started.
+◇ Test case passing 1 argument mode → "legacy" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "settled" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "reverseMatched" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "preview" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "solo" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "native" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument normalFirst → true to bOnlyAndNestedPreview(normalFirst:) started.
+◇ Test case passing 1 argument normalFirst → false to bOnlyAndNestedPreview(normalFirst:) started.
+AB_RESUME mode=legacy side=B frame=4096 pcm=0.35355338 expected=0.35355338
+AB_RESUME mode=settled side=B frame=4096 pcm=0.35355338 expected=0.35355338
+AB_RESUME mode=reverseMatched side=A frame=4096 pcm=0.07071068 expected=0.07071068
+AB_RESUME mode=preview side=B frame=4096 pcm=0.35355338 expected=0.35355338
+AB_RESUME mode=solo side=B frame=4096 pcm=0.07071068 expected=0.07071068
+AB_RESUME mode=native side=B frame=4096 pcm=0.35355338 expected=0.35355338
+Restored B: normalFirst=true, maxPCMDelta=0.0
+Restored B: normalFirst=false, maxPCMDelta=0.0
+✔ Test previewFirstAndExplicitPreferences() passed after 0.704 seconds.
+✔ Test abAfterPauseAndResume(_:) with 6 test cases passed after 0.704 seconds.
+✔ Test bOnlyAndNestedPreview(normalFirst:) with 2 test cases passed after 0.704 seconds.
+EOF_REJECT length=384000 generationUnchanged=true playing=true pcmBefore=0.13386984 pcmAfter=0.14524108
+FALLBACK_ONE_SAMPLE accepted=true start=383999 end=384000
+✔ Test staleNativeCommandsCannotReinstallOldAudio() passed after 0.717 seconds.
+✔ Suite PlaybackLayerTests passed after 0.718 seconds.
+PREVIEW_CLIPPED accepted=true local=22000 samples=2000
+MIXED_RATE_LAST_SAMPLE accepted=true start=47998
+✔ Test playSelectionBeginningAtEnd() passed after 0.726 seconds.
+✔ Suite SelectionPlaybackRegressionTests passed after 0.726 seconds.
+✔ Test run with 5 tests in 2 suites passed after 0.726 seconds.

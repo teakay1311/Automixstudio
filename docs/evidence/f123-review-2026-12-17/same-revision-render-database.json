@@ -1,0 +1,82 @@
+[
+  {
+    "log_line": "REVIEW_SAME_REV_RENDER false DB [[StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.null]] UI_STALE true ROUTE overview(StudioFixtures.ArtboardID.a03_multitrack) DB_PATH /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/render-save-review-A6874243-4A6B-47E7-9143-AAFE4ED38F2D",
+    "project": [
+      [
+        "A",
+        1,
+        "{\"id\":\"A\",\"intent\":{\"goals\":{\"bass\":50,\"punch\":50,\"space\":50,\"vocal\":50},\"intensity\":50,\"loudness\":{\"maxTruePeakDBTP\":-1,\"mode\":\"auto\",\"targetLUFS\":null},\"mode\":\"smart\",\"permissions\":[],\"preserveCharacter\":true,\"referenceId\":null,\"referenceStrength\":50,\"styleContext\":\"auto\",\"styleTarget\":\"balanced\",\"task\":\"mix_master\"},\"name\":\"A\",\"renderStale\":true,\"sampleRate\":48000,\"settingsRevision\":0,\"type\":\"multitrack\",\"revision\":1}"
+      ]
+    ],
+    "jobs": [],
+    "versions": [],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "log_line": "REVIEW_SAME_REV_RENDER true DB [[StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.int(0), StudioBackend.SQLiteValue.text(\"fresh-version\")]] UI_STALE true ROUTE overview(StudioFixtures.ArtboardID.a03_multitrack) DB_PATH /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/render-save-review-C479DFDD-620D-4983-A7B4-0FBBB1A36C7D",
+    "project": [
+      [
+        "A",
+        1,
+        "{\"id\":\"A\",\"intent\":{\"goals\":{\"bass\":50,\"punch\":50,\"space\":50,\"vocal\":50},\"intensity\":50,\"loudness\":{\"maxTruePeakDBTP\":-1,\"mode\":\"auto\",\"targetLUFS\":null},\"mode\":\"smart\",\"permissions\":[],\"preserveCharacter\":true,\"referenceId\":null,\"referenceStrength\":50,\"styleContext\":\"auto\",\"styleTarget\":\"balanced\",\"task\":\"mix_master\"},\"name\":\"A\",\"renderStale\":false,\"sampleRate\":48000,\"settingsRevision\":0,\"type\":\"multitrack\",\"revision\":1,\"currentVersionId\":\"fresh-version\"}"
+      ]
+    ],
+    "jobs": [
+      [
+        "render-after-save",
+        "completed",
+        "{\"spec\":{\"projectId\":\"A\",\"revision\":1},\"result\":{\"qcOverall\":\"PASS\"},\"publication\":\"committed\",\"versionId\":\"fresh-version\"}"
+      ]
+    ],
+    "versions": [
+      [
+        "fresh-version",
+        "A",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "{\"id\":\"fresh-version\",\"projectId\":\"A\",\"projectRevision\":1,\"snapshotHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "log_line": "REVIEW_SAME_REV_RENDER true DB [[StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.int(0), StudioBackend.SQLiteValue.text(\"fresh-version\")]] UI_STALE false ROUTE results(stale: false) DB_PATH /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/render-save-review-157551DC-E4E4-46FC-93B6-645CA794A7F0",
+    "project": [
+      [
+        "A",
+        1,
+        "{\"id\":\"A\",\"intent\":{\"goals\":{\"bass\":50,\"punch\":50,\"space\":50,\"vocal\":50},\"intensity\":50,\"loudness\":{\"maxTruePeakDBTP\":-1,\"mode\":\"auto\",\"targetLUFS\":null},\"mode\":\"smart\",\"permissions\":[],\"preserveCharacter\":true,\"referenceId\":null,\"referenceStrength\":50,\"styleContext\":\"auto\",\"styleTarget\":\"balanced\",\"task\":\"mix_master\"},\"name\":\"A\",\"renderStale\":false,\"sampleRate\":48000,\"settingsRevision\":0,\"type\":\"multitrack\",\"revision\":1,\"currentVersionId\":\"fresh-version\"}"
+      ]
+    ],
+    "jobs": [
+      [
+        "render-after-save",
+        "completed",
+        "{\"spec\":{\"projectId\":\"A\",\"revision\":1},\"result\":{\"qcOverall\":\"PASS\"},\"publication\":\"committed\",\"versionId\":\"fresh-version\"}"
+      ]
+    ],
+    "versions": [
+      [
+        "fresh-version",
+        "A",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "{\"id\":\"fresh-version\",\"projectId\":\"A\",\"projectRevision\":1,\"snapshotHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  }
+]

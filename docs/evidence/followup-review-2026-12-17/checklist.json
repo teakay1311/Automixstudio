@@ -1,0 +1,611 @@
+[
+  {
+    "path": "AudioEngine/dsp.py",
+    "status": "modified",
+    "insertions": 127,
+    "deletions": 93,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioEngine/graph.py",
+    "status": "modified",
+    "insertions": 7,
+    "deletions": 78,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioEngine/intent_parser.py",
+    "status": "modified",
+    "insertions": 8,
+    "deletions": 3,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioEngine/plugin_probe.py",
+    "status": "modified",
+    "insertions": 30,
+    "deletions": 6,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioEngine/role_classifier.py",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioEngine/snapshot_renderer.py",
+    "status": "modified",
+    "insertions": 20,
+    "deletions": 17,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioEngine/worker_main.py",
+    "status": "modified",
+    "insertions": 20,
+    "deletions": 4,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Package.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "status": "modified",
+    "insertions": 307,
+    "deletions": 132,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift",
+    "status": "modified",
+    "insertions": 244,
+    "deletions": 128,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift",
+    "status": "modified",
+    "insertions": 16,
+    "deletions": 4,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift",
+    "status": "modified",
+    "insertions": 8,
+    "deletions": 16,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+    "status": "modified",
+    "insertions": 22,
+    "deletions": 11,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectIntent.swift",
+    "status": "modified",
+    "insertions": 4,
+    "deletions": 0,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift",
+    "status": "modified",
+    "insertions": 3,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 4,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/StateMachineEngine.swift",
+    "status": "modified",
+    "insertions": 10,
+    "deletions": 11,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+    "status": "modified",
+    "insertions": 28,
+    "deletions": 11,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift",
+    "status": "modified",
+    "insertions": 61,
+    "deletions": 20,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/WorkerSupervisor.swift",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 2,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/NativePluginEditor.swift",
+    "status": "modified",
+    "insertions": 76,
+    "deletions": 22,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift",
+    "status": "modified",
+    "insertions": 113,
+    "deletions": 54,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginLogExport.swift",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ApplicationSettings.swift",
+    "status": "modified",
+    "insertions": 8,
+    "deletions": 1,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/BackupRestoration.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift",
+    "status": "modified",
+    "insertions": 30,
+    "deletions": 24,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/DraftHistory.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/PluginSettings.swift",
+    "status": "modified",
+    "insertions": 43,
+    "deletions": 5,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectArchive.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+    "status": "modified",
+    "insertions": 41,
+    "deletions": 4,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+    "status": "modified",
+    "insertions": 63,
+    "deletions": 16,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/VersionRestoration.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTrackListView.swift",
+    "status": "modified",
+    "insertions": 3,
+    "deletions": 2,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "status": "modified",
+    "insertions": 195,
+    "deletions": 0,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/EffectParamCodec.swift",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/RegistryLoader.swift",
+    "status": "modified",
+    "insertions": 7,
+    "deletions": 1,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "status": "modified",
+    "insertions": 105,
+    "deletions": 5,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/HomeNewProjectView.swift",
+    "status": "modified",
+    "insertions": 4,
+    "deletions": 4,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 9,
+    "deletions": 1,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 13,
+    "deletions": 8,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 7,
+    "deletions": 8,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+    "status": "modified",
+    "insertions": 12,
+    "deletions": 12,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+    "status": "modified",
+    "insertions": 32,
+    "deletions": 5,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+    "status": "modified",
+    "insertions": 34,
+    "deletions": 5,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginKnowledgePopupView.swift",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginLibraryView.swift",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 2,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+    "status": "modified",
+    "insertions": 32,
+    "deletions": 6,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/InlineStateWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 11,
+    "deletions": 9,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LivePresetRows.swift",
+    "status": "modified",
+    "insertions": 3,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "NativeWorkers/PluginWorker/src/main.cpp",
+    "status": "modified",
+    "insertions": 28,
+    "deletions": 11,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "Plugin_Engine/registries/parameter_aliases.json",
+    "status": "modified",
+    "insertions": 34,
+    "deletions": 4,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "Plugin_Engine/semantic_validator.py",
+    "status": "modified",
+    "insertions": 16,
+    "deletions": 5,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "contracts/ipc_commands.json",
+    "status": "modified",
+    "insertions": 226,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "contracts/ipc_request.schema.json",
+    "status": "modified",
+    "insertions": 226,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "registries/dsp_parameters.json",
+    "status": "modified",
+    "insertions": 34,
+    "deletions": 4,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/NotificationPersistence.swift",
+    "status": "added",
+    "insertions": 20,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/PreviewCache.swift",
+    "status": "added",
+    "insertions": 110,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift",
+    "status": "added",
+    "insertions": 108,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/LiveWorkflowState.swift",
+    "status": "added",
+    "insertions": 191,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LiveRoutingRows.swift",
+    "status": "added",
+    "insertions": 93,
+    "deletions": 0,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "NativeWorkers/tests/run_identity_selection.py",
+    "status": "added",
+    "insertions": 26,
+    "deletions": 0,
+    "state": "reviewed",
+    "latest": true
+  },
+  {
+    "path": "docs/evidence/antigravity-followup-2026-12-17/copy-manifest.json",
+    "status": "added",
+    "insertions": 138,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "docs/evidence/antigravity-followup-2026-12-17/final-verification.json",
+    "status": "added",
+    "insertions": 13,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "docs/evidence/antigravity-followup-2026-12-17/gui-integrity.json",
+    "status": "added",
+    "insertions": 42,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "docs/evidence/antigravity-followup-2026-12-17/native-identity.json",
+    "status": "added",
+    "insertions": 110,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "docs/evidence/antigravity-followup-2026-12-17/source-before.json",
+    "status": "added",
+    "insertions": 512,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  },
+  {
+    "path": "docs/evidence/antigravity-followup-2026-12-17/static-checks.json",
+    "status": "added",
+    "insertions": 6,
+    "deletions": 0,
+    "state": "skipped",
+    "latest": false,
+    "reason": "Outside the latest implementation manifest; earlier-round code or generated implementation evidence. Consulted as context where relevant, not re-audited as new changes."
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "root": "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio",
+  "qa": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source",
+  "temporary_work": "/private/tmp/AutoMixStudio-range-fix-nfw33ywk",
+  "swift_cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+  "swift_env": {
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache",
+    "CLANG_MODULE_CACHE_PATH": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache"
+  },
+  "runs": [
+    {
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+        "--filter",
+        "PlaybackLoudnessPairTests.rangeReasonReachesLocalizedStatusWithoutChangingAudio"
+      ],
+      "AUTOMIX_QA_ROOT": "/private/tmp/AutoMixStudio-range-fix-nfw33ywk/qa-before",
+      "source": "baseline production plus new tests",
+      "exit_code": 1,
+      "log": "before-fix.log",
+      "expected_failure": "worker=range, player=unmeasured, incorrect VI/EN labels; 3 assertions, 1 cause"
+    },
+    {
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+        "--filter",
+        "PlaybackLoudnessPairTests|PlaybackPairVerificationTests|PreviewPairTests|QuickPreviewClockTests|PlaybackLayerTests|SelectionPlaybackRegressionTests|RenderAndLocaleTests.testPairStatusAndRoleLabelsTranslateWithoutChangingDraft|RoleConfirmationFIFOTests|ApprovedRemediationTests.linkedEditsPreviewAndExport"
+      ],
+      "AUTOMIX_QA_ROOT": "/private/tmp/AutoMixStudio-range-fix-nfw33ywk/qa-acceptance",
+      "source": "current 2-file manifest",
+      "exit_code": 0,
+      "log": "acceptance.log"
+    },
+    {
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source",
+      "argv": [
+        "AudioEngine/.venv/bin/python",
+        "-m",
+        "pytest",
+        "AudioEngine/tests/test_playback_loudness_pair.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "log": "python.log"
+    }
+  ],
+  "results": {
+    "swift_functions_passed": 22,
+    "xctest_functions": 1,
+    "swift_testing_functions": 21,
+    "new_swift_functions": 3,
+    "python_cases_passed": 24,
+    "acceptance_failures": 0,
+    "skipped_required_checks": 0,
+    "persisted_sqlite_files_checked": 4,
+    "qa_source_parity_files": 221,
+    "gui_smoke": "not run as planned; view/controller unchanged",
+    "patch_roundtrip": "passed"
+  },
+  "limits": "Focused native/offline, worker, DB and computed UI labels; no full-app or hardware claim."
+}

@@ -107,6 +107,7 @@ public struct ProjectArchive: Codable, Sendable {
                     row["name"] = .text(name); row["revision"] = .int(0)
                     if case .text(let document) = row["document"], var object = try JSONSerialization.jsonObject(with: Data(document.utf8)) as? [String: Any] {
                         object["id"] = projectID; object["name"] = name; object["revision"] = 0
+                        object.removeValue(forKey: "consentGrants")
                         row["document"] = .text(try CanonicalJSON.serialize(object))
                     }
                 }

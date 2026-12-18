@@ -1,0 +1,49 @@
+{
+  "review_mode": "delegation",
+  "selection_mode": "workspace",
+  "total_files": 236,
+  "reviewed_files": 5,
+  "skipped_files": 158,
+  "coverage_rate": 3.07,
+  "full_preview_reviewable_files": 163,
+  "scoped": {
+    "total_files": 236,
+    "reviewable_files": 5,
+    "reviewed_files": 5,
+    "skipped_files": 0,
+    "excluded_files": 231,
+    "coverage_rate": 100
+  },
+  "findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0
+  },
+  "plan_complete": false,
+  "regression_tests": {
+    "passed": 52,
+    "failed": 0,
+    "exit": 0
+  },
+  "independent_tests": {
+    "passed": 1,
+    "failed": 1,
+    "methods": 2,
+    "assertion_failures": 2,
+    "exit": 1
+  },
+  "database_fixtures": 25,
+  "native_tests_rerun": false,
+  "GUI_smoke_runs": 0,
+  "DSP_runs": 0,
+  "production_code_changed_during_review": false,
+  "default_app_data_exists": false,
+  "temp_run": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au",
+  "excluded_reasons": {
+    "default_path": 26,
+    "unsupported_ext": 44,
+    "binary": 3
+  },
+  "excluded_files": 73
+}

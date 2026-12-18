@@ -1,0 +1,26 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+    "start_line": 137,
+    "end_line": 141,
+    "category": "bug",
+    "severity": "medium",
+    "content": "[P2] Ghi nhận bền vững yêu cầu auto-export trước khoảng trống sau commit. Nếu process dừng sau finishRenderJob hoặc trong lúc ghi journal trước performQueuedAutoExport, job đã completed/partial nhưng chưa có outputExport. Startup recovery chỉ lấy outputExport.state=queued nên bỏ qua job này; scheduler cũng không nhận lại job terminal. Tái hiện với spec WAV hợp lệ: completed, outputExport=nil, exports=[]. Cần tạo metadata xuất cùng commit hoặc phục hồi cả job enabled chưa claim, giữ nguyên render và version đã commit."
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "start_line": 588,
+    "end_line": 592,
+    "category": "bug",
+    "severity": "medium",
+    "content": "[P2] Kiểm tra lại project/selection sau await trước khi khôi phục renderStale. refreshCurrentProject có thể trả false khi người dùng đã đổi dự án, nhưng kết quả bị bỏ qua; điều kiện sau đó dùng activeProjectRevision của dự án mới. Test chạy handleUICommand thật, chuyển A sang B trong lúc project.inspect hoàn tất, cùng revision 3 và selectedVersion=nil: B.liveRenderStale bị đổi true thành false và nhận thông báo đã lưu của A. Cần kiểm tra PID, selection token và revision đã commit trước khi sửa UI hoặc phát thông báo."
+  },
+  {
+    "path": "NativeWorkers/tests/run_identity_selection.py",
+    "start_line": 18,
+    "end_line": 21,
+    "category": "test",
+    "severity": "medium",
+    "content": "[P2] Không giữ -DNDEBUG khi biên dịch test dùng assert. Runner sao chép nguyên command Release từ compile_commands.json, trong đó có -DNDEBUG; assert bị loại nên thông báo PASS không chứng minh các điều kiện đã chạy. Negative control độc lập có assert(false) vẫn kết thúc exit 0. Cần -UNDEBUG hoặc kiểm tra trả mã lỗi không phụ thuộc assert, kèm negative control. 11 ca kiểm tra độc lập dùng CHECK luôn thực thi đã đạt; đây là lỗi cổng kiểm chứng, không phải bằng chứng plugin hiện tại bị chọn sai."
+  }
+]

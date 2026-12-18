@@ -141,6 +141,30 @@ struct WorkerState {
     }
 };
 
+static int selectDescription(const juce::OwnedArray<juce::PluginDescription>& descs,
+                             const juce::String& path, const juce::String& requestedName,
+                             const juce::String& requestedNativeId) {
+        int chosenIndex = -1;
+        const auto bundle = juce::File(path);
+        const auto canonicalPath = bundle.getFullPathName();
+        const auto displayName = bundle.getFileNameWithoutExtension();
+        const bool legacyBundleId = requestedNativeId.isNotEmpty() && requestedNativeId == canonicalPath;
+        for (int i = 0; i < descs.size(); ++i) {
+            const bool singleton = descs.size() == 1;
+            const bool nameMatches = requestedName.isEmpty() || descs[i]->name == requestedName ||
+                (singleton && requestedName == displayName);
+            const bool idMatches = requestedNativeId.isEmpty() ||
+                descs[i]->createIdentifierString() == requestedNativeId || (singleton && legacyBundleId);
+            // A shell requires a class identifier or an exact, unique class name.
+            if (!singleton && (legacyBundleId || (requestedNativeId.isEmpty() && requestedName.isEmpty()))) continue;
+            if (nameMatches && idMatches) {
+                if (chosenIndex >= 0) return -2;
+                chosenIndex = i;
+            }
+        }
+        return chosenIndex;
+}
+
 juce::var handleOp(WorkerState& st, const juce::var& req) {
     const auto* expectedTok = std::getenv("AUDIOSTUDIO_LAUNCH_TOKEN");
     if (expectedTok != nullptr && std::strlen(expectedTok) > 0) {
@@ -188,17 +212,9 @@ juce::var handleOp(WorkerState& st, const juce::var& req) {
         }
         const auto requestedName = req["pluginName"].toString();
         const auto requestedNativeId = req["nativeId"].toString();
-        int chosenIndex = 0;
-        if (descs.size() > 1 && (requestedName.isNotEmpty() || requestedNativeId.isNotEmpty())) {
-            for (int i = 0; i < descs.size(); ++i) {
-                if ((requestedName.isNotEmpty() && descs[i]->name == requestedName) ||
-                    (requestedNativeId.isNotEmpty() &&
-                     (descs[i]->createIdentifierString() == requestedNativeId || descs[i]->fileOrIdentifier == requestedNativeId))) {
-                    chosenIndex = i;
-                    break;
-                }
-            }
-        }
+        const int chosenIndex = selectDescription(descs, path, requestedName, requestedNativeId);
+        if (chosenIndex == -2) return makeError("PLUGIN_LOAD_FAILED", "Plugin identity is ambiguous");
+        if (chosenIndex < 0) return makeError("PLUGIN_LOAD_FAILED", "Requested plugin identity was not found; a shell requires an exact class identity");
         auto* chosenDesc = descs[chosenIndex];
         juce::String err;
         st.instance = st.formatManager.createPluginInstance(*chosenDesc, st.sampleRate, st.maxBlockSize, err);
@@ -207,6 +223,7 @@ juce::var handleOp(WorkerState& st, const juce::var& req) {
         }
         auto res = makeOk();
         res.getDynamicObject()->setProperty("name", chosenDesc->name);
+        res.getDynamicObject()->setProperty("nativeId", chosenDesc->createIdentifierString());
         res.getDynamicObject()->setProperty("manufacturer", chosenDesc->manufacturerName);
         res.getDynamicObject()->setProperty("version", chosenDesc->version);
         res.getDynamicObject()->setProperty("format", chosenDesc->pluginFormatName);

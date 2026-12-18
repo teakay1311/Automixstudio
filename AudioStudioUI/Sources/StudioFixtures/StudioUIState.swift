@@ -8,6 +8,16 @@ public struct LivePresetItem: Identifiable,Sendable,Equatable {
     public init(id:String,name:String,detail:String) { self.id=id;self.name=name;self.detail=detail }
 }
 
+public struct LiveRoleChoice: Identifiable, Sendable {
+    public let id: String
+    public let name: String
+    public let role: String
+    public let locked: Bool
+    public init(id: String, name: String, role: String, locked: Bool) {
+        self.id = id; self.name = name; self.role = role; self.locked = locked
+    }
+}
+
 public enum StudioRoute: Equatable, Sendable {
     case home
     case search
@@ -294,6 +304,9 @@ public final class StudioUIState {
     public var currentRoute: StudioRoute = .home {
         didSet {
             if oldValue != currentRoute { invalidateModelNotice() }
+            if oldValue == .tableOrDetail(.a105_export_cancelled), oldValue != currentRoute {
+                cancelledExportOrigins.removeAll()
+            }
         }
     }
     public var pinnedArtboard: ArtboardID? = nil
@@ -344,9 +357,55 @@ public final class StudioUIState {
     public var abSelection: String = "B"
     public var isLoudnessMatched: Bool = true
     public var isTimeSynced: Bool = true
-    public var playbackMatchDB: Double {
-        guard isLoudnessMatched, let lufs = liveMixResult?.achievedLUFS else { return 0 }
-        return (max(-12.0, min(12.0, -14.0 - lufs)) * 100).rounded() / 100
+    public var liveLoudnessStatus = "unavailable"
+    public var liveLoudnessReason = "unmeasured"
+    public var liveRoleChoices: [LiveRoleChoice] = []
+    public var liveRoleDraft: [String: String] = [:]
+    public var liveRoleEdited: Set<String> = []
+    public var liveRoleOptions: [String] = []
+    public var liveRoleProjectID: String?
+    public var liveRoleRevision: Int?
+    public var liveRoleContext: UUID?
+    public var liveRoleAttempt: UUID?
+    public var liveRoleNeedsReload = false
+    public var liveRoleApplying = false
+    public var liveRoleCommitted = false
+    public var liveRoleMessage: String?
+    public func cancelRoleDraft() {
+        guard !liveRoleApplying else { return }
+        liveRoleChoices = []; liveRoleDraft = [:]; liveRoleEdited = []; liveRoleOptions = []
+        liveRoleProjectID = nil; liveRoleRevision = nil; liveRoleContext = nil
+        liveRoleAttempt = nil; liveRoleNeedsReload = false
+        liveRoleCommitted = false; liveRoleMessage = nil
+        if activeDialog == .a31_track_classify { activeDialog = nil }
+    }
+    public func roleTitle(_ role: String) -> String {
+        let labels: [String: (String, String)] = [
+            "lead_vocal": ("Giọng chính", "Lead vocal"), "backing_vocal": ("Giọng bè", "Backing vocal"),
+            "harmony": ("Hòa bè", "Harmony"), "double_vocal": ("Giọng hát đôi", "Double vocal"), "adlib": ("Giọng điểm", "Ad-lib"),
+            "beat": ("Nhạc nền", "Beat"), "kick": ("Trống kick", "Kick"), "snare": ("Trống snare", "Snare"),
+            "hat": ("Hi-hat", "Hi-hat"), "cymbal": ("Chũm chọe", "Cymbal"), "tom": ("Trống tom", "Tom"),
+            "percussion": ("Bộ gõ", "Percussion"), "drum_kit": ("Bộ trống", "Drum kit"),
+            "electric_bass": ("Bass điện", "Electric bass"), "synth_bass": ("Bass tổng hợp", "Synth bass"), "sub_bass": ("Bass trầm", "Sub bass"),
+            "acoustic_guitar": ("Guitar mộc", "Acoustic guitar"), "electric_guitar": ("Guitar điện", "Electric guitar"),
+            "rhythm_guitar": ("Guitar đệm", "Rhythm guitar"), "lead_guitar": ("Guitar chính", "Lead guitar"),
+            "piano": ("Piano", "Piano"), "keys": ("Đàn phím", "Keys"), "organ": ("Organ", "Organ"),
+            "synth": ("Âm tổng hợp", "Synth"), "strings": ("Bộ dây", "Strings"), "brass": ("Kèn đồng", "Brass"),
+            "woodwinds": ("Kèn gỗ", "Woodwinds"), "fx": ("Hiệu ứng", "FX"), "ambience": ("Âm nền môi trường", "Ambience"),
+            "room": ("Âm phòng", "Room"), "other": ("Trung tính / khác", "Neutral / other")
+        ]
+        guard let pair = labels[role] else { return role.replacingOccurrences(of: "_", with: " ") }
+        return language == .en ? pair.1 : pair.0
+    }
+    public var playbackMatchDB: Double { 0 } // Legacy numeric callers do not represent a measured native pair.
+    public var loudnessStatusText: String {
+        if !isLoudnessMatched { return t("Đã tắt cân độ to") }
+        if liveLoudnessStatus == "verificationPending" || liveLoudnessStatus == "verifying" {
+            return t("Đang kiểm tra A/B · Phát ở mức gốc")
+        }
+        if liveLoudnessStatus == "ready" { return t("Đã cân độ to hai bản") }
+        if liveLoudnessStatus == "measuring" || liveLoudnessStatus == "pending" { return t("Đang đo độ to hai bản…") }
+        return t(liveLoudnessReason == "range" ? "Chênh lệch quá lớn để cân độ to an toàn." : "Chưa đủ dữ liệu để cân độ to hai bản.")
     }
     public var unreadNotifications: Int = StudioRenderEnvironment.isSnapshotMode ? 2 : 0
 
@@ -411,6 +470,8 @@ public final class StudioUIState {
     public private(set) var modelNoticeOwner = 0
     private var modelResult: StudioStrings.ModelResult?
     private var listWarning = false
+    private var ordinaryToastIsError = false
+    private var ordinaryToastOwner = 0
     private var ordinaryToast: String?
     private var toastPresentation = 0
 
@@ -446,22 +507,53 @@ public final class StudioUIState {
         if enabled { noticeRevision &+= 1 }
     }
 
-    public var modelToastIsError: Bool { listWarning || modelResult?.isError == true }
+    public var modelToastIsError: Bool { listWarning || modelResult?.isError == true || (ordinaryToast != nil && ordinaryToastIsError) }
 
     public var toastMessage: String? {
         get {
-            if modelResult == nil && !listWarning { return ordinaryToast }
+            if modelResult == nil && !listWarning { return ordinaryToast.map { ordinaryToastIsError ? StudioStrings.localizeError($0, language: language) : t($0) } }
             return StudioStrings.modelMessage(modelResult?.message(language: language),
                                               listFailed: listWarning, language: language)
         }
         set {
             invalidateModelNotice()
+            ordinaryToastOwner &+= 1
+            ordinaryToastIsError = false
             ordinaryToast = newValue
             if newValue != nil {
                 toastPresentation &+= 1
                 noticeRevision &+= 1
             }
         }
+    }
+
+    @discardableResult public func beginToastOperation() -> Int {
+        ordinaryToastOwner &+= 1
+        return ordinaryToastOwner
+    }
+
+    public func ownsToastOperation(_ owner: Int) -> Bool { ordinaryToastOwner == owner }
+
+    public func captureToastOperation() -> Int { ordinaryToastOwner }
+
+    /// Background reads observe the current notice; they do not supersede a pending user action.
+    public func toastOperation(for command: String) -> Int {
+        let reads: Set<String> = ["plugin.ui.detail", "preset.list", "storage.measureCache", "version.list", "queue.list",
+            "plugin.ui.list", "plugin.list", "plugin.ui.jobs", "plugin.ui.batchGet", "plugin.ui.log", "model.list",
+            "project.search", "project.inspect", "plugin.ui.picker", "queue.editDialog",
+            "plugin.ui.closeDetail", "plugin.ui.selectRows", "plugin.ui.copyLog"]
+        return reads.contains(command) ? captureToastOperation() : beginToastOperation()
+    }
+
+    public func showError(_ key: String, owner: Int? = nil) {
+        if let owner, owner != ordinaryToastOwner { return }
+        // An unscoped error is a new notice, so older async operations cannot replace it.
+        if owner == nil { ordinaryToastOwner &+= 1 }
+        invalidateModelNotice()
+        ordinaryToast = key
+        ordinaryToastIsError = true
+        toastPresentation &+= 1
+        noticeRevision &+= 1
     }
 
     public enum ToastID: Equatable {
@@ -500,6 +592,27 @@ public final class StudioUIState {
     public var onRequestExportDiagnostics: (@MainActor () -> Void)? = nil
     public var liveImportedPaths: [String] = []
     public var liveLastMasterPath: String? = nil
+    public var liveCacheBytes: Int64?
+    public var liveRoutingNodes: [(id: String, name: String, isTrack: Bool, destination: String?)] = []
+    public var liveRoutingEdges: [(id: String, source: String, destination: String, enabled: Bool, locked: Bool, json: String)] = []
+    public var liveRoutingDestinations: [String: String] = [:]
+    public var liveRoutingEnabled: [String: Bool] = [:]
+    public var liveRoutingSave: LiveRoutingSave?
+    var routingDrafts: [String: LiveRoutingSave] = [:]
+    var routingPrunedProjects: Set<String> = []
+    public var liveRoutingDraftWarning: String? {
+        guard let id = liveProjectId, routingPrunedProjects.contains(id) else { return nil }
+        return t("Đã bỏ các chỉnh sửa trỏ tới track, bus hoặc đường nối không còn tồn tại. Các chỉnh sửa còn hợp lệ được giữ lại.")
+    }
+    public var livePluginJobs: [String: [String: String]] = [:]
+    public var liveQueuedIntentJSON: String?
+    public var liveQueuedAutoExport = false
+    public var liveTask = "mix_master"
+    public var liveMode = "smart"
+    public var liveHasSeparationModel = false
+    public var liveExports: [String: LiveExportContext] = [:]
+    public var liveExportIDs: [String: String] { liveExports.mapValues(\.id) }
+    var cancelledExportOrigins: [String: StudioRoute] = [:]
     public var liveActiveJobID: String? = nil
     public var liveJobStageLabel: String = "Đang xử lý…"
     public var liveJobProgress: Double = 0.0
@@ -577,6 +690,20 @@ public final class StudioUIState {
     public var liveSelectedTrackID:String? = nil
 
     public init() {}
+
+    public func effectModeLabel(artboard: ArtboardID, target: String?) -> String {
+        guard let target else { return t("Chưa thêm") }
+        let groups = Set(StudioRegistryStore.shared.effectGroups(forArtboardNumber: Int(artboard.rawValue.prefix(while: { $0 != "-" })) ?? 0).map(\.id))
+        let modes = Set(liveEffects.filter { $0.targetId == target && groups.contains($0.type) }.map(\.mode))
+        guard !modes.isEmpty else { return t("Chưa thêm") }
+        return modes.sorted().map { t(["auto":"Tự động","manual":"Thủ công","off":"Tắt"][$0] ?? $0) }.joined(separator:" / ")
+    }
+    public var liveLoudnessLabel: String {
+        let intent = liveIntentDraftJSON.flatMap { try? JSONSerialization.jsonObject(with:Data($0.utf8)) as? [String:Any] }
+        let loudness = intent?["loudness"] as? [String:Any]
+        if loudness?["mode"] as? String == "custom", let target = loudness?["targetLUFS"] as? Double { return String(format:"%.1f LUFS",target) }
+        return t("Tự động")
+    }
 
     public func t(_ vi: String) -> String {
         StudioStrings.t(vi, language: language)
@@ -657,7 +784,7 @@ public final class StudioUIState {
 
     public func dispatchPluginUIAction(_ actionID: String, payload: [String: String] = [:], message: String? = nil) {
         lastPluginActionID = actionID
-        dispatchAction(actionID, payload: payload, message: message)
+        dispatchAction(actionID, payload: payload, message: StudioRenderEnvironment.isSnapshotMode ? message : nil)
     }
 
     public func openPluginLog(_ plugin: PluginRowItem) {
@@ -721,10 +848,13 @@ public final class StudioUIState {
         liveIntentDraftJSON=json;liveIntentDraftRevision=revision;liveIntentSourceText=sourceText
         liveIntentGoals=goals;liveIntentGoalsDirty=false;liveIntentStatus=status
         if let profile=intent["styleTarget"] as? String { liveSelectedMasteringProfile=profile }
+        liveTask = intent["task"] as? String ?? "mix_master"
+        liveMode = intent["mode"] as? String ?? "smart"
         liveIntentGoalsSummary=String(data:try JSONSerialization.data(withJSONObject:goals,options:.sortedKeys),encoding:.utf8)
     }
 
     public func clearLiveProject() {
+        captureRoutingDraftEdits()
         selectedProjectName = ""
         livePlaybackTotalFrames = 0; livePlayheadProgress = 0; liveTimeLabel = nil
         liveProjectRevision = 0
@@ -745,9 +875,12 @@ public final class StudioUIState {
         liveIntentStatus = nil; liveIntentGoalsSummary = nil
         liveIntentDraftJSON=nil;liveIntentDraftRevision=nil;liveIntentSourceText=""
         liveIntentGoals=["vocal":50,"bass":50,"space":50,"punch":50];liveIntentGoalsDirty=false;liveIntentApplying=false
-        liveSelectedMasteringProfile="balanced"
+        liveSelectedMasteringProfile="balanced";liveTask="mix_master";liveMode="smart";liveRoutingNodes=[];liveRoutingEdges=[];liveRoutingDestinations=[:];liveRoutingEnabled=[:]
+        liveRoutingSave = nil; cancelledExportOrigins.removeAll(); liveHasSeparationModel = false
         livePlayheadProgress = 0; liveTimeLabel = nil; liveMeterPeakDB = -120
         isPlaying = false; abSelection = "B"
+        liveLoudnessStatus = "unavailable"; liveLoudnessReason = "unmeasured"
+        liveRoleApplying = false; cancelRoleDraft()
         trackMuteStates = [:]; trackSoloStates = [:]; trackFaderValues = [:]
         effectCheckboxValues = [:]; effectSliderValues = [:]; dialogCheckboxValues = [:]
         pendingResetEffectContext = nil; pendingResetEffectGroups = []
@@ -761,6 +894,8 @@ public final class StudioUIState {
               let project = graph["projects"]?.first, project["id"] as? String == id else {
             throw CocoaError(.coderReadCorrupt)
         }
+        guard routingDrafts[id] == nil || liveProjectId != id || (project["revision"] as? Int ?? 0) >= liveProjectRevision else { throw CocoaError(.coderReadCorrupt) }
+        try validateRoutingDraftGraph(graph, projectID: id)
         func document(_ row: [String: Any]) -> [String: Any] {
             guard let json = row["document"] as? String else { return [:] }
             return (try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any]) ?? [:]
@@ -791,6 +926,7 @@ public final class StudioUIState {
                 issues: (plan["issues"] as? [[String: Any]] ?? []).compactMap { $0["type"] as? String },
                 waveformPeaks: asset["waveformPeaks"] as? [Double] ?? [])
         }
+        captureRoutingDraftEdits()
         if resetPresentation { clearLiveProject() }
         liveProjectId = id; selectedProjectName = project["name"] as? String ?? name; liveProjectGraphJSON = graphJSON
         let projType = project["type"] as? String ?? "beat_vocal"
@@ -799,6 +935,23 @@ public final class StudioUIState {
         liveProjectRevision = project["revision"] as? Int ?? 0
         liveTracks = tracks; liveImportedPaths = tracks.map(\.path)
         if !tracks.contains(where: { $0.id==liveSelectedTrackID }) { liveSelectedTrackID=tracks.first?.id }
+        liveRoutingNodes = (graph["tracks"] ?? []).compactMap { row in
+            guard let id = row["id"] as? String else { return nil }
+            return (id, document(row)["name"] as? String ?? id, true, row["bus_id"] as? String)
+        } + (graph["buses"] ?? []).compactMap { row in
+            guard let id = row["id"] as? String else { return nil }
+            return (id, document(row)["name"] as? String ?? id, false, row["parent_id"] as? String)
+        }
+        liveRoutingEdges = (graph["routing_edges"] ?? []).compactMap { row in
+            let d = document(row)
+            guard let id = row["id"] as? String, let source = (d["sourceId"] ?? d["src"]) as? String,
+                  let destination = (d["destId"] ?? d["dst"]) as? String else { return nil }
+            let canonical: [String: Any] = ["id": id, "sourceId": source, "destId": destination,
+                "type": d["type"] ?? "audio", "gainDb": d["gainDb"] ?? 0, "prePost": d["prePost"] ?? "post", "enabled": d["enabled"] ?? true]
+            guard let data = try? JSONSerialization.data(withJSONObject: canonical), let json = String(data: data, encoding: .utf8) else { return nil }
+            return (id, source, destination, d["enabled"] as? Bool ?? true, d["locked"] as? Bool ?? false, json)
+        }
+        liveRoutingDestinations = [:]; liveRoutingEnabled = [:]
         liveMasterBusID = (graph["buses"] ?? []).first(where: { row in
             let doc = document(row)
             let kind = doc["kind"] as? String ?? doc["type"] as? String ?? "master"
@@ -819,6 +972,10 @@ public final class StudioUIState {
                         flatParams[k] = "\(n)"
                     } else if let s = v as? String {
                         flatParams[k] = s
+                    } else if v is NSNull {
+                        flatParams[k] = "null"
+                    } else if JSONSerialization.isValidJSONObject(v), let data = try? JSONSerialization.data(withJSONObject:v,options:.sortedKeys), let json = String(data:data,encoding:.utf8) {
+                        flatParams[k] = json
                     }
                 }
             }
@@ -852,7 +1009,7 @@ public final class StudioUIState {
                     if descriptor["readOnly"] as? Bool == true || descriptor["meter"] as? Bool == true { nativeReadOnly.insert(id) }
                 }
             }
-            let mergedLocks = Set((pin["nativeParamLocks"] as? [String] ?? []) + (doc["paramLocks"] as? [String] ?? []))
+            let mergedLocks = Set((pin["nativeParamLocks"] as? [String] ?? []) + (doc["paramLocks"] as? [String] ?? []) + (doc["locks"] as? [String:Bool] ?? [:]).filter { $0.value }.map(\.key))
             return LiveEffectItem(id: eid, targetId: target, type: effType, mode: mode, params: flatParams, bands: parsedBands,
                 nativeParameterNames: nativeNames, nativeReadOnlyParameters: nativeReadOnly,
                 nativeParamLocks: mergedLocks, pluginLocked: pin["locked"] as? Bool == true || doc["locked"] as? Bool == true, pluginRequired: pin["required"] as? Bool == true)
@@ -889,6 +1046,8 @@ public final class StudioUIState {
             liveIntentGoals.merge(goals) { _,new in new }
             liveIntentGoalsSummary=String(data:try JSONSerialization.data(withJSONObject:goals),encoding:.utf8)
         }
+        // Reconcile only after every throwing hydration step has succeeded.
+        restoreRoutingDraft(projectID: id)
         if resetPresentation { currentRoute = .overview(liveOverviewVariant) }
     }
 

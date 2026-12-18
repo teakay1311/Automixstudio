@@ -128,9 +128,9 @@ public actor WorkerSupervisor {
         msg["seq"] = sequence
         let bodyData = try JSONSerialization.data(withJSONObject: msg)
         guard bodyData.count <= Self.maxFrameBytes else { throw WorkerSupervisorError.messageTooLarge(bodyData.count) }
-        let writeFD = dup(inH.fileDescriptor)
+        let writeFD = fcntl(inH.fileDescriptor, F_DUPFD_CLOEXEC, 0)
         guard writeFD >= 0 else { throw WorkerSupervisorError.processNotRunning }
-        let readFD = dup(outH.fileDescriptor)
+        let readFD = fcntl(outH.fileDescriptor, F_DUPFD_CLOEXEC, 0)
         guard readFD >= 0 else { close(writeFD); throw WorkerSupervisorError.processNotRunning }
         _ = fcntl(writeFD, F_SETFL, fcntl(writeFD, F_GETFL) | O_NONBLOCK)
         _ = fcntl(writeFD, F_SETNOSIGPIPE, 1)

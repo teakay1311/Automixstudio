@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "swift",
+    "test",
+    "--disable-sandbox",
+    "--cache-path",
+    "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+    "--filter",
+    "RenderCommitSaveReviewTests|ExportRecoveryCompletionTests|SaveCompletionTests|AntigravityRemediationTests|RoutingDraftRecoveryTests|FollowupRoutingAndNoticeTests|RenderAndLocaleTests|QueuedAutoExportWorkflowTests|PlanPhase4And5RegressionTests"
+  ],
+  "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+  "QA_ROOT": "/private/tmp/AutoMixStudio-F123-review-i74mzszu/qa-data"
+}

@@ -306,6 +306,22 @@ struct ApprovedRemediationTests {
         let files = try await db.verifiedVersionAudioOutputs(versionID: version, projectID: pid)
         let mix = try #require(files.original)
         let masterPath = try #require(files.processed)
+        let monitorURLs = [source, URL(fileURLWithPath: mix), URL(fileURLWithPath: masterPath), destination]
+        let monitorHashes = try monitorURLs.map { try CanonicalJSON.sha256Hex(fileAt: $0) }
+        let monitorArchive = try await db.projectArchive(projectID: pid).json()
+        let monitor = await MainActor.run { AudioPlayerService() }
+        let measurementRequest = try await MainActor.run {
+            try monitor.loadFiles(originalURL: URL(fileURLWithPath: mix), processedURL: URL(fileURLWithPath: masterPath))
+            return try #require(monitor.beginLoudnessMeasurement())
+        }
+        let measured = try await bridge.measurePlaybackPair(measurementRequest, projectID: pid, versionID: version)
+        await MainActor.run {
+            monitor.finishLoudnessMeasurement(measurementRequest, result: measured)
+            for enabled in [true,false,true] { monitor.selectMatchedAB(.processed, enabled: enabled) }
+        }
+        #expect(try monitorURLs.map { try CanonicalJSON.sha256Hex(fileAt: $0) } == monitorHashes)
+        #expect(try await db.projectArchive(projectID: pid).json() == monitorArchive)
+        print("MONITOR_IMMUTABILITY_OK source mix master export revision", forward.revision, "measurement", measured.reason ?? "ready")
         try await MainActor.run {
             let player = AudioPlayerService()
             try player.loadFiles(originalURL: URL(fileURLWithPath: mix), processedURL: URL(fileURLWithPath: masterPath))

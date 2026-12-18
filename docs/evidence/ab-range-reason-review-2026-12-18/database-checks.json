@@ -1,0 +1,72 @@
+[
+  {
+    "path": "/private/tmp/AutoMixStudio-range-review-swruy7pd/qa-regression/range-4A536D86-E942-4235-8CA0-F88D4141B818/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-range-review-swruy7pd/qa-regression/range-4A536D86-E942-4235-8CA0-F88D4141B818/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": [
+      [
+        "P",
+        0
+      ]
+    ]
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-range-review-swruy7pd/qa-regression/native-app/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-range-review-swruy7pd/qa-regression/native-app/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": [
+      [
+        "Review",
+        2
+      ]
+    ]
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-range-review-swruy7pd/qa-pcm-probe/pcm-range/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-range-review-swruy7pd/qa-pcm-probe/pcm-range/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": []
+  }
+]

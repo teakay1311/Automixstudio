@@ -1,0 +1,70 @@
+{
+  "qa_source": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source",
+  "temporary_work": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8",
+  "swift_cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+  "env": {
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache",
+    "CLANG_MODULE_CACHE_PATH": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache"
+  },
+  "swift_command": "swift test --skip-build --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter 'RoleConfirmation|RenderAndLocaleTests|PlaybackLoudnessPairTests|PlaybackPairVerificationTests|PreviewPairTests|QuickPreviewClockTests|MeterTapBoundaryTests|LiveProjectStateRegressionTests|NoticeAndAnalysisTests|StemVersionPlaybackTests|ApprovedRemediationTests.linkedEditsPreviewAndExport|PlaybackLayerTests|SelectionPlaybackRegressionTests'",
+  "acceptance_qa_root": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance",
+  "python_command": "AudioEngine/.venv/bin/python -m pytest AudioEngine/tests/test_playback_loudness_pair.py -q",
+  "python_cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source",
+  "runs": [
+    {
+      "log": "role.log",
+      "exit_code": 0
+    },
+    {
+      "log": "focused-swift.log",
+      "exit_code": 1
+    },
+    {
+      "log": "swift-regression.log",
+      "exit_code": 1
+    },
+    {
+      "log": "swift-final.log",
+      "exit_code": 1
+    },
+    {
+      "log": "pcm-final.log",
+      "exit_code": 0
+    },
+    {
+      "log": "swift-acceptance.log",
+      "exit_code": 0
+    },
+    {
+      "log": "python.log",
+      "exit_code": 0
+    }
+  ],
+  "iteration_notes": [
+    "Focused run exposed test fixture assumptions: fixed revision in mocked inspect, mtime precision, offline audio-unit ramp.",
+    "Second build lacked StudioFixtures import in new test; corrected before final build.",
+    "Final pre-acceptance run passed all production-flow assertions except offline PCM fixture ramp; advanced rendering frames and yielded for the existing live crossfade. Same PCM tolerance 0.00001 retained.",
+    "Acceptance reran all 58 Swift functions together, including parameterized cases. No source edits after acceptance."
+  ],
+  "gui": {
+    "attempt": "cua.getApp of isolated QA bundle",
+    "verified": false,
+    "error": "unknown or expired node_repl continuation",
+    "bundle": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/AutoMixStudio R1R2 QA.app",
+    "qa_root": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/gui",
+    "claim": "GUI smoke not completed"
+  },
+  "summary": {
+    "swift_functions": 58,
+    "xctest_functions": 27,
+    "swift_testing_functions": 31,
+    "python_cases": 24,
+    "acceptance_failures": 0,
+    "database_files_integrity_and_foreign_keys": 80,
+    "source_test_files_changed": 13,
+    "qa_parity_files": 176,
+    "preserved_baseline_files": 768,
+    "unrelated_baseline_changes": 0,
+    "patch_roundtrip": "passed"
+  }
+}

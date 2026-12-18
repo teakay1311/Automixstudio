@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "swift",
+    "test",
+    "--disable-sandbox",
+    "--cache-path",
+    "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+    "--filter",
+    "SaveCompletionTests|RenderAndLocaleTests|RoutingDraftRecoveryTests|FollowupRoutingAndNoticeTests|ExportRecoveryCompletionTests"
+  ],
+  "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+  "qaRoot": "/private/tmp/AutoMixStudio-SaveRender-hg8ujnm1/qa-data"
+}

@@ -1,0 +1,751 @@
+--- a/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
++++ b/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
+@@ -316,6 +316,9 @@
+             if let previous = loudnessRequest { player.cancelLoudnessMeasurement(previous) }
+             loudnessGeneration = player.fileGeneration; loudnessRequest = nil
+         }
++        if let previous = loudnessRequest, !player.isCurrentLoudnessRequest(previous) {
++            loudnessLifetime.cancel(); loudnessRequest = nil
++        }
+         if let bridge = audioBridge, let project = activeProjectId,
+            let request = player.beginLoudnessMeasurement() {
+             loudnessRequest = request
+@@ -325,19 +328,21 @@
+             let task = Task { @MainActor [weak self, weak state] in
+                 var acquired = false
+                 do {
+-                    if let resources {
++                    if !request.isVerification, let resources {
+                         while !acquired {
+                             try Task.checkCancellation()
+                             acquired = await resources.acquireHeavyJobSlot()
+                             if !acquired { try await Task.sleep(for: .milliseconds(250)) }
+                         }
+                     }
+-                    if let resources, await resources.evaluatePressure() != .normal {
++                    if !request.isVerification, let resources, await resources.evaluatePressure() != .normal {
+                         throw DatabaseError.invalidMutation("playback.resourcePressure")
+                     }
+                     let budgetGB = self?.applicationSettingsDocument?["performance"]?["budgetGB"]?.integer ?? 4
+                     let budget = max(4, min(8, budgetGB)) * 1_073_741_824
+-                    let result = try await bridge.measurePlaybackPair(request, projectID: project, versionID: version, memoryBudgetBytes: budget)
++                    let result = request.isVerification
++                        ? await bridge.verifyPlaybackPair(request)
++                        : try await bridge.measurePlaybackPair(request, projectID: project, versionID: version, memoryBudgetBytes: budget)
+                     if acquired { await resources?.releaseHeavyJobSlot(); acquired = false }
+                     try Task.checkCancellation()
+                     guard let self, let state, self.projectSelectionToken == selection,
+@@ -476,6 +481,7 @@
+         guard let router, let player, player.isCurrentPlayback(request) else { return }
+         let resp = await router.dispatch(request)
+         guard player.isCurrentPlayback(request) else { return }
++        syncPlayback(state)
+         if resp.ok {
+             state.isPlaying = player.isPlaying
+         } else {
+--- a/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
++++ b/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
+@@ -400,6 +400,9 @@
+     public var playbackMatchDB: Double { 0 } // Legacy numeric callers do not represent a measured native pair.
+     public var loudnessStatusText: String {
+         if !isLoudnessMatched { return t("Đã tắt cân độ to") }
++        if liveLoudnessStatus == "verificationPending" || liveLoudnessStatus == "verifying" {
++            return t("Đang kiểm tra A/B · Phát ở mức gốc")
++        }
+         if liveLoudnessStatus == "ready" { return t("Đã cân độ to hai bản") }
+         if liveLoudnessStatus == "measuring" || liveLoudnessStatus == "pending" { return t("Đang đo độ to hai bản…") }
+         return t(liveLoudnessReason == "range" ? "Chênh lệch quá lớn để cân độ to an toàn." : "Chưa đủ dữ liệu để cân độ to hai bản.")
+--- a/AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
++++ b/AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
+@@ -22,6 +22,9 @@
+     let pairID: UUID
+     let sources: [Source]
+     let lease: PluginHostLease?
++    var cachedMeasurement: PlaybackLoudnessMeasurement? = nil
++    var deadline: ContinuousClock.Instant? = nil
++    package var isVerification: Bool { cachedMeasurement != nil }
+ 
+     struct Source: Sendable {
+         let url: URL
+@@ -53,6 +56,7 @@
+     let gainA: Double
+     let gainB: Double
+     let reason: String?
++    var sourceHashes: [String]? = nil
+     public static let unavailable = Self(gainA: 0, gainB: 0, reason: "unmeasured")
+ }
+ 
+@@ -80,6 +84,7 @@
+         var status = "pending"
+         var measurement: PlaybackLoudnessMeasurement?
+         var measurementID: UUID?
++        var verificationDeadline: ContinuousClock.Instant?
+         var legacyGainDB: Double = 0
+ 
+         @MainActor init(original: AVAudioFile?, processed: AVAudioFile?, side: PlaybackStreamKind = .processed) {
+@@ -206,34 +211,69 @@
+     public var loudnessStatus: String { preview == nil && audition != nil ? "unavailable" : comparison.status }
+     public var loudnessReason: String { preview == nil && audition != nil ? "solo" : comparison.measurement?.reason ?? "unmeasured" }
+ 
++    private func prepareComparison(revalidate: Bool = false) {
++        guard usesNativeMatching, preview != nil || audition == nil else { return }
++        if comparison.measurement != nil, comparison.sources.contains(where: {
++            (try? PlaybackLoudnessRequest.Source.identity(at: $0.url)) != $0.identity
++        }) {
++            comparison.measurement = nil; comparison.status = "unavailable"; comparison.measurementID = nil
++        } else if revalidate && matchingEnabled && ["ready", "verificationFailed"].contains(comparison.status) {
++            guard comparison.measurement?.sourceHashes?.count == 2 else {
++                comparison.measurement = nil; comparison.status = "unavailable"; comparison.measurementID = nil
++                return
++            }
++            comparison.status = "verificationPending"
++            comparison.verificationDeadline = .now.advanced(by: .seconds(10))
++        }
++    }
++
+     public func beginLoudnessMeasurement() -> PlaybackLoudnessRequest? {
+         guard preview != nil || audition == nil else { return nil }
+-        if comparison.status == "ready", comparison.sources.contains(where: {
+-            (try? PlaybackLoudnessRequest.Source.identity(at: $0.url)) != $0.identity
+-        }) {
+-            comparison.measurement = .unavailable; comparison.status = "unavailable"
+-            applyABGains(animated: isPlaying)
+-        }
+-        guard comparison.status == "pending" else { return nil }
++        prepareComparison()
++        if comparison.status != "ready" { applyABGains(animated: false) }
++        let verifying = comparison.status == "verificationPending"
++        guard comparison.status == "pending" || (verifying && matchingEnabled) else { return nil }
+         let token = UUID()
+-        comparison.status = "measuring"
++        comparison.status = verifying ? "verifying" : "measuring"
+         comparison.measurementID = token
+-        return PlaybackLoudnessRequest(id: token, pairID: comparison.id, sources: comparison.sources, lease: preview?.lease)
++        return PlaybackLoudnessRequest(id: token, pairID: comparison.id, sources: comparison.sources, lease: preview?.lease,
++            cachedMeasurement: verifying ? comparison.measurement : nil, deadline: verifying ? comparison.verificationDeadline : nil)
++    }
++
++    package func isCurrentLoudnessRequest(_ request: PlaybackLoudnessRequest) -> Bool {
++        comparison.id == request.pairID && comparison.measurementID == request.id && ["measuring", "verifying"].contains(comparison.status)
+     }
+ 
+     public func cancelLoudnessMeasurement(_ request: PlaybackLoudnessRequest) {
+         if primary.measurementID == request.id && primary.status == "measuring" { primary.status = "pending"; primary.measurementID = nil }
+         if preview?.pair.measurementID == request.id && preview?.pair.status == "measuring" { preview?.pair.status = "pending"; preview?.pair.measurementID = nil }
++        if primary.measurementID == request.id && primary.status == "verifying" { primary.status = "verificationFailed"; primary.measurementID = nil }
++        if preview?.pair.measurementID == request.id && preview?.pair.status == "verifying" { preview?.pair.status = "verificationFailed"; preview?.pair.measurementID = nil }
+     }
+ 
+     public func finishLoudnessMeasurement(_ request: PlaybackLoudnessRequest, result: PlaybackLoudnessMeasurement) {
+         let result = result.reason == nil && (![result.gainA,result.gainB].allSatisfy(\.isFinite)
+-            || result.gainA < -12 || result.gainB < -12 || result.gainA > 0 || result.gainB > 0)
++            || result.gainA < -12 || result.gainB < -12 || result.gainA > 0 || result.gainB > 0
++            || result.sourceHashes?.count != 2)
+             ? .unavailable : result
+-        let status = result.reason == nil ? "ready" : "unavailable"
+-        if primary.measurementID == request.id && primary.status == "measuring" { primary.measurement = result; primary.status = status }
+-        if preview?.pair.measurementID == request.id && preview?.pair.status == "measuring" { preview?.pair.measurement = result; preview?.pair.status = status }
+-        if comparison.id == request.pairID { applyABGains(animated: isPlaying) }
++        guard isCurrentLoudnessRequest(request) else { return }
++        let unchanged = request.sources.allSatisfy { (try? PlaybackLoudnessRequest.Source.identity(at: $0.url)) == $0.identity }
++        if !unchanged || result.reason == "changed" {
++            comparison.measurement = nil; comparison.status = "unavailable"
++        } else if request.isVerification && (result.reason == "verificationFailed"
++                    || request.deadline.map { ContinuousClock.now >= $0 } != false) {
++            comparison.status = "verificationFailed" // Keep only the pinned cache for a later explicit retry.
++        } else if request.isVerification, result.reason == nil {
++            let pinned = request.cachedMeasurement
++            let verified = pinned?.sourceHashes == result.sourceHashes
++            comparison.measurement = verified ? pinned : nil
++            comparison.status = verified ? "ready" : "unavailable"
++        } else {
++            comparison.measurement = result.reason == nil ? result : nil
++            comparison.status = result.reason == nil ? "ready" : "unavailable"
++        }
++        comparison.measurementID = nil
++        applyABGains(animated: isPlaying)
+     }
+ 
+     public var matchingGains: (a: Double, b: Double) {
+@@ -246,7 +286,9 @@
+     }
+ 
+     public func selectMatchedAB(_ stream: PlaybackStreamKind, enabled: Bool, timeSync: Bool? = nil) {
++        let enabling = !usesNativeMatching || (!matchingEnabled && enabled)
+         usesNativeMatching = true; matchingEnabled = enabled
++        prepareComparison(revalidate: enabling && enabled)
+         selectAB(stream, timeSync: timeSync)
+     }
+     public var selectedStream: PlaybackStreamKind { comparison.side }
+@@ -471,6 +513,7 @@
+         fileB = processed
+         if let original { engine.connect(playerA, to: mixerA, format: original.processingFormat) }
+         if let processed { engine.connect(playerB, to: mixerB, format: processed.processingFormat) }
++        prepareComparison(revalidate: true)
+         applyABGains()
+         updateMeter(peakDB: -120, rmsDB: -120)
+     }
+@@ -493,7 +536,13 @@
+     }
+ 
+     public func play(fromFrame: AVAudioFramePosition? = nil) throws {
++        try startPlayback(fromFrame: fromFrame, revalidate: true)
++    }
++
++    private func startPlayback(fromFrame: AVAudioFramePosition? = nil, revalidate: Bool) throws {
+         guard fileA != nil || fileB != nil else { return }
++        prepareComparison(revalidate: revalidate && !isPlaying)
++        applyABGains(animated: isPlaying)
+         if isPlaying && fromFrame == nil { return }
+         let end = totalFrames
+         let start = fromFrame ?? (currentFrameOffset < end ? currentFrameOffset : 0)
+@@ -550,7 +599,7 @@
+         if totalFrames > 0 && currentFrameOffset == totalFrames {
+             removeMeterTap()
+             updateMeter(peakDB: -120, rmsDB: -120)
+-        } else if wasPlaying { try play() }
++        } else if wasPlaying { try startPlayback(revalidate: false) }
+         else { updateMeter(peakDB: -120, rmsDB: -120) }
+     }
+ 
+@@ -635,6 +684,7 @@
+         }
+         if let timeSync { timeSyncEnabled = timeSync }
+         guard preview != nil || audition == nil else { return }
++        prepareComparison()
+         if !timeSyncEnabled && isPlaying && preview == nil && (!usesNativeMatching || oldSide != audibleStream) {
+             try? seek(toFrame: 0)
+         } else if isPlaying, oldSide != audibleStream, let requestedSelection {
+--- a/AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift
++++ b/AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift
+@@ -130,7 +130,60 @@
+               abs(ga - (min(a,b)-a)) < 0.001, abs(gb - (min(a,b)-b)) < 0.001 else {
+             throw DatabaseError.invalidMutation("playback.measurementFailed")
+         }
+-        return .init(gainA: ga, gainB: gb, reason: nil)
++        return .init(gainA: ga, gainB: gb, reason: nil, sourceHashes: hashes)
++    }
++
++    /// Revalidate the pinned measurement without decoding PCM or touching project data.
++    public func verifyPlaybackPair(_ request: PlaybackLoudnessRequest) async -> PlaybackLoudnessMeasurement {
++        guard let cached = request.cachedMeasurement, let hashes = cached.sourceHashes, hashes.count == 2,
++              request.sources.count == 2, let deadline = request.deadline else { return .unavailable }
++        func unchanged() -> Bool {
++            request.sources.allSatisfy { (try? PlaybackLoudnessRequest.Source.identity(at: $0.url)) == $0.identity }
++        }
++        guard unchanged() else { return .init(gainA: 0, gainB: 0, reason: "changed") }
++        guard ContinuousClock.now < deadline, !Task.isCancelled else {
++            return .init(gainA: 0, gainB: 0, reason: "verificationFailed")
++        }
++        let session = independentWorkerSession()
++        // The watchdog includes launch/hello time; it owns only this session.
++        let watchdog = Task {
++            do { try await ContinuousClock().sleep(until: deadline) } catch { return }
++            await session.stopWorker()
++        }
++        defer { watchdog.cancel() }
++        do {
++            let raw = try await withTaskCancellationHandler {
++                try await session.verifyPairData(request, hashes: hashes, deadline: deadline)
++            } onCancel: { Task { await session.stopWorker() } }
++            await session.stopWorker()
++            try Task.checkCancellation()
++            guard ContinuousClock.now < deadline else { throw WorkerSupervisorError.timeout }
++            guard unchanged() else { return .init(gainA: 0, gainB: 0, reason: "changed") }
++            let response = try decodeJSON(raw)
++            if response["ok"] as? Bool == true, response["status"] as? String == "unavailable",
++               response["reason"] as? String == "changed" { return .init(gainA: 0, gainB: 0, reason: "changed") }
++            guard response["ok"] as? Bool == true, response["status"] as? String == "verified",
++                  response["hashes"] as? [String] == hashes else { throw WorkerSupervisorError.invalidFrame }
++            return cached
++        } catch {
++            await session.stopWorker()
++            return .init(gainA: 0, gainB: 0, reason: unchanged() ? "verificationFailed" : "changed")
++        }
++    }
++
++    private func verifyPairData(_ request: PlaybackLoudnessRequest, hashes: [String],
++                                deadline: ContinuousClock.Instant) async throws -> Data {
++        try Task.checkCancellation()
++        guard ContinuousClock.now < deadline else { throw WorkerSupervisorError.timeout }
++        try await ensureWorkerRunning()
++        try Task.checkCancellation()
++        let remaining = ContinuousClock.now.duration(to: deadline).components
++        let seconds = Double(remaining.seconds) + Double(remaining.attoseconds) / 1e18
++        guard seconds > 0 else { throw WorkerSupervisorError.timeout }
++        let sources = zip(request.sources, hashes).map { ["path": $0.0.url.path, "sha256": $0.1] }
++        // Send directly: a watchdog stop must never trigger another launch.
++        return try await worker.sendAndReceiveData(jsonData: encodeJSON(["op": "playback.verifyPair",
++            "sources": sources, "timeoutSeconds": min(10, seconds)]), timeoutSeconds: seconds)
+     }
+ 
+     private nonisolated func encodeJSON(_ dict: [String: Any]) throws -> Data {
+--- a/AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
++++ b/AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
+@@ -46,6 +46,7 @@
+         "Đã tắt cân độ to": "Loudness matching off",
+         "Đã cân độ to hai bản": "Both versions are loudness matched",
+         "Đang đo độ to hai bản…": "Measuring both versions…",
++        "Đang kiểm tra A/B · Phát ở mức gốc": "Checking A/B · Playing at original level",
+         "Chênh lệch quá lớn để cân độ to an toàn.": "The loudness difference exceeds the safe matching range.",
+         "Chưa đủ dữ liệu để cân độ to hai bản.": "Loudness matching is unavailable for this pair.",
+         "Vai trò": "Role",
+--- a/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift
++++ b/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift
+@@ -14,7 +14,7 @@
+         for language in [StudioLanguage.vi, .en] {
+             state.language = language
+             XCTAssertEqual(state.roleTitle("lead_vocal"), language == .vi ? "Giọng chính" : "Lead vocal")
+-            for status in ["pending", "measuring", "ready", "unavailable"] {
++            for status in ["pending", "measuring", "verificationPending", "verifying", "verificationFailed", "ready", "unavailable"] {
+                 state.liveLoudnessStatus = status
+                 XCTAssertFalse(state.loudnessStatusText.isEmpty)
+                 if language == .en { XCTAssertFalse(state.loudnessStatusText.contains("độ to")) }
+--- a/AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift
++++ b/AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift
+@@ -13,12 +13,12 @@
+         try BackendTestFixtures.writeProgram(to: a, seconds: 1, seed: 42)
+         try BackendTestFixtures.writeProgram(to: b, seconds: 1, seed: 42)
+         // Each render uses a fresh engine so a prior crossfade cannot affect the measurement.
+-        func render(gain: Double) throws -> [Float] {
++        func render(gain: Double) async throws -> [Float] {
+             let engine = AVAudioEngine()
+             let playback = AudioPlayerService(engine: engine)
+             try playback.loadFiles(originalURL: a, processedURL: b)
+             let request = try #require(playback.beginLoudnessMeasurement())
+-            playback.finishLoudnessMeasurement(request, result: .init(gainA: gain, gainB: 0, reason: nil))
++            playback.finishLoudnessMeasurement(request, result: .init(gainA: gain, gainB: 0, reason: nil, sourceHashes: try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) }))
+             playback.selectMatchedAB(.original, enabled: true)
+             let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2))
+             try engine.enableManualRenderingMode(.offline, format: format, maximumFrameCount: 1024)
+@@ -26,13 +26,24 @@
+             let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 1024))
+             try playback.seek(toFrame: 12000)
+             try playback.play()
++            #expect(playback.matchingGains.a == 0)
++            let verification = try #require(playback.beginLoudnessMeasurement())
++            #expect(verification.isVerification)
++            playback.finishLoudnessMeasurement(verification, result: try #require(verification.cachedMeasurement))
++            // Offline rendering advances the audio unit's gain ramp in frames;
++            // yielding also lets the live crossfade complete under concurrent tests.
++            for _ in 0..<20 {
++                try #require(try engine.renderOffline(1024, to: buffer) == .success)
++                try await Task.sleep(for: .milliseconds(10))
++            }
++            #expect(playback.matchingGains.a == gain)
+             try #require(try engine.renderOffline(1024, to: buffer) == .success)
+             playback.selectMatchedAB(.original, enabled: false, timeSync: false)
+             #expect(playback.lastMeter.currentFrame >= 12000)
+             return Array(UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(buffer.frameLength)))
+         }
+-        let unity = try render(gain: 0)
+-        let attenuated = try render(gain: -6)
++        let unity = try await render(gain: 0)
++        let attenuated = try await render(gain: -6)
+         let scale = Float(pow(10, -6.0 / 20))
+         #expect(zip(unity, attenuated).map { abs($1 - $0 * scale) }.max()! < 0.00001)
+         #expect(unity.contains { abs($0) > 0.001 })
+@@ -81,7 +92,14 @@
+         #expect(measured.reason == nil && abs(measured.gainB + 6.0206) < 0.001 && measured.gainA == 0)
+         player.selectMatchedAB(.processed, enabled: true)
+         player.finishLoudnessMeasurement(fullRequest, result: measured)
+-        for enabled in [false,true,false,true] { player.selectMatchedAB(.original, enabled: enabled) }
++        for enabled in [false,true,false,true] {
++            player.selectMatchedAB(.original, enabled: enabled)
++            if enabled {
++                #expect(player.matchingGains.b == 0)
++                let verification = try #require(player.beginLoudnessMeasurement())
++                player.finishLoudnessMeasurement(verification, result: await bridge.verifyPlaybackPair(verification))
++            }
++        }
+         var legacy = IPCRequestEnvelope(command: "playback.selectAB", jsonPayload: ["side": .string("B"), "loudnessMatchDB": .number(8)])
+         // Native-only preference is never encoded or persisted in an IPC receipt.
+         legacy.nativeLoudnessMatching = true
+@@ -99,6 +117,9 @@
+         let excerpt = try await bridge.measurePlaybackPair(preview, projectID: "P", versionID: nil)
+         #expect(excerpt.reason == nil && abs(excerpt.gainB + 6.0206) < 0.001)
+         player.exitPreview()
++        #expect(player.matchingGains.b == 0)
++        let restored = try #require(player.beginLoudnessMeasurement())
++        player.finishLoudnessMeasurement(restored, result: await bridge.verifyPlaybackPair(restored))
+         #expect(player.matchingGains.b < -6)
+         #expect(try await db.projectArchive(projectID: "P").json() == before)
+         #expect(try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) } == hashes)
+@@ -128,9 +149,12 @@
+         let request = try #require(player.beginLoudnessMeasurement())
+         #expect(player.loudnessStatus == "measuring")
+         player.selectMatchedAB(.processed, enabled: false)
+-        player.finishLoudnessMeasurement(request, result: .init(gainA: -6, gainB: 0, reason: nil))
++        player.finishLoudnessMeasurement(request, result: .init(gainA: -6, gainB: 0, reason: nil, sourceHashes: before))
+         #expect(player.matchingGains.a == 0 && player.matchingGains.b == 0)
+         player.selectMatchedAB(.original, enabled: true)
++        #expect(player.matchingGains.a == 0)
++        let enabledRequest = try #require(player.beginLoudnessMeasurement())
++        player.finishLoudnessMeasurement(enabledRequest, result: try #require(enabledRequest.cachedMeasurement))
+         #expect(player.matchingGains.a == -6 && player.matchingGains.b == 0)
+         try player.seek(toFrame: 12000)
+         player.setSelectionLoop(6000...18000)
+@@ -141,23 +165,26 @@
+         try player.loadPreview(originalURL: a, processedURL: b, projectID: "P", sampleRate: 48000,
+                                startFrame: 0, endFrame: 48000, originalOffsetFrames: 0)
+         let preview = try #require(player.beginLoudnessMeasurement())
+-        player.finishLoudnessMeasurement(preview, result: .init(gainA: 0, gainB: -3, reason: nil))
++        player.finishLoudnessMeasurement(preview, result: .init(gainA: 0, gainB: -3, reason: nil, sourceHashes: before))
+         #expect(player.matchingGains.b == -3)
+         try player.setAuditionSource(a, trackID: "solo")
+         #expect(player.matchingGains.b == -3)
+         player.exitPreview()
+         #expect(player.matchingGains.a == 0 && player.matchingGains.b == 0)
+         try player.setAuditionSource(nil)
++        #expect(player.matchingGains.a == 0)
++        let returned = try #require(player.beginLoudnessMeasurement())
++        player.finishLoudnessMeasurement(returned, result: try #require(returned.cachedMeasurement))
+         #expect(player.matchingGains.a == -6 && player.matchingGains.b == 0)
+         try player.loadFiles(originalURL: a, processedURL: b)
+         let next = try #require(player.beginLoudnessMeasurement())
+-        player.finishLoudnessMeasurement(request, result: .init(gainA: 0, gainB: -9, reason: nil))
++        player.finishLoudnessMeasurement(request, result: .init(gainA: 0, gainB: -9, reason: nil, sourceHashes: before))
+         #expect(player.loudnessStatus == "measuring" && player.matchingGains.b == 0)
+         player.cancelLoudnessMeasurement(next)
+-        player.finishLoudnessMeasurement(next, result: .init(gainA: 0, gainB: -9, reason: nil))
++        player.finishLoudnessMeasurement(next, result: .init(gainA: 0, gainB: -9, reason: nil, sourceHashes: before))
+         #expect(player.loudnessStatus == "pending")
+         let retry = try #require(player.beginLoudnessMeasurement())
+-        player.finishLoudnessMeasurement(retry, result: .init(gainA: 1, gainB: 0, reason: nil))
++        player.finishLoudnessMeasurement(retry, result: .init(gainA: 1, gainB: 0, reason: nil, sourceHashes: before))
+         #expect(player.loudnessStatus == "unavailable" && player.matchingGains.a == 0)
+         #expect(try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) } == before)
+         player.selectAB(.processed, loudnessMatchDB: -4)
+@@ -174,11 +201,12 @@
+         let a = root.appendingPathComponent("A.wav"), b = root.appendingPathComponent("B.wav")
+         try BackendTestFixtures.writeProgram(to: a, seconds: 1, seed: 1)
+         try BackendTestFixtures.writeProgram(to: b, seconds: 1, seed: 2)
++        let before = try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) }
+         let player = AudioPlayerService()
+         try player.loadFiles(originalURL: a, processedURL: b)
+         player.selectMatchedAB(.processed, enabled: true)
+         let request = try #require(player.beginLoudnessMeasurement())
+-        player.finishLoudnessMeasurement(request, result: .init(gainA: 0, gainB: -6, reason: nil))
++        player.finishLoudnessMeasurement(request, result: .init(gainA: 0, gainB: -6, reason: nil, sourceHashes: before))
+         try FileManager.default.setAttributes([.modificationDate: Date().addingTimeInterval(10)], ofItemAtPath: b.path)
+         #expect(player.beginLoudnessMeasurement() == nil)
+         #expect(player.loudnessStatus == "unavailable" && player.matchingGains.b == 0)
+--- /dev/null
++++ b/AudioStudioUI/Tests/StudioBackendTests/PlaybackPairVerificationTests.swift
+@@ -0,0 +1,184 @@
++import AVFoundation
++import Foundation
++import Testing
++import StudioFixtures
++@testable import StudioBackend
++
++@MainActor
++struct PlaybackPairVerificationTests {
++    private func fixture() throws -> (URL, URL, URL, AudioPlayerService, AVAudioEngine, PlaybackLoudnessMeasurement) {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        let a = root.appendingPathComponent("A.wav"), b = root.appendingPathComponent("B.wav")
++        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2))
++        for (url, amplitude) in [(a, Float(0.1)), (b, Float(0.2))] {
++            let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 48000))
++            buffer.frameLength = 48000
++            for c in 0..<2 { for i in 0..<48000 {
++                buffer.floatChannelData![c][i] = amplitude * sin(Float(i) * 2 * .pi * 440 / 48000)
++            } }
++            try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
++            try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: 1_700_000_000)], ofItemAtPath: url.path)
++        }
++        let engine = AVAudioEngine(), player: AudioPlayerService
++        player = AudioPlayerService(engine: engine)
++        try player.loadFiles(originalURL: a, processedURL: b)
++        player.selectMatchedAB(.processed, enabled: true)
++        let measured = PlaybackLoudnessMeasurement(gainA: 0, gainB: -6.0206, reason: nil,
++            sourceHashes: try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) })
++        player.finishLoudnessMeasurement(try #require(player.beginLoudnessMeasurement()), result: measured)
++        try engine.enableManualRenderingMode(.offline, format: format, maximumFrameCount: 1024)
++        return (root,a,b,player,engine,measured)
++    }
++
++    @Test func playRendersUnityThenVerifiesPinnedHashesAndRejectsSameMetadataReplacement() async throws {
++        let (root,_,b,player,engine,measured) = try fixture()
++        defer { player.stop(); engine.disableManualRenderingMode(); try? FileManager.default.removeItem(at: root) }
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("test.sqlite")), bridge: AudioEngineBridge
++        bridge = AudioEngineBridge(db: db)
++        let before = try Data(contentsOf: b)
++        try player.play()
++        #expect(player.isPlaying && player.matchingGains.b == 0)
++        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: engine.manualRenderingFormat, frameCapacity: 1024))
++        try #require(try engine.renderOffline(1024, to: buffer) == .success)
++        let peak = Array(UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(buffer.frameLength))).map { abs($0) }.max()!
++        #expect(abs(peak - 0.2) < 0.0001)
++        let verify = try #require(player.beginLoudnessMeasurement())
++        #expect(verify.isVerification && verify.cachedMeasurement?.sourceHashes == measured.sourceHashes)
++        let result = await bridge.verifyPlaybackPair(verify)
++        #expect(result.reason == nil)
++        player.pause()
++        player.finishLoudnessMeasurement(verify, result: result)
++        #expect(!player.isPlaying && player.matchingGains.b < -6)
++        // Preserve size/inode/mtime: only the pinned content digest can detect this edit.
++        let attrs = try FileManager.default.attributesOfItem(atPath: b.path)
++        var changed = before; changed[changed.count - 8] ^= 1
++        let handle = try FileHandle(forWritingTo: b)
++        try handle.write(contentsOf: changed); try handle.close()
++        try FileManager.default.setAttributes([.modificationDate: try #require(attrs[.modificationDate])], ofItemAtPath: b.path)
++        #expect(try PlaybackLoudnessRequest.Source.identity(at: b) == verify.sources[1].identity)
++        try player.play()
++        #expect(player.matchingGains.b == 0)
++        let changedRequest = try #require(player.beginLoudnessMeasurement())
++        let rejected = await bridge.verifyPlaybackPair(changedRequest)
++        #expect(rejected.reason == "changed")
++        player.finishLoudnessMeasurement(changedRequest, result: rejected)
++        #expect(player.loudnessStatus == "unavailable" && player.matchingGains.b == 0)
++        #expect(player.beginLoudnessMeasurement() == nil)
++        #expect(try Data(contentsOf: b) == changed)
++        print("PAIR_VERIFY_PCM unityPeak", peak, "sameMetadataReplacement", player.loudnessStatus)
++        await bridge.stopWorker()
++    }
++
++    @Test func timeoutCancellationToggleAndLateResultsNeverRestoreStaleGain() async throws {
++        let (root,_,b,player,engine,measured) = try fixture()
++        defer { player.stop(); engine.disableManualRenderingMode(); try? FileManager.default.removeItem(at: root) }
++        try player.play()
++        var expired = try #require(player.beginLoudnessMeasurement())
++        expired.deadline = .now.advanced(by: .seconds(-1))
++        player.finishLoudnessMeasurement(expired, result: measured)
++        #expect(player.loudnessStatus == "verificationFailed" && player.matchingGains.b == 0)
++        #expect(player.beginLoudnessMeasurement() == nil) // No background retry loop.
++        player.pause(); try player.play()
++        let cancelled = try #require(player.beginLoudnessMeasurement())
++        player.cancelLoudnessMeasurement(cancelled)
++        player.finishLoudnessMeasurement(cancelled, result: measured)
++        #expect(player.loudnessStatus == "verificationFailed" && player.matchingGains.b == 0)
++        player.pause(); try player.play()
++        let retry = try #require(player.beginLoudnessMeasurement())
++        let generation = player.fileGeneration
++        try player.seek(toFrame: 12000)
++        #expect(player.isCurrentLoudnessRequest(retry) && player.fileGeneration == generation)
++        player.selectMatchedAB(.processed, enabled: false)
++        player.finishLoudnessMeasurement(retry, result: measured)
++        #expect(player.matchingGains.b == 0)
++        player.selectMatchedAB(.processed, enabled: true)
++        let final = try #require(player.beginLoudnessMeasurement())
++        try FileManager.default.setAttributes([.modificationDate: Date().addingTimeInterval(60)], ofItemAtPath: b.path)
++        player.finishLoudnessMeasurement(final, result: measured)
++        #expect(player.loudnessStatus == "unavailable" && player.matchingGains.b == 0)
++        player.selectMatchedAB(.processed, enabled: false)
++        player.selectMatchedAB(.processed, enabled: true)
++        #expect(player.beginLoudnessMeasurement() == nil)
++    }
++
++    @Test func bridgeHonorsExpiredAndCancelledVerificationWithoutWorkerOrMutation() async throws {
++        let (root,_,_,player,engine,measured) = try fixture()
++        defer { player.stop(); engine.disableManualRenderingMode(); try? FileManager.default.removeItem(at: root) }
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("test.sqlite")), bridge: AudioEngineBridge
++        bridge = AudioEngineBridge(db: db)
++        try player.play()
++        var request = try #require(player.beginLoudnessMeasurement())
++        request.deadline = .now.advanced(by: .seconds(-1))
++        #expect(await bridge.verifyPlaybackPair(request).reason == "verificationFailed")
++        request.deadline = .now.advanced(by: .seconds(10))
++        let value = request
++        let task = Task { @MainActor in
++            withUnsafeCurrentTask { $0?.cancel() }
++            return await bridge.verifyPlaybackPair(value)
++        }
++        #expect(await task.value.reason == "verificationFailed")
++        #expect(measured.sourceHashes == request.cachedMeasurement?.sourceHashes)
++        #expect(try await db.query("PRAGMA integrity_check") == [[.text("ok")]])
++        await bridge.stopWorker()
++    }
++
++    @Test func watchdogIncludesLaunchAndCancellationLeavesOtherSessionRunning() async throws {
++        let (root,_,_,player,engine,_) = try fixture()
++        defer { player.stop(); engine.disableManualRenderingMode(); try? FileManager.default.removeItem(at: root) }
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("test.sqlite"))
++        let other = AudioEngineBridge(db: db)
++        try await other.ensureWorkerRunning()
++        let runtime = try #require(RuntimeLocator.python(repoRoot: RegistryLoader.locateRepoRoot()))
++        func fakeRoot(_ name: String, delayHello: Bool) throws -> URL {
++            let repo = root.appendingPathComponent(name)
++            let bin = repo.appendingPathComponent("AudioEngine/.venv/bin")
++            try FileManager.default.createDirectory(at: bin, withIntermediateDirectories: true)
++            try FileManager.default.createSymbolicLink(at: bin.appendingPathComponent("python"), withDestinationURL: runtime.executable)
++            try Data().write(to: repo.appendingPathComponent("AudioEngine/__init__.py"))
++            let script = """
++            import json, os, struct, sys, time
++            while True:
++                header = sys.stdin.buffer.read(4)
++                if not header: break
++                msg = json.loads(sys.stdin.buffer.read(struct.unpack('<I', header)[0]))
++                if msg['op'] == 'hello':
++                    time.sleep(10 if \(delayHello ? "True" : "False") else 0)
++                else:
++                    open('started', 'w').close()
++                    time.sleep(10)
++                value = dict(ok=True, version='6.0', seq=msg['seq'], launchToken=msg['launchToken'])
++                body = json.dumps(value).encode()
++                sys.stdout.buffer.write(struct.pack('<I', len(body)) + body)
++                sys.stdout.buffer.flush()
++            """
++            try script.write(to: repo.appendingPathComponent("AudioEngine/worker_main.py"), atomically: true, encoding: .utf8)
++            return repo
++        }
++        try player.play()
++        var request = try #require(player.beginLoudnessMeasurement())
++        request.deadline = .now.advanced(by: .milliseconds(200))
++        let slowLaunch = AudioEngineBridge(db: db, repoRoot: try fakeRoot("slow-launch", delayHello: true))
++        let start = ContinuousClock.now
++        #expect(await slowLaunch.verifyPlaybackPair(request).reason == "verificationFailed")
++        #expect(start.duration(to: .now) < .seconds(2))
++        let repo = try fakeRoot("slow-read", delayHello: false)
++        let slowRead = AudioEngineBridge(db: db, repoRoot: repo)
++        request.deadline = .now.advanced(by: .seconds(10))
++        let value = request
++        let task = Task { await slowRead.verifyPlaybackPair(value) }
++        for _ in 0..<100 {
++            if FileManager.default.fileExists(atPath: repo.appendingPathComponent("started").path) { break }
++            try await Task.sleep(for: .milliseconds(10))
++        }
++        #expect(FileManager.default.fileExists(atPath: repo.appendingPathComponent("started").path))
++        let cancel = ContinuousClock.now
++        task.cancel()
++        #expect(await task.value.reason == "verificationFailed")
++        #expect(cancel.duration(to: .now) < .seconds(2))
++        let hello = try await other.callWorkerData(jsonData: Data(#"{"op":"hello"}"#.utf8))
++        #expect(try JSONSerialization.jsonObject(with: hello) as? [String: Any] != nil)
++        await slowLaunch.stopWorker(); await slowRead.stopWorker(); await other.stopWorker()
++        print("PAIR_VERIFY_BOUNDED launch-ms", start.duration(to: .now), "cancel-ms", cancel.duration(to: .now))
++    }
++}
+--- a/AudioEngine/worker_main.py
++++ b/AudioEngine/worker_main.py
+@@ -6,6 +6,8 @@
+ import os
+ import struct
+ import sys
++import hashlib
++import time
+ from typing import Any
+ 
+ import numpy as np
+@@ -53,6 +55,42 @@
+         raise ValueError("Worker response exceeds frame limit")
+     sys.stdout.buffer.write(struct.pack("<I", len(raw)) + raw)
+     sys.stdout.buffer.flush()
++
++
++def _verify_playback_pair(msg: dict[str, Any]) -> dict[str, Any]:
++    """Hash only: pinned hashes are inputs, never replaced with current file hashes."""
++    sources, budget = msg.get("sources"), msg.get("timeoutSeconds")
++    if (not isinstance(sources, list) or len(sources) != 2
++            or not isinstance(budget, (int, float)) or isinstance(budget, bool)
++            or not 0 < budget <= 10):
++        raise ValueError("playback.invalidPair")
++    deadline = time.monotonic() + budget
++    hashes = []
++    for source in sources:
++        if (not isinstance(source, dict) or not isinstance(source.get("path"), str)
++                or not os.path.isabs(source["path"]) or not isinstance(source.get("sha256"), str)
++                or len(source["sha256"]) != 64 or any(c not in "0123456789abcdef" for c in source["sha256"])):
++            raise ValueError("playback.invalidPair")
++        with open(source["path"], "rb") as stream:
++            before = os.fstat(stream.fileno())
++            hasher = hashlib.sha256()
++            while True:
++                if time.monotonic() >= deadline:
++                    raise TimeoutError("playback.verificationTimeout")
++                chunk = stream.read(1_048_576)
++                if time.monotonic() >= deadline:
++                    raise TimeoutError("playback.verificationTimeout")
++                if not chunk:
++                    break
++                hasher.update(chunk)
++            after = os.fstat(stream.fileno())
++            current = os.stat(source["path"])
++        identity = lambda st: (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
++        digest = hasher.hexdigest()
++        if identity(before) != identity(after) or identity(after) != identity(current) or digest != source["sha256"]:
++            return {"ok": True, "status": "unavailable", "reason": "changed"}
++        hashes.append(digest)
++    return {"ok": True, "status": "verified", "hashes": hashes}
+ 
+ 
+ def _measure_playback_pair(msg: dict[str, Any]) -> dict[str, Any]:
+@@ -102,6 +140,8 @@
+         return {"ok": True, "version": "6.0", "seq": msg.get("seq", 0)}
+     if op == "playback.measurePair":
+         return _measure_playback_pair(msg)
++    if op == "playback.verifyPair":
++        return _verify_playback_pair(msg)
+     if op == "asset.import":
+         pcm, sr, info = decode_float32_pcm(msg["path"], target_sr=msg.get("targetSR"))
+         wave = compute_waveform_pyramid(pcm)
+--- a/AudioEngine/tests/test_playback_loudness_pair.py
++++ b/AudioEngine/tests/test_playback_loudness_pair.py
+@@ -62,3 +62,66 @@
+     for invalid in ([], [a], [a, b, a], [None, a]):
+         with pytest.raises(ValueError, match="invalidPair"):
+             measure(invalid)
++
++
++def verify(sources, budget=10):
++    return handle_request(dict(op="playback.verifyPair", sources=sources, timeoutSeconds=budget))
++
++
++def test_verification_hashes_only_and_never_adopts_changed_content(tmp_path, monkeypatch):
++    import AudioEngine.worker_main as worker
++    sources = [descriptor(tmp_path / "A.wav", 0.1), descriptor(tmp_path / "B.wav", 0.2)]
++    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
++    def forbidden(*args, **kwargs):
++        raise AssertionError("verification must not decode or measure")
++    monkeypatch.setattr(worker, "decode_float32_pcm", forbidden)
++    monkeypatch.setattr(worker, "measure_loudness_bs1770", forbidden)
++    assert verify(sources) == dict(ok=True, status="verified", hashes=[s["sha256"] for s in sources])
++    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
++    path = tmp_path / "B.wav"
++    data = bytearray(path.read_bytes()); data[-8] ^= 1; path.write_bytes(data)
++    assert verify(sources) == dict(ok=True, status="unavailable", reason="changed")
++    assert sources[1]["sha256"] == hashlib.sha256(before["B.wav"]).hexdigest()
++
++
++def test_verification_detects_mutation_between_reads(tmp_path, monkeypatch):
++    import AudioEngine.worker_main as worker
++    sources = [descriptor(tmp_path / "A.wav", 0.1), descriptor(tmp_path / "B.wav", 0.2)]
++    original = worker.os.fstat
++    calls = 0
++    def mutate(fd):
++        nonlocal calls
++        calls += 1
++        if calls == 2:
++            path = tmp_path / "A.wav"
++            with path.open("ab") as stream:
++                stream.write(b"changed")
++        return original(fd)
++    monkeypatch.setattr(worker.os, "fstat", mutate)
++    assert verify(sources) == dict(ok=True, status="unavailable", reason="changed")
++
++
++def test_verification_deadline_includes_each_chunk(tmp_path, monkeypatch):
++    import AudioEngine.worker_main as worker
++    sources = [descriptor(tmp_path / "A.wav", 0.1), descriptor(tmp_path / "B.wav", 0.2)]
++    times = iter([0.0, 0.1, 10.0])
++    monkeypatch.setattr(worker.time, "monotonic", lambda: next(times))
++    with pytest.raises(TimeoutError, match="verificationTimeout"):
++        verify(sources)
++
++
++@pytest.mark.parametrize("budget", [0, -1, 11, True, None, float("nan")])
++def test_verification_rejects_invalid_budget(tmp_path, budget):
++    sources = [descriptor(tmp_path / "A.wav", 0.1), descriptor(tmp_path / "B.wav", 0.2)]
++    with pytest.raises(ValueError, match="invalidPair"):
++        verify(sources, budget)
++
++
++def test_verification_rejects_invalid_sources_and_launch_token(tmp_path, monkeypatch):
++    source = descriptor(tmp_path / "A.wav", 0.1)
++    for sources in ([], [source], [source, None], [source, {**source, "path": "relative.wav"}],
++                    [source, {**source, "sha256": "g" * 64}]):
++        with pytest.raises(ValueError, match="invalidPair"):
++            verify(sources)
++    monkeypatch.setenv("AUDIOSTUDIO_LAUNCH_TOKEN", "qa-secret")
++    assert verify([source, source])["error"] == "LAUNCH_TOKEN_MISMATCH"

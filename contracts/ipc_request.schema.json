@@ -8190,6 +8190,113 @@
             },
             "intent": {
               "$ref": "#/$defs/intent"
+            },
+            "outputRequirements": {
+              "type": "object",
+              "required": [
+                "enabled"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "spec": {
+                  "type": "object",
+                  "required": [
+                    "outputTypes",
+                    "format",
+                    "rate",
+                    "channels",
+                    "destinationToken",
+                    "filename",
+                    "collisionPolicy"
+                  ],
+                  "properties": {
+                    "outputTypes": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "master",
+                          "premaster",
+                          "processed_stems",
+                          "instrumental",
+                          "vocal_only",
+                          "restored_audio",
+                          "separated_stems"
+                        ]
+                      }
+                    },
+                    "format": {
+                      "enum": [
+                        "wav",
+                        "flac",
+                        "mp3",
+                        "aac"
+                      ]
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 8000,
+                      "maximum": 192000
+                    },
+                    "channels": {
+                      "enum": [
+                        1,
+                        2
+                      ]
+                    },
+                    "destinationToken": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "collisionPolicy": {
+                      "enum": [
+                        "ask",
+                        "rename",
+                        "replace_export"
+                      ]
+                    },
+                    "bitDepth": {
+                      "enum": [
+                        16,
+                        24,
+                        32
+                      ]
+                    },
+                    "bitrateKbps": {
+                      "enum": [
+                        128,
+                        192,
+                        256,
+                        320
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "enabled": {
+                        "const": true
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "spec"
+                    ]
+                  }
+                }
+              ]
             }
           },
           "additionalProperties": false
@@ -8293,6 +8400,113 @@
             },
             "intent": {
               "$ref": "#/$defs/intent"
+            },
+            "outputRequirements": {
+              "type": "object",
+              "required": [
+                "enabled"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "spec": {
+                  "type": "object",
+                  "required": [
+                    "outputTypes",
+                    "format",
+                    "rate",
+                    "channels",
+                    "destinationToken",
+                    "filename",
+                    "collisionPolicy"
+                  ],
+                  "properties": {
+                    "outputTypes": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "master",
+                          "premaster",
+                          "processed_stems",
+                          "instrumental",
+                          "vocal_only",
+                          "restored_audio",
+                          "separated_stems"
+                        ]
+                      }
+                    },
+                    "format": {
+                      "enum": [
+                        "wav",
+                        "flac",
+                        "mp3",
+                        "aac"
+                      ]
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 8000,
+                      "maximum": 192000
+                    },
+                    "channels": {
+                      "enum": [
+                        1,
+                        2
+                      ]
+                    },
+                    "destinationToken": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "collisionPolicy": {
+                      "enum": [
+                        "ask",
+                        "rename",
+                        "replace_export"
+                      ]
+                    },
+                    "bitDepth": {
+                      "enum": [
+                        16,
+                        24,
+                        32
+                      ]
+                    },
+                    "bitrateKbps": {
+                      "enum": [
+                        128,
+                        192,
+                        256,
+                        320
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "enabled": {
+                        "const": true
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "spec"
+                    ]
+                  }
+                }
+              ]
             }
           },
           "additionalProperties": false
@@ -8957,6 +9171,12 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 128
+            },
+            "exportId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_-]+$"
             }
           },
           "additionalProperties": false
@@ -9561,6 +9781,9 @@
             },
             "intent": {
               "$ref": "#/$defs/intent"
+            },
+            "importedPreset": {
+              "$ref": "#/$defs/preset"
             }
           },
           "additionalProperties": false
@@ -10646,6 +10869,9 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 128
+            },
+            "importedPreset": {
+              "$ref": "#/$defs/preset"
             }
           },
           "required": [

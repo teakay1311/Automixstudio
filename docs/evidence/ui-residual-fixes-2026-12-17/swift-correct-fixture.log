@@ -1,0 +1,53 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[2 / 5] AudioStudioAppTests-product
+[4 / 7] AudioStudioAppTests-product
+[9 / 11] AudioStudioAppTests-product
+Build complete! (1,82 giây)
+Test Suite 'Selected tests' started at 2026-12-17 20:47:57.550.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 20:47:57.551.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 20:47:57.551.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:47:57.551.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:47:57.654.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 20:47:57.655.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 20:47:57.655.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:47:57.655.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:47:57.759.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 20:47:57.760.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 20:47:57.760.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:47:57.760.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:47:57.838.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 20:47:57.839.
+Test Suite 'NoticeAndAnalysisTests' started at 2026-12-17 20:47:57.839.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' passed (0.291 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' passed (0.271 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' passed (0.129 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' passed (0.133 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' passed (1.054 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' passed (0.557 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' passed (0.134 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' passed (0.134 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' passed (0.139 seconds).
+Test Suite 'NoticeAndAnalysisTests' passed at 2026-12-17 20:48:00.683.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2.843 (2.844) seconds
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-17 20:48:00.683.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2.843 (2.844) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:48:00.683.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2.843 (2.845) seconds

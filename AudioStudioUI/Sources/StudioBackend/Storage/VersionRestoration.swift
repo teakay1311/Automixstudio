@@ -197,7 +197,7 @@ extension DatabaseStore {
                 }
                 statements.append(("INSERT INTO plugin_project_extensions(project_id, policy, document) VALUES(?, ?, '{}') ON CONFLICT(project_id) DO UPDATE SET policy=excluded.policy", [.text(pid), .text(restoredPolicy)]))
             }
-            statements.append(("UPDATE projects SET sample_rate=?,document=json_set(document,'$.sampleRate',?,'$.intent',json(?),'$.intentGoals',json(?)) WHERE id=?", [.int(snapshot["project"]!["sampleRate"]!.integer!), .int(snapshot["project"]!["sampleRate"]!.integer!), try json(.object(intent)), try json(intent["goals"]!), .text(pid)]))
+            statements.append(("UPDATE projects SET sample_rate=?,document=json_set(json_remove(document,'$.consentGrants'),'$.sampleRate',?,'$.intent',json(?),'$.intentGoals',json(?)) WHERE id=?", [.int(snapshot["project"]!["sampleRate"]!.integer!), .int(snapshot["project"]!["sampleRate"]!.integer!), try json(.object(intent)), try json(intent["goals"]!), .text(pid)]))
             let next = try store.mutateProject(projectID: pid, expectedRevision: revision, statements: statements)
             guard try store.query("PRAGMA foreign_key_check").isEmpty else { throw DatabaseError.integrityCheckFailed("version.references") }
             let restored = try store.projectArchive(projectID: pid)

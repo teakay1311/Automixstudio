@@ -1,0 +1,20 @@
+{
+  "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+  "lines": 1303,
+  "chunks": [
+    [
+      1,
+      430
+    ],
+    [
+      431,
+      865
+    ],
+    [
+      866,
+      1303
+    ]
+  ],
+  "sha256": "5d0e06c0922a0ed18019f16435f27296836430be8ee61658854e0a7545168c75",
+  "fully_read": true
+}

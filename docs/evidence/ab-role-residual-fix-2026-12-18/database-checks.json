@@ -1,0 +1,1699 @@
+[
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-E3920EBD-F6FF-41E6-B7E2-949C436D5C3A/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-E3920EBD-F6FF-41E6-B7E2-949C436D5C3A/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 2,
+      "tracks": 2,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-5A0B136D-D382-4C30-81E0-039DCAAF60D2/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-5A0B136D-D382-4C30-81E0-039DCAAF60D2/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-C182779A-37D0-4F5D-874E-5BF168531EA2/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-C182779A-37D0-4F5D-874E-5BF168531EA2/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 2,
+      "tracks": 2,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-A1BA4986-E0E1-4297-A947-997CA993A6CB/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-A1BA4986-E0E1-4297-A947-997CA993A6CB/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-886B7E1F-C7E2-4FD2-B6D0-71EB77FCA5CA/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-886B7E1F-C7E2-4FD2-B6D0-71EB77FCA5CA/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-5265E19B-73A5-4449-8BB3-CF4CFFCAED73/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-5265E19B-73A5-4449-8BB3-CF4CFFCAED73/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-6CA90890-22D1-47B5-9A97-FAD7E93A566C/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-6CA90890-22D1-47B5-9A97-FAD7E93A566C/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-40C802E4-1DDE-4BC8-BD4F-768CFD6443BB/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-40C802E4-1DDE-4BC8-BD4F-768CFD6443BB/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 2,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 1,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-579539BF-9E37-47F4-A9E3-ED5D24FEC850/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-579539BF-9E37-47F4-A9E3-ED5D24FEC850/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 2,
+      "tracks": 2,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-409AF59A-066A-473F-8C07-1B97445353A4/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-409AF59A-066A-473F-8C07-1B97445353A4/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-FE78106C-0782-4E0B-B0D3-9934708A7FE4/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-FE78106C-0782-4E0B-B0D3-9934708A7FE4/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-72E2D5F8-330D-4037-8706-5EF05D86CD01/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-72E2D5F8-330D-4037-8706-5EF05D86CD01/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-665E41FC-7A9C-416A-95FC-FAACE6117E2B/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-665E41FC-7A9C-416A-95FC-FAACE6117E2B/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-1290B8B0-0E1F-4B69-8F92-75B251D7B440/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-1290B8B0-0E1F-4B69-8F92-75B251D7B440/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-30B877EF-2CF9-4E01-8FB5-2B505DB904CC/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-30B877EF-2CF9-4E01-8FB5-2B505DB904CC/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-EC533665-3D9B-43C7-AE89-7C63858AAD34/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-EC533665-3D9B-43C7-AE89-7C63858AAD34/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-93BAC7A4-6144-443F-BA5D-45E4D6FEAB5F/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-93BAC7A4-6144-443F-BA5D-45E4D6FEAB5F/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-38714031-45BB-4EE0-ABB2-817AB0F74032/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-38714031-45BB-4EE0-ABB2-817AB0F74032/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 2,
+      "tracks": 2,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-E1EF7229-308F-4F11-9D76-9F148E37FAE8/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-E1EF7229-308F-4F11-9D76-9F148E37FAE8/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-7C225FBF-C9CA-4D2D-8E01-3E411A85596C/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-7C225FBF-C9CA-4D2D-8E01-3E411A85596C/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-5AFE78F8-C567-4440-887C-DC88BA47D115/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-5AFE78F8-C567-4440-887C-DC88BA47D115/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-D1F800F6-50B6-4AC2-B95E-74DB05F2BD5E/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-D1F800F6-50B6-4AC2-B95E-74DB05F2BD5E/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-4DB70B0F-5A39-4917-923F-FAC2986540C7/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-4DB70B0F-5A39-4917-923F-FAC2986540C7/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-A5BC9CFD-10CF-4143-AED0-4F2559DBAD50/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-A5BC9CFD-10CF-4143-AED0-4F2559DBAD50/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-BBFAD147-F5E0-487E-9707-323A96C0FB9C/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-BBFAD147-F5E0-487E-9707-323A96C0FB9C/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-25947D48-DA71-43E9-857C-ABD379305D6B/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-25947D48-DA71-43E9-857C-ABD379305D6B/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 2,
+      "tracks": 2,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-56A919E7-1840-4614-91D6-D6661AEEE7DC/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-56A919E7-1840-4614-91D6-D6661AEEE7DC/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-5DC16320-920F-4E24-B391-9CC5A9C94094/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-5DC16320-920F-4E24-B391-9CC5A9C94094/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-C206110E-404A-4D49-B318-CC98448779F8/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-C206110E-404A-4D49-B318-CC98448779F8/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-0393C70A-D81B-470D-B01A-75035FC6AEF0/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-0393C70A-D81B-470D-B01A-75035FC6AEF0/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-47D5AA83-E1A1-4EE5-82D3-EB1EA17CB5C9/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-47D5AA83-E1A1-4EE5-82D3-EB1EA17CB5C9/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 1,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-49F554D1-DFCD-482E-903B-1D3BEA728ED4/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-49F554D1-DFCD-482E-903B-1D3BEA728ED4/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 2,
+      "tracks": 2,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-9D45D660-8C9C-46DD-9D59-17E44F7364FC/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-9D45D660-8C9C-46DD-9D59-17E44F7364FC/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 3,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-E51FD1FD-3192-4D3B-A711-E903E79F5E0E/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-E51FD1FD-3192-4D3B-A711-E903E79F5E0E/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-FCD4054B-10A5-4F63-9B71-6EDEFCD9A149/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-FCD4054B-10A5-4F63-9B71-6EDEFCD9A149/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-C5F2AB6D-3809-4E6F-BDD6-A09DCD4DB4AE/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-C5F2AB6D-3809-4E6F-BDD6-A09DCD4DB4AE/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-0CFEE863-CDA7-42C9-B737-369334F1383B/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-0CFEE863-CDA7-42C9-B737-369334F1383B/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/native-app/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    },
+    "tracks": [],
+    "revision": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/native-app/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 1,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    },
+    "tracks": [
+      [
+        "review-track",
+        "review-asset",
+        "review-master",
+        "lead_vocal",
+        1,
+        -2
+      ]
+    ],
+    "revision": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-4E6F7EE2-1452-42C8-9AC9-B741BA03ABA9/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/notice-analysis-4E6F7EE2-1452-42C8-9AC9-B741BA03ABA9/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 2,
+      "tracks": 2,
+      "buses": 1,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-C0553D3B-671C-462D-981B-1F839A2AC8A5/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 0,
+      "assets": 0,
+      "tracks": 0,
+      "buses": 0,
+      "effects": 0,
+      "automation": 0,
+      "routing_edges": 0,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-acceptance/roles-C0553D3B-671C-462D-981B-1F839A2AC8A5/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "counts": {
+      "projects": 1,
+      "assets": 1,
+      "tracks": 2,
+      "buses": 1,
+      "effects": 1,
+      "automation": 1,
+      "routing_edges": 1,
+      "snapshots": 0,
+      "render_versions": 0,
+      "jobs": 0
+    }
+  }
+]

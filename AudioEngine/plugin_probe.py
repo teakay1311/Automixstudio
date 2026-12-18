@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import copy
 import json
 import mmap
 import os
@@ -247,8 +248,11 @@ class PluginWorkerClient:
     def hello(self) -> dict[str, Any]:
         return self._call({"op": "hello"})
 
-    def load(self, path: str, fmt: str = "") -> dict[str, Any]:
-        return self._call({"op": "load", "path": path, "format": fmt})
+    def load(self, path: str, fmt: str = "", native_id: str | None = None) -> dict[str, Any]:
+        request = {"op": "load", "path": path, "format": fmt}
+        if native_id:
+            request["nativeId"] = native_id
+        return self._call(request)
 
     def prepare(self, sr: int = 48000, block_size: int = 512, channels: int = 2, key_channels: int = 0) -> dict[str, Any]:
         return self._call({
@@ -378,6 +382,7 @@ def probe_plugin_with_worker(
     installation_id: str | None = None,
     pluginval_hash: str | None = None,
     pluginval_exit: int | None = None,
+    native_id: str | None = None,
 ) -> dict[str, Any]:
     """Run isolated baseline checks; unmeasured canonical calibration stays unknown."""
     client = PluginWorkerClient(worker_bin)
@@ -390,7 +395,7 @@ def probe_plugin_with_worker(
         scan_events.append({"stage": "hello", "ok": bool(hello.get("ok")), "elapsedMs": round((time.monotonic() - t0) * 1000, 1)})
         if not hello.get("ok"):
             return {"ok": False, "quarantined": False, "support": "incompatible", "error": hello.get("error", "hello_failed"), "scanEvents": scan_events}
-        loaded = client.load(plugin_path, fmt=fmt)
+        loaded = client.load(plugin_path, fmt=fmt, **({"native_id": native_id} if native_id else {}))
         scan_events.append({"stage": "load", "ok": bool(loaded.get("ok")), "name": loaded.get("name")})
         if not loaded.get("ok"):
             return {"ok": False, "quarantined": False, "support": "incompatible", "error": loaded.get("error", "load_failed"), "scanEvents": scan_events}
@@ -574,7 +579,7 @@ def probe_plugin_with_worker(
                 "scopes": ["track", "bus", "master"],
                 "isolationVerified": False,
                 "baseline": {
-                    "stateArtifactId": f"art-state-{ev_scope}",
+                    "stateArtifactId": f"plugin-state-{baseline_hash}",
                     "stateHash": baseline_hash,
                     "nativeParams": {},
                     "disabledModules": [],
@@ -671,6 +676,24 @@ def probe_plugin_with_worker(
                 pass
 
 
+def rebind_profile_state(profile: dict, artifact_id: str, state_hash: str) -> dict:
+    """Bind a draft profile to the store's existing content identity before persistence."""
+    semantic_validator.validate(profile, "profile")
+    if (not isinstance(artifact_id, str) or not 1 <= len(artifact_id) <= 128
+            or not isinstance(state_hash, str) or len(state_hash) != 64
+            or profile["profileHash"] != semantic_validator.digest({k: v for k, v in profile.items() if k != "profileHash"})):
+        raise ValueError("plugin.invalidDraftProfile")
+    rebound = copy.deepcopy(profile)
+    for capability in rebound["capabilities"]:
+        if capability["baseline"]["stateHash"] != state_hash:
+            raise ValueError("plugin.stateHashMismatch")
+        capability["baseline"]["stateArtifactId"] = artifact_id
+    content = semantic_validator.digest({k: v for k, v in rebound.items() if k not in ("profileId", "profileHash")})
+    rebound["profileId"] = "prof-" + content[:16]
+    rebound["profileHash"] = semantic_validator.digest({k: v for k, v in rebound.items() if k != "profileHash"})
+    return rebound
+
+
 def process_plugin_node(
     pcm: np.ndarray,
     sr: int,
@@ -680,6 +703,7 @@ def process_plugin_node(
     params: list[dict[str, Any]] | None = None,
     state_b64: str | None = None,
     key_pcm: np.ndarray | None = None,
+    native_id: str | None = None,
 ) -> tuple[np.ndarray, int]:
     """Render an entire audio buffer through a third-party VST3/AUv2 plugin in 512-frame POSIX shm chunks."""
     arr = pcm.astype(np.float32) if pcm.ndim == 2 else np.vstack([pcm, pcm]).astype(np.float32)
@@ -691,7 +715,7 @@ def process_plugin_node(
         hello_resp = client.hello()
         if not hello_resp.get("ok") or (hello_resp.get("version") is not None and hello_resp.get("version") != "6.1"):
             raise RuntimeError(f"Plugin worker handshake failed: {hello_resp}")
-        ld = client.load(plugin_path, fmt=fmt)
+        ld = client.load(plugin_path, fmt=fmt, **({"native_id": native_id} if native_id else {}))
         if not ld.get("ok"):
             raise RuntimeError(f"Plugin load failed: {ld}")
         key_arr = (
@@ -705,7 +729,7 @@ def process_plugin_node(
         if not prep.get("ok"):
             raise RuntimeError(f"Plugin prepare failed: {prep}")
         lat = int(prep.get("latencySamples", 0))
-        if state_b64:
+        if state_b64 is not None:
             st_resp = client.set_state(state_b64)
             if not st_resp.get("ok"):
                 raise RuntimeError("Plugin state restore failed")

@@ -1,0 +1,971 @@
+{
+  "existing_workspace_files_at_review_start": 780,
+  "modified_existing_files": [],
+  "delta_manifest": [
+    {
+      "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+      "before_sha256": "dfe52301460ca21ca4ab31e9e6aa3cee24c27a4a26cf002e4f9c84512718dbc2",
+      "after_sha256": "2a553f670f8789f2019f89b4d82c1b90cde66a33e97f3e2fd95629853e285904",
+      "qa_sha256": "2a553f670f8789f2019f89b4d82c1b90cde66a33e97f3e2fd95629853e285904"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+      "before_sha256": "9c5ba8f62238a87557d6fe3762911bde2548872f1e43c81a3506eabc3d07f080",
+      "after_sha256": "f3fc9b586a11250ed8661c08e0130b75c9adaa2f992b446ed72a4799dbef255d",
+      "qa_sha256": "f3fc9b586a11250ed8661c08e0130b75c9adaa2f992b446ed72a4799dbef255d"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+      "before_sha256": "f1daf0b615a530e5708fe21a4d8df64b4550a013a1214eab0edf15ddb9dca930",
+      "after_sha256": "1f1d38e883104a8287da9fd5c11a0c2a575ea8fd3f27b89e33093aaad5b5823f",
+      "qa_sha256": "1f1d38e883104a8287da9fd5c11a0c2a575ea8fd3f27b89e33093aaad5b5823f"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+      "before_sha256": "bcdcb45df1e47cfce11e7e266c70b5b90144fe5ef7332603216a1d4ba7c966fe",
+      "after_sha256": "5698c82be6db769159c3d3e3d711b5ad0029af310cc8974dff8f49e5306464f5",
+      "qa_sha256": "5698c82be6db769159c3d3e3d711b5ad0029af310cc8974dff8f49e5306464f5"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+      "before_sha256": "5898ffcfe47ced005ac53a4784a2b0c6ea21447edd0da69f67e3d155841c202f",
+      "after_sha256": "796cec595f5e8048e791a29094eb1b5227ec459cb0ec2c18032b53f021052df4",
+      "qa_sha256": "796cec595f5e8048e791a29094eb1b5227ec459cb0ec2c18032b53f021052df4"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift",
+      "before_sha256": "5874eaff4b4e1a89954f2aeb810dc5e27ecd423e1b3d04590ec3685c59649d12",
+      "after_sha256": "d9f604853b0fc7a55f3d730b4a251f64f33ffd8770b2e7aca0dc9d81fdbdf993",
+      "qa_sha256": "d9f604853b0fc7a55f3d730b4a251f64f33ffd8770b2e7aca0dc9d81fdbdf993"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift",
+      "before_sha256": "089129b19db78c2f475ba0de2d4f56afdcca804229c6a3349a845fcdc501a398",
+      "after_sha256": "19bf7e63f9ac7eeaee9ef5d33f57a1cfe338d04990c7c6a8705431bd8fedd0fd",
+      "qa_sha256": "19bf7e63f9ac7eeaee9ef5d33f57a1cfe338d04990c7c6a8705431bd8fedd0fd"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift",
+      "before_sha256": "a25470c62a6e6b36e050e7adf76b6f376bae0ab10e061e305f1ef261fb607fc4",
+      "after_sha256": "13814323b94d889fbdb829f890bf2948f44193c01b5adbd4500d2d5876c79ca4",
+      "qa_sha256": "13814323b94d889fbdb829f890bf2948f44193c01b5adbd4500d2d5876c79ca4"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackPairVerificationTests.swift",
+      "before_sha256": null,
+      "after_sha256": "33fc5dbbb696eba9e721bb951011037da23e194e574dbbb8384a3ba805f6633d",
+      "qa_sha256": "33fc5dbbb696eba9e721bb951011037da23e194e574dbbb8384a3ba805f6633d"
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationTests.swift",
+      "before_sha256": "10c74a0d2bf63468869158e5abb597ce13d29c2b2854685ab91563c391585cf6",
+      "after_sha256": "2708a69b3066745ca59fe56e9c571e6411ff11963a3ad448be98000a8e33b936",
+      "qa_sha256": "2708a69b3066745ca59fe56e9c571e6411ff11963a3ad448be98000a8e33b936"
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationFIFOTests.swift",
+      "before_sha256": null,
+      "after_sha256": "efbe33c6c68c3f24aebb55c3a85abde06413937eb4153c3a22744c31ca6a0abf",
+      "qa_sha256": "efbe33c6c68c3f24aebb55c3a85abde06413937eb4153c3a22744c31ca6a0abf"
+    },
+    {
+      "path": "AudioEngine/worker_main.py",
+      "before_sha256": "825aa39ad8a6dfa34f1c30926a7cc8a7a204c4656db4cbb5545c2a3efd30ae8c",
+      "after_sha256": "51d587dfc3af077f938f3ebcf3cebd23c1a608777e6c60449cf92214dbbcc01d",
+      "qa_sha256": "51d587dfc3af077f938f3ebcf3cebd23c1a608777e6c60449cf92214dbbcc01d"
+    },
+    {
+      "path": "AudioEngine/tests/test_playback_loudness_pair.py",
+      "before_sha256": "3da47340154118845ea0001e5de22e57d520774e702bd6c824e0a54be00fed09",
+      "after_sha256": "66169c1fa40a26bf94b8fc480a246f1426fbedb54ab01ade7ae7600f982ba122",
+      "qa_sha256": "66169c1fa40a26bf94b8fc480a246f1426fbedb54ab01ade7ae7600f982ba122"
+    }
+  ],
+  "qa_probes_removed_after_capture": true,
+  "qa_source_parity": [
+    {
+      "path": "AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/AudioStudioApp/DevArtboardSwitcherView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/ArtboardRendererView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/StateAndDetailFixtures.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/EffectFixtures.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/EffectParamCodec.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/SettingsFixtures.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/DialogFixtures.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/LiveWorkflowState.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/RegistryLoader.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/PluginFixtures.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/ArtboardID.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/NotificationEngine.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/PersistedAutomation.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/SecurityBookmarkStore.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/RoutingGraph.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ResourceManager.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/DiagnosticsExporter.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectIntent.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ModelManager.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/StateMachineEngine.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginLogExport.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/NativePluginEditor.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginvalAdapter.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/ApplicationSettings.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/DatabaseStore.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/VersionRestoration.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/BackupManager.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheManager.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectArchive.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/PreviewCache.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/NativeIntentEdit.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/VersionPlayback.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/BackupRestoration.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/AssetImports.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/AutomationEdits.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/CanonicalJSON.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/NotificationPersistence.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/PresetManager.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/PluginSettings.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/DraftHistory.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/AssetMutations.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/JSONValue.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/WorkerSupervisor.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/NativeAutomationEditContext.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioHeaderView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioSidebarView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTrackListView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioShellView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTransportFooter.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioConfigBar.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Charts/StudioWaveformView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Charts/StudioGraphView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioChip.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioField.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioPillTabs.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioButton.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioProgressBar.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioToggle.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioCheckbox.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioNoticeBanner.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioControlRow.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Icons/StudioIcon.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioColors.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioTypography.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioMetrics.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/ModelLifecycleView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/SettingsDetailPageView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/RuntimeSetupView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/SettingsWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Responsive/ResponsiveShowcaseView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Responsive/CompactSidebarWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/SearchProjectsView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MixerWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/VersionHistoryView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/ResultsWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/HomeNewProjectView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/LiveMixerChannel.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QCReportView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/NotificationOverlayView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LivePresetRows.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/InlineStateWorkspaceView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LiveRoutingRows.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/TablePageView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/ControlStatesSheetView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/DesignSystemSheetView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/NotificationsSheetView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/EmptyLoadingErrorSheetView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/MenusSheetView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginInteractiveModalsView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginExtraViews.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginLibraryView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginKnowledgePopupView.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/ArtboardCoverageTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/PostReviewPresentationTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/RoutingDraftRecoveryTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/AntigravityPresentationTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/LivePluginPickerRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/LiveModelDialogRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/LiveQCRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/UnequalLengthSelectionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/SnapshotDependencyTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackLayerTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem4Tests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/CacheCleanupRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/EQBandPersistenceTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem1Tests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/ApprovedRemediationTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlanPhase4And5RegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/RemediationRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/Plan20261211RegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/ExportRecoveryCompletionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/SelectionPlaybackRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/StemVersionPlaybackTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/TransportIntentTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/QueueRecoveryRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem3Tests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackPairVerificationTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/QueuedAutoExportWorkflowTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/IPCLegacyValidationTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PluginSnapshotEligibilityTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/QuickPreviewClockTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/NativeEditorLifecycleTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/LiveProjectStateRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem5Tests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/MeterTapBoundaryTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem2Tests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/E2EWorkflowTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/WorkerOwnershipRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PluginvalExecutionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PluginScanPersistenceTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PreviewPairTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/BackendTestFixtures.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/AuditRegressionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationFIFOTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioSnapshotTests/ArtboardSnapshotTests.swift",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/io_engine.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/dsp.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/role_classifier.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/transient_analysis.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/worker_main.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/qc.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/mastering.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/exporter.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/graph.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/plugin_probe.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/analyzer.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/__init__.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/decision.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/intent_parser.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/canonical_json.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/ai_adapters.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/mixer.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/snapshot_renderer.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_playback_loudness_pair.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/conftest.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_dsp_edge_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_snapshot_graph.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_qc_measurement_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_preview_region.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_audit_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_intent_bright_vocal.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_antigravity_20261216.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_remediation_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_plugin_render_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_subsystem3.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_plugin_state_integrity.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_subsystem4.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_native_plugin_guards.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_eq_chain_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_audio_corrections.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_model_integrity_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_refine_goals_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_subsystem5.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_worker_protocol_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_export_publication.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_plugin_worker_transport.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_remediation_v2_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_probe_evidence_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_followup_20261217.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_plan_audio_regressions.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_plan_phase2_fixes.py",
+      "matches": true
+    },
+    {
+      "path": "AudioEngine/tests/test_registered_dsp_controls.py",
+      "matches": true
+    },
+    {
+      "path": "AudioStudioUI/Package.swift",
+      "matches": true
+    }
+  ]
+}

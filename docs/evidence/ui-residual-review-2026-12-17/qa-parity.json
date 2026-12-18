@@ -1,0 +1,867 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift",
+    "sha256": "0c592c926f1c90aca0a22847e54e695128230194fd05090d4ddd547fb7d69e78",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "sha256": "8f85d4146392a4ff6c77398468a8fd9fe3d783869edca0c0f6a09c6248cbd565",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/DevArtboardSwitcherView.swift",
+    "sha256": "880a69a7ee00ff91e07a52f90696284ecf5df30a69e7747a31ba209763eff2ca",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/ArtboardRendererView.swift",
+    "sha256": "9c67326719771d4d554a01e46939f85c96e0a7a8e94564bb9d6b91fd6eef860d",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StateAndDetailFixtures.swift",
+    "sha256": "3a9187fe459c3ac71a06aee74f4374e51b703fd71a30aa8d1f3feeb618c4f5af",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/EffectFixtures.swift",
+    "sha256": "1e1409adac607e577d23ebc3cd11c8b53b80481e3cab1afc88d7b3a5895bc5c0",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/EffectParamCodec.swift",
+    "sha256": "3ee7adbd53f38cd9d17a38d1eda2e405e6f0b249d7d37c690cf727be61a01951",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/SettingsFixtures.swift",
+    "sha256": "ec4a8ec9f885010de424601321d2fd0d09beb075762d180ccfc2f3dd758d4c27",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/DialogFixtures.swift",
+    "sha256": "f80c34c363470656dbdae20d41ce216cae023cfcad2ed812e4122c6c545ecc6d",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/LiveWorkflowState.swift",
+    "sha256": "ef09d07ec82098905e1205a70e483c78481df8bd0512738e4907ae14d347aaac",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/RegistryLoader.swift",
+    "sha256": "ac9b53cd77081adcb765e7338eb78f6144cb9d7710f5ef904f7e2bdb24e5aa17",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/PluginFixtures.swift",
+    "sha256": "ac5e6684f8629b795a979041f7e70c8351a8036285de018a76c29e61a5de7463",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "sha256": "a4b383ee2aeda67cad2034c7bfa3deaea76ea5adf5bb0841585d852caf994820",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/ArtboardID.swift",
+    "sha256": "93e46fb90df4b66afecd86affd2d066dc0c7a61923ca7dc111232fa248bb53be",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+    "sha256": "5ffe955724b14f3eef41669c13dd8a1158c6dee4429662c68d4f93039d26b1d9",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/NotificationEngine.swift",
+    "sha256": "9123144802d74618386ffe7087a9e070e9d38603f22354aa25b02cbaee8b8528",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/PersistedAutomation.swift",
+    "sha256": "b3fe38abb8162394d493779545eeaa42eaa50560aefee5b092187fe8749625d8",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift",
+    "sha256": "2757e8eb859ceca86aafea47366efa8aaf0516fb076bd98d724ed75668f46524",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift",
+    "sha256": "f7264807b80dd5b466c2faa919f6c3e1140dd16cc85a3f37322cdea529113c50",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift",
+    "sha256": "d24db3b23d7fdc14442ad252634d61cce4af3fb401345e6d08c0c0aa00ab4e40",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/SecurityBookmarkStore.swift",
+    "sha256": "2305c1c2521df69621cd8ad7b9ac92412dc17b5e9d32f4a7fd0f646d48eeb5b3",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift",
+    "sha256": "a7b9aca0de7301a733e2ed4a55b5c892abd2776cd216f96f956d3202638efc9c",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/RoutingGraph.swift",
+    "sha256": "1f68d65471869488f14ff5bd5b6c90ffb6f7e1a5857bd9454d10f583b3fc5a95",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ResourceManager.swift",
+    "sha256": "f2b9b8240ab794058cbc1c4642561f3d8ab7fa79fbe39adb2cdd367dfdd4706b",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift",
+    "sha256": "fd925779ad7454e4d78568a25e6b774901bcd65b29fa1b0269cdccc43f7f70b2",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/DiagnosticsExporter.swift",
+    "sha256": "8f0f6e707f1235799a30042ecaaa58bb616344d338be156739fbb964a47b2b15",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectIntent.swift",
+    "sha256": "9f8b58670e9f4dc013b90f144b29a66444b2657388f61ec5a664d5cf96f85f6e",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ModelManager.swift",
+    "sha256": "b0df5754f0e224a70c180360f9c95f367606b545cd5394c8abea874297c0c402",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift",
+    "sha256": "40bd90a5aff70c474e9292e11a9cc8fc216a76effe77476005718c496e433c63",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/StateMachineEngine.swift",
+    "sha256": "7e70241caacf4e2bdfa04471785016fcd341ff0eadb0dbf9224ee32ffe983c6e",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginLogExport.swift",
+    "sha256": "020828bf893482e2bcf206c83af044677ca300ab5dcd60c6ab621abeb8911a68",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/NativePluginEditor.swift",
+    "sha256": "f70d9bfdcf5e9c9e86da64fb630ba44cce1dc7f90113d6725844b550536dc2ca",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift",
+    "sha256": "037bdd4a7c522ffac73c50f827e8aaafe1d86b0da1ba4d80c552804e8dcc441b",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginvalAdapter.swift",
+    "sha256": "5a830211b8939a359d89f86b63440513866f307a9846caa67a457dec2f9f57a7",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ApplicationSettings.swift",
+    "sha256": "139309170e48507b2f3ba628a5abcad9d62434348dbbe32869f5ca496520660c",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/DatabaseStore.swift",
+    "sha256": "5d56c071f10e44a356d4abccd23c2af398034ef46e9c06dbf394d6a129761797",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+    "sha256": "473778097698072088719aefbb8bf4cd38beb20b2844c1ad0d4380794698ae0e",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+    "sha256": "ec4da802048eadbd68a7a4b4d7f0ccb5c97bcd58afee070bbdd3c960c7b4caca",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/VersionRestoration.swift",
+    "sha256": "c7329a92613212a4ea26d283a7283df251117ac97c80e5fb4ef8af64514297ca",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/BackupManager.swift",
+    "sha256": "7c19dfc5624ccb04c69fc68e8342d578f6bf67dc9091735c61586c9372062b41",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheManager.swift",
+    "sha256": "76492bfb56a24333121e430ffe5bc1b890e54cca955ca3229f9a9b353386bb7a",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectArchive.swift",
+    "sha256": "c68fba9cb82acafcd26dcb39ff79aaa2f1626bb2cf9fb94444dfdb392906c570",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/PreviewCache.swift",
+    "sha256": "e28ff5c7319443727750de6f2e7120564d7803b2ab0b77ba17bcde4f3153da96",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/NativeIntentEdit.swift",
+    "sha256": "8742957cffe5dbac4e552d9251409025bfc28f1811399666ef9af3d7c5a20bca",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift",
+    "sha256": "66dff1337dfad6ced4b81fd1c2964be6d73bdf1a6487e3dfcaf390791df94f90",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift",
+    "sha256": "2809c4a42e9db870c998a53e5245b20565d1c07345182ab0f80ac8d6ae7f4577",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/VersionPlayback.swift",
+    "sha256": "a309c6d5c128dc62f20fb814cefece73bd8f77ab68ad5cdd3a999317d18d141c",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/BackupRestoration.swift",
+    "sha256": "d792f7852662857b7be5f7babdd8c8dac3f9dcf7fa2552302c668bf2b1346edf",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/AssetImports.swift",
+    "sha256": "1ed4f2bececeb8b5431bca6d3930bccb351377e9b20cd803b6f4a52358cdad2f",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/AutomationEdits.swift",
+    "sha256": "b211b4c5312f698a50e76936fc12daa29d3f88e18f6af25187a256c6aa9c0e74",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/CanonicalJSON.swift",
+    "sha256": "cca9a22c86c4792b5829f8c777eea869fe6afd7ff1389ecd1ae5ac68c9aa1e89",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/NotificationPersistence.swift",
+    "sha256": "c824396eefca247c37a4ab35fd54385461aca6c81caf75f6a52a2df67243b2c3",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/PresetManager.swift",
+    "sha256": "d8bedecf8934268ad098a67616ebc7bff9d116181896b570fdd3d7d61c953066",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/PluginSettings.swift",
+    "sha256": "3521ffdd9a3e96c7c54d0e16a8c9d664b655636b456753b3042d6bce4fda2ae5",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/DraftHistory.swift",
+    "sha256": "61dd201ce84572ac400fc95afee5c2eb156202f209eea40e40f4fcfc44a386ba",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/AssetMutations.swift",
+    "sha256": "2c9b67ef29221695149b09587917d4641d2bbaafcb90f942804cc04838d31e1a",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+    "sha256": "bee010680d7025825723f8a478d24b1d2c85d2b674c39f32d62500f12fd0feae",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/JSONValue.swift",
+    "sha256": "8d11a48cfce2c696f0d8839ed018d6fd8960da3cefa2b9c7135090d6f9a07a58",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/WorkerSupervisor.swift",
+    "sha256": "263dee6e34d31414a0afa13006d44486cf764c175538ea35c9262b33f5e7b7a5",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/NativeAutomationEditContext.swift",
+    "sha256": "9f386ee198e0e4f403cf5463710554b02d30b25db9fe0823304c1ed9fc4ab34a",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+    "sha256": "550c4dd1baf4142f5669763682e0c7bedddede72d6612c00e248875fd5483276",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift",
+    "sha256": "dfaee13f50451a11576bbb1d4ef40f55ffa1123f51f7cf5d0aebdf4e4b3a2c68",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioHeaderView.swift",
+    "sha256": "db7779512f3881fbcd805633c159ab568af5aa735c1a8f39c6fa0e9ec376b32b",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioSidebarView.swift",
+    "sha256": "fe0030fae8df42bb96b0552d255c0f2aab7a6620be2ca7f226dac5f1aca35619",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTrackListView.swift",
+    "sha256": "454ea981619e8dfd878e8eb62d8071be0b26fd732ae4f8d5b2093afeffbb80e1",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioShellView.swift",
+    "sha256": "7be8eae762d7b51d6a16bdb3a467cb1c1aeda76ca99d043719541020d138bf77",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTransportFooter.swift",
+    "sha256": "4532ede4978ae528aa1eb26a2b8b577ddad7fd586974ca09cf664e92913c1d9e",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioConfigBar.swift",
+    "sha256": "70cc533f35ad67e946970cd911476ede5baf15ceb482bcb169534d477ae7afd5",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Charts/StudioWaveformView.swift",
+    "sha256": "b59bb0d151f100985d8a500e566a5b93432aa775e9bccbaff5d22ddef3abf9f6",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Charts/StudioGraphView.swift",
+    "sha256": "e272af783b9b94113f755e0b3f4b4cf0bd419724084bca4795b1c4553e21c8bd",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioChip.swift",
+    "sha256": "2c2d9d9f53fb9df8f5595feb5c347368b837ab5c885f8b43a87ab129486e5aac",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioField.swift",
+    "sha256": "2fd8711e923602157325a2994a0774ba879577301352c1ea8724a36378937556",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioPillTabs.swift",
+    "sha256": "45403c5ca47324f6e01cd416935a2c1fccc6cbf02aed491e4c54bd17807fcd1a",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioButton.swift",
+    "sha256": "ab48403f015d7763f18d81ea3c32c686faba672141d3c644e153c1e84dcce162",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioProgressBar.swift",
+    "sha256": "5b460e516fc1e9f2c7915481e4554198a2eaa12804b8386e00138c5c94995d33",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioToggle.swift",
+    "sha256": "1d96a49ebe7ac753cad944b8e70375498ceaf158b467fd97472542b2ccaaf0bb",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioCheckbox.swift",
+    "sha256": "a58161d1f44257951b0df01088b8314823a90c29ea43d820990d07df91faa256",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioNoticeBanner.swift",
+    "sha256": "ba341a31d61201cb58b7b13db66a9271d50e3ebd6a005c4aafb3e7e69912593a",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioControlRow.swift",
+    "sha256": "3820a054754f891f52dd3da2ac81dd5c1c36d078bbe72de23db71fd4526dc4ca",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Icons/StudioIcon.swift",
+    "sha256": "f74c8381de3fa57d87d7fbaa5fac9cdd4e527ee600b55c7e45397abffc36ce00",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioColors.swift",
+    "sha256": "3ed43bb999864c26a6811d892d1696e81091dc9aefb8e2feafe6ab6642337916",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "sha256": "1869f97e7753364228b7113c6ace2d07f9ba03c3377337ad1c14eee5b525c759",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioTypography.swift",
+    "sha256": "735a6433313c022995af5eb8441d8d55ecf94116fd12c9af98b622bec3d5bf05",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioMetrics.swift",
+    "sha256": "0b2a5803e8fd442cab08d36264882b9c46b2403dd6bda15ffc0003f994bb624c",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/ModelLifecycleView.swift",
+    "sha256": "600c505e6c0bc376b4d58c9b193ea18c62223c71ef90d2d45630f5b854fc36dc",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/SettingsDetailPageView.swift",
+    "sha256": "c9a79296ea50ce9894e531cf6fe163655614b9f5e5724c922735da662121178b",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/RuntimeSetupView.swift",
+    "sha256": "38e223e3f06de0a80559cce11997cdbdc19232f466b75076b787116e2d1d5b58",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/SettingsWorkspaceView.swift",
+    "sha256": "a2f6b800f8b51e539535d548038616f78d556f9bb1391f70c8de54289bd60d37",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Responsive/ResponsiveShowcaseView.swift",
+    "sha256": "5588cfcaaab8348c8124d62969bf84d86dc13ddb9d1e97acc6da610505def224",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Responsive/CompactSidebarWorkspaceView.swift",
+    "sha256": "14577272cd324e0fdd0454c4d424bcee380913defc5259ecaed54db867c20927",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+    "sha256": "d16c33ffb159d624e25d2198f34fd0c3d06599e72b223d5da297c48465833559",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift",
+    "sha256": "51f9b1dca73f2b9182cd6708ee599c1a15301b100fec74696190bb13eb66415d",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+    "sha256": "d6e9bb3c1bad63bf5f273a1ad21e103a142615794a50e713942a71befce780a5",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/SearchProjectsView.swift",
+    "sha256": "2c99d75602139241dc09b8684ec199ed52ed4de00b57c28a03e2a8615305d18f",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MixerWorkspaceView.swift",
+    "sha256": "e34068707ff8a75082c5e5b1853778dd64984135f5f5d57953bffc20748d32c0",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift",
+    "sha256": "09953d6d8b5d53ab99707678e0bdd2526215c58b2321c523abda8e4e107be477",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/VersionHistoryView.swift",
+    "sha256": "3dfe21b49b3039d59010d0809f75001977175eedc29283afafd00d75341973d3",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/ResultsWorkspaceView.swift",
+    "sha256": "eb7c7e93d8ad76faba807fab001b3a0764722aa7b5d1b90dc24d2c40bcc19cd9",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/HomeNewProjectView.swift",
+    "sha256": "ad3257b8fd73523100bf85a921e20d250459c0233add27f21176e5a65ae014cb",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/LiveMixerChannel.swift",
+    "sha256": "af3117690a0d3ff3db921fbbfa9364c27c1f7e6315dd6d357533e52ceb438c13",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+    "sha256": "8aeab66e3282541ce9492fe56ffe79562718941990ee651a3d52ca4170f6fdfa",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QCReportView.swift",
+    "sha256": "829dfd004d645f707756018e02b2049efcbd7b61e3b733223db0151d5a485c14",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift",
+    "sha256": "28743f17ac94878cd8e73245ad22589713b752f52fbd071ae5dc6d061b1b6d8f",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift",
+    "sha256": "6d4a9301b82f32381fa4d79a68eeecbca81d5975694e80113d9eac702a9141ee",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+    "sha256": "b2d0058a5103b90c150a9c015e4f8e437fc358a44e0928a82dbca7ef1409802f",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/NotificationOverlayView.swift",
+    "sha256": "840e8ce63d93489c5666a49f3afa40c5d28f32a80bea95a2bef8e55362a72f4e",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+    "sha256": "7a9385e6eefac57845cdf4d453d5b9f374e1b5bde315e5504918f4b94b9897cb",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift",
+    "sha256": "ec9621f118b024089951f9e6b6b3281bc7773d9ef09cdd536e31e32bc55b1e4f",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+    "sha256": "3c91e0494bbb176238415916f2f2906f351b73c49d39a0a5b1ee8c3cacc56942",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LivePresetRows.swift",
+    "sha256": "0901d765c31ea890a7a4d9f8ad1cdab9fd1ca569a46ce6fcd17f063b78361853",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/InlineStateWorkspaceView.swift",
+    "sha256": "d993741fe5de8559351abbf89f786ccfb8fc989e37b781261a61dfaa0d003ee5",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LiveRoutingRows.swift",
+    "sha256": "5a377542eb1c32692ffbb45a07ce2c251806e927700e9d2f199322226960cbda",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+    "sha256": "61660b98745f5552d187d2ec12f548df19e26537faf2673cd6fa0d8b927eac1a",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/TablePageView.swift",
+    "sha256": "3cd654b25fdc7068a2008f3b1ac1b0d9cd6e1502663bec86e7f7930408ad0759",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/ControlStatesSheetView.swift",
+    "sha256": "577f1bec56d6187b06f97a2d81a79f33df1166fad81ef2dd12f4911dee74bf58",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/DesignSystemSheetView.swift",
+    "sha256": "c95ecf4ad3208dc6787ba5dc9085c8afa8b4acb8478d0c48c96c7023152188c0",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/NotificationsSheetView.swift",
+    "sha256": "8e084693085aa78c88b0ea528c2926e4b7959ed7778e1372dee7b4d1900fc508",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/EmptyLoadingErrorSheetView.swift",
+    "sha256": "9f375202a7e25b22824c8d385f179faa1490bd7d46cceb417eb0e34689c00a5d",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/ComponentSheets/MenusSheetView.swift",
+    "sha256": "f2ab283c9d707da12548688a10c4c0fb6933cdeb3d16c25e5a6cf4e34b8f4655",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginInteractiveModalsView.swift",
+    "sha256": "e83e12b52d486f0ae1f33255d7383a3bed3a706d4e379110190b4ea6962b9be2",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginExtraViews.swift",
+    "sha256": "c2f86e3dadee2e02830776515956ebcbaee3cdef4d0dba8cb9bc70e5a89b5afa",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginLibraryView.swift",
+    "sha256": "aa18a66d15b5114e34a389bb4d6c8bacc0d4bece58223219e7ad5e5ec38bbba1",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginKnowledgePopupView.swift",
+    "sha256": "c0d3fbb410b3620459f9f2b447dce116ff845e94af8d43f963fec0d8205eeada",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/Resources/AppIcon.icns",
+    "sha256": "9b1f3fc40eb602722c9b7ed2c3afe4c08439265bdeb5d8910eb5f2603401150d",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/Resources/AppIcon.png",
+    "sha256": "5ae52c8059f615a8b14f6249eeded6fa5f4649d44fae3d5b88dea007a5b09c1c",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/ArtboardCoverageTests.swift",
+    "sha256": "acbf7edafff65850b33c2ffa0915170b3cad876cd1c47ac40bd78048c3254cf3",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/PostReviewPresentationTests.swift",
+    "sha256": "4e5ef8d8f453efb1442df4ab75aa185655d5b8e19f6ce3c836ffcfc9ef04fab6",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/RoutingDraftRecoveryTests.swift",
+    "sha256": "76e6b3345adabeea4a9c95744c188d6e16c37ca71fcc5aeb713b2f4dc4a55d94",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/AntigravityPresentationTests.swift",
+    "sha256": "dc81694bdecadb0a3fdb713ffbed91bbb361a38d19b9364c4e7f3443bf2ccc26",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift",
+    "sha256": "5089934c48c08cadad7f56b3cade7201414f96f30ec8236ed62d777ed9e6ab62",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/LivePluginPickerRegressionTests.swift",
+    "sha256": "2cb85f5484f38dfd8326c3a1111286c4e662b25e05eb6be6793ffbfff146183f",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/LiveModelDialogRegressionTests.swift",
+    "sha256": "6da743af79430f788c97ca7fb3c4e5c52c5cfb1d63db0449c5f367e07b188c92",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/LiveQCRegressionTests.swift",
+    "sha256": "0f588428e55c323f4f68b401b8dc3f4ed5645c42cffb812b1e6442f32c82810b",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/UnequalLengthSelectionTests.swift",
+    "sha256": "81a3d03fad590f485429ce8ebf3d0b27ce7f1177a9138904b65c99ebc3970c41",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift",
+    "sha256": "9a6adc19dbe32d0cbbdfa09d061e14571045b2495ce0e8efc3e7d93c04aba6e4",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/SnapshotDependencyTests.swift",
+    "sha256": "598325ce50346663494fa15581d2297b5c5cb08e7190cf90f04f907aa84c8549",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackLayerTests.swift",
+    "sha256": "a7d7c1dcf17c9487c177988dd230ddfb59011ee1ee46fd2a23f846fb07e58385",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem4Tests.swift",
+    "sha256": "79eec9db7c962d0d28772153b16b1633bca46e9ff22db9a2e819b1f4a26e89c6",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/CacheCleanupRegressionTests.swift",
+    "sha256": "942077c7644fad140995e28166261e1d49f504aa5f38da3768f243c614f88af8",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/EQBandPersistenceTests.swift",
+    "sha256": "b8be4458c37275f61cdd501d5297f8ef875d119fc145bd0ee2069eb64a368ae6",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem1Tests.swift",
+    "sha256": "43235e1cb6c4c9089d6dc1cb24fd7815ca4cf699f41e84feb419d7d2cb365b88",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/ApprovedRemediationTests.swift",
+    "sha256": "8897ddfda4089ad310fb8aefeb6c54ab0647e830132765e5841f65688ee3f92f",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/PlanPhase4And5RegressionTests.swift",
+    "sha256": "b4f38501c77bee483522b1f7e04806a3ef4ea81e0a9f9fb224acefc1c13aa31c",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/RemediationRegressionTests.swift",
+    "sha256": "df3abbdbe8405e1a026705ef2415cc3ede2d961f5693905f0b6637648541ec89",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/Plan20261211RegressionTests.swift",
+    "sha256": "2cab45c6e304e4b5c959a933122862afadf213ef008b21622e0e40205e2126c2",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/ExportRecoveryCompletionTests.swift",
+    "sha256": "48ced1a6da65724f8c2adacc7a23c62af229973818a27636b4d91aa5f23ee22b",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/SelectionPlaybackRegressionTests.swift",
+    "sha256": "f8da3351c644a184a6b9923e1fd1ef6342d239cc918dff38ed8c33ba9585a890",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/StemVersionPlaybackTests.swift",
+    "sha256": "da1405cfb885db6c5643e38b7db0cbda5c33383c938c2d163531269df9348478",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/TransportIntentTests.swift",
+    "sha256": "7741383053f49f466d61518fa490cc4762d88b201ec688b80e406eaed70438c5",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/QueueRecoveryRegressionTests.swift",
+    "sha256": "b7c40d834f465f490fc90b6d1d9445deacd7e7bc35371b1e93293df3f76eb813",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem3Tests.swift",
+    "sha256": "b011b71e098df5e0450e46352af390a3986ec562897787ca2d69618df44e9e88",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/QueuedAutoExportWorkflowTests.swift",
+    "sha256": "becf0ef0e8f56411b8743cc69252b89440519231ab9aaa2a1824a87f1467fdaa",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/IPCLegacyValidationTests.swift",
+    "sha256": "474957ac3902f89cdccce1bb7b145af4d7aed8e1810408c90d2912622f01167c",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift",
+    "sha256": "d04ade2e09dfc4a5534a44c21c451d216b1aca90c7f0b2bed68f9a5a0a52a040",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/PluginSnapshotEligibilityTests.swift",
+    "sha256": "27f6247921f5d49e97885bb43bd618fa001de0216ad4f893d4b9cd2a58692955",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/QuickPreviewClockTests.swift",
+    "sha256": "8c11fe6854400ca020acc00a658d34f45a24036752a884343d7e0643efab8cb2",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/NativeEditorLifecycleTests.swift",
+    "sha256": "8643fc48d7131ac30619e8027b66711f15914e7650edf1a6a11eff79352ff169",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/LiveProjectStateRegressionTests.swift",
+    "sha256": "1f23cfd71bd0bdd1cf009303e4991f9acd1dbb30c6c39e2d0b44d24958f547ef",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem5Tests.swift",
+    "sha256": "79c957bfdf0603b1d02f688011cd652fe8f8bf6ab284a367281748a13c13c831",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/MeterTapBoundaryTests.swift",
+    "sha256": "531c131a338cb711e261b30aad8934ee3095475cb8d88dc928c3e223913eacef",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/Subsystem2Tests.swift",
+    "sha256": "5f01bf80d5622676e97cc36873e1c71ee940cd52d78c623c07ea8fd9c72b0a93",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/E2EWorkflowTests.swift",
+    "sha256": "4de31a8ea73e8056f3e6532022ce342e41f1f9a917dad451135fb92566fe5450",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/WorkerOwnershipRegressionTests.swift",
+    "sha256": "1c76bada32155c5cebedc451151e53bb463f44beaabb0a6f0dbe1ef22e11a335",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/PluginvalExecutionTests.swift",
+    "sha256": "f8888a38bceb9572c018e2415d032c1620caf5945ad65add7886bd4fd040c3ee",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/PluginScanPersistenceTests.swift",
+    "sha256": "3abb424dbe5ca5bc28d089e64f43f1def3635680de575c05c0a1a7148f875cfe",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/PreviewPairTests.swift",
+    "sha256": "2e33abd990136b850d4b9acd60c03668d2f584fd055342e622dcca073d511a6a",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/BackendTestFixtures.swift",
+    "sha256": "4ed74be70d22e7c0aee3c8ddac4f771dad2967072f182cfd4d2ac7da2aced223",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/AuditRegressionTests.swift",
+    "sha256": "37b699d80ddfbc2d303bf8f1e5d374a5e19cfb162c69d4153717e878865fdbd4",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift",
+    "sha256": "b3d2bf4d60c7d3c6b1b821b8209c082bb005e178b3432a8a777ee895a31fe1d9",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift",
+    "sha256": "d8fb81de3ecf9a889b5057183c6f7d16880b4c5edf01dbce8e6e94fd930ab627",
+    "matches": true
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioSnapshotTests/ArtboardSnapshotTests.swift",
+    "sha256": "3843ae3b22888bf3f41f81b284a97f02acb499767b380aa1d0964c536735d382",
+    "matches": true
+  },
+  {
+    "path": "NativeWorkers/tests/identity_selection.cpp",
+    "sha256": "b059cae68ea6ce1ef44be5f3f347a72f28806caa1723826ee2c1f4a7e5dbfb41",
+    "matches": true
+  },
+  {
+    "path": "NativeWorkers/tests/run_identity_selection.py",
+    "sha256": "765efc386109e32ca05c6b0db08ec40ca3941b207d348eccd495c55af17b6ba4",
+    "matches": true
+  }
+]

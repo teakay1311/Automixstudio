@@ -1,0 +1,22 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[1 / 5]
+[4 / 5] AudioStudioAppTests-product
+[13 / 24] StudioBackendTests-product
+[15 / 26] StudioBackendTests-product
+[21 / 25] StudioBackendTests-product
+[23 / 25] StudioBackendTests-product
+Build complete! (3,46 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RangeReasonPCMReviewProbe started.
+◇ Test realRangeRefusalRemainsUnityDuringPlaybackAndMatchingToggle() started.
+2026-12-18 09:36:57.318 swiftpm-testing-helper[20685:3217652] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:36:57.330 swiftpm-testing-helper[20685:3217652] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+REVIEW_RANGE_UNITY_PCM measuredReason range playerReason range peaks [0.1, 0.1, 0.1] expected 0.1 noNewMeasurement true
+✔ Test realRangeRefusalRemainsUnityDuringPlaybackAndMatchingToggle() passed after 1.176 seconds.
+✔ Suite RangeReasonPCMReviewProbe passed after 1.176 seconds.
+✔ Test run with 1 test in 1 suite passed after 1.177 seconds.

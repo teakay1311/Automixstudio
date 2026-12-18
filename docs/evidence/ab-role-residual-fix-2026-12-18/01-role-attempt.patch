@@ -1,0 +1,299 @@
+--- a/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
++++ b/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
+@@ -500,8 +500,12 @@
+                          reviewedModel: [String: String]? = nil) async {
+         guard let router else { return }
+         if command == "track.setRoles", let context = extraPayload["roleConfirmation"] {
+-            guard state.liveRoleContext?.uuidString == context, state.activeDialog == .a31_track_classify else { return }
+-            await confirmRoleDraft(neutral: extraPayload["neutral"] == "true", state: state)
++            guard state.liveRoleContext?.uuidString == context, state.activeDialog == .a31_track_classify,
++                  let attempt = state.liveRoleAttempt,
++                  extraPayload["roleConfirmationAttempt"] == attempt.uuidString, !state.liveRoleApplying else { return }
++            // Consume before any await: clicks already queued cannot borrow a refreshed revision.
++            state.liveRoleAttempt = nil
++            await confirmRoleDraft(attempt: attempt, neutral: extraPayload["neutral"] == "true", state: state)
+             return
+         }
+         let toastOwner = noticeOwner(for: command, payload: extraPayload, state: state)
+@@ -2159,6 +2163,7 @@
+         for row in choices where state.liveRoleDraft[row.id] == nil { state.liveRoleDraft[row.id] = row.role }
+         state.liveRoleChoices = choices
+         state.liveRoleRevision = graph["projects"]?.array?.first?["revision"]?.integer.flatMap(Int.init(exactly:))
++        state.liveRoleNeedsReload = false
+     }
+ 
+     /// Returns immediately after opening the dialog; never hold mutationTail for user input.
+@@ -2182,6 +2187,7 @@
+         state.liveRoleChoices = choices; state.liveRoleDraft = Dictionary(uniqueKeysWithValues: choices.map { ($0.id,$0.role) })
+         state.liveRoleEdited = []; state.liveRoleOptions = registry.object?.keys.sorted() ?? []
+         state.liveRoleProjectID = pid; state.liveRoleRevision = revision; state.liveRoleContext = context
++        state.liveRoleAttempt = UUID(); state.liveRoleNeedsReload = false
+         state.liveRoleApplying = false; state.liveRoleCommitted = false; state.liveRoleMessage = nil
+         pendingRoleProcessing = PendingRoleProcessing(context: context, selection: selection, project: pid,
+             intent: intent, baseIntent: current.intent, profile: profile, revision: revision)
+@@ -2189,13 +2195,24 @@
+         return true
+     }
+ 
+-    private func confirmRoleDraft(neutral: Bool, state: StudioUIState) async {
++    private func confirmRoleDraft(attempt: UUID, neutral: Bool, state: StudioUIState) async {
+         guard let router, let db, let pid = activeProjectId, state.liveRoleProjectID == pid,
+               let context = state.liveRoleContext, let revision = state.liveRoleRevision, !state.liveRoleApplying else { return }
+         let selection = projectSelectionToken
+         state.liveRoleApplying = true; state.liveRoleMessage = nil
+-        defer { if state.liveRoleContext == context { state.liveRoleApplying = false } }
++        defer { if state.liveRoleContext == context {
++            state.liveRoleApplying = false
++            state.liveRoleAttempt = UUID()
++        } }
+         do {
++            if !state.liveRoleCommitted && state.liveRoleNeedsReload {
++                guard await refreshCurrentProject(state: state) else { throw DatabaseError.invalidMutation("operation.failed") }
++                try await reloadRoleDraft(state: state)
++                if state.liveRoleContext == context {
++                    state.liveRoleMessage = "Dự án hoặc vai trò đã thay đổi. Các lựa chọn còn hợp lệ được giữ lại; hãy kiểm tra và xác nhận lại."
++                }
++                return // Reload never implies a new approval to write.
++            }
+             if !state.liveRoleCommitted {
+                 let edits: [JSONValue] = state.liveRoleChoices.filter { !$0.locked }.map { row in
+                     let role = neutral && !state.liveRoleEdited.contains(row.id) ? "other" : state.liveRoleDraft[row.id] ?? row.role
+@@ -2203,9 +2220,10 @@
+                 }
+                 if !edits.isEmpty {
+                     let response = await router.dispatch(IPCRequestEnvelope(command: "track.setRoles", projectId: pid,
+-                        expectedRevision: revision, idempotencyKey: UUID().uuidString, jsonPayload: ["roles": .array(edits)]))
++                        expectedRevision: revision, idempotencyKey: attempt.uuidString, jsonPayload: ["roles": .array(edits)]))
+                     guard projectSelectionToken == selection, state.liveRoleContext == context else { return }
+                     guard response.ok, let next = response.result?["revision"].flatMap(Int.init) else {
++                        state.liveRoleNeedsReload = true
+                         if await refreshCurrentProject(state: state) { try await reloadRoleDraft(state: state) }
+                         if state.liveRoleContext == context {
+                             state.liveRoleMessage = "Dự án hoặc vai trò đã thay đổi. Các lựa chọn còn hợp lệ được giữ lại; hãy kiểm tra và xác nhận lại."
+@@ -2243,7 +2261,8 @@
+             if projectSelectionToken == selection, state.liveRoleContext == context {
+                 state.liveRoleMessage = state.liveRoleCommitted
+                     ? "Đã lưu vai trò, nhưng chưa tải lại dự án. Hãy tải lại."
+-                    : "Không thể lưu vai trò. Các lựa chọn chưa lưu được giữ lại."
++                    : (state.liveRoleNeedsReload ? "Chưa tải lại được vai trò. Các lựa chọn chưa lưu được giữ lại; hãy tải lại."
++                       : "Không thể lưu vai trò. Các lựa chọn chưa lưu được giữ lại.")
+             }
+         }
+     }
+--- a/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
++++ b/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
+@@ -366,6 +366,8 @@
+     public var liveRoleProjectID: String?
+     public var liveRoleRevision: Int?
+     public var liveRoleContext: UUID?
++    public var liveRoleAttempt: UUID?
++    public var liveRoleNeedsReload = false
+     public var liveRoleApplying = false
+     public var liveRoleCommitted = false
+     public var liveRoleMessage: String?
+@@ -373,6 +375,7 @@
+         guard !liveRoleApplying else { return }
+         liveRoleChoices = []; liveRoleDraft = [:]; liveRoleEdited = []; liveRoleOptions = []
+         liveRoleProjectID = nil; liveRoleRevision = nil; liveRoleContext = nil
++        liveRoleAttempt = nil; liveRoleNeedsReload = false
+         liveRoleCommitted = false; liveRoleMessage = nil
+         if activeDialog == .a31_track_classify { activeDialog = nil }
+     }
+--- a/AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
++++ b/AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
+@@ -49,6 +49,7 @@
+         "Chênh lệch quá lớn để cân độ to an toàn.": "The loudness difference exceeds the safe matching range.",
+         "Chưa đủ dữ liệu để cân độ to hai bản.": "Loudness matching is unavailable for this pair.",
+         "Vai trò": "Role",
++        "Chưa tải lại được vai trò. Các lựa chọn chưa lưu được giữ lại; hãy tải lại.": "Could not refresh roles. Unsaved choices were retained; reload to continue.",
+         "Khóa": "Locked",
+         "Xác nhận": "Confirm",
+         "Tải lại": "Reload",
+--- a/AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift
++++ b/AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift
+@@ -78,8 +78,9 @@
+     }
+ 
+     private func submitRoleDraft(neutral: Bool) {
+-        guard let context = state.liveRoleContext else { return }
+-        state.dispatchAction("track.setRoles", payload: ["roleConfirmation": context.uuidString, "neutral": String(neutral)])
++        guard let context = state.liveRoleContext, let attempt = state.liveRoleAttempt else { return }
++        state.dispatchAction("track.setRoles", payload: ["roleConfirmation": context.uuidString,
++            "roleConfirmationAttempt": attempt.uuidString, "neutral": String(neutral)])
+     }
+ 
+     public var body: some View {
+@@ -156,12 +157,12 @@
+                     StudioButton(state.t("Hủy"), kind: .secondary, width: 95, height: 36, isDisabled: state.liveRoleApplying) { state.cancelRoleDraft() }
+                         .keyboardShortcut(.cancelAction)
+                     StudioButton(state.t("Dùng trung tính"), kind: .secondary, width: 148, height: 36,
+-                                 isDisabled: state.liveRoleApplying || state.liveRoleCommitted || state.liveRoleContext == nil) {
++                                 isDisabled: state.liveRoleApplying || state.liveRoleCommitted || state.liveRoleNeedsReload || state.liveRoleAttempt == nil) {
+                         submitRoleDraft(neutral: true)
+                     }
+-                    StudioButton(state.t(state.liveRoleCommitted ? "Tải lại" : (state.liveRoleApplying ? "Đang lưu…" : "Xác nhận")),
++                    StudioButton(state.t(state.liveRoleCommitted || state.liveRoleNeedsReload ? "Tải lại" : (state.liveRoleApplying ? "Đang lưu…" : "Xác nhận")),
+                                  kind: .primary, width: 125, height: 36,
+-                                 isDisabled: state.liveRoleApplying || state.liveRoleContext == nil) {
++                                 isDisabled: state.liveRoleApplying || state.liveRoleAttempt == nil) {
+                         submitRoleDraft(neutral: false)
+                     }
+                     .keyboardShortcut(.defaultAction)
+--- a/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift
++++ b/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift
+@@ -28,7 +28,8 @@
+                      "Dự án hoặc vai trò đã thay đổi. Các lựa chọn còn hợp lệ được giữ lại; hãy kiểm tra và xác nhận lại.",
+                      "Đã lưu vai trò, nhưng chưa tải lại dự án. Hãy tải lại.",
+                      "Đã lưu vai trò. Ý đồ xử lý đã thay đổi; hãy đóng hộp thoại và thực hiện lại thao tác.",
+-                     "Không thể lưu vai trò. Các lựa chọn chưa lưu được giữ lại."] {
++                     "Không thể lưu vai trò. Các lựa chọn chưa lưu được giữ lại.",
++                     "Chưa tải lại được vai trò. Các lựa chọn chưa lưu được giữ lại; hãy tải lại."] {
+             XCTAssertNotEqual(StudioStrings.t(text, language: .en), text)
+         }
+     }
+--- a/AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationTests.swift
++++ b/AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationTests.swift
+@@ -54,7 +54,8 @@
+ 
+     private func confirm(_ controller: StudioBackendController, _ state: StudioUIState, neutral: Bool = false, context: UUID? = nil) async throws {
+         let id = try XCTUnwrap(context ?? state.liveRoleContext)
+-        await controller.handleUICommand("track.setRoles", extraPayload: ["roleConfirmation": id.uuidString, "neutral": String(neutral)], state: state)
++        await controller.handleUICommand("track.setRoles", extraPayload: ["roleConfirmation": id.uuidString,
++            "roleConfirmationAttempt": (state.liveRoleAttempt ?? UUID()).uuidString, "neutral": String(neutral)], state: state)
+     }
+ 
+     @Test func testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() async throws {
+@@ -135,10 +136,15 @@
+         let (db, router, controller, state, requests) = try await fixture()
+         let value = try await intent(db)
+         _ = try await controller.prepareRoleConfirmation(intent: value, profile: "balanced", state: state)
++        let context = try #require(state.liveRoleContext), stale = try #require(state.liveRoleAttempt)
+         await router.registerHandler(for: "project.inspect") { request in .failure(requestId: request.requestId, code: "QA_READ", messageKey: "operation.failed") }
+         try await confirm(controller, state)
+         #expect(state.liveRoleCommitted); #expect(state.liveRoleMessage != nil)
+         #expect(try await db.projectIntent(projectID: "A").revision == 1)
++        #expect(await requests.values.isEmpty)
++        await controller.handleUICommand("track.setRoles", extraPayload: ["roleConfirmation": context.uuidString,
++            "roleConfirmationAttempt": stale.uuidString], state: state)
++        #expect(state.liveRoleCommitted)
+         #expect(await requests.values.isEmpty)
+         await router.registerHandler(for: "project.inspect") { request in
+             .success(requestId: request.requestId, result: ["revision": "1", "graphJson": try await db.projectArchive(projectID: "A").json()])
+@@ -146,6 +152,36 @@
+         try await confirm(controller, state)
+         #expect(try await db.projectIntent(projectID: "A").revision == 1)
+         #expect(await requests.values.count == 1)
++    }
++
++    @Test func testConflictRefreshFailureRequiresReadOnlyReloadThenFreshConfirmation() async throws {
++        let (db, router, controller, state, requests) = try await fixture()
++        _ = try await controller.prepareRoleConfirmation(intent: intent(db), profile: "balanced", state: state)
++        state.liveRoleDraft["lead"] = "harmony"; state.liveRoleEdited.insert("lead")
++        let context = try #require(state.liveRoleContext), stale = try #require(state.liveRoleAttempt)
++        _ = try await db.mutateProject(projectID: "A", expectedRevision: 0, statements: [
++            ("UPDATE tracks SET document=json_set(document,'$.gainDb',-2) WHERE id='lead'", [])])
++        await router.registerHandler(for: "project.inspect") { request in
++            .failure(requestId: request.requestId, code: "QA_READ", messageKey: "operation.failed")
++        }
++        try await confirm(controller, state)
++        #expect(state.liveRoleNeedsReload && !state.liveRoleCommitted)
++        #expect(state.liveRoleDraft["lead"] == "harmony")
++        await controller.handleUICommand("track.setRoles", extraPayload: ["roleConfirmation": context.uuidString,
++            "roleConfirmationAttempt": stale.uuidString], state: state)
++        #expect(try await db.projectIntent(projectID: "A").revision == 1)
++        await router.registerHandler(for: "project.inspect") { request in
++            .success(requestId: request.requestId, result: ["revision": String(try await db.projectIntent(projectID: "A").revision), "graphJson": try await db.projectArchive(projectID: "A").json()])
++        }
++        try await confirm(controller, state) // Reload is read-only.
++        #expect(!state.liveRoleNeedsReload && !state.liveRoleCommitted)
++        #expect(try await db.projectIntent(projectID: "A").revision == 1)
++        #expect(await requests.values.isEmpty)
++        #expect(state.liveRoleDraft["lead"] == "harmony")
++        try await confirm(controller, state)
++        #expect(try await db.projectIntent(projectID: "A").revision == 2)
++        #expect(await requests.values.count == 1)
++        #expect(try await db.query("SELECT json_extract(document,'$.gainDb') FROM tracks WHERE id='lead'") == [[.int(-2)]])
+     }
+ 
+     @Test func testTaskProjectAndConfirmedDuetBypassGate() async throws {
+--- /dev/null
++++ b/AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationFIFOTests.swift
+@@ -0,0 +1,78 @@
++import Foundation
++import AVFoundation
++import Testing
++@testable import AudioStudioApp
++@testable import StudioBackend
++import StudioFixtures
++
++@MainActor
++struct RoleConfirmationFIFOTests {
++    actor Calls { var count = 0; func record() { count += 1 } }
++
++    @Test func queuedDoubleConfirmationMustNotAutoRetryAfterConflict() async throws {
++        let qa = try #require(ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"])
++        let root = URL(fileURLWithPath: qa).appendingPathComponent("native-app")
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
++        let router = try IPCCommandRouter(db: db, backupDirectory: root.appendingPathComponent("backups"))
++        let bridge = AudioEngineBridge(db: db)
++        await bridge.registerHandlers(on: router)
++        let made = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: "Review", idempotencyKey: "review-create", jsonPayload: ["name": .string("Review QA"), "type": .string("beat_vocal")]))
++        try #require(made.ok)
++        let source = root.appendingPathComponent("source.wav")
++        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2))
++        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 48000))
++        buffer.frameLength = 48000
++        for channel in 0..<2 { for i in 0..<48000 { buffer.floatChannelData![channel][i] = 0.1 * sin(Float(i) * 2 * .pi * 440 / 48000) } }
++        try AVAudioFile(forWriting: source, settings: format.settings).write(from: buffer)
++        let asset = try CanonicalJSON.serialize(["path": source.path, "sampleRate": 48000, "channels": 2, "frames": 48000])
++        try await db.executeBatch([
++            ("INSERT INTO buses VALUES('review-master','Review',NULL,'{\"kind\":\"master\"}')", []),
++            ("INSERT INTO assets VALUES('review-asset','Review',?,'qa',?)", [.text(try CanonicalJSON.sha256Hex(fileAt: source)), .text(asset)]),
++            ("INSERT INTO tracks VALUES('review-track','Review','review-asset','review-master','{\"name\":\"Review Vocal\",\"role\":\"lead_vocal\",\"roleLocked\":false}')", [])])
++        let state = StudioUIState(), controller = StudioBackendController()
++        await controller.start(binding: state) // Installs the production FIFO handler.
++        try #require(state.liveCommandHandler != nil && state.liveTracks.count == 1)
++        let coordinator = try ProcessingExportCoordinator(db: db, bridge: bridge)
++        controller.configureForTesting(router: router, db: db, projectID: "Review", revision: 0, processingCoordinator: coordinator)
++        let calls = Calls()
++        await router.registerHandler(for: "processing.start") { request in
++            await calls.record()
++            return .failure(requestId: request.requestId, code: "REVIEW_STOP", messageKey: "processing.failed")
++        }
++        let intent = try await db.projectIntent(projectID: "Review").intent
++        try #require(try await controller.prepareRoleConfirmation(intent: intent, profile: "balanced", state: state))
++        let context = try #require(state.liveRoleContext)
++        let attempt = try #require(state.liveRoleAttempt)
++        _ = try await db.mutateProject(projectID: "Review", expectedRevision: 0, statements: [
++            ("UPDATE tracks SET document=json_set(document,'$.gainDb',-2) WHERE id='review-track'", [])])
++        let barrier = AsyncStream<Void>.makeStream()
++        controller.holdMutationsForTesting(Task.detached { var iterator = barrier.stream.makeAsyncIterator(); _ = await iterator.next() })
++        let payload = ["roleConfirmation": context.uuidString, "roleConfirmationAttempt": attempt.uuidString, "neutral": "false"]
++        state.dispatchAction("track.setRoles", payload: payload)
++        state.dispatchAction("track.setRoles", payload: payload)
++        barrier.continuation.yield(())
++        barrier.continuation.finish()
++        await controller.waitForPendingMutationsForTesting()
++        let revision = try await db.projectIntent(projectID: "Review").revision
++        let roles = try await db.query("SELECT json_extract(document,'$.roleLocked') FROM tracks")
++        let count = await calls.count
++        print("REVIEW_FIFO_CONFLICT actualRevision", revision, "expected", 1, "processingStart", count, "roleLocks", roles, "dialog", String(describing: state.activeDialog))
++        #expect(revision == 1, "A queued second click must not retry a stale batch without review")
++        #expect(count == 0, "A conflict must not resume processing before new confirmation")
++        #expect(state.activeDialog == .a31_track_classify)
++        #expect(state.liveRoleAttempt != attempt)
++        let fresh = try #require(state.liveRoleAttempt)
++        state.dispatchAction("track.setRoles", payload: ["roleConfirmation": context.uuidString,
++            "roleConfirmationAttempt": fresh.uuidString, "neutral": "false"])
++        await controller.waitForPendingMutationsForTesting()
++        state.dispatchAction("track.setRoles", payload: payload)
++        await controller.waitForPendingMutationsForTesting()
++        #expect(try await db.projectIntent(projectID: "Review").revision == 2)
++        #expect(await calls.count == 1)
++        #expect(try await db.query("SELECT json_extract(document,'$.gainDb') FROM tracks") == [[.int(-2)]])
++        #expect(try await db.query("PRAGMA integrity_check") == [[.text("ok")]])
++        #expect(try await db.query("PRAGMA foreign_key_check").isEmpty)
++        try await coordinator.shutdown()
++        await bridge.stopWorker()
++    }
++}

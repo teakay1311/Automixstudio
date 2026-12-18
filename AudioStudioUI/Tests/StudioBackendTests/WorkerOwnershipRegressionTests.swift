@@ -141,3 +141,32 @@ final class WorkerOwnershipRegressionTests: XCTestCase {
         XCTAssertEqual(checks, [])
     }
 }
+
+extension WorkerOwnershipRegressionTests {
+    func testR35StopDuringHelloKeepsReplacementLaunchOwned() async throws {
+        let root = try root()
+        defer { try? FileManager.default.removeItem(at:root) }
+        let binary = try executable(root)
+        let launches = root.appendingPathComponent("launches").path
+        let marker = root.appendingPathComponent("hello-started")
+        var script = try String(contentsOf:binary,encoding:.utf8)
+        script = script.replacingOccurrences(of:"while True:\n",with:"with open('\(launches)','a') as f:f.write('launch\\n')\nwhile True:\n")
+        // Hold both hellos so concurrent ensure calls must share the pending launch.
+        script = script.replacingOccurrences(of:"if request['op'] in ('slow','plugin.discover'):",with:"if request['op']=='hello':\n        Path('\(marker.path)').write_text('hello')\n        time.sleep(.2)\n    if request['op'] in ('slow','plugin.discover'):")
+        try script.write(to:binary,atomically:true,encoding:.utf8)
+        let db = try DatabaseStore(dbURL:root.appendingPathComponent("studio.sqlite")), bridge = AudioEngineBridge(db:db,repoRoot:root)
+        let old = Task { try await bridge.ensureWorkerRunning() }
+        for _ in 0..<100 where !FileManager.default.fileExists(atPath:marker.path) { try await Task.sleep(for:.milliseconds(5)) }
+        XCTAssertTrue(FileManager.default.fileExists(atPath:marker.path))
+        await bridge.stopWorker()
+        let replacement = Task { try await bridge.ensureWorkerRunning() }
+        let joined = Task { try await bridge.ensureWorkerRunning() }
+        _ = try? await old.value
+        try await replacement.value;try await joined.value
+        let count = try String(contentsOf:root.appendingPathComponent("launches"),encoding:.utf8).split(separator:"\n").count
+        XCTAssertEqual(count,2)
+        let response = try await bridge.callWorkerData(jsonData:Data(#"{"op":"hello"}"#.utf8))
+        XCTAssertEqual(try JSONValue.decode(response)["ok"],.bool(true))
+        await bridge.stopWorker()
+    }
+}

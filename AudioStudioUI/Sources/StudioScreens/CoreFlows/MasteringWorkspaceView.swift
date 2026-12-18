@@ -42,6 +42,14 @@ public struct MasteringWorkspaceView: View {
                 }
 
                 StudioConfigBar(
+                    items: StudioRenderEnvironment.isSnapshotMode ? [
+                        .init(label: "Công việc", value: "Mix & Master"), .init(label: "Chế độ", value: "Thông minh"),
+                        .init(label: "Phong cách", value: "Tự động"), .init(label: "Âm lượng", value: "Tự động")
+                    ] : [
+                        .init(label: "Công việc", value: state.t(["mix_master":"Mix & Master", "mix_only":"Chỉ Mixing", "master_only":"Chỉ Mastering", "restore_only":"Chỉ phục hồi", "separate_only":"Chỉ tách nhạc"][state.liveTask] ?? state.liveTask)),
+                        .init(label: "Chế độ", value: state.t(["fast":"Nhanh", "smart":"Thông minh", "professional":"Chuyên nghiệp"][state.liveMode] ?? state.liveMode)),
+                        .init(label: "Phong cách", value: state.liveSelectedMasteringProfile), .init(label: "Âm lượng", value: state.liveLoudnessLabel)
+                    ],
                     onSelectItem: { _ in
                         state.pinnedArtboard = nil
                         state.currentRoute = .tableOrDetail(.a92_processing_modes)
@@ -81,7 +89,7 @@ public struct MasteringWorkspaceView: View {
                             ("True Peak Limiter", "−1 dBTP", ArtboardID.a89_limiter),
                             ("Loudness mục tiêu", "−14 LUFS", ArtboardID.a89_limiter)
                         ], id: \.0) { label, val, editorRoute in
-                            StudioControlRow(label: label, value: val, kind: .select, onTap: {
+                            StudioControlRow(label: label, value: StudioRenderEnvironment.isSnapshotMode ? val : (label == "Loudness mục tiêu" ? state.liveLoudnessLabel : state.effectModeLabel(artboard:editorRoute,target:state.liveMasterBusID)), kind: .select, onTap: {
                                 guard let master = state.liveMasterBusID, !master.isEmpty else {
                                     state.toastMessage = state.t("Chưa có bus master trong dự án.")
                                     return

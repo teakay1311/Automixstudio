@@ -1,0 +1,97 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[6 / 30] StudioFixtures
+[8 / 32] StudioFixtures
+[14 / 40] StudioScreens
+[23 / 51] StudioScreens
+[24 / 56] StudioBackend
+[25 / 56] StudioScreens
+[26 / 56] StudioScreens
+[27 / 56] StudioScreens
+[34 / 60] StudioBackend
+[37 / 60] StudioBackend
+[39 / 63] AudioStudioApp
+[41 / 69] AudioStudioApp
+[42 / 69] AudioStudioApp
+[44 / 70] AudioStudioApp
+[45 / 70] AudioStudioApp
+[45 / 70] StudioScreens
+[46 / 70] StudioBackend
+[51 / 77] StudioBackend
+[52 / 77] AudioStudioApp
+[56 / 79] AudioStudioApp
+[58 / 79] AudioStudioApp-product
+[58 / 77] StudioBackend
+[58 / 77] AudioStudioApp
+[58 / 77] StudioBackend
+[58 / 77] StudioFixtures
+[59 / 78] StudioBackend
+[68 / 88] StudioBackend
+[69 / 88] StudioBackend
+[74 / 88] StudioBackend
+[77 / 93] AudioStudioApp-product
+[77 / 93] AudioStudioApp
+[79 / 93] AudioStudioApp
+[79 / 93] AudioStudioApp-product
+[81 / 94] AudioStudioApp-product
+[85 / 94] AudioStudioAppTests-product
+[89 / 98] AudioStudioAppTests-product
+[93 / 97] AudioStudioAppTests-product
+[95 / 97] AudioStudioAppTests-product
+[97 / 97] AudioStudioAppTests-product
+[106 / 119] StudioSnapshotTests-product
+[116 / 130] StudioUITests-product
+[118 / 130] StudioSnapshotTests-product
+[127 / 143] StudioBackendTests-product
+[130 / 143] StudioBackendTests-product
+[131 / 143] StudioBackendTests-product
+[132 / 143] StudioBackendTests-product
+[133 / 143] StudioUITests-product
+[135 / 143] StudioUITests-product
+[138 / 147] StudioBackendTests-product
+[142 / 148] StudioSnapshotTests-product
+[142 / 148] StudioBackendTests-product
+[144 / 148] StudioBackendTests-product
+Build complete! (67,41 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite QuickPreviewClockTests started.
+◇ Suite PreviewPairTests started.
+◇ Test previewUsesLocalClockAndRestoresFullSong() started.
+◇ Test offlineABReadsTheSameImpulseAcrossBothClocks() started.
+◇ Test previewBaselineAndMixedSourceAlignment() started.
+*** Terminating app due to uncaught exception 'com.apple.coreaudio.avfaudio', reason: 'required condition is false: comp != nullptr'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x000000019ae4175c __exceptionPreprocess + 176
+	1   libobjc.A.dylib                     0x0000000196a485ec objc_exception_throw + 88
+	2   CoreFoundation                      0x000000019ae4164c +[NSException exceptionWithName:reason:userInfo:] + 0
+	3   AVFAudio                            0x00000001cb1eae1c _ZN17AUInterfaceBaseV3C2ERK25AudioComponentDescriptionP23ComponentInstanceRecord + 1692
+	4   AVFAudio                            0x00000001cb2aff14 _ZN15AVAudioNodeImplC2EP23ComponentInstanceRecordRK25AudioComponentDescription13ENodeInternal + 116
+	5   AVFAudio                            0x00000001cb2b9a70 -[AVAudioPlayerNode init] + 96
+	6   StudioBackendTests                  0x000000010bdf6da4 $sSo17AVAudioPlayerNodeCABycfcTO + 16
+	7   StudioBackendTests                  0x000000010bdd04ec $sSo17AVAudioPlayerNodeCABycfC + 32
+	8   StudioBackendTests                  0x000000010bdd635c $s13StudioBackend18AudioPlayerServiceC6engineACSo13AVAudioEngineC_tcfc + 64
+	9   StudioBackendTests                  0x000000010bdd630c $s13StudioBackend18AudioPlayerServiceC6engineACSo13AVAudioEngineC_tcfC + 56
+	10  StudioBackendTests                  0x000000010bdd621c $s13StudioBackend18AudioPlayerServiceCACycfC + 48
+	11  StudioBackendTests                  0x000000010baf016c $s18StudioBackendTests017QuickPreviewClockC0V016previewUsesLocalF19AndRestoresFullSongyyKF + 1976
+	12  StudioBackendTests                  0x000000010baef780 $s18StudioBackendTests017QuickPreviewClockC0V04$s18ab8Tests017deF76C0V016previewUsesLocalF19AndRestoresFullSong4TestfMp_17Z6d23b137b9f506bdfMu_33_645F27B6803E92FF8E50C0080287DE64LLyyYaYbKFZ0gabhd	13  StudioBackendTests                  0x000000010baef2e1 $s18StudioBackendTests017QuickPreviewClockC0V04$s18ab8Tests017deF76C0V016previewUsesLocalF19AndRestoresFullSong4TestfMp_17Z6d23b137b9f506bdfMu_33_645F27B6803E92FF8E50C0080287DE64LLyyYaYbKFZTQ1_ +	14  StudioBackendTests                  0x000000010baf5391 $s18StudioBackendTests017QuickPreviewClockC0V04$s18ab8Tests017deF84C0V016previewUsesLocalF19AndRestoresFullSong4TestfMp_25generator6d23b137b9f506bdfMu_33_645F27B6803E92FF8E50C0080287DE64LL7Testin	15  StudioBackendTests                  0x000000010baf779d $s18StudioBackendTests017QuickPreviewClockC0V04$s18ab8Tests017deF84C0V016previewUsesLocalF19AndRestoresFullSong4TestfMp_25generator6d23b137b9f506bdfMu_33_645F27B6803E92FF8E50C0080287DE64LL7Testin	16  Testing                             0x000000010a79bea9 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0	17  Testing                             0x000000010a79e035 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+	18  Testing                             0x000000010a792605 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+	19  Testing                             0x000000010a6e60ad $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	20  Testing                             0x000000010a76b359 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScerror: Process '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/.build/out/Products/Debug/StudioBackendTests.xctest/Contents/MacOS/StudioBackendTests --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter PreviewPairTests|QuickPreviewClockTests /private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/.build/out/Products/Debug/StudioBackendTests.xctest/Contents/MacOS/StudioBackendTests --testing-library swift-testing' exited with unexpected signal code 6
+A_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+	21  Testing                             0x000000010a791ff9 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+	22  Testing                             0x000000010a6e60ad $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	23  Testing                             0x000000010a7ac745 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+	24  Testing                             0x000000010a7a8081 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+	25  Testing                             0x000000010a792de9 $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+	26  Testing                             0x000000010a791a5d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+	27  Testing                             0x000000010a79dabd $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+	28  Testing                             0x000000010a791161 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+	29  Testing                             0x000000010a6e60ad $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	30  Testing                             0x000000010a6eef21 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+	31  Testing                             0x000000010a6e60ad $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	32  Testing                             0x000000010a79a9d5 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	33  Testing                             0x000000010a6e60ad $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	34  libswift_Concurrency.dylib          0x000000019acd0d41 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+Note: Some test targets reported failures:
+  - StudioBackendTests (Swift Testing)

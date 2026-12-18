@@ -1,0 +1,36 @@
+Building for debugging...
+[Computing dependencies]
+[5 / 31]
+[7 / 16] AudioStudioAppTests-product
+[13 / 22] AudioStudioAppTests-product
+[17 / 21] AudioStudioAppTests-product
+[19 / 21] AudioStudioAppTests-product
+[21 / 21] AudioStudioAppTests-product
+[30 / 41] StudioBackendTests-product
+[41 / 52] StudioBackendTests-product
+[42 / 52] StudioBackendTests-product
+[45 / 51] StudioBackendTests-product
+[47 / 51] StudioBackendTests-product
+Build complete! (10,79 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PlaybackLoudnessPairTests started.
+◇ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() started.
+2026-12-18 09:32:25.736 swiftpm-testing-helper[18964:3207969] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:32:25.749 swiftpm-testing-helper[18964:3207969] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✘ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() recorded an issue at PlaybackLoudnessPairTests.swift:236:9: Expectation failed: state.liveLoudnessReason == "range"
+↳ state.liveLoudnessReason == "range" → false
+↳   state.liveLoudnessReason → "unmeasured"
+✘ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() recorded an issue at PlaybackLoudnessPairTests.swift:238:9: Expectation failed: state.loudnessStatusText == "Chênh lệch quá lớn để cân độ to an toàn."
+↳ state.loudnessStatusText == "Chênh lệch quá lớn để cân độ to an toàn." → false
+↳   state.loudnessStatusText → "Chưa đủ dữ liệu để cân độ to hai bản."
+✘ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() recorded an issue at PlaybackLoudnessPairTests.swift:240:9: Expectation failed: state.loudnessStatusText == "The loudness difference exceeds the safe matching range."
+↳ state.loudnessStatusText == "The loudness difference exceeds the safe matching range." → false
+↳   state.loudnessStatusText → "Loudness matching is unavailable for this pair."
+RANGE_REASON_OK worker range player unmeasured status unavailable gains (a: 0.0, b: 0.0) DB /private/tmp/AutoMixStudio-range-fix-nfw33ywk/qa-before/range-4BF99F50-463E-4B2F-ACCC-18A175366575/studio.sqlite
+✘ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() failed after 1.341 seconds with 3 issues.
+✘ Suite PlaybackLoudnessPairTests failed after 1.341 seconds with 3 issues.
+✘ Test run with 1 test in 1 suite failed after 1.342 seconds with 3 issues.
+Note: Some test targets reported failures:
+  - StudioBackendTests (Swift Testing)

@@ -1,0 +1,83 @@
+Building for debugging...
+[Computing dependencies]
+[5 / 31]
+[6 / 32] StudioDesignSystem
+[8 / 34] StudioDesignSystem
+[13 / 39] StudioDesignSystem
+[24 / 50] StudioFixtures
+[24 / 50] StudioDesignSystem
+[26 / 50] StudioFixtures
+[32 / 58] StudioScreens
+[41 / 69] StudioScreens
+[42 / 72] StudioBackend
+[43 / 72] StudioScreens
+[44 / 72] StudioScreens
+[45 / 72] StudioBackend
+[48 / 72] StudioScreens
+[55 / 79] StudioScreens
+[56 / 81] AudioStudioApp
+[58 / 85] AudioStudioApp
+[60 / 86] AudioStudioApp
+[60 / 86] StudioScreens
+[62 / 86]
+[63 / 86] StudioBackend
+[64 / 87] StudioScreens
+[66 / 87] AudioStudioApp
+[71 / 87] StudioBackend
+[78 / 94] StudioBackend
+[83 / 99] AudioStudioApp-product
+[83 / 99] AudioStudioApp
+[85 / 99] AudioStudioApp-product
+[87 / 100] AudioStudioApp-product
+[89 / 101] AudioStudioApp-product
+[91 / 100] AudioStudioAppTests-product
+[97 / 106] AudioStudioAppTests-product
+[101 / 105] AudioStudioAppTests-product
+[103 / 105] AudioStudioAppTests-product
+[105 / 105] AudioStudioAppTests-product
+[118 / 137] StudioSnapshotTests-product
+[128 / 148] StudioUITests-product
+[134 / 161] StudioUITests-product
+[141 / 162] StudioUITests-product
+[144 / 162] StudioBackendTests-product
+[145 / 162] StudioSnapshotTests-product
+[148 / 163] StudioUITests-product
+[149 / 163] StudioBackendTests-product
+[155 / 163] StudioSnapshotTests-product
+[157 / 163] StudioUITests-product
+[157 / 163] StudioBackendTests-product
+[159 / 163] StudioBackendTests-product
+Build complete! (67,95 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite R1R2ReviewRangeProbe started.
+◇ Test realMeasuredRangeFailureMustReachExistingUserMessage() started.
+2026-12-18 08:56:04.929 swiftpm-testing-helper[6386:3137015] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 08:56:04.944 swiftpm-testing-helper[6386:3137015] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+REVIEW_RANGE control false worker range player unmeasured gain 0.0 VI Chưa đủ dữ liệu để cân độ to hai bản. EN Loudness matching is unavailable for this pair.
+✘ Test realMeasuredRangeFailureMustReachExistingUserMessage() recorded an issue at R1R2ReviewRangeProbe.swift:49:9: Expectation failed: state.liveLoudnessReason == "range"
+↳ Preserve measured safety refusal reason
+↳ state.liveLoudnessReason == "range" → false
+↳   state.liveLoudnessReason → "unmeasured"
+✘ Test realMeasuredRangeFailureMustReachExistingUserMessage() recorded an issue at R1R2ReviewRangeProbe.swift:50:9: Expectation failed: vi == "Chênh lệch quá lớn để cân độ to an toàn."
+↳ vi == "Chênh lệch quá lớn để cân độ to an toàn." → false
+↳   vi → "Chưa đủ dữ liệu để cân độ to hai bản."
+✘ Test realMeasuredRangeFailureMustReachExistingUserMessage() recorded an issue at R1R2ReviewRangeProbe.swift:51:9: Expectation failed: en == "The loudness difference exceeds the safe matching range."
+↳ en == "The loudness difference exceeds the safe matching range." → false
+↳   en → "Loudness matching is unavailable for this pair."
+✘ Test realMeasuredRangeFailureMustReachExistingUserMessage() failed after 1.483 seconds with 3 issues.
+✘ Suite R1R2ReviewRangeProbe failed after 1.483 seconds with 3 issues.
+✘ Test run with 1 test in 1 suite failed after 1.483 seconds with 3 issues.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite R1R2ReviewRoleFIFOProbe started.
+◇ Test queuedPostcommitClicksDoNotRetryReadOrResumeWithoutNewApproval() started.
+2026-12-18 08:56:06.592 swiftpm-testing-helper[6388:3137087] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+REVIEW_FIFO_POSTCOMMIT actualRevision 1 expected 1 processingStart 0 roleLocks [[StudioBackend.SQLiteValue.int(1)]] dialog Optional(StudioFixtures.ArtboardID.a31_track_classify)
+✔ Test queuedPostcommitClicksDoNotRetryReadOrResumeWithoutNewApproval() passed after 1.524 seconds.
+✔ Suite R1R2ReviewRoleFIFOProbe passed after 1.525 seconds.
+✔ Test run with 1 test in 1 suite passed after 1.525 seconds.
+Note: Some test targets reported failures:
+  - StudioBackendTests (Swift Testing)

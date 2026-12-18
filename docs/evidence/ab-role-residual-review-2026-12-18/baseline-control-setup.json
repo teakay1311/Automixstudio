@@ -1,0 +1,12 @@
+[
+  {
+    "patch": "02-pair-verification.patch",
+    "exit": 0,
+    "output": "patching file 'AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift'\npatching file 'AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift'\npatching file 'AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift'\npatching file 'AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift'\npatching file 'AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift'\npatching file 'AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift'\npatching file 'AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift'\npatching file 'AudioStudioUI/Tests/StudioBackendTests/PlaybackPairVerificationTests.swift'\npatching file 'AudioEngine/worker_main.py'\npatching file 'AudioEngine/tests/test_playback_loudness_pair.py'\n"
+  },
+  {
+    "patch": "01-role-attempt.patch",
+    "exit": 0,
+    "output": "patching file 'AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift'\npatching file 'AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift'\npatching file 'AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift'\npatching file 'AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift'\npatching file 'AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift'\npatching file 'AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationTests.swift'\npatching file 'AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationFIFOTests.swift'\n"
+  }
+]

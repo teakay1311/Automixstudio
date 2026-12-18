@@ -54,10 +54,20 @@ extension ProcessingExportCoordinator {
             }
             activeJobID = job.id
             activeTask = Task { await self.executeRender(job) }
-        } catch { await resources.releaseHeavyJobSlot() }
+        } catch {
+            await resources.releaseHeavyJobSlot()
+            if case DatabaseError.invalidMutation("storage.busy") = error, wakeTask == nil {
+                wakeTask = Task { [weak self] in
+                    try? await Task.sleep(for: .milliseconds(250))
+                    guard !Task.isCancelled, let self else { return }
+                    await self.wakeScheduler()
+                }
+            }
+        }
     }
 
     private func executeRender(_ job: RenderJobRecord) async {
+        defer { job.storageLease?.closeOnce() }
         let root = await db.artifactsRootURL()
         let stage = root.appendingPathComponent("staging/\(job.id)",isDirectory:true)
         let final = root.appendingPathComponent("renders/\(job.id)",isDirectory:true)
@@ -128,6 +138,7 @@ extension ProcessingExportCoordinator {
             // The DB pointer is authoritative. A missing final journal update is reconciled
             // against that commit; it must not convert a committed version into a failure.
             if let committed=try? JSONEncoder().encode(JSONValue.object(["jobId":.string(job.id),"phase":.string("committed"),"versionId":.string(versionID)])) { try? committed.write(to:final.appendingPathComponent("publication.json"),options:.atomic) }
+            await performQueuedAutoExport(job: job, versionID: versionID)
         } catch {
             do {
                 let current=try await db.renderJob(job.id)
@@ -208,7 +219,7 @@ extension ProcessingExportCoordinator {
             guard ["paused","failed","cancelled"].contains(job.state) else {
                 throw DatabaseError.invalidMutation("processing.checkpointNotAvailable")
             }
-            let response = try await db.requestRenderResume(request)
+            let response = job.state == "paused" ? try await db.requestRenderResume(request) : try await db.retryRender(request)
             await scheduleNextRender(); return response
         case "processing.acceptBaseline":
             guard job.document["versionId"]?.string != nil else {
@@ -219,14 +230,9 @@ extension ProcessingExportCoordinator {
                 return ["jobId": id, "acceptedBaseline": "true", "state": job.state]
             }
         case "processing.fallback":
-            let resp = try await db.requestTransaction(request) { store in
-                try store.execute("UPDATE jobs SET document=json_set(document,'$.fallbackDSP',1) WHERE id=?", params: [.text(id)])
-                if let pid = request.projectId {
-                    try store.execute("UPDATE projects SET document=json_set(document,'$.intent.fallbackDSP',json('true')) WHERE id=?", params: [.text(pid)])
-                }
-                return ["jobId": id, "fallbackDSP": "true", "state": job.state]
-            }
-            return resp
+            let response = try await db.enqueueStereoFallback(request)
+            await scheduleNextRender()
+            return response
         case "processing.acceptSafeLoudness":
             return try await db.requestTransaction(request) { store in
                 guard let pid = request.projectId else { throw DatabaseError.scopeMismatch }
@@ -284,6 +290,8 @@ extension ProcessingExportCoordinator {
     }
 
     func previewRender(_ request:IPCRequestEnvelope) async throws -> IPCResponseEnvelope {
+        let storageLease = try await db.acquireStorageLease()
+        defer { storageLease.closeOnce() }
         guard let pid=request.projectId else { throw DatabaseError.invalidMutation("processing.projectRequired") }
         let archive = try await db.projectArchive(projectID: pid)
         let ctx = try await db.snapshotPluginContextAndModels(projectID: pid)
@@ -311,6 +319,7 @@ extension ProcessingExportCoordinator {
         }
         let previewDir = artifactsRoot.appendingPathComponent("previews/\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: previewDir, withIntermediateDirectories: true)
+        let previewLease = try DatabaseStore.acquirePreviewLease(directory: previewDir)
         var renderReq: [String: Any] = [
             "op": "processing.render",
             "snapshot": try JSONSerialization.jsonObject(with: Data(snapshot.json.utf8)),
@@ -371,6 +380,8 @@ extension ProcessingExportCoordinator {
         }
         let a = try verified(baseline, name: "baseline")
         let b = try verified(chosen, name: kind)
+        try await db.registerManagedPreview(directory: previewDir, projectID: pid, snapshotHash: snapshot.hash,
+            files: [a.0.lastPathComponent: a.1, b.0.lastPathComponent: b.1])
         var result = try await db.requestTransaction(request) { store in
             let rows = try store.query("SELECT revision FROM projects WHERE id=?", params: [.text(pid)])
             guard rows.first?.first == .int(Int64(snapshot.revision)) else {
@@ -381,7 +392,7 @@ extension ProcessingExportCoordinator {
         guard result.result?["previewPath"] == b.0.path else { return result }
         result.previewPair = .init(project: pid, revision: snapshot.revision, snapshotHash: snapshot.hash,
             start: first, frames: frames, rate: Int(rate), baseline: a.0, processed: b.0,
-            baselineHash: a.1, processedHash: b.1)
+            baselineHash: a.1, processedHash: b.1, lease: previewLease)
         published = true
         return result
     }

@@ -1,10 +1,10 @@
-# Thành phần đi kèm AutoMixStudio 6.1.1
+# Thành phần đi kèm AutoMixStudio 6.1.2
 
 [Apache-2.0](LICENSE) áp dụng cho phần mã gốc của AutoMixStudio. Các chương trình và thư viện bên dưới giữ bản quyền và giấy phép riêng của tác giả. Không có bảo hành ngoài những gì pháp luật yêu cầu.
 
 ## Mã nguồn đi kèm
 
-Tải [gói mã nguồn của các thành phần native và codec](https://github.com/teakay1311/Automixstudio/releases/download/v6.1.1/AutoMixStudio-6.1.1-third-party-source.tar.gz) và xem [cách build](docs/BUILD.md). Gói chứa mã được dùng để biên dịch, các cấu hình CMake, phần tích hợp cục bộ và giấy phép gốc. Có thể tải miễn phí từ cùng trang với bộ cài. Những thư mục tài liệu và ví dụ không dùng để biên dịch có thể được lược bỏ.
+Tải [gói mã nguồn của các thành phần native và codec](https://github.com/teakay1311/Automixstudio/releases/download/v6.1.2/AutoMixStudio-6.1.2-third-party-source.tar.gz) và xem [cách build](docs/BUILD.md). Gói chứa mã được dùng để biên dịch, các cấu hình CMake, phần tích hợp cục bộ và giấy phép gốc. Có thể tải miễn phí từ cùng trang với bộ cài. Những thư mục tài liệu và ví dụ không dùng để biên dịch có thể được lược bỏ.
 
 | Thành phần | Phạm vi và điều khoản |
 | --- | --- |

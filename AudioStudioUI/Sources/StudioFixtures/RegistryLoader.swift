@@ -18,15 +18,17 @@ public struct DSPParameterEntry: Decodable, Sendable {
     public let label: LocalizedText?
     public let tooltip: LocalizedText?
     public let type: String?
+    public let reference: String?
     public let unit: String?
     public let min: Double?
     public let max: Double?
     public let step: Double?
+    public let defaultText: String?
     public let defaultNumber: Double?
     public let enumValues: [String]?
 
     private enum CodingKeys: String, CodingKey {
-        case id, label, tooltip, type, unit, min, max, step
+        case id, label, tooltip, type, unit, min, max, step, reference
         case defaultValue = "default"
         case enumValues = "enum"
     }
@@ -43,6 +45,7 @@ public struct DSPParameterEntry: Decodable, Sendable {
         } else {
             type = nil
         }
+        reference = try c.decodeIfPresent(String.self, forKey: .reference)
         unit = try c.decodeIfPresent(String.self, forKey: .unit)
         min = try c.decodeIfPresent(Double.self, forKey: .min)
         max = try c.decodeIfPresent(Double.self, forKey: .max)
@@ -54,6 +57,9 @@ public struct DSPParameterEntry: Decodable, Sendable {
         } else {
             defaultNumber = nil
         }
+        if let text = try? c.decode(String.self, forKey: .defaultValue) { defaultText = text }
+        else if let boolean = try? c.decode(Bool.self, forKey: .defaultValue) { defaultText = boolean ? "true" : "false" }
+        else { defaultText = defaultNumber.map { String($0) } }
         enumValues = try? c.decodeIfPresent([String].self, forKey: .enumValues)
     }
 }

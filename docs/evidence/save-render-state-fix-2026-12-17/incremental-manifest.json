@@ -1,0 +1,12 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "before": "7a81b6c8d711e1b199957b4fc788b85cd493aa5cefb8c553c1696a5ca5dc9034",
+    "after": "1c1a4fd2c5e07a1afb8b71e1b0f5ba21e4266c3560407585874123fbeceac2d4"
+  },
+  {
+    "path": "AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift",
+    "before": "60aceab962eb8748eb4c4906e2dbed2b1fe03ecec00e52a05965afe15777ffdd",
+    "after": "d8fb81de3ecf9a889b5057183c6f7d16880b4c5edf01dbce8e6e94fd930ab627"
+  }
+]

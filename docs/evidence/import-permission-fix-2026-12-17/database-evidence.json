@@ -1,0 +1,1740 @@
+[
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-38C21B98-496F-4135-9EDD-17986BAC8978/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-3B110FA9-0478-4F75-9C67-C5BE3ACC97FE/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-46509D62-CA35-4094-B625-AC709AE4983E/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-8DC26D95-B2FD-4E8D-B778-C9CA92E5B2C5/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-9BE159FB-4237-4E37-99C5-494D504F0AB3/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        "asset-reference"
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-reference",
+        "A"
+      ]
+    ],
+    "effects": [
+      [
+        "reference-A",
+        "A",
+        "master-A",
+        "{\"effectType\":\"reference\",\"mode\":\"manual\",\"params\":{\"reference.referenceId\":\"asset-reference\",\"reference.strength\":50,\"reference.preserveDynamics\":true}}"
+      ]
+    ],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-A97DDD6C-4BB7-46F0-8655-0A82B0C6C397/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-B5C55108-9614-4A25-A883-80BCD0B241BC/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-CE7283B5-CE87-4561-8169-7F11E6FE398E/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-D1AFCFBB-B460-42A2-ADF1-3A9F2A3E9380/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-DBB2CE17-95FB-499C-9E0D-8B41D7D9589B/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "green",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-E210AFD2-32AC-4383-8833-CBE305BE15DB/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-06E8DD99-D368-4F07-B2FB-BB2DABEE1A9F/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-06F0C293-1720-48DE-BF14-D02DBD939582/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-128D0BA4-9114-4267-8B22-3475AB1703FA/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-24A3E511-89EC-4572-B01A-72F48A38E2AE/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-35D36335-DE1E-4828-B985-72DD4C2E240A/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-44861574-3E56-47C4-B3AA-C6A017C4C3F2/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-49BADD7F-702D-4CE2-9804-8B3F4F8C6398/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-56DE5465-B0AA-4D60-9F11-4CAF72DEC637/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-5B91B1BE-BDC9-4053-A786-7A4D11D2361C/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-64844AEA-F594-478F-A7CC-48D8CB2168F3/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-6A46AD2E-99AE-4C13-9573-6A1807C1EE96/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-73007AEB-78ED-4CAC-8A74-8FC7D508CDA6/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-744C97CD-E659-46D4-9B70-5E31ACBD3854/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-793A678E-C81C-4023-B044-D50C9505680E/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-7C665704-E249-41DB-A593-887371825C34/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-82DD92B7-839A-4AFE-B0AF-1E53C8705B44/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-84ACE022-F333-48DA-B972-C97C9A57B04D/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-88247132-AACD-4EF8-A28B-F574529B6DFC/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-8CFB8751-A99B-44CA-9AC3-C0FAB6B62085/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-8DC185D7-8347-474F-9D4C-D17C59F8CE4D/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-9553FF1C-4B57-4C53-8906-B3D4B642B7BB/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-99405853-522C-4ADF-A1AA-D078289FA4FC/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-A1E42F4C-0D48-465D-A48F-268FF0B085FF/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-C751D751-E3A6-4556-B273-FB64EC246AD5/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-DC99B516-587B-4C0E-BA7C-37DDD20D99F4/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-new",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-E3CD68FC-E825-47F2-8F92-5E506C54A65D/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        1,
+        "asset-reference"
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ],
+      [
+        "asset-reference",
+        "A"
+      ]
+    ],
+    "effects": [
+      [
+        "reference-A",
+        "A",
+        "master-A",
+        "{\"effectType\":\"reference\",\"mode\":\"manual\",\"params\":{\"reference.referenceId\":\"asset-reference\",\"reference.strength\":50,\"reference.preserveDynamics\":true}}"
+      ]
+    ],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-EC081AB6-5056-45EE-A0E6-6135DD0D0841/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  },
+  {
+    "phase": "regression",
+    "path": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-FB2F85FB-E5E2-4A83-AD77-CCAEF7CED99B/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "linkedTracks": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "assets": [
+      [
+        "asset-A",
+        "A"
+      ]
+    ],
+    "effects": [],
+    "badTrackLinks": [],
+    "historyCounts": {
+      "snapshots": 0,
+      "render_versions": 0,
+      "exports": 0
+    }
+  }
+]

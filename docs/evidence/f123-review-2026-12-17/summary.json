@@ -1,0 +1,42 @@
+{
+  "mode": "delegation",
+  "cli_version": "1.14.10",
+  "review_scope": "latest F1-F3 implementation manifest only",
+  "findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0
+  },
+  "plan_assessment": {
+    "F1": "verified within reviewed scope",
+    "F2": "incomplete: same-revision render commit during Save on Overview",
+    "F3": "verified within reviewed scope"
+  },
+  "total_files": 138,
+  "reviewed_files": 4,
+  "skipped_files": 94,
+  "excluded_files": 40,
+  "coverage_rate": 4.08,
+  "scoped": {
+    "total_files": 138,
+    "reviewable_files": 4,
+    "reviewed_files": 4,
+    "skipped_files": 0,
+    "excluded_files": 134,
+    "coverage_rate": 100
+  },
+  "latest_manifest_files": 7,
+  "latest_manifest_default_excluded_tests": 3,
+  "existing_xctest_passed": 68,
+  "existing_swift_testing_passed": 1,
+  "independent_final_tests": 3,
+  "independent_final_passed": 2,
+  "independent_final_failed": 1,
+  "native_checks_executed": 11,
+  "native_negative_control_exit": 73,
+  "original_baseline_files_unchanged": 567,
+  "product_code_modified": false,
+  "GUI_smoke_runs": 0,
+  "default_app_data_exists": false
+}

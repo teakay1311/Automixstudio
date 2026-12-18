@@ -1,0 +1,77 @@
+{
+  "project": [
+    [
+      "A",
+      2
+    ]
+  ],
+  "roles": [
+    [
+      "backing",
+      "asset-A",
+      "master-A",
+      "backing_vocal",
+      1
+    ],
+    [
+      "beat",
+      "asset-A",
+      "master-A",
+      "beat",
+      1
+    ],
+    [
+      "lead",
+      "asset-A",
+      "master-A",
+      "lead_vocal",
+      1
+    ]
+  ],
+  "jobs": [
+    [
+      "9C69C7AE-1EB2-40CE-A962-1DA363DC2017",
+      "partial"
+    ]
+  ],
+  "links": [
+    [
+      "lead",
+      "A",
+      "A",
+      "A"
+    ],
+    [
+      "beat",
+      "A",
+      "A",
+      "A"
+    ],
+    [
+      "backing",
+      "A",
+      "A",
+      "A"
+    ]
+  ],
+  "integrity": [
+    [
+      "ok"
+    ]
+  ],
+  "foreignKeys": [],
+  "artifactHashes": [
+    {
+      "path": "/private/tmp/AutoMixStudio-ABRole-noqilywe/gui/native-app/artifacts/renders/9C69C7AE-1EB2-40CE-A962-1DA363DC2017/mix.wav",
+      "expected": "8c7145580376c33ffbd58163d51fc076e014e707ac8c6e7351b0d853664d92fc",
+      "actual": "8c7145580376c33ffbd58163d51fc076e014e707ac8c6e7351b0d853664d92fc",
+      "matches": true
+    },
+    {
+      "path": "/private/tmp/AutoMixStudio-ABRole-noqilywe/gui/native-app/artifacts/renders/9C69C7AE-1EB2-40CE-A962-1DA363DC2017/master.wav",
+      "expected": "066a6e0e587a0deb6f1c3060e9a9811e3b49b48bdebbc08e059d189e42208e18",
+      "actual": "066a6e0e587a0deb6f1c3060e9a9811e3b49b48bdebbc08e059d189e42208e18",
+      "matches": true
+    }
+  ]
+}

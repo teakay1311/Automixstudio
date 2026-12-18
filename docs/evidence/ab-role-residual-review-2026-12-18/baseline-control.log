@@ -1,0 +1,74 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[6 / 32] StudioDesignSystem
+[8 / 34] StudioDesignSystem
+[13 / 39] StudioDesignSystem
+[24 / 50] StudioFixtures
+[24 / 50] StudioDesignSystem
+[26 / 50] StudioDesignSystem
+[26 / 50] StudioFixtures
+[32 / 58] StudioScreens
+[41 / 69] StudioScreens
+[42 / 72] StudioBackend
+[43 / 72] StudioScreens
+[45 / 72] StudioBackend
+[46 / 72] StudioBackend
+[55 / 79] AudioStudioApp
+[58 / 85] AudioStudioApp
+[59 / 85] AudioStudioApp
+[60 / 85] AudioStudioApp
+[61 / 86] AudioStudioApp-product
+[62 / 86] StudioFixtures
+[63 / 86] StudioFixtures
+[63 / 86] AudioStudioApp
+[64 / 87] StudioScreens
+[64 / 87] StudioBackend
+[64 / 87] AudioStudioApp
+[68 / 89] StudioBackend
+[76 / 96] AudioStudioApp-product
+[77 / 94] StudioScreens
+[78 / 94] StudioScreens
+[78 / 94] StudioBackend
+[80 / 97] AudioStudioApp-product
+[83 / 99] AudioStudioApp-product
+[83 / 99] AudioStudioApp
+[85 / 99] AudioStudioApp
+[85 / 99] AudioStudioApp-product
+[87 / 100] AudioStudioApp-product
+[89 / 101] AudioStudioApp-product
+[91 / 100] AudioStudioAppTests-product
+[96 / 105] AudioStudioAppTests-product
+[100 / 104] AudioStudioAppTests-product
+[102 / 104] AudioStudioAppTests-product
+[104 / 104] AudioStudioAppTests-product
+[117 / 136] StudioSnapshotTests-product
+[127 / 147] StudioUITests-product
+[129 / 158] StudioSnapshotTests-product
+[132 / 158] StudioSnapshotTests-product
+[141 / 161] StudioUITests-product
+[142 / 161] StudioUITests-product
+[144 / 161] StudioBackendTests-product
+[147 / 160] StudioBackendTests-product
+[152 / 161] StudioUITests-product
+[152 / 161]
+[154 / 162] StudioSnapshotTests-product
+[154 / 162] StudioBackendTests-product
+[154 / 162] StudioUITests-product
+[156 / 162] StudioUITests-product
+[156 / 162] StudioBackendTests-product
+[158 / 162] StudioBackendTests-product
+[160 / 160]
+Build complete! (70,02 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite R1R2ReviewRangeProbe started.
+◇ Test realMeasuredRangeFailureMustReachExistingUserMessage() started.
+2026-12-18 08:54:23.592 swiftpm-testing-helper[5604:3133081] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 08:54:23.607 swiftpm-testing-helper[5604:3133081] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+REVIEW_RANGE control false worker range player range gain 0.0 VI Chênh lệch quá lớn để cân độ to an toàn. EN The loudness difference exceeds the safe matching range.
+✔ Test realMeasuredRangeFailureMustReachExistingUserMessage() passed after 1.389 seconds.
+✔ Suite R1R2ReviewRangeProbe passed after 1.389 seconds.
+✔ Test run with 1 test in 1 suite passed after 1.389 seconds.

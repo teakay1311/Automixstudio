@@ -17,6 +17,8 @@ extension PluginCoordinator {
     }
 
     func exportLog(_ request: IPCRequestEnvelope, security: SecurityBookmarkStore) async throws -> IPCResponseEnvelope {
+        let storageLease = try await db.acquireStorageLease()
+        defer { storageLease.closeOnce() }
         guard let diagnostic = request.payload["diagnosticId"], let token = request.payload["destinationToken"],
               let destination = await security.pickedExportDestination(token: token), destination.isFileURL else { throw DatabaseError.invalidMutation("plugin.logDestinationPermissionRequired") }
         let log = try await verifiedLog(diagnostic: diagnostic)

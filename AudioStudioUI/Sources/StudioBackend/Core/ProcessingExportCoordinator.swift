@@ -12,6 +12,7 @@ public actor ProcessingExportCoordinator {
     let fsm: StateMachineEngine
     var activeTask: Task<Void, Never>?
     var activeJobID: String?
+    weak var exportRouter: IPCCommandRouter?
     var activeExportBridges: [String: AudioEngineBridge] = [:]
     var schedulerLockFD:Int32?
     var schedulerReady=false
@@ -41,8 +42,9 @@ public actor ProcessingExportCoordinator {
     }
 
     public func registerHandlers(on router: IPCCommandRouter) async {
+        exportRouter = router
         if !schedulerReady {
-            do { try await initializeScheduler() }
+            do { try await initializeScheduler(); try await db.recoverInterruptedExports() }
             catch { schedulerReady=false }
         }
         // processing.plan
@@ -122,20 +124,8 @@ public actor ProcessingExportCoordinator {
             guard let exportID = req.jsonPayload?["exportId"]?.string ?? req.payload["exportId"], !exportID.isEmpty else {
                 throw DatabaseError.invalidMutation("export.idRequired")
             }
-            let resp = try await self.db.requestTransaction(req) { store in
-                let rows = try store.query(
-                    "SELECT e.id, v.project_id FROM exports e JOIN render_versions v ON v.id = e.version_id WHERE e.id = ?",
-                    params: [.text(exportID)]
-                )
-                guard let row = rows.first, row.count == 2, case .text(let ownerProjectID) = row[1],
-                      req.projectId == nil || req.projectId == ownerProjectID else { throw DatabaseError.scopeMismatch }
-                try store.execute(
-                    "UPDATE exports SET document=json_set(document,'$.state','cancelled') WHERE id=? AND COALESCE(json_extract(document,'$.state'),'queued') IN ('queued','running')",
-                    params: [.text(exportID)]
-                )
-                return ["exportId": exportID, "cancelled": "true"]
-            }
-            if let expBridge = await self.takeActiveExportBridge(id: exportID) {
+            let resp = try await self.db.cancelExportAttempt(req, id: exportID)
+            if resp.result?["cancelled"] == "true", let expBridge = await self.takeActiveExportBridge(id: exportID) {
                 await expBridge.stopWorker()
             }
             return resp
@@ -182,14 +172,16 @@ public actor ProcessingExportCoordinator {
                 retryBody["confirmationToken"] = .string(reviewTok)
             }
             // Use a distinct child idempotency key so commitExport does not conflict with IPCCommandRouter's outer dedup key for export.retry.
-            let retryReq = IPCRequestEnvelope(
+            var retryReq = IPCRequestEnvelope(
                 requestId: req.requestId,
+                sessionId: req.sessionId,
                 command: "export.start",
                 projectId: ownerProjectID,
                 expectedRevision: req.expectedRevision,
                 idempotencyKey: "retry-child-\(req.idempotencyKey ?? UUID().uuidString)",
                 jsonPayload: retryBody
             )
+            retryReq.nativeExportParentID = exportID
             return try await self.exportVerifiedVersion(retryReq, router: router)
         }
     }

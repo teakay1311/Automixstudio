@@ -418,9 +418,9 @@ public struct PluginLibraryView: View {
         case .unscanned, .failed:
             state.dispatchPluginUIAction("plugin.ui.scan", payload: ["installationId": item.id], message: "Đang quét \(item.name)…")
         case .scanning, .queued:
-            state.dispatchPluginUIAction("plugin.ui.jobCancel", payload: ["jobId": item.id, "installationId": item.id], message: "Đã hủy quét \(item.name)")
+            state.dispatchPluginUIAction("plugin.ui.jobCancel", payload: ["installationId": item.id], message: "Đã hủy quét \(item.name)")
         case .paused:
-            state.dispatchPluginUIAction("plugin.ui.jobResume", payload: ["jobId": item.id, "installationId": item.id], message: "Tiếp tục quét \(item.name)")
+            state.dispatchPluginUIAction("plugin.ui.jobResume", payload: ["installationId": item.id], message: "Tiếp tục quét \(item.name)")
             if StudioRenderEnvironment.isSnapshotMode {
                 state.resumeMockBatchScan()
             }

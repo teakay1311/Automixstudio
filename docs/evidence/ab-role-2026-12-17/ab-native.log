@@ -1,0 +1,28 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite QuickPreviewClockTests started.
+◇ Suite PreviewPairTests started.
+◇ Test offlineABReadsTheSameImpulseAcrossBothClocks() started.
+◇ Test previewUsesLocalClockAndRestoresFullSong() started.
+◇ Test previewBaselineAndMixedSourceAlignment() started.
+2026-12-17 22:05:00.357 swiftpm-testing-helper[3943:2490538] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:05:00.401 swiftpm-testing-helper[3943:2490533] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:05:00.401 swiftpm-testing-helper[3943:2490533] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test previewUsesLocalClockAndRestoresFullSong() passed after 0.184 seconds.
+✔ Test offlineABReadsTheSameImpulseAcrossBothClocks() passed after 0.184 seconds.
+✔ Suite QuickPreviewClockTests passed after 0.184 seconds.
+PreviewImpulse fixture-48000-2-false [12000, 12000] [64, 64, 64] -6.0000004906757844
+2026-12-17 22:05:01.319 swiftpm-testing-helper[3943:2490539] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:05:01.320 swiftpm-testing-helper[3943:2490539] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PreviewImpulse fixture-48000-2-true [12000, 12000] [64, 64, 64] -6.0000004906757844
+PreviewImpulse fixture-44100-1-false [12000, 12000] [64, 64, 64] -6.00000072564887
+2026-12-17 22:05:03.074 swiftpm-testing-helper[3943:2490536] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PreviewImpulse fixture-44100-2-false [12000, 12000] [64, 64, 64] -6.0000009513734165
+PreviewImpulse fixture-48000-1-false [12000, 12000] [64, 64, 64] -6.000000713642365
+PreviewImpulse fixture-96000-1-false [12000, 12000] [64, 64, 64] -6.000000404354332
+2026-12-17 22:05:05.747 swiftpm-testing-helper[3943:2490539] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PreviewImpulse fixture-96000-2-false [12000, 12000] [64, 64, 64] -6.000000807965281
+✔ Test previewBaselineAndMixedSourceAlignment() passed after 6.349 seconds.
+✔ Suite PreviewPairTests passed after 6.349 seconds.
+✔ Test run with 3 tests in 2 suites passed after 6.349 seconds.

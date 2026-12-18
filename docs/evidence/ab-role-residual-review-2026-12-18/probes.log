@@ -1,0 +1,47 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[5 / 31]
+[7 / 16] AudioStudioAppTests-product
+[9 / 18] AudioStudioAppTests-product
+[13 / 17] AudioStudioAppTests-product
+[15 / 17] AudioStudioAppTests-product
+[17 / 17] AudioStudioAppTests-product
+[26 / 37] StudioBackendTests-product
+[28 / 39] StudioBackendTests-product
+[34 / 38] StudioBackendTests-product
+Build complete! (5,90 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite R1R2ReviewRangeProbe started.
+◇ Test realMeasuredRangeFailureMustReachExistingUserMessage() started.
+2026-12-18 08:52:40.673 swiftpm-testing-helper[4876:3128471] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 08:52:40.686 swiftpm-testing-helper[4876:3128471] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+REVIEW_RANGE control false worker range player unmeasured gain 0.0 VI Chưa đủ dữ liệu để cân độ to hai bản. EN Loudness matching is unavailable for this pair.
+✘ Test realMeasuredRangeFailureMustReachExistingUserMessage() recorded an issue at R1R2ReviewRangeProbe.swift:49:9: Expectation failed: state.liveLoudnessReason == "range"
+↳ Preserve measured safety refusal reason
+↳ state.liveLoudnessReason == "range" → false
+↳   state.liveLoudnessReason → "unmeasured"
+✘ Test realMeasuredRangeFailureMustReachExistingUserMessage() recorded an issue at R1R2ReviewRangeProbe.swift:50:9: Expectation failed: vi == "Chênh lệch quá lớn để cân độ to an toàn."
+↳ vi == "Chênh lệch quá lớn để cân độ to an toàn." → false
+↳   vi → "Chưa đủ dữ liệu để cân độ to hai bản."
+✘ Test realMeasuredRangeFailureMustReachExistingUserMessage() recorded an issue at R1R2ReviewRangeProbe.swift:51:9: Expectation failed: en == "The loudness difference exceeds the safe matching range."
+↳ en == "The loudness difference exceeds the safe matching range." → false
+↳   en → "Loudness matching is unavailable for this pair."
+✘ Test realMeasuredRangeFailureMustReachExistingUserMessage() failed after 1.342 seconds with 3 issues.
+✘ Suite R1R2ReviewRangeProbe failed after 1.342 seconds with 3 issues.
+✘ Test run with 1 test in 1 suite failed after 1.342 seconds with 3 issues.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite R1R2ReviewRoleFIFOProbe started.
+◇ Test queuedPostcommitClicksDoNotRetryReadOrResumeWithoutNewApproval() started.
+2026-12-18 08:52:42.207 swiftpm-testing-helper[4878:3128525] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+REVIEW_FIFO_POSTCOMMIT actualRevision 1 expected 1 processingStart 0 roleLocks [[StudioBackend.SQLiteValue.int(1)]] dialog Optional(StudioFixtures.ArtboardID.a31_track_classify)
+✔ Test queuedPostcommitClicksDoNotRetryReadOrResumeWithoutNewApproval() passed after 1.428 seconds.
+✔ Suite R1R2ReviewRoleFIFOProbe passed after 1.428 seconds.
+✔ Test run with 1 test in 1 suite passed after 1.428 seconds.
+Note: Some test targets reported failures:
+  - StudioBackendTests (Swift Testing)

@@ -51,7 +51,9 @@ def parse_intent(text: str, current_goals: dict[str, int] | None = None) -> dict
     def restore_names(clause: str) -> str:
         return re.sub(marker + r"(\d+)" + marker, lambda match: quoted_names[int(match[1])], clause)
 
-    norm = _strip_accents_lower(_QUOTED_NAME.sub(hide_name, text)).replace("’", "'")
+    masked = _QUOTED_NAME.sub(hide_name, text)
+    masked = re.sub(r"\b(?:nhé|nha|đi|ạ)\b(?=\s*(?:[,;.!?…]|$))", " ", unicodedata.normalize("NFC", masked), flags=re.IGNORECASE)
+    norm = _strip_accents_lower(masked).replace("’", "'")
     if not norm:
         return {"status": "INTENT_UNSUPPORTED", "goals": goals, "styleTarget": None, "preservePitchTiming": True, "changes": []}
 
@@ -117,7 +119,9 @@ def parse_intent(text: str, current_goals: dict[str, int] | None = None) -> dict
                 # A following noun can have its own value ("punch cho vocal 65%").
                 following = _NOUN.search(rest)
                 current = noun.group() + " " + (rest[:following.start()] if following else rest)
-                if "%" in current or described(current):
+                # An absolute percentage belongs to this noun, but does not end
+                # the shared verb for later nouns. A separate description does.
+                if described(current):
                     break
             parts[i-1] = ""
             parts[j] = f"{direction[1] if modifier else verb} {target}"
@@ -125,7 +129,8 @@ def parse_intent(text: str, current_goals: dict[str, int] | None = None) -> dict
                 if (not action.search(rest) and "%" not in rest
                         and not _NOUN.search(rest) and not described(noun.group() + " " + rest)):
                     return ambiguous(noun.group())
-                break
+                if "%" not in rest or action.search(rest) or _NOUN.search(rest):
+                    break
     for i in range(0, len(parts), 2):
         part = parts[i].strip()
         if not part:

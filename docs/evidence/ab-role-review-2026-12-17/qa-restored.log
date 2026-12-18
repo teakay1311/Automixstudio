@@ -1,0 +1,33 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[7 / 16] AudioStudioAppTests-product
+[12 / 21] AudioStudioAppTests-product
+[16 / 20] AudioStudioAppTests-product
+[18 / 20] AudioStudioAppTests-product
+[26 / 29] StudioUITests-product
+Build complete! (2,90 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RoleConfirmationTests started.
+◇ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() started.
+◇ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() started.
+◇ Test testTaskProjectAndConfirmedDuetBypassGate() started.
+◇ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() started.
+◇ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() started.
+◇ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() started.
+◇ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() started.
+◇ Test testCommittedRefreshFailureRetriesOnlyRead() started.
+✔ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() passed after 0.991 seconds.
+✔ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() passed after 1.672 seconds.
+✔ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() passed after 1.714 seconds.
+ROLE_LINKS_OK /private/tmp/AutoMixStudio-ABRole-Review-9g0eqt31/qa-restored/roles-83829D70-5D11-4BDA-869D-41197B9C9EAD/studio.sqlite resumeRevision 1
+✔ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() passed after 1.746 seconds.
+✔ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() passed after 1.751 seconds.
+✔ Test testCommittedRefreshFailureRetriesOnlyRead() passed after 1.790 seconds.
+✔ Test testTaskProjectAndConfirmedDuetBypassGate() passed after 2.155 seconds.
+✔ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() passed after 2.675 seconds.
+✔ Suite RoleConfirmationTests passed after 2.675 seconds.
+✔ Test run with 8 tests in 1 suite passed after 2.675 seconds.

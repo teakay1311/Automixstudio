@@ -1,0 +1,700 @@
+{
+  "schema_version": "1",
+  "mode": "workspace",
+  "repository": "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio",
+  "total_files": 101,
+  "reviewable_count": 21,
+  "excluded_count": 80,
+  "total_insertions": 7149,
+  "total_deletions": 776,
+  "reviewable_files": [
+    {
+      "path": "AudioEngine/intent_parser.py",
+      "status": "modified",
+      "insertions": 8,
+      "deletions": 3
+    },
+    {
+      "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+      "status": "modified",
+      "insertions": 307,
+      "deletions": 132
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift",
+      "status": "modified",
+      "insertions": 244,
+      "deletions": 128
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+      "status": "modified",
+      "insertions": 22,
+      "deletions": 11
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectIntent.swift",
+      "status": "modified",
+      "insertions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+      "status": "modified",
+      "insertions": 28,
+      "deletions": 11
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+      "status": "modified",
+      "insertions": 41,
+      "deletions": 4
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+      "status": "modified",
+      "insertions": 63,
+      "deletions": 16
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTrackListView.swift",
+      "status": "modified",
+      "insertions": 3,
+      "deletions": 2
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+      "status": "modified",
+      "insertions": 195,
+      "deletions": 0
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+      "status": "modified",
+      "insertions": 105,
+      "deletions": 5
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/HomeNewProjectView.swift",
+      "status": "modified",
+      "insertions": 4,
+      "deletions": 4
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 9,
+      "deletions": 1
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 13,
+      "deletions": 8
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 7,
+      "deletions": 8
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+      "status": "modified",
+      "insertions": 32,
+      "deletions": 5
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+      "status": "modified",
+      "insertions": 32,
+      "deletions": 6
+    },
+    {
+      "path": "NativeWorkers/PluginWorker/src/main.cpp",
+      "status": "modified",
+      "insertions": 28,
+      "deletions": 11
+    },
+    {
+      "path": "Plugin_Engine/semantic_validator.py",
+      "status": "modified",
+      "insertions": 16,
+      "deletions": 5
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LiveRoutingRows.swift",
+      "status": "added",
+      "insertions": 93,
+      "deletions": 0
+    },
+    {
+      "path": "NativeWorkers/tests/run_identity_selection.py",
+      "status": "added",
+      "insertions": 26,
+      "deletions": 0
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "AudioEngine/dsp.py",
+      "status": "modified",
+      "insertions": 127,
+      "deletions": 93,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/graph.py",
+      "status": "modified",
+      "insertions": 7,
+      "deletions": 78,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/plugin_probe.py",
+      "status": "modified",
+      "insertions": 30,
+      "deletions": 6,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/role_classifier.py",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/snapshot_renderer.py",
+      "status": "modified",
+      "insertions": 20,
+      "deletions": 17,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/tests/test_remediation_v2_regressions.py",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 2,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioEngine/tests/test_snapshot_graph.py",
+      "status": "modified",
+      "insertions": 4,
+      "deletions": 1,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioEngine/worker_main.py",
+      "status": "modified",
+      "insertions": 20,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Package.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift",
+      "status": "modified",
+      "insertions": 16,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift",
+      "status": "modified",
+      "insertions": 8,
+      "deletions": 16,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift",
+      "status": "modified",
+      "insertions": 3,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift",
+      "status": "modified",
+      "insertions": 5,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/StateMachineEngine.swift",
+      "status": "modified",
+      "insertions": 10,
+      "deletions": 11,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift",
+      "status": "modified",
+      "insertions": 61,
+      "deletions": 20,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/WorkerSupervisor.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/NativePluginEditor.swift",
+      "status": "modified",
+      "insertions": 76,
+      "deletions": 22,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift",
+      "status": "modified",
+      "insertions": 113,
+      "deletions": 54,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginLogExport.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/ApplicationSettings.swift",
+      "status": "modified",
+      "insertions": 8,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/BackupRestoration.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift",
+      "status": "modified",
+      "insertions": 30,
+      "deletions": 24,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/DraftHistory.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/PluginSettings.swift",
+      "status": "modified",
+      "insertions": 43,
+      "deletions": 5,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectArchive.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/VersionRestoration.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/EffectParamCodec.swift",
+      "status": "modified",
+      "insertions": 5,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/RegistryLoader.swift",
+      "status": "modified",
+      "insertions": 7,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+      "status": "modified",
+      "insertions": 12,
+      "deletions": 12,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+      "status": "modified",
+      "insertions": 34,
+      "deletions": 5,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginKnowledgePopupView.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginLibraryView.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/InlineStateWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 11,
+      "deletions": 9,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LivePresetRows.swift",
+      "status": "modified",
+      "insertions": 3,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/AuditRegressionTests.swift",
+      "status": "modified",
+      "insertions": 14,
+      "deletions": 5,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlanPhase4And5RegressionTests.swift",
+      "status": "modified",
+      "insertions": 10,
+      "deletions": 2,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PluginScanPersistenceTests.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PluginSnapshotEligibilityTests.swift",
+      "status": "modified",
+      "insertions": 26,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/RemediationRegressionTests.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/WorkerOwnershipRegressionTests.swift",
+      "status": "modified",
+      "insertions": 29,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "Plugin_Engine/registries/parameter_aliases.json",
+      "status": "modified",
+      "insertions": 34,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "contracts/ipc_commands.json",
+      "status": "modified",
+      "insertions": 226,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "contracts/ipc_request.schema.json",
+      "status": "modified",
+      "insertions": 226,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "registries/dsp_parameters.json",
+      "status": "modified",
+      "insertions": 34,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/tests/test_antigravity_20261216.py",
+      "status": "added",
+      "insertions": 219,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioEngine/tests/test_followup_20261217.py",
+      "status": "added",
+      "insertions": 63,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/NotificationPersistence.swift",
+      "status": "added",
+      "insertions": 20,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/PreviewCache.swift",
+      "status": "added",
+      "insertions": 110,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift",
+      "status": "added",
+      "insertions": 108,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/LiveWorkflowState.swift",
+      "status": "added",
+      "insertions": 191,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift",
+      "status": "added",
+      "insertions": 608,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift",
+      "status": "added",
+      "insertions": 371,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/QueuedAutoExportWorkflowTests.swift",
+      "status": "added",
+      "insertions": 67,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/AntigravityPresentationTests.swift",
+      "status": "added",
+      "insertions": 70,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/PostReviewPresentationTests.swift",
+      "status": "added",
+      "insertions": 136,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/RoutingDraftRecoveryTests.swift",
+      "status": "added",
+      "insertions": 209,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "NativeWorkers/tests/identity_selection.cpp",
+      "status": "added",
+      "insertions": 24,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "docs/ANTIGRAVITY_FOLLOWUP_IMPLEMENTATION_2026-12-17.md",
+      "status": "added",
+      "insertions": 46,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/ANTIGRAVITY_REMEDIATION_2026-12-16.md",
+      "status": "added",
+      "insertions": 95,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/POST_REVIEW_FIXES_2026-12-16.md",
+      "status": "added",
+      "insertions": 61,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/ROUTING_DRAFT_FIX_2026-12-17.md",
+      "status": "added",
+      "insertions": 74,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/changes.diff",
+      "status": "added",
+      "insertions": 1291,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/copy-manifest.json",
+      "status": "added",
+      "insertions": 138,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/final-verification.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-integrity.json",
+      "status": "added",
+      "insertions": 42,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-lock-save.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-lock-undo.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-lock-undo.png",
+      "status": "binary",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "binary"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-preset-import.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-preset-import.png",
+      "status": "binary",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "binary"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-queue-complete.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-queue-complete.png",
+      "status": "binary",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "binary"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-queue-review.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/native-identity.json",
+      "status": "added",
+      "insertions": 110,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/source-before.json",
+      "status": "added",
+      "insertions": 512,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/static-checks.json",
+      "status": "added",
+      "insertions": 6,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    }
+  ]
+}

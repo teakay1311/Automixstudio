@@ -1,0 +1,45 @@
+Building for debugging...
+[Computing dependencies]
+[2 / 5] AudioStudioAppTests-product
+[4 / 7] AudioStudioAppTests-product
+[10 / 12] AudioStudioAppTests-product
+Build complete! (1,37 giây)
+Test Suite 'Selected tests' started at 2026-12-17 15:50:17.647.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 15:50:17.648.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 15:50:17.648.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:50:17.648.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:50:17.735.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 15:50:17.735.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 15:50:17.736.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:50:17.736.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:50:17.822.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 15:50:17.823.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 15:50:17.823.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:50:17.823.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:50:17.892.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 15:50:17.892.
+Test Suite 'RenderCommitSaveReviewTests' started at 2026-12-17 15:50:17.892.
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testControlSaveWithoutRenderKeepsStaleState]' started.
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testControlSaveWithoutRenderKeepsStaleState]' passed (0.140 seconds).
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testRenderCommitDuringSaveRefreshMustRemainFresh]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/RenderCommitSaveReviewTests.swift:42: error: -[AudioStudioAppTests.RenderCommitSaveReviewTests testRenderCommitDuringSaveRefreshMustRemainFresh] : XCTAssertFalse failed - Save completion restored stale=true over the newly committed render at the SAME project revision
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testRenderCommitDuringSaveRefreshMustRemainFresh]' failed (0.494 seconds).
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testResultsRouteControlRetainsFreshRender]' started.
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testResultsRouteControlRetainsFreshRender]' passed (0.137 seconds).
+Test Suite 'RenderCommitSaveReviewTests' failed at 2026-12-17 15:50:18.664.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 0.771 (0.772) seconds
+Test Suite 'AudioStudioAppTests.xctest' failed at 2026-12-17 15:50:18.664.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 0.771 (0.772) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 15:50:18.664.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 0.771 (0.772) seconds
+REVIEW_SAME_REV_RENDER false DB [[StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.null]] UI_STALE true ROUTE overview(StudioFixtures.ArtboardID.a03_multitrack) DB_PATH /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/render-save-review-A6874243-4A6B-47E7-9143-AAFE4ED38F2D
+REVIEW_SAME_REV_RENDER true DB [[StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.int(0), StudioBackend.SQLiteValue.text("fresh-version")]] UI_STALE true ROUTE overview(StudioFixtures.ArtboardID.a03_multitrack) DB_PATH /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/render-save-review-C479DFDD-620D-4983-A7B4-0FBBB1A36C7D
+REVIEW_SAME_REV_RENDER true DB [[StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.int(0), StudioBackend.SQLiteValue.text("fresh-version")]] UI_STALE false ROUTE results(stale: false) DB_PATH /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/render-save-review-157551DC-E4E4-46FC-93B6-645CA794A7F0
+Note: Some test targets reported failures:
+  - AudioStudioAppTests (XCTest)

@@ -1,0 +1,798 @@
+[
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-B125CF40-3777-4106-ADDF-09CB2C0DA942/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-B125CF40-3777-4106-ADDF-09CB2C0DA942/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-53C5FCD4-C9D2-44F7-AE26-AF7F5647D147/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-53C5FCD4-C9D2-44F7-AE26-AF7F5647D147/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-633FE439-9DF6-471E-8DB1-63A6B530B95F/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-633FE439-9DF6-471E-8DB1-63A6B530B95F/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-C803DC74-43F8-4A19-BA8C-701426ACB505/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-C803DC74-43F8-4A19-BA8C-701426ACB505/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-9E496C0E-C457-4B80-A3A1-E556B7DC5B4C/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-9E496C0E-C457-4B80-A3A1-E556B7DC5B4C/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-1441872B-595C-4A14-99FB-44112A357B3C/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-1441872B-595C-4A14-99FB-44112A357B3C/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-1A4CA282-9851-4287-8193-E43E2EDE168B/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-1A4CA282-9851-4287-8193-E43E2EDE168B/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-C5802155-57B6-45A9-B9C3-765EEBD79DF5/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-C5802155-57B6-45A9-B9C3-765EEBD79DF5/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-E1803C21-F545-413F-97EF-81632D36551F/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-E1803C21-F545-413F-97EF-81632D36551F/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-93A891F2-DCFC-4ABA-B66D-053754DA2E80/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-93A891F2-DCFC-4ABA-B66D-053754DA2E80/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-33481082-15A9-4749-90AA-88F3E07348A4/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-33481082-15A9-4749-90AA-88F3E07348A4/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-73D53631-E415-4C7F-9D82-E278AC8B0040/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-73D53631-E415-4C7F-9D82-E278AC8B0040/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-53C54AA9-5589-4A41-A829-71C4525DE5E1/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-53C54AA9-5589-4A41-A829-71C4525DE5E1/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-D2E2B1AD-2AFF-4202-B086-3BD9C5F8F57E/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-D2E2B1AD-2AFF-4202-B086-3BD9C5F8F57E/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-0FCE22E4-7859-4589-B7C3-2B7470CAE8DB/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-0FCE22E4-7859-4589-B7C3-2B7470CAE8DB/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-CFAF289B-346A-47E4-9D3E-05443FA51C0F/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-CFAF289B-346A-47E4-9D3E-05443FA51C0F/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-7B89C5A8-7809-4976-AAA5-D5909D0D42A4/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-7B89C5A8-7809-4976-AAA5-D5909D0D42A4/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-CF166C3B-A984-4857-9756-E3F577A2568C/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-CF166C3B-A984-4857-9756-E3F577A2568C/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-FC5D68CF-679E-4E3E-A0B2-8C70F5C5965A/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-FC5D68CF-679E-4E3E-A0B2-8C70F5C5965A/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-E80C7C77-F9F1-40A1-A406-9C2B4C3F7296/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-E80C7C77-F9F1-40A1-A406-9C2B4C3F7296/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-86AE1B95-9B5F-49FF-B949-DF881873C8AA/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-86AE1B95-9B5F-49FF-B949-DF881873C8AA/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-1D4968C0-7A38-46F6-BC81-DFC9F8D0155B/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-1D4968C0-7A38-46F6-BC81-DFC9F8D0155B/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-46BAC8D8-3364-445D-BA31-991ACC93A2D8/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-46BAC8D8-3364-445D-BA31-991ACC93A2D8/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-68C7917B-3F26-436B-8884-8CB9BA249BE9/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-68C7917B-3F26-436B-8884-8CB9BA249BE9/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-1A79B903-8E37-446B-8759-701999BF378C/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-1A79B903-8E37-446B-8759-701999BF378C/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-DBBFAE3D-F33C-4B2A-AD12-A4D4C38409D5/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-DBBFAE3D-F33C-4B2A-AD12-A4D4C38409D5/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-CE029CC9-8643-40ED-A8B0-754DF37D19A5/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-CE029CC9-8643-40ED-A8B0-754DF37D19A5/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-9478510B-C3B8-4A9E-BAEE-716CA85E725F/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-9478510B-C3B8-4A9E-BAEE-716CA85E725F/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-0C637048-ACD1-480E-A4AB-8AFE24A6EA75/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-0C637048-ACD1-480E-A4AB-8AFE24A6EA75/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-94B1737B-4F40-442E-B05A-697229633AED/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-94B1737B-4F40-442E-B05A-697229633AED/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-D13176AE-680A-486D-B318-0BC8970CE614/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-D13176AE-680A-486D-B318-0BC8970CE614/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-D6AACA26-4B85-4912-9AB9-1AA5103C204A/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-D6AACA26-4B85-4912-9AB9-1AA5103C204A/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-86E6511C-5D45-4678-9BAA-A191C8B21734/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-86E6511C-5D45-4678-9BAA-A191C8B21734/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-CDEDC6C1-584F-4927-B5A6-8360488A8D46/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-CDEDC6C1-584F-4927-B5A6-8360488A8D46/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-EC8222B5-F58A-4F8F-8979-1D67B7B2F69E/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-EC8222B5-F58A-4F8F-8979-1D67B7B2F69E/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-B902E761-9B9D-4511-9982-B75CD9E6DD11/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-B902E761-9B9D-4511-9982-B75CD9E6DD11/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-C7EBACE0-ACCC-452E-AD6C-F0CBB0C40CF2/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-C7EBACE0-ACCC-452E-AD6C-F0CBB0C40CF2/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-AF015EDA-5CCA-430D-A820-7BA45A2E3225/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/notice-analysis-AF015EDA-5CCA-430D-A820-7BA45A2E3225/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/native-app/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": [],
+    "track_links": [],
+    "jobs": 0
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/native-app/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": [
+      [
+        "Review",
+        2
+      ]
+    ],
+    "track_links": [
+      [
+        "review-track",
+        "review-asset",
+        "review-master",
+        "lead_vocal",
+        1,
+        -2
+      ]
+    ],
+    "jobs": 0
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-BE2C6293-FE99-472A-B5C5-399DB9DDD51D/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression/roles-BE2C6293-FE99-472A-B5C5-399DB9DDD51D/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-probes/range/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-probes/range/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-probes/native-app/studio.v1.bak.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": [],
+    "track_links": [],
+    "jobs": 0
+  },
+  {
+    "path": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-probes/native-app/studio.sqlite",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "projects": [
+      [
+        "Review",
+        1
+      ]
+    ],
+    "track_links": [
+      [
+        "review-track",
+        "review-asset",
+        "review-master",
+        "lead_vocal",
+        1,
+        null
+      ]
+    ],
+    "jobs": 0
+  }
+]

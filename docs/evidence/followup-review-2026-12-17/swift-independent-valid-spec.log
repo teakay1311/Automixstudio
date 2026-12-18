@@ -1,0 +1,43 @@
+Building for debugging...
+[Computing dependencies]
+[2 / 39] StudioDesignSystem
+[9 / 18] AudioStudioApp-product
+[13 / 22] StudioBackendTests-product
+[18 / 26] AudioStudioApp-product
+[19 / 26] StudioBackendTests-product
+[21 / 24] AudioStudioApp-product
+[22 / 25] AudioStudioApp-product
+[24 / 25] AudioStudioApp-product
+Build complete! (30,89 giây)
+Test Suite 'Selected tests' started at 2026-12-17 15:15:11.502.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 15:15:11.502.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 15:15:11.502.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:15:11.502.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:15:11.598.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 15:15:11.599.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 15:15:11.599.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:15:11.599.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:15:11.675.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 15:15:11.676.
+Test Suite 'IndependentFollowupReviewTests' started at 2026-12-17 15:15:11.676.
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testClaimedAutoExportRecoveryStillWorks]' started.
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testClaimedAutoExportRecoveryStillWorks]' passed (0.154 seconds).
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testCommittedAutoExportCannotDisappearBeforeClaim]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioBackendTests/IndependentFollowupReviewTests.swift:30: error: -[StudioBackendTests.IndependentFollowupReviewTests testCommittedAutoExportCannotDisappearBeforeClaim] : XCTAssertNotNil failed - Committed render with auto-export enabled is silently forgotten after restart before claim
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioBackendTests/IndependentFollowupReviewTests.swift:31: error: -[StudioBackendTests.IndependentFollowupReviewTests testCommittedAutoExportCannotDisappearBeforeClaim] : XCTAssertEqual failed: ("0") is not equal to ("1") - Recovery must preserve a retryable attempt or resume the requested export
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testCommittedAutoExportCannotDisappearBeforeClaim]' failed (0.487 seconds).
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testLegacyReadRemainsPureAndPreservesOtherProjects]' started.
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testLegacyReadRemainsPureAndPreservesOtherProjects]' passed (0.235 seconds).
+Test Suite 'IndependentFollowupReviewTests' failed at 2026-12-17 15:15:12.552.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.876 (0.877) seconds
+Test Suite 'StudioBackendTests.xctest' failed at 2026-12-17 15:15:12.553.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.876 (0.877) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 15:15:12.553.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.876 (0.878) seconds
+REVIEW_UNCLAIMED completed nil exports []
+Note: Some test targets reported failures:
+  - StudioBackendTests (XCTest)

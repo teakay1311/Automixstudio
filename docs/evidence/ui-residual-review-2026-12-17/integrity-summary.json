@@ -1,0 +1,8 @@
+{
+  "baseline_files": 665,
+  "all_baseline_hashes_unchanged": true,
+  "latest_7_code_test_hashes_match_implementation": true,
+  "worker_sha256": "d3a9fcbb7772c3c40902fbeb1f97d860d3c6c464d4f837224b9ad199fb80d844",
+  "default_app_data_exists": false,
+  "removed_QA_only_test_after_evidence": true
+}

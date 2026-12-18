@@ -1,0 +1,17 @@
+{
+  "changedBaselineFiles": [
+    "AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift",
+    "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift"
+  ],
+  "unchangedBaselineFiles": 688,
+  "qaTestedFilesStillMatch": true,
+  "whitespaceCheck": "pass",
+  "actualPassedMethodCounts": {
+    "green": 3,
+    "regression": 28
+  },
+  "artifactsOnly": [
+    "docs/IMPORT_PERMISSION_FIX_2026-12-17.md",
+    "docs/evidence/import-permission-fix-2026-12-17/"
+  ]
+}

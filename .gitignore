@@ -24,3 +24,6 @@ __pycache__/
 /NativeWorkers/build*/
 /third-party/
 /dist/
+
+# Intentional QA evidence linked from review reports
+!/docs/evidence/**/*.log

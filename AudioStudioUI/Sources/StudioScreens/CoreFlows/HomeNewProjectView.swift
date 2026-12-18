@@ -68,14 +68,14 @@ public struct HomeNewProjectView: View {
                 .padding(.bottom, 24)
 
                 HStack(spacing: 12) {
-                    inputCard("Beat + Vocal", "Hòa trộn giọng hát", target: .a02_beat_vocal)
-                    inputCard("Đa track", "Mixing nhiều nhạc cụ", target: .a03_multitrack)
-                    inputCard("Bài nhạc hoàn chỉnh", "Mastering & phục hồi", target: .a04_full_song)
+                    inputCard(state.t("Beat + Vocal"), state.t("Hòa trộn giọng hát"), target: .a02_beat_vocal)
+                    inputCard(state.t("Đa track"), state.t("Mixing nhiều nhạc cụ"), target: .a03_multitrack)
+                    inputCard(state.t("Bài nhạc hoàn chỉnh"), state.t("Mastering & phục hồi"), target: .a04_full_song)
                 }
                 .frame(maxWidth: 784)
                 .padding(.bottom, 28)
 
-                Text("Tự nhận diện đầu vào · Không cần thiết lập trước")
+                Text(state.t("Tự nhận diện đầu vào · Không cần thiết lập trước"))
                     .studioFont(13)
                     .foregroundStyle(StudioColors.muted)
             }

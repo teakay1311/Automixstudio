@@ -1,0 +1,147 @@
+Test Suite 'Selected tests' started at 2026-12-17 22:17:45.015.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 22:17:45.016.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 22:17:45.016.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 22:17:45.016.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 22:17:45.116.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 22:17:45.117.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 22:17:45.117.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 22:17:45.117.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' started at 2026-12-17 22:17:45.218.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 22:17:45.219.
+Test Suite 'LiveProjectStateRegressionTests' started at 2026-12-17 22:17:45.219.
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD22LiveImportExportUseCallbacksInsteadOfFixtureDialogs]' started.
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD22LiveImportExportUseCallbacksInsteadOfFixtureDialogs]' passed (0.001 seconds).
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD24EmptyLiveProjectCannotDispatchRenderOrRefineRender]' started.
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD24EmptyLiveProjectCannotDispatchRenderOrRefineRender]' passed (0.000 seconds).
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD27PluginEditorUsesSavedNativeValuesAndRealProfileDescriptors]' started.
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD27PluginEditorUsesSavedNativeValuesAndRealProfileDescriptors]' passed (0.002 seconds).
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD28ClearingProjectClearsItsNameAndSelection]' started.
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD28ClearingProjectClearsItsNameAndSelection]' passed (0.000 seconds).
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD28RefreshPrunesSoloStateForRemovedTrack]' started.
+Test Case '-[StudioBackendTests.LiveProjectStateRegressionTests testD28RefreshPrunesSoloStateForRemovedTrack]' passed (0.000 seconds).
+Test Suite 'LiveProjectStateRegressionTests' passed at 2026-12-17 22:17:45.223.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 22:17:45.223.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 22:17:45.223.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'Selected tests' started at 2026-12-17 22:17:45.322.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 22:17:45.323.
+Test Suite 'NoticeAndAnalysisTests' started at 2026-12-17 22:17:45.323.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' passed (0.287 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' passed (0.273 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' passed (0.131 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' passed (0.134 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' passed (1.090 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData]' passed (0.696 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' passed (0.834 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' passed (0.132 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' passed (0.133 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' passed (0.141 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError]' passed (0.238 seconds).
+Test Suite 'NoticeAndAnalysisTests' passed at 2026-12-17 22:17:49.412.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 4.088 (4.089) seconds
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-17 22:17:49.412.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 4.088 (4.089) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 22:17:49.412.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 4.088 (4.090) seconds
+IMPORT_PERMISSION_CHECK real-missing-source Tiếng Việt Đã nhập 0 tệp. Lỗi: removed-before-import.wav: Không thể đọc tệp âm thanh. Hãy kiểm tra tệp còn tồn tại và quyền truy cập. DB /private/tmp/AutoMixStudio-ABRole-noqilywe/qa-native-final/notice-analysis-EF830C21-18AA-40D2-866F-E5BA03BBDC05/studio.sqlite
+IMPORT_PERMISSION_CHECK real-missing-source English Files imported: 0. Errors: removed-before-import.wav: Could not read the audio file. Check that it still exists and that access is allowed. DB /private/tmp/AutoMixStudio-ABRole-noqilywe/qa-native-final/notice-analysis-76690A4B-582F-4F3B-B75B-498364A57A11/studio.sqlite
+IMPORT_PERMISSION_CHECK mapped-control Tiếng Việt Đã nhập 0 tệp. Lỗi: removed-before-import.wav: Không thể nhập tệp âm thanh. DB /private/tmp/AutoMixStudio-ABRole-noqilywe/qa-native-final/notice-analysis-CAB01513-8EBA-44F1-B09E-3CC79AE0D29C/studio.sqlite
+IMPORT_PERMISSION_CHECK mapped-control English Files imported: 0. Errors: removed-before-import.wav: Could not import the audio file. DB /private/tmp/AutoMixStudio-ABRole-noqilywe/qa-native-final/notice-analysis-026CA43C-7A0F-432C-A4E0-41108BA6CD4C/studio.sqlite
+IMPORT_PERMISSION_CHECK reference-preserved asset.permissionRequired revision 1 DB /private/tmp/AutoMixStudio-ABRole-noqilywe/qa-native-final/notice-analysis-8064F384-547F-4DAE-85FB-131962CE600D/studio.sqlite
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PlaybackLoudnessPairTests started.
+◇ Suite MeterTapBoundaryTests started.
+◇ Suite QuickPreviewClockTests started.
+◇ Suite StemVersionPlaybackTests started.
+◇ Test offMainCallbackReadsOnlyValidPCM() started.
+◇ Test queuedLevelsCannotCrossSourceOrStop() started.
+◇ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() started.
+◇ Test manualRenderDeliversRealTapWithoutChangingPCM() started.
+◇ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() started.
+◇ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() started.
+◇ Suite ApprovedRemediationTests started.
+◇ Test offlineABReadsTheSameImpulseAcrossBothClocks() started.
+◇ Test changedFileInvalidatesReadyMeasurement() started.
+◇ Test sourceAResolvesFromFrozenTracks(_:) started.
+◇ Suite PreviewPairTests started.
+◇ Test previewUsesLocalClockAndRestoresFullSong() started.
+◇ Test linkedEditsPreviewAndExport() started.
+◇ Test case passing 1 argument scenario → "missing" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test case passing 1 argument scenario → "ambiguous" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test case passing 1 argument scenario → "offset" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test case passing 1 argument scenario → "gain" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test previewBaselineAndMixedSourceAlignment() started.
+◇ Test case passing 1 argument scenario → "relinked" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test case passing 1 argument scenario → "neutral" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test case passing 1 argument scenario → "mute" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test case passing 1 argument scenario → "route" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test case passing 1 argument scenario → "changed" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test case passing 1 argument scenario → "legacy" to sourceAResolvesFromFrozenTracks(_:) started.
+◇ Test case passing 1 argument scenario → "wrongHash" to sourceAResolvesFromFrozenTracks(_:) started.
+✔ Test offMainCallbackReadsOnlyValidPCM() passed after 0.476 seconds.
+✔ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() passed after 0.476 seconds.
+2026-12-17 22:17:50.263 swiftpm-testing-helper[8511:2519917] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:17:50.264 swiftpm-testing-helper[8511:2519917] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:17:50.285 swiftpm-testing-helper[8511:2519917] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:17:50.286 swiftpm-testing-helper[8511:2519917] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Real tap: 2 callbacks, off-main 2, peak -12.041199826559248, RMS -14.082399653118497, PCM delta 0.0
+✔ Test offlineABReadsTheSameImpulseAcrossBothClocks() passed after 1.118 seconds.
+✔ Test changedFileInvalidatesReadyMeasurement() passed after 1.118 seconds.
+✔ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() passed after 1.118 seconds.
+✔ Test manualRenderDeliversRealTapWithoutChangingPCM() passed after 1.118 seconds.
+✔ Test previewUsesLocalClockAndRestoresFullSong() passed after 1.118 seconds.
+✔ Suite QuickPreviewClockTests passed after 1.118 seconds.
+2026-12-17 22:17:50.761 swiftpm-testing-helper[8511:2519917] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:17:50.766 swiftpm-testing-helper[8511:2519929] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:17:50.774 swiftpm-testing-helper[8511:2519917] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Player: new source peak -12.041199826559248, RMS -14.082399653118497, stopped -120.0
+✔ Test queuedLevelsCannotCrossSourceOrStop() passed after 1.191 seconds.
+✔ Suite MeterTapBoundaryTests passed after 1.191 seconds.
+✔ Test sourceAResolvesFromFrozenTracks(_:) with 11 test cases passed after 1.247 seconds.
+✔ Suite StemVersionPlaybackTests passed after 1.247 seconds.
+✘ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() recorded an issue at PlaybackLoudnessPairTests.swift:41:6: Caught error: .invalidMutation("processing.invalidPreviewRegion")
+✘ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() failed after 1.957 seconds with 1 issue.
+✘ Suite PlaybackLoudnessPairTests failed after 1.957 seconds with 1 issue.
+PreviewImpulse fixture-48000-2-false [12000, 12000] [64, 64, 64] -6.0000004906757844
+2026-12-17 22:17:51.691 swiftpm-testing-helper[8511:2519927] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:17:51.693 swiftpm-testing-helper[8511:2519927] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Monitor B-only → Solo → Preview A → Solo → Normal: 48000 frames, -6 dB, sync off
+PreviewImpulse fixture-48000-2-true [12000, 12000] [64, 64, 64] -6.0000004906757844
+PreviewImpulse fixture-44100-1-false [12000, 12000] [64, 64, 64] -6.00000072564887
+2026-12-17 22:17:53.591 swiftpm-testing-helper[8511:2519929] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PreviewImpulse fixture-44100-2-false [12000, 12000] [64, 64, 64] -6.0000009513734165
+PreviewImpulse fixture-48000-1-false [12000, 12000] [64, 64, 64] -6.000000713642365
+Preview A vs full interval [24000,48000): maxPCMDelta=0.0
+Preview B vs full interval [24000,48000): maxPCMDelta=0.0
+PreviewImpulse fixture-96000-1-false [12000, 12000] [64, 64, 64] -6.000000404354332
+2026-12-17 22:17:56.476 swiftpm-testing-helper[8511:2519937] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PreviewImpulse fixture-96000-2-false [12000, 12000] [64, 64, 64] -6.000000807965281
+✔ Test previewBaselineAndMixedSourceAlignment() passed after 7.735 seconds.
+✔ Suite PreviewPairTests passed after 7.735 seconds.
+Measured QC warning details: [[StudioBackend.SQLiteValue.text("lra"), StudioBackend.SQLiteValue.text("Not enough valid short-term loudness windows")]]
+Linked automation: 11, 2 points, 2000 ms; QC: [[StudioBackend.SQLiteValue.text("WARN")]]; MP3 bytes: 66285; snapshot: 9a72963a9dbf0a0c8d7be2c0863f56dd514ff2601e7e22be72406c8c49e1db16
+MONITOR_IMMUTABILITY_OK source mix master export revision 15 measurement ready
+✔ Test linkedEditsPreviewAndExport() passed after 9.684 seconds.
+✔ Suite ApprovedRemediationTests passed after 9.684 seconds.
+✘ Test run with 12 tests in 6 suites failed after 9.685 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - StudioBackendTests (Swift Testing)

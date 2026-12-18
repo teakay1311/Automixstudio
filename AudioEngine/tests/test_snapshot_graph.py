@@ -125,11 +125,14 @@ def test_master_reference_binding_respects_bypass_and_dynamics(tmp_path, monkeyp
     sf.write(ref, original * 0.25, SR, subtype="FLOAT")
     snapshot["assets"].append({**snapshot["assets"][0], "id":"ref", "sha256":hashlib.sha256(ref.read_bytes()).hexdigest()})
     sources["ref"] = str(ref)
-    snapshot["intent"].update(task="master_only", referenceId="ref", referenceStrength=35)
+    snapshot["intent"].update(task="master_only", referenceId="ref", referenceStrength=75)
     snapshot["effects"] = [{**gain_node("binding", "master", 0, mode), "type":"reference", "paramLocks":[],
                             "params":{"reference.referenceId":"ref", "reference.maxCorrection":4,
                                       "reference.strength":35, "reference.preserveDynamics":preserve}}]
     snapshot["buses"][0]["effectIds"] = ["binding"]
+    if mode != "off":
+        snapshot["effects"].append({**snapshot["effects"][0], "id":"inactive-binding", "mode":"off"})
+        snapshot["buses"][0]["effectIds"].append("inactive-binding")
     calls = []
     def master(pcm, sr, **kwargs):
         calls.append(kwargs)

@@ -1,0 +1,73 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[2 / 4] StudioDesignSystem
+[4 / 6] StudioDesignSystem
+[12 / 14] StudioDesignSystem
+[19 / 21] StudioFixtures
+[22 / 24] StudioFixtures
+[26 / 28] StudioScreens
+[37 / 39] StudioScreens
+[41 / 43] StudioBackend
+[43 / 46] StudioBackend
+[46 / 48] AudioStudioApp
+[50 / 52] AudioStudioApp
+[54 / 57] AudioStudioApp-product
+[58 / 61] AudioStudioApp-product
+[61 / 63] AudioStudioApp-product
+[64 / 67] AudioStudioAppTests-product
+[67 / 70] AudioStudioAppTests-product
+[69 / 70] AudioStudioAppTests-product
+[80 / 93] StudioBackend-product
+[80 / 93] StudioSnapshotTests-product
+[90 / 104] StudioUITests-product
+[92 / 104] StudioUITests-product
+[101 / 115] StudioSnapshotTests-product
+[103 / 115] StudioBackendTests-product
+[106 / 115] StudioBackendTests-product
+[107 / 115] StudioUITests-product
+[108 / 115] StudioSnapshotTests-product
+[112 / 119] StudioBackendTests-product
+[112 / 119] StudioUITests-product
+[114 / 120] StudioBackendTests-product
+[116 / 120] StudioBackendTests-product
+Build complete! (20,38 giây)
+Test Suite 'Selected tests' started at 2026-12-17 21:32:54.157.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 21:32:54.157.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 21:32:54.157.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:32:54.157.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 21:32:54.255.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 21:32:54.256.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 21:32:54.256.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:32:54.256.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 21:32:54.352.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 21:32:54.353.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 21:32:54.353.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:32:54.353.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 21:32:54.427.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 21:32:54.428.
+Test Suite 'NoticeAndAnalysisTests' started at 2026-12-17 21:32:54.428.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData]' passed (0.715 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' passed (0.805 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError]' passed (0.225 seconds).
+Test Suite 'NoticeAndAnalysisTests' passed at 2026-12-17 21:32:56.173.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.744 (1.745) seconds
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-17 21:32:56.173.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.744 (1.745) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:32:56.173.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.744 (1.746) seconds
+IMPORT_PERMISSION_CHECK real-missing-source Tiếng Việt Đã nhập 0 tệp. Lỗi: removed-before-import.wav: Không thể đọc tệp âm thanh. Hãy kiểm tra tệp còn tồn tại và quyền truy cập. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-CE7283B5-CE87-4561-8169-7F11E6FE398E/studio.sqlite
+IMPORT_PERMISSION_CHECK real-missing-source English Files imported: 0. Errors: removed-before-import.wav: Could not read the audio file. Check that it still exists and that access is allowed. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-46509D62-CA35-4094-B625-AC709AE4983E/studio.sqlite
+IMPORT_PERMISSION_CHECK mapped-control Tiếng Việt Đã nhập 0 tệp. Lỗi: removed-before-import.wav: Không thể nhập tệp âm thanh. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-8DC26D95-B2FD-4E8D-B778-C9CA92E5B2C5/studio.sqlite
+IMPORT_PERMISSION_CHECK mapped-control English Files imported: 0. Errors: removed-before-import.wav: Could not import the audio file. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-D1AFCFBB-B460-42A2-ADF1-3A9F2A3E9380/studio.sqlite
+IMPORT_PERMISSION_CHECK reference-preserved asset.permissionRequired revision 1 DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-green/notice-analysis-9BE159FB-4237-4E37-99C5-494D504F0AB3/studio.sqlite

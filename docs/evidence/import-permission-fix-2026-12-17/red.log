@@ -1,0 +1,60 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[1 / 23] StudioBackend
+[2 / 11] AudioStudioAppTests-product
+[5 / 14] AudioStudioAppTests-product
+[8 / 12] AudioStudioAppTests-product
+[10 / 12] AudioStudioAppTests-product
+[12 / 12] AudioStudioAppTests-product
+Build complete! (2,40 giây)
+Test Suite 'Selected tests' started at 2026-12-17 21:32:19.498.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 21:32:19.499.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 21:32:19.499.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:32:19.499.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' started at 2026-12-17 21:32:19.593.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 21:32:19.594.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 21:32:19.594.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:32:19.594.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 21:32:19.690.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 21:32:19.691.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 21:32:19.691.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:32:19.691.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 21:32:19.770.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 21:32:19.771.
+Test Suite 'NoticeAndAnalysisTests' started at 2026-12-17 21:32:19.771.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:144: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData] : XCTAssertEqual failed: ("Đã nhập 0 tệp. Lỗi: removed-before-import.wav: asset.permissionRequired") is not equal to ("Đã nhập 0 tệp. Lỗi: removed-before-import.wav: Không thể đọc tệp âm thanh. Hãy kiểm tra tệp còn tồn tại và quyền truy cập.")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:144: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData] : XCTAssertEqual failed: ("Files imported: 0. Errors: removed-before-import.wav: asset.permissionRequired") is not equal to ("Files imported: 0. Errors: removed-before-import.wav: Could not read the audio file. Check that it still exists and that access is allowed.")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData]' failed (1.024 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:104: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:106: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertFalse failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:104: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:106: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures] : XCTAssertFalse failed
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' failed (0.816 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:189: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError] : XCTAssertEqual failed: ("Optional("asset.permissionRequired")") is not equal to ("Optional("Không thể đọc tệp âm thanh. Hãy kiểm tra tệp còn tồn tại và quyền truy cập.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:189: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError] : XCTAssertEqual failed: ("Optional("asset.permissionRequired")") is not equal to ("Optional("Could not read the audio file. Check that it still exists and that access is allowed.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:189: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError] : XCTAssertEqual failed: ("Optional("asset.permissionRequired")") is not equal to ("Optional("Không thể đọc tệp âm thanh. Hãy kiểm tra tệp còn tồn tại và quyền truy cập.")")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError]' failed (0.233 seconds).
+Test Suite 'NoticeAndAnalysisTests' failed at 2026-12-17 21:32:21.845.
+	 Executed 3 tests, with 9 failures (0 unexpected) in 2.074 (2.075) seconds
+Test Suite 'AudioStudioAppTests.xctest' failed at 2026-12-17 21:32:21.845.
+	 Executed 3 tests, with 9 failures (0 unexpected) in 2.074 (2.075) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 21:32:21.845.
+	 Executed 3 tests, with 9 failures (0 unexpected) in 2.074 (2.076) seconds
+IMPORT_PERMISSION_CHECK real-missing-source Tiếng Việt Đã nhập 0 tệp. Lỗi: removed-before-import.wav: asset.permissionRequired DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-red/notice-analysis-6B011C90-B27C-47EA-B3B4-31A384F879F9/studio.sqlite
+IMPORT_PERMISSION_CHECK real-missing-source English Files imported: 0. Errors: removed-before-import.wav: asset.permissionRequired DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-red/notice-analysis-A5CD48B5-7B91-4954-A33E-E7CB259E5E44/studio.sqlite
+IMPORT_PERMISSION_CHECK mapped-control Tiếng Việt Đã nhập 0 tệp. Lỗi: removed-before-import.wav: Không thể nhập tệp âm thanh. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-red/notice-analysis-BAC85B14-1D1E-46BA-8461-A1B8CE98296D/studio.sqlite
+IMPORT_PERMISSION_CHECK mapped-control English Files imported: 0. Errors: removed-before-import.wav: Could not import the audio file. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-red/notice-analysis-F36EE652-5ADD-4358-BE50-70BED659154F/studio.sqlite
+IMPORT_PERMISSION_CHECK reference-preserved asset.permissionRequired revision 1 DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-red/notice-analysis-16CB82B0-55EB-41A3-87D3-C5A8F5E1BB63/studio.sqlite
+Note: Some test targets reported failures:
+  - AudioStudioAppTests (XCTest)

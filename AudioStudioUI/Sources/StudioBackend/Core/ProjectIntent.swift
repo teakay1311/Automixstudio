@@ -12,6 +12,9 @@ public enum ProjectIntent {
         ]
         if let saved = document["intent"]?.object { intent.merge(saved) { _, new in new } }
         if document["intent"]?["goals"] == nil, let legacy = document["intentGoals"] { intent["goals"] = legacy }
+        // Legacy transport hints are not part of the canonical intent. Reading
+        // must never mutate the project revision or its immutable history.
+        intent.removeValue(forKey: "fallbackDSP")
         return .object(intent)
     }
 
@@ -33,4 +36,5 @@ extension DatabaseStore {
         try ProjectIntent.validate(intent, repoRoot: repoRoot)
         return (intent, Int(revision))
     }
+
 }

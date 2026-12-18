@@ -1,0 +1,32 @@
+{
+  "issues_fixed": [
+    "F1",
+    "F2",
+    "F3"
+  ],
+  "approved_F1_behavior": "record interrupted initial export; manual retry",
+  "xctest_passed": 68,
+  "swift_testing_workflows_passed": 1,
+  "new_regressions_passed": 14,
+  "native_checks_executed": 11,
+  "native_sentinel_exit": 73,
+  "native_mutation_exit": 73,
+  "qc_gates_passed": 10,
+  "failed_final": 0,
+  "sandbox_workflow_failure_resolved": true,
+  "production_source_files_matching_QA": 125,
+  "swift_test_files_matching_QA": 45,
+  "native_test_files_matching_QA": 2,
+  "baseline_files": 551,
+  "unchanged_baseline_files": 546,
+  "modified_existing_code_test_files": 5,
+  "new_test_files": 2,
+  "worker_sha256": "d3a9fcbb7772c3c40902fbeb1f97d860d3c6c464d4f837224b9ad199fb80d844",
+  "default_app_data_exists": false,
+  "GUI_smoke_runs": 0,
+  "schema_changes": false,
+  "IPC_changes": false,
+  "dependencies_added": false,
+  "commit_or_push": false,
+  "run_directory": "/private/tmp/AutoMixStudio-F123-izk7rojp"
+}

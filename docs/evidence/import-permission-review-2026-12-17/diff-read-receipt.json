@@ -1,0 +1,18 @@
+{
+  "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+  "temporaryDiff": "/private/tmp/AutoMixStudio-import-review-9i3hkn3c/localization-head.diff",
+  "lines": 279,
+  "sha256": "9a6be66ca035aace9fb75f66ca46c9c4c8d06bcab05eee11d5df74d2a4087f5b",
+  "reviewed": true,
+  "readRanges": [
+    [
+      1,
+      170
+    ],
+    [
+      171,
+      279
+    ]
+  ],
+  "temporaryDiffRemoved": true
+}

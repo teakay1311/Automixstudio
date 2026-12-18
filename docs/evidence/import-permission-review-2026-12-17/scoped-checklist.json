@@ -1,0 +1,10 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "status": "modified",
+    "insertions": 239,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Two new permission mappings reviewed with full HEAD diff and live caller context."
+  }
+]

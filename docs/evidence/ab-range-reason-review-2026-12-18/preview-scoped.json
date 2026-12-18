@@ -1,0 +1,2730 @@
+{
+  "schema_version": "1",
+  "mode": "workspace",
+  "repository": "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio",
+  "background": "<ocr_user_background>\nReview latest range-reason fix only: one production line stores validated measurement result even with a refusal reason; status remains unavailable and native gains require ready plus nil reason. Check range propagation worker->bridge->player->UI VI/EN, pair ownership, toggle/preview/Solo, old/cancelled callbacks, no automatic retry for refusal, source identity/hash guards, timeout pinned cache, legacy and linked-data/output preservation. Three permanent tests were added in an OCR default-excluded test file. Read HEAD diff as required and latest 2-file delta against its dirty baseline. Read-only review; no fixes. Rerun mandatory focused 22 Swift functions and 24 Python cases with new QA roots; do not treat previous logs as new verification.\n</ocr_user_background>",
+  "total_files": 388,
+  "reviewable_count": 1,
+  "excluded_count": 387,
+  "total_insertions": 93098,
+  "total_deletions": 853,
+  "reviewable_files": [
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+      "status": "modified",
+      "insertions": 173,
+      "deletions": 9
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "AudioEngine/dsp.py",
+      "status": "modified",
+      "insertions": 127,
+      "deletions": 93,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/graph.py",
+      "status": "modified",
+      "insertions": 7,
+      "deletions": 78,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/intent_parser.py",
+      "status": "modified",
+      "insertions": 8,
+      "deletions": 3,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/plugin_probe.py",
+      "status": "modified",
+      "insertions": 30,
+      "deletions": 6,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/role_classifier.py",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/snapshot_renderer.py",
+      "status": "modified",
+      "insertions": 20,
+      "deletions": 17,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/tests/test_remediation_v2_regressions.py",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 2,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioEngine/tests/test_snapshot_graph.py",
+      "status": "modified",
+      "insertions": 4,
+      "deletions": 1,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioEngine/worker_main.py",
+      "status": "modified",
+      "insertions": 101,
+      "deletions": 6,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Package.swift",
+      "status": "modified",
+      "insertions": 6,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+      "status": "modified",
+      "insertions": 662,
+      "deletions": 163,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift",
+      "status": "modified",
+      "insertions": 284,
+      "deletions": 125,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift",
+      "status": "modified",
+      "insertions": 16,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift",
+      "status": "modified",
+      "insertions": 8,
+      "deletions": 16,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+      "status": "modified",
+      "insertions": 22,
+      "deletions": 11,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectIntent.swift",
+      "status": "modified",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift",
+      "status": "modified",
+      "insertions": 3,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift",
+      "status": "modified",
+      "insertions": 12,
+      "deletions": 5,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/StateMachineEngine.swift",
+      "status": "modified",
+      "insertions": 10,
+      "deletions": 11,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+      "status": "modified",
+      "insertions": 142,
+      "deletions": 11,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift",
+      "status": "modified",
+      "insertions": 62,
+      "deletions": 20,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/WorkerSupervisor.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/NativePluginEditor.swift",
+      "status": "modified",
+      "insertions": 76,
+      "deletions": 22,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift",
+      "status": "modified",
+      "insertions": 113,
+      "deletions": 54,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginLogExport.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/ApplicationSettings.swift",
+      "status": "modified",
+      "insertions": 8,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/BackupRestoration.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift",
+      "status": "modified",
+      "insertions": 30,
+      "deletions": 24,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/DraftHistory.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/PluginSettings.swift",
+      "status": "modified",
+      "insertions": 43,
+      "deletions": 5,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectArchive.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+      "status": "modified",
+      "insertions": 41,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+      "status": "modified",
+      "insertions": 63,
+      "deletions": 16,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/VersionRestoration.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTrackListView.swift",
+      "status": "modified",
+      "insertions": 3,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTransportFooter.swift",
+      "status": "modified",
+      "insertions": 6,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+      "status": "modified",
+      "insertions": 258,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/EffectParamCodec.swift",
+      "status": "modified",
+      "insertions": 5,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/RegistryLoader.swift",
+      "status": "modified",
+      "insertions": 7,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+      "status": "modified",
+      "insertions": 167,
+      "deletions": 8,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/HomeNewProjectView.swift",
+      "status": "modified",
+      "insertions": 4,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 9,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 39,
+      "deletions": 23,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 7,
+      "deletions": 8,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/ResultsWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 5,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift",
+      "status": "modified",
+      "insertions": 63,
+      "deletions": 10,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+      "status": "modified",
+      "insertions": 12,
+      "deletions": 12,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+      "status": "modified",
+      "insertions": 32,
+      "deletions": 5,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+      "status": "modified",
+      "insertions": 34,
+      "deletions": 5,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginKnowledgePopupView.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginLibraryView.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+      "status": "modified",
+      "insertions": 41,
+      "deletions": 9,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/InlineStateWorkspaceView.swift",
+      "status": "modified",
+      "insertions": 11,
+      "deletions": 9,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LivePresetRows.swift",
+      "status": "modified",
+      "insertions": 3,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/ApprovedRemediationTests.swift",
+      "status": "modified",
+      "insertions": 16,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/AuditRegressionTests.swift",
+      "status": "modified",
+      "insertions": 14,
+      "deletions": 5,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlanPhase4And5RegressionTests.swift",
+      "status": "modified",
+      "insertions": 10,
+      "deletions": 2,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackLayerTests.swift",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 1,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PluginScanPersistenceTests.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PluginSnapshotEligibilityTests.swift",
+      "status": "modified",
+      "insertions": 26,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/RemediationRegressionTests.swift",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/WorkerOwnershipRegressionTests.swift",
+      "status": "modified",
+      "insertions": 29,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift",
+      "status": "modified",
+      "insertions": 118,
+      "deletions": 1,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "NativeWorkers/PluginWorker/src/main.cpp",
+      "status": "modified",
+      "insertions": 28,
+      "deletions": 11,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "Plugin_Engine/registries/parameter_aliases.json",
+      "status": "modified",
+      "insertions": 34,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "Plugin_Engine/semantic_validator.py",
+      "status": "modified",
+      "insertions": 16,
+      "deletions": 5,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "contracts/ipc_commands.json",
+      "status": "modified",
+      "insertions": 226,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "contracts/ipc_request.schema.json",
+      "status": "modified",
+      "insertions": 226,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "registries/dsp_parameters.json",
+      "status": "modified",
+      "insertions": 34,
+      "deletions": 4,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioEngine/tests/test_antigravity_20261216.py",
+      "status": "added",
+      "insertions": 219,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioEngine/tests/test_followup_20261217.py",
+      "status": "added",
+      "insertions": 63,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioEngine/tests/test_playback_loudness_pair.py",
+      "status": "added",
+      "insertions": 127,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/NotificationPersistence.swift",
+      "status": "added",
+      "insertions": 20,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/PreviewCache.swift",
+      "status": "added",
+      "insertions": 110,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift",
+      "status": "added",
+      "insertions": 108,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/LiveWorkflowState.swift",
+      "status": "added",
+      "insertions": 191,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LiveRoutingRows.swift",
+      "status": "added",
+      "insertions": 93,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift",
+      "status": "added",
+      "insertions": 291,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationFIFOTests.swift",
+      "status": "added",
+      "insertions": 78,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationTests.swift",
+      "status": "added",
+      "insertions": 271,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift",
+      "status": "added",
+      "insertions": 307,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift",
+      "status": "added",
+      "insertions": 608,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/ExportRecoveryCompletionTests.swift",
+      "status": "added",
+      "insertions": 168,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift",
+      "status": "added",
+      "insertions": 347,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackPairVerificationTests.swift",
+      "status": "added",
+      "insertions": 184,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift",
+      "status": "added",
+      "insertions": 371,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/QueuedAutoExportWorkflowTests.swift",
+      "status": "added",
+      "insertions": 67,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/AntigravityPresentationTests.swift",
+      "status": "added",
+      "insertions": 70,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/PostReviewPresentationTests.swift",
+      "status": "added",
+      "insertions": 136,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/RoutingDraftRecoveryTests.swift",
+      "status": "added",
+      "insertions": 209,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "NativeWorkers/tests/identity_selection.cpp",
+      "status": "added",
+      "insertions": 30,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "NativeWorkers/tests/run_identity_selection.py",
+      "status": "added",
+      "insertions": 41,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/AB_RANGE_REASON_FIX_2026-12-18.md",
+      "status": "added",
+      "insertions": 65,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/AB_ROLE_IMPLEMENTATION_2026-12-17.md",
+      "status": "added",
+      "insertions": 55,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/AB_ROLE_RESIDUAL_FIX_2026-12-18.md",
+      "status": "added",
+      "insertions": 49,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/AB_ROLE_RESIDUAL_REVIEW_2026-12-18.md",
+      "status": "added",
+      "insertions": 57,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/AB_ROLE_REVIEW_2026-12-17.md",
+      "status": "added",
+      "insertions": 78,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/ANTIGRAVITY_FOLLOWUP_IMPLEMENTATION_2026-12-17.md",
+      "status": "added",
+      "insertions": 46,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/ANTIGRAVITY_REMEDIATION_2026-12-16.md",
+      "status": "added",
+      "insertions": 95,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/AUTOMIX_V2_SPEC_COMPARISON_2026-12-17.md",
+      "status": "added",
+      "insertions": 52,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/F123_IMPLEMENTATION_2026-12-17.md",
+      "status": "added",
+      "insertions": 65,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/IMPORT_PERMISSION_FIX_2026-12-17.md",
+      "status": "added",
+      "insertions": 65,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/OPEN_CODE_REVIEW_F123_2026-12-17.md",
+      "status": "added",
+      "insertions": 74,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/OPEN_CODE_REVIEW_FOLLOWUP_2026-12-17.md",
+      "status": "added",
+      "insertions": 96,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/OPEN_CODE_REVIEW_IMPORT_PERMISSION_2026-12-17.md",
+      "status": "added",
+      "insertions": 75,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/OPEN_CODE_REVIEW_SAVE_RENDER_2026-12-17.md",
+      "status": "added",
+      "insertions": 82,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/OPEN_CODE_REVIEW_UI_RESIDUAL_2026-12-17.md",
+      "status": "added",
+      "insertions": 91,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/POST_REVIEW_FIXES_2026-12-16.md",
+      "status": "added",
+      "insertions": 61,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/ROUTING_DRAFT_FIX_2026-12-17.md",
+      "status": "added",
+      "insertions": 74,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/SAVE_RENDER_STATE_FIX_2026-12-17.md",
+      "status": "added",
+      "insertions": 65,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/UI_RESIDUAL_FIXES_2026-12-17.md",
+      "status": "added",
+      "insertions": 99,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/baseline-manifest.json",
+      "status": "added",
+      "insertions": 801,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/baseline-status.txt",
+      "status": "added",
+      "insertions": 112,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/commands-and-results.json",
+      "status": "added",
+      "insertions": 69,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/database-checks.json",
+      "status": "added",
+      "insertions": 52,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/git-diff-check.txt",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/patch-roundtrip.json",
+      "status": "added",
+      "insertions": 15,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/pcm-before-after.json",
+      "status": "added",
+      "insertions": 18,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/preservation-and-parity.json",
+      "status": "added",
+      "insertions": 894,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/range-reason.patch",
+      "status": "added",
+      "insertions": 160,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-range-reason-fix-2026-12-18/scope-manifest.json",
+      "status": "added",
+      "insertions": 14,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-2026-12-17/01-ab-matching.patch",
+      "status": "added",
+      "insertions": 867,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-2026-12-17/02-role-confirmation.patch",
+      "status": "added",
+      "insertions": 684,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-2026-12-17/baseline-manifest.json",
+      "status": "added",
+      "insertions": 742,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-2026-12-17/baseline-status.txt",
+      "status": "added",
+      "insertions": 98,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-2026-12-17/commands.json",
+      "status": "added",
+      "insertions": 66,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-2026-12-17/gui-db-invariants.json",
+      "status": "added",
+      "insertions": 77,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-2026-12-17/gui-smoke.md",
+      "status": "added",
+      "insertions": 11,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-2026-12-17/implementation.patch",
+      "status": "added",
+      "insertions": 1517,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-2026-12-17/scope-and-parity.json",
+      "status": "added",
+      "insertions": 130,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-fix-2026-12-18/01-role-attempt.patch",
+      "status": "added",
+      "insertions": 299,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-fix-2026-12-18/02-pair-verification.patch",
+      "status": "added",
+      "insertions": 751,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-fix-2026-12-18/baseline-manifest.json",
+      "status": "added",
+      "insertions": 770,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-fix-2026-12-18/baseline-status.txt",
+      "status": "added",
+      "insertions": 109,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-fix-2026-12-18/commands-and-results.json",
+      "status": "added",
+      "insertions": 70,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-fix-2026-12-18/database-checks.json",
+      "status": "added",
+      "insertions": 1699,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-fix-2026-12-18/patch-roundtrip.json",
+      "status": "added",
+      "insertions": 29,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-fix-2026-12-18/preservation-and-parity.json",
+      "status": "added",
+      "insertions": 727,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-fix-2026-12-18/scope-manifest.json",
+      "status": "added",
+      "insertions": 80,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/R1R2ReviewRangeProbe.swift",
+      "status": "added",
+      "insertions": 56,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/R1R2ReviewRoleFIFOProbe.swift",
+      "status": "added",
+      "insertions": 83,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/background.md",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/baseline-control-setup.json",
+      "status": "added",
+      "insertions": 12,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/commands-and-results.json",
+      "status": "added",
+      "insertions": 149,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/comments.json",
+      "status": "added",
+      "insertions": 10,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/database-checks.json",
+      "status": "added",
+      "insertions": 798,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/file-coverage.json",
+      "status": "added",
+      "insertions": 2551,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/git-diff-check.txt",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/preview-full.json",
+      "status": "added",
+      "insertions": 2280,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/preview-full.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/preview-scoped.json",
+      "status": "added",
+      "insertions": 2514,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/preview-scoped.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/range-fixture-comparison.json",
+      "status": "added",
+      "insertions": 14,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/review-start-manifest.json",
+      "status": "added",
+      "insertions": 80,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/rules.json",
+      "status": "added",
+      "insertions": 28,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/rules.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-residual-review-2026-12-18/source-preservation.json",
+      "status": "added",
+      "insertions": 971,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/ABRoleReviewProbes.swift",
+      "status": "added",
+      "insertions": 110,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/commands.json",
+      "status": "added",
+      "insertions": 49,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/comments.json",
+      "status": "added",
+      "insertions": 18,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/file-coverage.json",
+      "status": "added",
+      "insertions": 3578,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/page-plan-access.json",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/preview-full.json",
+      "status": "added",
+      "insertions": 2108,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/preview-full.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/preview-scoped.json",
+      "status": "added",
+      "insertions": 2317,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/preview-scoped.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/probe-db-checks.json",
+      "status": "added",
+      "insertions": 52,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/qa-parity-before.json",
+      "status": "added",
+      "insertions": 25,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/rules.json",
+      "status": "added",
+      "insertions": 35,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/rules.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ab-role-review-2026-12-17/source-unchanged.json",
+      "status": "added",
+      "insertions": 146,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/changes.diff",
+      "status": "added",
+      "insertions": 1291,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/copy-manifest.json",
+      "status": "added",
+      "insertions": 138,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/final-verification.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-integrity.json",
+      "status": "added",
+      "insertions": 42,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-lock-save.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-lock-undo.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-lock-undo.png",
+      "status": "binary",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "binary"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-preset-import.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-preset-import.png",
+      "status": "binary",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "binary"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-queue-complete.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-queue-complete.png",
+      "status": "binary",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "binary"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/gui-queue-review.ax.txt",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/native-identity.json",
+      "status": "added",
+      "insertions": 110,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/source-before.json",
+      "status": "added",
+      "insertions": 512,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/antigravity-followup-2026-12-17/static-checks.json",
+      "status": "added",
+      "insertions": 6,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/baseline-head.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/baseline-manifest.json",
+      "status": "added",
+      "insertions": 553,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/baseline-status.txt",
+      "status": "added",
+      "insertions": 87,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/disk-probe.json",
+      "status": "added",
+      "insertions": 6,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/guard10.json",
+      "status": "added",
+      "insertions": 8,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/implementation-only.patch",
+      "status": "added",
+      "insertions": 607,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/incremental-manifest.json",
+      "status": "added",
+      "insertions": 37,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/native-compile-command.json",
+      "status": "added",
+      "insertions": 6,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/native-final-result.json",
+      "status": "added",
+      "insertions": 5,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/qa-database-evidence.json",
+      "status": "added",
+      "insertions": 284,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/qa-source-verification.json",
+      "status": "added",
+      "insertions": 20,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/summary.json",
+      "status": "added",
+      "insertions": 32,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-remediation-2026-12-17/swift-final-command.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/RenderCommitSaveReviewTests.swift",
+      "status": "added",
+      "insertions": 52,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/baseline-manifest.json",
+      "status": "added",
+      "insertions": 569,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/checklist.json",
+      "status": "added",
+      "insertions": 786,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/comments.json",
+      "status": "added",
+      "insertions": 10,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/guard10.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/integrity-summary.json",
+      "status": "added",
+      "insertions": 7,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/native-command.json",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/post-review-qa-parity.json",
+      "status": "added",
+      "insertions": 14,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/preview.json",
+      "status": "added",
+      "insertions": 882,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/qa-source-parity.json",
+      "status": "added",
+      "insertions": 20,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/reviewed-diff-manifest.json",
+      "status": "added",
+      "insertions": 26,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/rules.json",
+      "status": "added",
+      "insertions": 25,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/same-revision-render-database.json",
+      "status": "added",
+      "insertions": 82,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/scoped-checklist.json",
+      "status": "added",
+      "insertions": 34,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/scoped-preview.json",
+      "status": "added",
+      "insertions": 976,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/summary.json",
+      "status": "added",
+      "insertions": 42,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/f123-review-2026-12-17/swift-command.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/IndependentFollowupReviewTests.swift",
+      "status": "added",
+      "insertions": 52,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/SaveProjectSelectionReviewTests.swift",
+      "status": "added",
+      "insertions": 31,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/app-test-access-seam.swift",
+      "status": "added",
+      "insertions": 7,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/baseline.json",
+      "status": "added",
+      "insertions": 72,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/checklist.json",
+      "status": "added",
+      "insertions": 611,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/comments.json",
+      "status": "added",
+      "insertions": 26,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/final-integrity.json",
+      "status": "added",
+      "insertions": 15,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/guard-runtime.json",
+      "status": "added",
+      "insertions": 8,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/native-compile-command.json",
+      "status": "added",
+      "insertions": 6,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/native-independent/identity_selection.cpp",
+      "status": "added",
+      "insertions": 22,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/native-independent/run_identity_selection.py",
+      "status": "added",
+      "insertions": 26,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/native-real-identities.json",
+      "status": "added",
+      "insertions": 110,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/native-sentinel/identity_selection.cpp",
+      "status": "added",
+      "insertions": 5,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/native-sentinel/run_identity_selection.py",
+      "status": "added",
+      "insertions": 26,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/preview.json",
+      "status": "added",
+      "insertions": 651,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/rules.json",
+      "status": "added",
+      "insertions": 107,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/scoped-checklist.json",
+      "status": "added",
+      "insertions": 149,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/scoped-preview.json",
+      "status": "added",
+      "insertions": 700,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/scoped-rules.json",
+      "status": "added",
+      "insertions": 50,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/followup-review-2026-12-17/summary.json",
+      "status": "added",
+      "insertions": 37,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/SHA256SUMS.json",
+      "status": "added",
+      "insertions": 25,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/baseline-manifest.json",
+      "status": "added",
+      "insertions": 692,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/baseline-status.txt",
+      "status": "added",
+      "insertions": 95,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/changed-from-baseline.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/database-evidence.json",
+      "status": "added",
+      "insertions": 1740,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/final-scope-check.json",
+      "status": "added",
+      "insertions": 17,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/git-diff-check.txt",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/green-command.json",
+      "status": "added",
+      "insertions": 17,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/green-exit.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/implementation.patch",
+      "status": "added",
+      "insertions": 161,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/initial-compile-exit.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/qa-parity-before.json",
+      "status": "added",
+      "insertions": 682,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/qa-parity-final.json",
+      "status": "added",
+      "insertions": 682,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/red-command.json",
+      "status": "added",
+      "insertions": 17,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/red-exit.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/regression-command.json",
+      "status": "added",
+      "insertions": 17,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/regression-exit.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/rollback-check.txt",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/run-tests.py",
+      "status": "added",
+      "insertions": 16,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-fix-2026-12-17/summary.json",
+      "status": "added",
+      "insertions": 49,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/ImportPermissionIndependentReviewTests.swift",
+      "status": "added",
+      "insertions": 132,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/SHA256SUMS.json",
+      "status": "added",
+      "insertions": 29,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/baseline-manifest.json",
+      "status": "added",
+      "insertions": 713,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/baseline-status.txt",
+      "status": "added",
+      "insertions": 96,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/checklist.json",
+      "status": "added",
+      "insertions": 1570,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/comments.json",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/database-evidence.json",
+      "status": "added",
+      "insertions": 1538,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/diff-read-receipt.json",
+      "status": "added",
+      "insertions": 18,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/final-verification.json",
+      "status": "added",
+      "insertions": 8,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/git-diff-check.txt",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/head.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/implementation-scope-verification.json",
+      "status": "added",
+      "insertions": 10,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/integrity-summary.json",
+      "status": "added",
+      "insertions": 9,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/ocr-version.txt",
+      "status": "added",
+      "insertions": 3,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/ocr-version.txt.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/preview-full.json",
+      "status": "added",
+      "insertions": 1792,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/preview-full.json.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/preview-scoped.json",
+      "status": "added",
+      "insertions": 1987,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/preview-scoped.json.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/qa-parity-after-cleanup.json",
+      "status": "added",
+      "insertions": 682,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/qa-parity.json",
+      "status": "added",
+      "insertions": 682,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/rules.json",
+      "status": "added",
+      "insertions": 14,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/rules.json.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/scoped-checklist.json",
+      "status": "added",
+      "insertions": 10,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/summary.json",
+      "status": "added",
+      "insertions": 52,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/swift-command.json",
+      "status": "added",
+      "insertions": 17,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/import-permission-review-2026-12-17/swift-exit.json",
+      "status": "added",
+      "insertions": 3,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/baseline-environment.json",
+      "status": "added",
+      "insertions": 6,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/baseline-head.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/baseline-manifest.json",
+      "status": "added",
+      "insertions": 587,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/baseline-status.txt",
+      "status": "added",
+      "insertions": 91,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/green-command.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/guard10.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/implementation-only.patch",
+      "status": "added",
+      "insertions": 255,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/incremental-manifest.json",
+      "status": "added",
+      "insertions": 12,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/qa-database-evidence.json",
+      "status": "added",
+      "insertions": 161,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/qa-source-parity.json",
+      "status": "added",
+      "insertions": 14,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/reachability.md",
+      "status": "added",
+      "insertions": 8,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/red-command.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-fix-2026-12-17/summary.json",
+      "status": "added",
+      "insertions": 28,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/RenderCommitSaveReviewTests.swift",
+      "status": "added",
+      "insertions": 52,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/SaveFreshnessReviewTests-initial.swift",
+      "status": "added",
+      "insertions": 75,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/SaveFreshnessReviewTests.swift",
+      "status": "added",
+      "insertions": 75,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/checklist.json",
+      "status": "added",
+      "insertions": 986,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/comments.json",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/database-evidence.json",
+      "status": "added",
+      "insertions": 317,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/diff-read-receipt.json",
+      "status": "added",
+      "insertions": 20,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/evidence-sha256.json",
+      "status": "added",
+      "insertions": 38,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/fixture-setup-correction.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/git-diff-check.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/git-status.txt",
+      "status": "added",
+      "insertions": 92,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/git-status.txt.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/guard10.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/head.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/head.txt.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/independent-command.json",
+      "status": "added",
+      "insertions": 19,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/integrity-summary.json",
+      "status": "added",
+      "insertions": 19,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/native-command.json",
+      "status": "added",
+      "insertions": 5,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/native-exit.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/ocr-version.txt",
+      "status": "added",
+      "insertions": 3,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/plan-snapshot.json",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/preview-full.json",
+      "status": "added",
+      "insertions": 1081,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/preview-full.json.stderr",
+      "status": "added",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/preview-scoped.json",
+      "status": "added",
+      "insertions": 1203,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/qa-parity-after-cleanup.json",
+      "status": "added",
+      "insertions": 690,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/qa-parity.json",
+      "status": "added",
+      "insertions": 690,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/rules.json",
+      "status": "added",
+      "insertions": 14,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/scoped-checklist.json",
+      "status": "added",
+      "insertions": 10,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/source-baseline.json",
+      "status": "added",
+      "insertions": 12022,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/summary.json",
+      "status": "added",
+      "insertions": 43,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/swift-command.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/swift-exit.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/save-render-state-review-2026-12-17/workspace-manifest.json",
+      "status": "added",
+      "insertions": 601,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/approved-plan.json",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/baseline-environment.json",
+      "status": "added",
+      "insertions": 5,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/baseline-head.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/baseline-manifest.json",
+      "status": "added",
+      "insertions": 635,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/baseline-status.txt",
+      "status": "added",
+      "insertions": 93,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/controller-incremental.diff",
+      "status": "added",
+      "insertions": 288,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/corrected-baseline-fixture.swift",
+      "status": "added",
+      "insertions": 112,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/corrected-red-command.json",
+      "status": "added",
+      "insertions": 24,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/corrected-red-exit.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/database-evidence.json",
+      "status": "added",
+      "insertions": 693,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/debugging-corrections.txt",
+      "status": "added",
+      "insertions": 3,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/evidence-sha256.json",
+      "status": "added",
+      "insertions": 39,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/final-exit.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/git-diff-check.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/green-command.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/green-exit.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/green-final-command.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/guard10.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/implementation-only.patch",
+      "status": "added",
+      "insertions": 784,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/incremental-manifest.json",
+      "status": "added",
+      "insertions": 37,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/initial-qa-source-parity.json",
+      "status": "added",
+      "insertions": 502,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/localization-manifest.json",
+      "status": "added",
+      "insertions": 62,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/patch-reverse-check.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/protected-logic.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/qa-source-parity.json",
+      "status": "added",
+      "insertions": 867,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/red-command.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/red-exit.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/summary.json",
+      "status": "added",
+      "insertions": 52,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/toolchain.json",
+      "status": "added",
+      "insertions": 7,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-fixes-2026-12-17/worker-hash.json",
+      "status": "added",
+      "insertions": 5,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/ResidualImportReviewTests.swift",
+      "status": "added",
+      "insertions": 56,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/approved-plan.md",
+      "status": "added",
+      "insertions": 249,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/baseline-manifest.json",
+      "status": "added",
+      "insertions": 667,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/baseline-status.txt",
+      "status": "added",
+      "insertions": 94,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/checklist.json",
+      "status": "added",
+      "insertions": 1306,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/comments.json",
+      "status": "added",
+      "insertions": 10,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/database-evidence.json",
+      "status": "added",
+      "insertions": 717,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/diff-read-receipts.json",
+      "status": "added",
+      "insertions": 32,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/evidence-sha256.json",
+      "status": "added",
+      "insertions": 27,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/git-diff-check.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/guard10.json",
+      "status": "added",
+      "insertions": 4,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/head.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/independent-command.json",
+      "status": "added",
+      "insertions": 25,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/integrity-summary.json",
+      "status": "added",
+      "insertions": 8,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/ocr-version.txt",
+      "status": "added",
+      "insertions": 3,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/preview-full.json",
+      "status": "added",
+      "insertions": 1503,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/preview-scoped.json",
+      "status": "added",
+      "insertions": 1661,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/qa-parity-after-cleanup.json",
+      "status": "added",
+      "insertions": 694,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/qa-parity.json",
+      "status": "added",
+      "insertions": 867,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/rules.json",
+      "status": "added",
+      "insertions": 18,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/scoped-checklist.json",
+      "status": "added",
+      "insertions": 42,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/summary.json",
+      "status": "added",
+      "insertions": 49,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/swift-command.json",
+      "status": "added",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "docs/evidence/ui-residual-review-2026-12-17/swift-exit.txt",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "before": "1c1a4fd2c5e07a1afb8b71e1b0f5ba21e4266c3560407585874123fbeceac2d4",
+    "after": "8f85d4146392a4ff6c77398468a8fd9fe3d783869edca0c0f6a09c6248cbd565"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "before": "d66de6987fa9f72c5084a36ab3c7c98a0db55db82ed5811174a1992579c1d760",
+    "after": "1869f97e7753364228b7113c6ace2d07f9ba03c3377337ad1c14eee5b525c759"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "before": "cfe34cb250ee9691bde60dd2710e80a34a8614f96f7c85f8c9fea55805b7f950",
+    "after": "a4b383ee2aeda67cad2034c7bfa3deaea76ea5adf5bb0841585d852caf994820"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+    "before": "b93cdf22eb1a9e23463d17ea8d01ba228eb167dbe11788f0cc82a92fb4278023",
+    "after": "d16c33ffb159d624e25d2198f34fd0c3d06599e72b223d5da297c48465833559"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+    "before": "7499c0be118c7253facc6f07013f556c460f43338aa4344bb2ccd2fa5abb6a84",
+    "after": "61660b98745f5552d187d2ec12f548df19e26537faf2673cd6fa0d8b927eac1a"
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift",
+    "before": "5be3c871bf83de2a99081272abe6941060bfdd78d42a5e240f20b12b2f3db308",
+    "after": "5089934c48c08cadad7f56b3cade7201414f96f30ec8236ed62d777ed9e6ab62"
+  },
+  {
+    "path": "AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift",
+    "before": null,
+    "after": "b3d2bf4d60c7d3c6b1b821b8209c082bb005e178b3432a8a777ee895a31fe1d9"
+  }
+]

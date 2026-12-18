@@ -1,0 +1,159 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+Build complete! (0,66 giây)
+Test Suite 'Selected tests' started at 2026-12-18 09:35:48.924.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 09:35:48.925.
+Test Suite 'RenderAndLocaleTests' started at 2026-12-18 09:35:48.925.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' passed (0.004 seconds).
+Test Suite 'RenderAndLocaleTests' passed at 2026-12-18 09:35:48.929.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 09:35:48.929.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 09:35:48.929.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'Selected tests' started at 2026-12-18 09:35:49.028.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 09:35:49.029.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 09:35:49.029.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 09:35:49.029.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 09:35:49.124.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 09:35:49.125.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 09:35:49.125.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 09:35:49.125.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 09:35:49.223.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 09:35:49.224.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 09:35:49.224.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 09:35:49.224.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PlaybackLoudnessPairTests started.
+◇ Suite PlaybackLayerTests started.
+◇ Suite PlaybackPairVerificationTests started.
+◇ Suite QuickPreviewClockTests started.
+◇ Suite SelectionPlaybackRegressionTests started.
+◇ Suite ApprovedRemediationTests started.
+◇ Suite PreviewPairTests started.
+◇ Test obsoleteResultsCannotReplaceRangeReason() started.
+◇ Test timeoutCancellationToggleAndLateResultsNeverRestoreStaleGain() started.
+◇ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() started.
+◇ Test staleNativeCommandsCannotReinstallOldAudio() started.
+◇ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() started.
+◇ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() started.
+◇ Test changedFileInvalidatesReadyMeasurement() started.
+◇ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() started.
+◇ Test bOnlyAndNestedPreview(normalFirst:) started.
+◇ Test playRendersUnityThenVerifiesPinnedHashesAndRejectsSameMetadataReplacement() started.
+◇ Test watchdogIncludesLaunchAndCancellationLeavesOtherSessionRunning() started.
+◇ Test offlineABReadsTheSameImpulseAcrossBothClocks() started.
+◇ Test rangeReasonStaysWithItsPairAcrossMonitorTransitions() started.
+◇ Test previewUsesLocalClockAndRestoresFullSong() started.
+◇ Test playSelectionBeginningAtEnd() started.
+◇ Test linkedEditsPreviewAndExport() started.
+◇ Test bridgeHonorsExpiredAndCancelledVerificationWithoutWorkerOrMutation() started.
+◇ Test abAfterPauseAndResume(_:) started.
+◇ Test previewFirstAndExplicitPreferences() started.
+◇ Test previewBaselineAndMixedSourceAlignment() started.
+◇ Test case passing 1 argument normalFirst → true to bOnlyAndNestedPreview(normalFirst:) started.
+◇ Test case passing 1 argument normalFirst → false to bOnlyAndNestedPreview(normalFirst:) started.
+◇ Test case passing 1 argument mode → "legacy" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "native" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "preview" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "reverseMatched" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "solo" to abAfterPauseAndResume(_:) started.
+◇ Test case passing 1 argument mode → "settled" to abAfterPauseAndResume(_:) started.
+2026-12-18 09:35:49.661 swiftpm-testing-helper[20240:3214819] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:49.798 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:49.810 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test timeoutCancellationToggleAndLateResultsNeverRestoreStaleGain() passed after 0.371 seconds.
+2026-12-18 09:35:49.840 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:49.852 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:49.880 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:49.892 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:49.919 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:49.932 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:50.138 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:50.150 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+RANGE_STALE_RESULTS_OK old-pair cancelled late-result
+2026-12-18 09:35:50.442 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:50.443 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Restored B: normalFirst=true, maxPCMDelta=0.0
+Restored B: normalFirst=false, maxPCMDelta=0.0
+RANGE_PAIR_LIFECYCLE_OK toggle preview solo identity-change
+AB_RESUME mode=legacy side=B frame=4096 pcm=0.35355338 expected=0.35355338
+AB_RESUME mode=native side=B frame=4096 pcm=0.35355338 expected=0.35355338
+AB_RESUME mode=preview side=B frame=4096 pcm=0.35355338 expected=0.35355338
+AB_RESUME mode=reverseMatched side=A frame=4096 pcm=0.07071068 expected=0.07071068
+AB_RESUME mode=settled side=B frame=4096 pcm=0.35355338 expected=0.35355338
+AB_RESUME mode=solo side=B frame=4096 pcm=0.07071068 expected=0.07071068
+✔ Test obsoleteResultsCannotReplaceRangeReason() passed after 1.344 seconds.
+✔ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() passed after 1.344 seconds.
+✔ Test offlineABReadsTheSameImpulseAcrossBothClocks() passed after 1.344 seconds.
+✔ Test changedFileInvalidatesReadyMeasurement() passed after 1.344 seconds.
+✔ Test previewUsesLocalClockAndRestoresFullSong() passed after 1.344 seconds.
+✔ Suite QuickPreviewClockTests passed after 1.344 seconds.
+✔ Test rangeReasonStaysWithItsPairAcrossMonitorTransitions() passed after 1.346 seconds.
+✔ Test bOnlyAndNestedPreview(normalFirst:) with 2 test cases passed after 1.346 seconds.
+✔ Test previewFirstAndExplicitPreferences() passed after 1.349 seconds.
+✔ Test abAfterPauseAndResume(_:) with 6 test cases passed after 1.349 seconds.
+2026-12-18 09:35:50.831 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:50.843 swiftpm-testing-helper[20240:3214807] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test bridgeHonorsExpiredAndCancelledVerificationWithoutWorkerOrMutation() passed after 1.413 seconds.
+EOF_REJECT length=384000 generationUnchanged=true playing=true pcmBefore=0.13386984 pcmAfter=0.14524108
+FALLBACK_ONE_SAMPLE accepted=true start=383999 end=384000
+✔ Test staleNativeCommandsCannotReinstallOldAudio() passed after 1.436 seconds.
+✔ Suite PlaybackLayerTests passed after 1.436 seconds.
+PREVIEW_CLIPPED accepted=true local=22000 samples=2000
+MIXED_RATE_LAST_SAMPLE accepted=true start=47998
+✔ Test playSelectionBeginningAtEnd() passed after 1.446 seconds.
+✔ Suite SelectionPlaybackRegressionTests passed after 1.446 seconds.
+PAIR_VERIFY_BOUNDED launch-ms 0.293708125 seconds cancel-ms 0.055275959 seconds
+✔ Test watchdogIncludesLaunchAndCancellationLeavesOtherSessionRunning() passed after 1.647 seconds.
+PreviewImpulse fixture-48000-2-false [12000, 12000] [64, 64, 64] -6.0000004906757844
+2026-12-18 09:35:51.226 swiftpm-testing-helper[20240:3214811] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 09:35:51.227 swiftpm-testing-helper[20240:3214811] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() passed after 1.876 seconds.
+PAIR_VERIFY_PCM unityPeak 0.2 sameMetadataReplacement unavailable
+✔ Test playRendersUnityThenVerifiesPinnedHashesAndRejectsSameMetadataReplacement() passed after 2.142 seconds.
+✔ Suite PlaybackPairVerificationTests passed after 2.142 seconds.
+RANGE_REASON_OK worker range player range status unavailable gains (a: 0.0, b: 0.0) DB /private/tmp/AutoMixStudio-range-review-swruy7pd/qa-regression/range-4A536D86-E942-4235-8CA0-F88D4141B818/studio.sqlite
+✔ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() passed after 2.148 seconds.
+Monitor B-only → Solo → Preview A → Solo → Normal: 48000 frames, -6 dB, sync off
+PreviewImpulse fixture-48000-2-true [12000, 12000] [64, 64, 64] -6.0000004906757844
+PreviewImpulse fixture-44100-1-false [12000, 12000] [64, 64, 64] -6.00000072564887
+2026-12-18 09:35:53.109 swiftpm-testing-helper[20240:3214818] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PreviewImpulse fixture-44100-2-false [12000, 12000] [64, 64, 64] -6.0000009513734165
+PAIR_BRIDGE_OK legacy-version preview read-only 0.0 -6.020599913279625 DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AC7434D9-4E81-41A9-ABDE-AF0DAB03B66C/test.sqlite
+✔ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() passed after 5.004 seconds.
+✔ Suite PlaybackLoudnessPairTests passed after 5.004 seconds.
+PreviewImpulse fixture-48000-1-false [12000, 12000] [64, 64, 64] -6.000000713642365
+Preview A vs full interval [24000,48000): maxPCMDelta=0.0
+Preview B vs full interval [24000,48000): maxPCMDelta=0.0
+PreviewImpulse fixture-96000-1-false [12000, 12000] [64, 64, 64] -6.000000404354332
+2026-12-18 09:35:55.849 swiftpm-testing-helper[20240:3214812] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PreviewImpulse fixture-96000-2-false [12000, 12000] [64, 64, 64] -6.000000807965281
+✔ Test previewBaselineAndMixedSourceAlignment() passed after 7.229 seconds.
+✔ Suite PreviewPairTests passed after 7.229 seconds.
+Measured QC warning details: [[StudioBackend.SQLiteValue.text("lra"), StudioBackend.SQLiteValue.text("Not enough valid short-term loudness windows")]]
+Linked automation: 11, 2 points, 2000 ms; QC: [[StudioBackend.SQLiteValue.text("WARN")]]; MP3 bytes: 66285; snapshot: 43c3ca55eacac85cdaca5d433195360afeddea745f1f4b93e92ee8478e4b7dde
+MONITOR_IMMUTABILITY_OK source mix master export revision 15 measurement ready
+✔ Test linkedEditsPreviewAndExport() passed after 8.957 seconds.
+✔ Suite ApprovedRemediationTests passed after 8.957 seconds.
+✔ Test run with 20 tests in 7 suites passed after 8.957 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RoleConfirmationFIFOTests started.
+◇ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() started.
+2026-12-18 09:35:58.669 swiftpm-testing-helper[20292:3215162] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+REVIEW_FIFO_CONFLICT actualRevision 1 expected 1 processingStart 0 roleLocks [[StudioBackend.SQLiteValue.int(0)]] dialog Optional(StudioFixtures.ArtboardID.a31_track_classify)
+✔ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() passed after 1.491 seconds.
+✔ Suite RoleConfirmationFIFOTests passed after 1.491 seconds.
+✔ Test run with 1 test in 1 suite passed after 1.491 seconds.

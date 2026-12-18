@@ -1,0 +1,10 @@
+{
+  "implementationEvidenceHashesVerified": 23,
+  "changedSinceImplementationBaseline": [
+    "AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift",
+    "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift"
+  ],
+  "productionOnlyTwoMappingEntries": true,
+  "allPriorProductionBytesPreserved": true,
+  "qaParityFiles": 170
+}

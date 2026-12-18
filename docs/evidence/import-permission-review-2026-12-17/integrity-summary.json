@@ -1,0 +1,9 @@
+{
+  "baselineFiles": 711,
+  "changedFiles": [],
+  "qaParityFiles": 170,
+  "allParityMatches": true,
+  "mainDatabases": 33,
+  "backupDBsCounted": false,
+  "gitDiffCheckExit": 0
+}

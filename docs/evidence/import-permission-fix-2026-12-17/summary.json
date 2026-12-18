@@ -1,0 +1,49 @@
+{
+  "baselineFiles": 690,
+  "changedBaselineFiles": [
+    "AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift",
+    "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift"
+  ],
+  "preservedBaselineFiles": 688,
+  "qaParityFiles": 170,
+  "allQAParityMatches": true,
+  "productionDiff": "two translation entries only",
+  "red": {
+    "methods": 3,
+    "assertionFailures": 9,
+    "exit": 1
+  },
+  "green": {
+    "methods": 3,
+    "failures": 0,
+    "exit": 0
+  },
+  "regression": {
+    "NoticeAndAnalysisTests": 11,
+    "RenderAndLocaleTests": 10,
+    "PostReviewPresentationTests": 7,
+    "total": 28,
+    "failures": 0,
+    "exit": 0
+  },
+  "databases": 39,
+  "databasePhases": {
+    "green": 11,
+    "regression": 28
+  },
+  "allIntegrityOK": true,
+  "allForeignKeysEmpty": true,
+  "allTrackLinksValid": true,
+  "checks": {
+    "git-diff-check": 0,
+    "rollback-check": 0
+  },
+  "qaRoot": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3",
+  "qaSource": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source",
+  "limitations": [
+    "No GUI smoke or macOS permission dialog",
+    "No worker/DSP or audio export",
+    "Partial import uses controlled error response and real metadata CAS writes",
+    "Pages plan read forbidden during implementation; approved plan from conversation used"
+  ]
+}

@@ -1,0 +1,59 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[7 / 16] AudioStudioAppTests-product
+[10 / 19] AudioStudioAppTests-product
+[14 / 18] AudioStudioAppTests-product
+[16 / 18] AudioStudioAppTests-product
+[18 / 18] AudioStudioAppTests-product
+Build complete! (3,63 giây)
+Test Suite 'Selected tests' started at 2026-12-17 20:17:36.093.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 20:17:36.094.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 20:17:36.094.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:17:36.094.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:17:36.232.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 20:17:36.233.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 20:17:36.233.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:17:36.233.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:17:36.385.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 20:17:36.386.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 20:17:36.386.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:17:36.386.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:17:36.494.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 20:17:36.497.
+Test Suite 'RenderCommitSaveReviewTests' started at 2026-12-17 20:17:36.497.
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testControlSaveWithoutRenderKeepsStaleState]' started.
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testControlSaveWithoutRenderKeepsStaleState]' passed (0.222 seconds).
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testRenderCommitDuringSaveRefreshMustRemainFresh]' started.
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testRenderCommitDuringSaveRefreshMustRemainFresh]' passed (0.162 seconds).
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testResultsRouteControlRetainsFreshRender]' started.
+Test Case '-[AudioStudioAppTests.RenderCommitSaveReviewTests testResultsRouteControlRetainsFreshRender]' passed (0.181 seconds).
+Test Suite 'RenderCommitSaveReviewTests' passed at 2026-12-17 20:17:37.062.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.565 (0.566) seconds
+Test Suite 'SaveFreshnessReviewTests' started at 2026-12-17 20:17:37.062.
+Test Case '-[AudioStudioAppTests.SaveFreshnessReviewTests testChangedSelectedVersionDuringSaveDoesNotRestoreLegacyFreshness]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift:833: error: -[AudioStudioAppTests.SaveFreshnessReviewTests testChangedSelectedVersionDuringSaveDoesNotRestoreLegacyFreshness] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=4864 "Không thể đọc dữ liệu vì dữ liệu có định dạng không đúng.""
+Test Case '-[AudioStudioAppTests.SaveFreshnessReviewTests testChangedSelectedVersionDuringSaveDoesNotRestoreLegacyFreshness]' failed (0.568 seconds).
+Test Case '-[AudioStudioAppTests.SaveFreshnessReviewTests testRealIntentMutationCannotReusePriorSaveFreshness]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift:833: error: -[AudioStudioAppTests.SaveFreshnessReviewTests testRealIntentMutationCannotReusePriorSaveFreshness] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=4864 "Không thể đọc dữ liệu vì dữ liệu có định dạng không đúng.""
+Test Case '-[AudioStudioAppTests.SaveFreshnessReviewTests testRealIntentMutationCannotReusePriorSaveFreshness]' failed (0.141 seconds).
+Test Suite 'SaveFreshnessReviewTests' failed at 2026-12-17 20:17:37.772.
+	 Executed 2 tests, with 2 failures (2 unexpected) in 0.709 (0.709) seconds
+Test Suite 'AudioStudioAppTests.xctest' failed at 2026-12-17 20:17:37.772.
+	 Executed 5 tests, with 2 failures (2 unexpected) in 1.274 (1.275) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 20:17:37.772.
+	 Executed 5 tests, with 2 failures (2 unexpected) in 1.274 (1.277) seconds
+REVIEW_SAME_REV_RENDER false DB [[StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.null]] UI_STALE true ROUTE overview(StudioFixtures.ArtboardID.a03_multitrack) DB_PATH /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/render-save-review-61FD0886-59C9-44CD-8E30-BC22A9D20E73
+REVIEW_SAME_REV_RENDER true DB [[StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.int(0), StudioBackend.SQLiteValue.text("fresh-version")]] UI_STALE false ROUTE overview(StudioFixtures.ArtboardID.a03_multitrack) DB_PATH /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/render-save-review-893DC27D-7A84-42B3-94A2-332BBABAC082
+REVIEW_SAME_REV_RENDER true DB [[StudioBackend.SQLiteValue.int(1), StudioBackend.SQLiteValue.int(0), StudioBackend.SQLiteValue.text("fresh-version")]] UI_STALE false ROUTE results(stale: false) DB_PATH /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/render-save-review-C107FA87-428F-4EB4-B074-5A53AED431A8
+Note: Some test targets reported failures:
+  - AudioStudioAppTests (XCTest)

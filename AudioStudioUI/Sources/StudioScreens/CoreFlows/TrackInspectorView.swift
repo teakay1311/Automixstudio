@@ -90,7 +90,7 @@ public struct TrackInspectorView: View {
                                     .foregroundStyle(StudioColors.muted)
                             }
                             Spacer()
-                            Text(mode)
+                            Text(StudioRenderEnvironment.isSnapshotMode ? mode : state.effectModeLabel(artboard:target,target:activeTrack?.id))
                                 .studioFont(12)
                                 .foregroundStyle(StudioColors.muted)
                                 .padding(.trailing, 8)

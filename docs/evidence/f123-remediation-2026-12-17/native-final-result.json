@@ -1,0 +1,5 @@
+{
+  "exit": 73,
+  "runner_rejects_wrong_expectation": true,
+  "output": "IDENTITY_CHECK_FAILED: selectDescription(d,\"/tmp/Fixture.vst3\",\"Fixture\",\"/tmp/Fixture.vst3\")==99\n"
+}

@@ -1,0 +1,16 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[2 / 7] StudioBackendTests-product
+[4 / 9] StudioBackendTests-product
+[7 / 10] StudioBackendTests-product
+[9 / 13] StudioBackendTests-product
+Build complete! (2,68 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PlaybackLoudnessPairTests started.
+◇ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() started.
+✔ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() passed after 0.676 seconds.
+✔ Suite PlaybackLoudnessPairTests passed after 0.677 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.677 seconds.

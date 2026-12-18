@@ -1,0 +1,52 @@
+{
+  "mode": "delegation",
+  "ocrVersion": "1.14.10",
+  "findings": [],
+  "planScope": "Import error asset.permissionRequired only; two mappings and existing test extension",
+  "fullPreview": {
+    "changed_entries": 282,
+    "total_files": 196,
+    "reviewed_files": 1,
+    "skipped_files": 195,
+    "coverage_rate": 0.51,
+    "excluded_files": 86,
+    "exclusionReasons": {
+      "default_path": 27,
+      "unsupported_ext": 56,
+      "binary": 3
+    }
+  },
+  "scopedPreview": {
+    "total_files": 1,
+    "reviewed_files": 1,
+    "skipped_files": 0,
+    "coverage_rate": 100,
+    "excluded_files": 281
+  },
+  "testFileOCRExcluded": "default_path; executed without counting as OCR static review",
+  "runtime": {
+    "NoticeAndAnalysisTests": 11,
+    "RenderAndLocaleTests": 10,
+    "PostReviewPresentationTests": 7,
+    "ImportPermissionIndependentReviewTests": 3,
+    "total": 31,
+    "failures": 0,
+    "exit": 0
+  },
+  "databaseFixtures": 33,
+  "independentFixtures": 5,
+  "allIntegrityOK": true,
+  "allForeignKeysEmpty": true,
+  "allTrackAndReferenceLinksValid": true,
+  "baselineFilesUnchanged": 711,
+  "qaParityFiles": 170,
+  "temporaryDiffRemoved": true,
+  "independentQATestRemovedAfterArchival": true,
+  "limitations": [
+    "No independent review agent or OCR native LLM pipeline; host-reviewed delegation",
+    "No GUI or macOS permission dialog",
+    "No audio decoder/worker/DSP/render/export runtime",
+    "Partial import uses existing controlled error response plus real metadata CAS",
+    "Save/Routing/native/model production preserved by hash; no broad rerun of those runtimes"
+  ]
+}

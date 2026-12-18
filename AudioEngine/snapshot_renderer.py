@@ -12,7 +12,7 @@ from .decision import detect_issues_and_plan
 from .analyzer import analyze_audio
 from .exporter import _protect_sources, _publish_exclusive, _temporary_output
 from .graph import render_processing_graph
-from .io_engine import MAX_PROJECT_SECONDS, compute_waveform_pyramid, decode_float32_pcm
+from .io_engine import sha256_file, MAX_PROJECT_SECONDS, compute_waveform_pyramid, decode_float32_pcm
 from .mastering import master_audio, require_publishable_target
 from .mixer import _preview_fader_mix, _preview_track, mix_tracks
 from .qc import run_qc
@@ -174,6 +174,8 @@ def render_snapshot(
             for key in ("pitch_region", "timing_region"):
                 if origin and key in permissions:
                     permissions[key] = _local_region(permissions[key], origin)
+        track_start = int(track.get("offsetFrames", 0))
+        permissions["_trackBounds"] = (track_start, track_start + pcm.shape[1])
         loaded.append({**track, "pcm":pcm, "gainDB":track["gainDb"], "muted":track["renderMute"],
                        "effects":[effects[x] for x in track["effectIds"]], "permissions":permissions})
     if task == "master_only" and len(loaded) != 1:
@@ -184,22 +186,23 @@ def render_snapshot(
     reference_options = {}
     if reference_id is not None:
         master_ids = {bus["id"] for bus in snapshot["buses"] if bus["type"] == "master"}
-        for node in effects.values():
+        bindings = [node for node in effects.values() if node["type"] == "reference"
+                    and node["targetId"] in master_ids
+                    and node.get("params", {}).get("reference.referenceId") == reference_id]
+        if bindings:
+            # An inactive duplicate must not veto an active binding based on insertion order.
+            node = next((item for item in reversed(bindings) if item["mode"] != "off"), bindings[-1])
             params = node.get("params", {})
-            if (node["type"] == "reference" and node["targetId"] in master_ids
-                    and params.get("reference.referenceId") == reference_id):
-                # The bound master effect configures the verified asset pass. Never
-                # process that same binding a second time as a graph sidechain.
-                snapshot = {**snapshot, "effects": [
-                    {**item, "mode": "off"} if item["id"] == node["id"] else item
-                    for item in snapshot["effects"]
-                ]}
-                if node["mode"] == "off":
-                    reference_strength = 0
-                cap = float(params.get("reference.maxCorrection", 3.0))
-                if params.get("reference.preserveDynamics", True):
-                    cap = min(cap, 3.0)
-                reference_options["reference_max_correction"] = cap
+            bound_ids = {item["id"] for item in bindings}
+            snapshot = {**snapshot, "effects": [
+                {**item, "mode": "off"} if item["id"] in bound_ids else item
+                for item in snapshot["effects"]
+            ]}
+            reference_strength = 0 if node["mode"] == "off" else params.get("reference.strength", reference_strength)
+            cap = float(params.get("reference.maxCorrection", 3.0))
+            if params.get("reference.preserveDynamics", True):
+                cap = min(cap, 3.0)
+            reference_options["reference_max_correction"] = cap
     if task in ("mix_master", "master_only") and reference_id is not None and reference_strength > 0:
         if reference_id not in assets or reference_id not in sources:
             raise ValueError("snapshot.referenceMissing")
@@ -238,7 +241,7 @@ def render_snapshot(
                 info = sf.info(temp)
                 if (info.frames, info.channels, info.samplerate) != (pcm.shape[1], pcm.shape[0], sr):
                     raise ValueError("processing.invalidWorkerResult")
-                metadata = {"path": str(path), "sha256": hashlib.sha256(Path(temp).read_bytes()).hexdigest(),
+                metadata = {"path": str(path), "sha256": sha256_file(temp),
                             "frames": info.frames, "rate": info.samplerate, "channels": info.channels}
                 if kind == "baseline":
                     baseline["previewBaseline"] = metadata

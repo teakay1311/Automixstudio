@@ -209,5 +209,7 @@ public struct PluginKnowledgePopupView: View {
             .background(RoundedRectangle(cornerRadius: 12).fill(StudioColors.bg))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(StudioColors.pluginBorder, lineWidth: 1))
         }
+        .onAppear { if !StudioRenderEnvironment.isSnapshotMode { state.dispatchPluginUIAction("plugin.ui.detail", payload: ["installationId": plugin.id]) } }
+        .onChange(of: livePlugin.policy) { _, policy in selectedPolicy = policy }
     }
 }

@@ -88,7 +88,7 @@ def test_m01_process_plugin_node_handles_1d_and_short_tail_key_pcm(monkeypatch: 
 
 
 def test_h04_content_addressed_state_artifact_and_profile_ids(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """H-04: ev_scope / profileId / stateArtifactId must vary with baseline state bytes and pluginvalExit."""
+    """H-04: Profiles/evidence vary with validation context; identical state bytes share one artifact."""
     dummy_bundle = tmp_path / "DummyGain.vst3"
     dummy_bundle.write_bytes(b"fake-vst3-binary-v1")
 
@@ -165,7 +165,7 @@ def test_h04_content_addressed_state_artifact_and_profile_ids(monkeypatch: pytes
     assert prof_a != prof_b, "Different baseline state bytes must produce distinct profileId"
     assert art_a != art_b, "Different baseline state bytes must produce distinct stateArtifactId"
     assert prof_a != prof_c, "Different pluginvalExit must produce distinct profileId"
-    assert art_a != art_c, "Different pluginvalExit must produce distinct stateArtifactId"
+    assert art_a == art_c, "Identical state bytes must reuse the same artifact across validation contexts"
 
 
 def test_l01_master_audio_accepts_capitalized_style_targets() -> None:

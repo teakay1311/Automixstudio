@@ -1,0 +1,19 @@
+{
+  "implementation_baseline_files": 585,
+  "files_outside_latest_two_still_unchanged": 583,
+  "unexpected_changes": [],
+  "latest_scope_hashes": [
+    {
+      "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+      "sha256": "1c1a4fd2c5e07a1afb8b71e1b0f5ba21e4266c3560407585874123fbeceac2d4",
+      "matches_implementation": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift",
+      "sha256": "d8fb81de3ecf9a889b5057183c6f7d16880b4c5edf01dbce8e6e94fd930ab627",
+      "matches_implementation": true
+    }
+  ],
+  "worker_sha256": "d3a9fcbb7772c3c40902fbeb1f97d860d3c6c464d4f837224b9ad199fb80d844",
+  "default_app_data_exists": false
+}

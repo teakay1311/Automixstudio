@@ -1,0 +1,37 @@
+[
+  {
+    "path": "AudioStudioUI/Package.swift",
+    "before": "d2cfde24346761d033d3512a8118a3649cd0cc0f58e8705b7ff5d7f800bcbfde",
+    "after": "336eae12dd022c958f1e99da49210e3ae507f8d2d839add2758950d1ef41ecd3"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "before": "08d20b8df58610e8d425f20ee1cc8ede235bdef3a89e2c55337d777a9c7b9555",
+    "after": "7a81b6c8d711e1b199957b4fc788b85cd493aa5cefb8c553c1696a5ca5dc9034"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift",
+    "before": "e047a28f9f17f0b91b52b9bd4fb7cf1fe8a4e9b6c9abf9726b5ba45dedc28c0a",
+    "after": "f7264807b80dd5b466c2faa919f6c3e1140dd16cc85a3f37322cdea529113c50"
+  },
+  {
+    "path": "NativeWorkers/tests/identity_selection.cpp",
+    "before": "d62f3d1bc641829a1e4813cc5399e8809f93733c0453c16e806426383267fd29",
+    "after": "b059cae68ea6ce1ef44be5f3f347a72f28806caa1723826ee2c1f4a7e5dbfb41"
+  },
+  {
+    "path": "NativeWorkers/tests/run_identity_selection.py",
+    "before": "1fced0d7a653a6a2927f579433b755953462b7c2d539469e08a9fc4ef5373b93",
+    "after": "765efc386109e32ca05c6b0db08ec40ca3941b207d348eccd495c55af17b6ba4"
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/ExportRecoveryCompletionTests.swift",
+    "before": null,
+    "after": "48ced1a6da65724f8c2adacc7a23c62af229973818a27636b4d91aa5f23ee22b"
+  },
+  {
+    "path": "AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift",
+    "before": null,
+    "after": "60aceab962eb8748eb4c4906e2dbed2b1fe03ecec00e52a05965afe15777ffdd"
+  }
+]

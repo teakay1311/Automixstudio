@@ -1,0 +1,10 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "start_line": 2727,
+    "end_line": 2728,
+    "category": "bug",
+    "severity": "medium",
+    "content": "Import vẫn hiển thị raw key asset.permissionRequired khi tệp đã bị xóa/không đọc được trước lúc xử lý. prepareAudioAsset trả key này qua reports[].error; localizeError tại đây trả nguyên key vì thiếu bản dịch VI/EN. Đã tái hiện qua handleDroppedFiles → router/AudioEngineBridge/commitAssetImports thật, ở cả hai ngôn ngữ: summary chứa removed-before-import.wav: asset.permissionRequired. Fallback control asset.import.failed đã dịch thì đạt. Đây là phần lỗi hiển thị còn sót trên luồng import thuộc kế hoạch, không phải hỏng DB hoặc hồi quy data. Bổ sung mapping cho key thực đã tái hiện và kiểm lại error fragment ở caller import; giữ tên file/count/owner và dữ liệu thành công."
+  }
+]

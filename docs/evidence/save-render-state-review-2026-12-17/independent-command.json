@@ -1,0 +1,19 @@
+{
+  "args": [
+    "swift",
+    "test",
+    "--disable-sandbox",
+    "--cache-path",
+    "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+    "--filter",
+    "RenderCommitSaveReviewTests|SaveFreshnessReviewTests"
+  ],
+  "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+  "environment": {
+    "AUTOMIX_QA_ROOT": "/private/tmp/AutoMixStudio-SaveRender-review-no6t4cxl/independent-qa",
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache",
+    "CLANG_MODULE_CACHE_PATH": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache"
+  },
+  "final_exit": 0,
+  "initial_fixture_setup_failure": "See fixture-setup-correction.txt; no production edits"
+}

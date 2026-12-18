@@ -16,7 +16,7 @@ public struct InlineStateWorkspaceView: View {
     public var body: some View {
         StudioShellView(
             title: state.selectedProjectName,
-            subtitle: "Beat + Vocal · 2 track · 48 kHz · Đã lưu",
+            subtitle: StudioRenderEnvironment.isSnapshotMode ? "Beat + Vocal · 2 track · 48 kHz · Đã lưu" : "\(state.liveTracks.count) track · \(state.liveProjectSampleRate) Hz",
             headerMode: .project(activeTab: spec.tab, isLocked: false),
             sidebarWidth: sidebarWidth,
             sidebarSelection: .project(state.selectedProjectName),
@@ -31,7 +31,7 @@ public struct InlineStateWorkspaceView: View {
                 Text(spec.title)
                     .studioFont(17, weight: .semibold)
                     .foregroundStyle(StudioColors.ink)
-                Text("Trạng thái dự án · dữ liệu minh họa")
+                Text(StudioRenderEnvironment.isSnapshotMode ? "Trạng thái dự án · dữ liệu minh họa" : state.selectedProjectName)
                     .studioFont(13)
                     .foregroundStyle(StudioColors.muted)
 
@@ -51,10 +51,10 @@ public struct InlineStateWorkspaceView: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 280)
                 } else {
-                    StudioTrackListView(items: [
+                    StudioTrackListView(items: StudioRenderEnvironment.isSnapshotMode ? [
                         .init(name: "Lead Vocal", role: "Giọng hát chính · Mono", seed: 1, isSparse: true),
                         .init(name: "Instrumental", role: "Nhạc nền · Stereo", seed: 2)
-                    ], rowHeight: 80)
+                    ] : state.liveTracks.enumerated().map { index, track in .init(name:track.name,role:track.role,seed:index+1,trackID:track.id,peaks:track.waveformPeaks) }, rowHeight: 80)
 
                     Text("Tiến trình và dữ liệu đã lưu")
                         .studioFont(17, weight: .semibold)
@@ -69,8 +69,9 @@ public struct InlineStateWorkspaceView: View {
 
                     if spec.showProgress {
                         VStack(alignment: .leading, spacing: 8) {
-                            StudioProgressBar(progress: 0.46, height: 8)
-                            Text("46% · minh họa")
+                            if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a104_export_rendering { ProgressView() }
+                            else { StudioProgressBar(progress: StudioRenderEnvironment.isSnapshotMode ? 0.46 : state.liveJobProgress, height: 8) }
+                            Text(StudioRenderEnvironment.isSnapshotMode ? "46% · minh họa" : (spec.id == .a104_export_rendering ? state.t("Đang xuất file") : StudioStrings.jobStatus(state.liveJobStageLabel,language:state.language)))
                                 .studioFont(13)
                                 .foregroundStyle(StudioColors.muted)
                         }
@@ -81,12 +82,13 @@ public struct InlineStateWorkspaceView: View {
             StudioTransportFooter(
                 primaryTitle: spec.action,
                 isPlaying: state.isPlaying,
-                progressText: spec.showProgress ? "Đang xử lý · 46%" : nil,
-                progressValue: 0.46,
+                progressText: spec.showProgress ? (StudioRenderEnvironment.isSnapshotMode ? "Đang xử lý · 46%" : (spec.id == .a104_export_rendering ? state.t("Đang xuất file") : StudioStrings.jobStatus(state.liveJobStageLabel,language:state.language))) : nil,
+                progressValue: StudioRenderEnvironment.isSnapshotMode ? 0.46 : state.liveJobProgress,
                 seekProgress: StudioRenderEnvironment.isSnapshotMode ? 0.33 : state.livePlayheadProgress,
                 timeLabel: StudioRenderEnvironment.isSnapshotMode ? "01:24 / 04:12" : state.liveTimeLabel ?? "00:00 / 00:00",
                 onTogglePlay: { state.togglePlayback() },
-                onSeek: { state.seekPlayback(to: $0) }
+                onSeek: { state.seekPlayback(to: $0) },
+                onPrimary: { if spec.id == .a104_export_rendering { state.dispatchAction("export.cancel") } else if spec.id == .a105_export_cancelled { state.requestExportAudio() } }
             )
         }
     }

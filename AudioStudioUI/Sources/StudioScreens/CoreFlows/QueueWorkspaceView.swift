@@ -37,7 +37,7 @@ public struct QueueWorkspaceView: View {
             guard let separator = value.range(of: " · ") else { return value }
             return state.t(String(value[..<separator.lowerBound])) + value[separator.lowerBound...]
         }
-        return (translateLabel(job.title), translateLabel(job.subtitle))
+        return (translateLabel(job.title), translateLabel(StudioStrings.jobStatus(job.subtitle, language: state.language)))
     }
 
     public var body: some View {
@@ -109,13 +109,12 @@ public struct QueueWorkspaceView: View {
                                 Spacer()
                                 if !StudioRenderEnvironment.isSnapshotMode {
                                     Menu("↑  ↓  " + state.t("Đổi thứ tự")) {
-                                        Button("Di chuyển lên") { state.reorderQueueJob(job.id, by: -1) }
-                                        Button("Di chuyển xuống") { state.reorderQueueJob(job.id, by: 1) }
+                                        Button(state.t("Di chuyển lên")) { state.reorderQueueJob(job.id, by: -1) }
+                                        Button(state.t("Di chuyển xuống")) { state.reorderQueueJob(job.id, by: 1) }
                                         if job.kind == .audio && job.runtimeState == "queued" {
                                             Divider()
-                                            Button("Chỉnh công việc") {
-                                                state.liveEditingQueueJobID = job.id
-                                                state.activeDialog = .a136_batch_job
+                                            Button(state.t("Chỉnh công việc")) {
+                                                state.dispatchAction("queue.editDialog", payload: ["jobId": job.id])
                                             }
                                         }
                                     }
@@ -154,8 +153,8 @@ public struct QueueWorkspaceView: View {
                 }
 
                 StudioNoticeBanner(
-                    title: "Bảo vệ tài nguyên",
-                    body: "Tác vụ nặng chạy tuần tự; tự giảm tải theo bộ nhớ và nhiệt độ.",
+                    title: state.t("Bảo vệ tài nguyên"),
+                    body: state.t("Tác vụ nặng chạy tuần tự; tự giảm tải theo bộ nhớ và nhiệt độ."),
                     kind: .info
                 )
                 .padding(.top, 8)

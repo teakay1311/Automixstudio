@@ -11,6 +11,7 @@ public struct StructuredDialogView: View {
     @State private var offsetTrackID: String?
     private let reviewedModel: [String: String]?
     private let reviewedProject: (id: String?, name: String, revision: Int)
+    private let reviewedQueueMode: String
 
     public init(state: StudioUIState, spec: StructuredDialogSpec, sidebarWidth: CGFloat = StudioMetrics.sidebarWidth) {
         self.state = state
@@ -18,6 +19,10 @@ public struct StructuredDialogView: View {
         self.sidebarWidth = sidebarWidth
         self.reviewedModel = state.selectedModelRow
         self.reviewedProject = (state.liveProjectId, state.selectedProjectName, state.liveProjectRevision)
+        let graph = state.liveProjectGraphJSON.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: [[String: Any]]] }
+        let document = graph?["projects"]?.first?["document"] as? String
+        let project = document.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] }
+        self.reviewedQueueMode = (project?["intent"] as? [String: Any])?["mode"] as? String ?? state.liveMode
     }
 
     private var isModelConfirmation: Bool { spec.id == .a39_model_download || spec.id == .a45_model_remove }
@@ -79,8 +84,12 @@ public struct StructuredDialogView: View {
         if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a55_delete_project, field.label == "Dự án" {
             return reviewedProject.name
         }
-        if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a61_batch_add, field.label.contains("Dự án") {
-            return reviewedProject.name.isEmpty ? state.t("Chưa mở dự án") : reviewedProject.name
+        if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a61_batch_add, ["Nguồn", "Dự án"].contains(field.label) {
+            return reviewedProject.id == nil ? state.t("Chưa mở dự án") : "1 · " + reviewedProject.name
+        }
+        if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a61_batch_add {
+            if field.label == "Chế độ" { return state.t(["fast":"Nhanh", "smart":"Thông minh", "professional":"Chuyên nghiệp"][reviewedQueueMode] ?? reviewedQueueMode) }
+            if field.label == "Xuất tự động" { return state.t("Tắt · nghe kiểm tra trước") }
         }
         if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a32_timeline_offset {
             if field.label == "Track" {
@@ -89,6 +98,23 @@ public struct StructuredDialogView: View {
             }
             if field.label == "Offset" {
                 return "\(offsetMsText) ms"
+            }
+        }
+        if !StudioRenderEnvironment.isSnapshotMode {
+            if spec.id == .a57_clear_cache, field.label == "Dung lượng" { return state.liveCacheBytes.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? state.t("Đang đo…") }
+            if spec.id == .a69_reset_effect {
+                let context = state.pendingResetEffectGroups.first ?? state.pendingResetEffectContext
+                if field.label == "Hiệu ứng" { return context?.effectType ?? state.t("Chưa chọn hiệu ứng") }
+                if field.label == "Track" { return state.liveTracks.first(where: { $0.id == context?.targetId })?.name ?? state.liveRoutingNodes.first(where: { $0.id == context?.targetId })?.name ?? state.t("Chưa chọn đích") }
+                if field.label == "Chế độ" {
+                    guard let effect = state.liveEffects.first(where: { $0.id == context?.effectId }) else { return state.t("Chưa chọn hiệu ứng") }
+                    return state.t(["auto":"Tự động", "manual":"Thủ công", "off":"Tắt"][effect.mode] ?? effect.mode)
+                }
+            }
+            if spec.id == .a63_license {
+                guard let model = reviewedModel, let raw = model["document"], let doc = try? JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any] else { return state.t("Chưa chọn model hoặc chưa có thông tin giấy phép") }
+                if field.label == "Model" { return model["name"] ?? model["modelId"] ?? state.t("Chưa chọn model") }
+                return (doc[field.label == "Mã nguồn" ? "codeLicense" : "weightsLicense"] as? String) ?? (doc["license"] as? String) ?? state.t("Chưa xác minh")
             }
         }
         guard !StudioRenderEnvironment.isSnapshotMode, isModelConfirmation else { return field.value }
@@ -185,7 +211,7 @@ public struct StructuredDialogView: View {
                                 Spacer()
                                 if f.hasFolderIcon {
                                     StudioIcon(.folder, size: 16, color: StudioColors.muted)
-                                } else if f.hasDropdown {
+                                } else if f.hasDropdown && (StudioRenderEnvironment.isSnapshotMode || spec.id != .a61_batch_add) {
                                     StudioIcon(.down, size: 16, color: StudioColors.muted)
                                 }
                             }
@@ -225,6 +251,7 @@ public struct StructuredDialogView: View {
             }
             .padding(24)
             .onAppear {
+                if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a57_clear_cache { state.dispatchAction("storage.measureCache") }
                 if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a56_rename_project {
                     renameText = state.selectedProjectName
                 } else if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a32_timeline_offset {
@@ -309,8 +336,8 @@ public struct StructuredDialogView: View {
                 state.dispatchAction("project.rename", payload: ["name": cleaned, "revision": String(reviewedProject.revision)])
             }
         case .a61_batch_add:
-            if let pid = state.liveProjectId {
-                state.dispatchAction("queue.add", payload: ["projectId": pid])
+            if let pid = reviewedProject.id, pid == state.liveProjectId, reviewedProject.revision == state.liveProjectRevision {
+                state.dispatchAction("queue.add", payload: ["projectId": pid, "revision": String(reviewedProject.revision)])
             }
         case .a67_retry_job:
             let jid = state.queueJobs.first(where: { $0.runtimeState == "failed" || $0.runtimeState == "cancelled" })?.id ?? state.liveActiveJobID ?? ""

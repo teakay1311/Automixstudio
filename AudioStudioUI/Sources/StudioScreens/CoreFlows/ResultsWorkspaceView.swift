@@ -85,6 +85,10 @@ public struct ResultsWorkspaceView: View {
                     Spacer()
                 }
                 .padding(.vertical, 4)
+                if !StudioRenderEnvironment.isSnapshotMode {
+                    Text(state.loudnessStatusText).studioFont(12).foregroundStyle(StudioColors.muted)
+                        .accessibilityLabel(state.loudnessStatusText)
+                }
 
                 HStack(spacing: 0) {
                     let metricItems: [(String, String)] = {
@@ -160,6 +164,7 @@ public struct ResultsWorkspaceView: View {
                 isPlaying: state.isPlaying,
                 showAB: true,
                 abSelected: state.abSelection,
+                abStatusText: StudioRenderEnvironment.isSnapshotMode ? nil : state.loudnessStatusText,
                 seekProgress: StudioRenderEnvironment.isSnapshotMode ? 0.33 : state.livePlayheadProgress,
                 timeLabel: StudioRenderEnvironment.isSnapshotMode ? "01:24 / 04:12" : state.liveTimeLabel ?? "00:00 / 00:00",
                 onTogglePlay: { state.togglePlayback() },
@@ -185,10 +190,8 @@ public struct ResultsWorkspaceView: View {
     }
 
     private func dispatchABSelection(side: String) {
-        let matchDB = state.playbackMatchDB
         state.dispatchAction("playback.selectAB", payload: [
             "side": side,
-            "loudnessMatchDB": String(format: "%.2f", matchDB),
             "timeSync": state.isTimeSynced ? "true" : "false",
         ])
     }

@@ -12,7 +12,9 @@ public struct IPCRequestEnvelope: Sendable, Codable {
     public let jsonPayload: [String: JSONValue]?
     var nativeAutomationContext: NativeAutomationEditContext? = nil
     var nativeIntentEdit: NativeIntentEdit? = nil
+    var nativeExportParentID: String? = nil
     var nativePlaybackToken: UUID? = nil // native only, never serialized or persisted
+    package var nativeLoudnessMatching: Bool? = nil // native monitor preference, never a wire gain
 
     public init(
         requestId: String = UUID().uuidString,
@@ -79,6 +81,7 @@ public struct IPCRequestEnvelope: Sendable, Codable {
             "expectedRevision": expectedRevision as Any? ?? NSNull(),
             "payload": jsonPayload?.mapValues(\.foundation) ?? payload,
         ]
+        if let parent = nativeExportParentID { value["nativeExportParentID"] = parent }
         if let context = nativeAutomationContext { value["nativeAutomationContext"] = context.semanticValue }
         if let edit = nativeIntentEdit { value["nativeIntentEdit"] = edit.semanticValue }
         return try CanonicalJSON.sha256Hex(of: value)
@@ -91,6 +94,12 @@ public struct IPCRequestEnvelope: Sendable, Codable {
         if let idempotencyKey { result["idempotencyKey"] = .string(idempotencyKey) }
         return .object(result)
     }
+}
+
+public struct NativeRoutingSaveResult: Sendable {
+    public let completed: Int
+    public let revision: Int
+    public let error: IPCErrorPayload?
 }
 
 public struct IPCErrorPayload: Codable, Sendable, Equatable {
@@ -120,6 +129,7 @@ public struct IPCResponseEnvelope: Codable, Sendable, Equatable {
         let processed: URL
         let baselineHash: String
         let processedHash: String
+        var lease: PluginHostLease? = nil
     }
     var previewPair: PreviewPair? = nil
     private enum CodingKeys: CodingKey { case requestId, ok, result, error }
@@ -255,6 +265,47 @@ public actor IPCCommandRouter {
         var native = request
         native.nativeAutomationContext = context
         return await dispatch(native)
+    }
+
+    /// UI-only sequencing, not a new wire command or an all-or-nothing DB transaction.
+    /// Preflight all shapes, keep each committed prefix, and stop before any later request on failure.
+    public func saveRoutingDraft(_ draft: LiveRoutingSave, isCurrent: @MainActor @Sendable () async -> Bool = { true }) async -> NativeRoutingSaveResult {
+        var revision = draft.revision
+        var completed = 0
+        func failed(_ key: String) -> NativeRoutingSaveResult {
+            let response = IPCResponseEnvelope.failure(requestId: draft.id.uuidString, code: "INVALID_ARGUMENT", messageKey: key)
+            return NativeRoutingSaveResult(completed: completed, revision: revision, error: response.error)
+        }
+        func request(_ operation: LiveRoutingOperation, index: Int, body: [String: JSONValue], revision: Int) -> IPCRequestEnvelope {
+            IPCRequestEnvelope(command: operation.command, projectId: draft.projectID, expectedRevision: revision,
+                idempotencyKey: "routing-\(draft.id.uuidString)-\(index)", jsonPayload: body)
+        }
+        var bodies: [[String: JSONValue]] = []
+        do {
+            for (index, operation) in draft.operations.enumerated() {
+                guard ["track.setRouting", "routing.edit"].contains(operation.command), let schema = requestSchemas[operation.command] else {
+                    return failed("routing.invalidDraft")
+                }
+                var body = operation.payload.mapValues(JSONValue.string)
+                if operation.command == "routing.edit" {
+                    guard let raw = operation.payload["edge"] else { return failed("routing.invalidDraft") }
+                    let edge = try JSONValue.decode(Data(raw.utf8))
+                    guard edge.object != nil else { return failed("routing.invalidDraft") }
+                    body["edge"] = edge
+                }
+                try requestValidator.validate(request(operation, index: index, body: body, revision: revision).wireValue, schema: schema)
+                bodies.append(body)
+            }
+        } catch { return failed("routing.invalidDraft") }
+        for (index, operation) in draft.operations.enumerated() {
+            guard !Task.isCancelled, await isCurrent() else { return failed("routing.contextChanged") }
+            let response = await dispatch(request(operation, index: index, body: bodies[index], revision: revision))
+            guard response.ok else { return NativeRoutingSaveResult(completed: completed, revision: revision, error: response.error) }
+            completed += 1
+            guard let next = response.result?["revision"].flatMap(Int.init), next > revision else { return failed("operation.failed") }
+            revision = next
+        }
+        return NativeRoutingSaveResult(completed: completed, revision: revision, error: nil)
     }
 
     private func execute(_ request: IPCRequestEnvelope, hash: String?) async -> IPCResponseEnvelope {
@@ -610,26 +661,17 @@ public actor IPCCommandRouter {
             case "cache": "cache"
             default: kind
             }
-            try FileManager.default.createDirectory(at: resolved, withIntermediateDirectories: true)
-            if canonicalKind == "cache" {
-                let currentRoot = await db.artifactsRootURL()
-                let targetRoot = resolved.resolvingSymlinksInPath()
-                if currentRoot.path != targetRoot.path, FileManager.default.fileExists(atPath: currentRoot.path),
-                   let entries = try? FileManager.default.contentsOfDirectory(at: currentRoot, includingPropertiesForKeys: nil) {
-                    for entry in entries {
-                        let dst = targetRoot.appendingPathComponent(entry.lastPathComponent)
-                        if !FileManager.default.fileExists(atPath: dst.path) {
-                            try? FileManager.default.copyItem(at: entry, to: dst)
-                        }
-                    }
-                }
-            }
-            let moveResp = try await db.moveStorageLocation(req, destinationToken: token)
-            try? await db.execute(
-                "INSERT INTO settings(key,document) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET document=excluded.document",
-                params: [.text("storage.resolved.\(canonicalKind)"), .text(resolved.resolvingSymlinksInPath().path)]
-            )
-            return moveResp
+            guard ["projects", "models", "exports", "cache"].contains(canonicalKind) else { throw DatabaseError.invalidMutation("storage.invalidKind") }
+            let lease = try await db.acquireStorageLease(exclusive: true)
+            defer { lease.closeOnce() }
+            let target = resolved.standardizedFileURL.resolvingSymlinksInPath(), operationID = UUID().uuidString
+            let source = try await db.prepareStorageMove(req, destination: target, operationID: operationID)
+            let files = try await Task.detached(priority: .utility) { try ManagedStorageTransfer.manifest(source) }.value
+            let manifest = try CanonicalJSON.serializeEncodable(files)
+            try await db.execute("UPDATE settings SET document=json_set(document,'$.manifest',json(?)) WHERE key='storage.move.pending'", params: [.text(manifest)])
+            try await Task.detached(priority: .utility) { try ManagedStorageTransfer.copy(files, from: source, to: target, operationID: operationID) }.value
+            try Task.checkCancellation()
+            return try await db.moveStorageLocation(req, destinationToken: token, resolvedRoot: target)
 
         case "app.quitSafely":
             guard let token = req.jsonPayload?["confirmationToken"]?.string ?? req.payload["confirmationToken"], !token.isEmpty else {

@@ -1,0 +1,18 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "start_line": 2208,
+    "end_line": 2213,
+    "category": "bug",
+    "severity": "medium",
+    "content": "[P2] Drop confirmations already queued before a CAS conflict. When two clicks enter the production mutation FIFO while it is busy, the first stale request refreshes liveRoleRevision but retains liveRoleContext. Its defer clears liveRoleApplying, so the second queued click is accepted with the refreshed revision without a new user confirmation. Reproduced: expected revision stays 1 / no processing.start; actual revision 2, roleLocked=true, dialog closed, processing.start called once. Invalidate the confirmation attempt after failure while retaining valid drafts; only a fresh confirmation may commit/resume."
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+    "start_line": 209,
+    "end_line": 217,
+    "category": "bug",
+    "severity": "medium",
+    "content": "[P2] Revalidate a ready pair before Play, not only when starting a measurement. File identity invalidation is confined to beginLoudnessMeasurement, but playback Play/resume does not invoke it and continues using the cached ready gain. Reproduced with a verified/measured native preview: replace B PCM from amplitude 0.2 to 0.1 (A remains 0.1), then Play. Hash changed, yet status=ready and gainB=-6.0206 dB; real offline output peak is 0.05 rather than unity 0.1. Explicitly invoking the existing guard before Play yields unavailable, gain=0, peak=0.1. Wire lifecycle invalidation and UI status refresh without hashing inside the audio callback."
+  }
+]

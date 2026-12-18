@@ -6,9 +6,35 @@ public struct RenderJobRecord: Sendable {
     public let state: String
     public let snapshotHash: String
     public let document: JSONValue
+    var storageLease: PluginHostLease? = nil
 }
 
 extension DatabaseStore {
+    func enqueueStereoFallback(_ request: IPCRequestEnvelope) throws -> IPCResponseEnvelope {
+        guard let pid = request.projectId, let revision = request.expectedRevision, let parentID = request.payload["jobId"] else {
+            throw DatabaseError.invalidMutation("processing.projectAndRevisionRequired")
+        }
+        return try requestTransaction(request) { store in
+            let parent = try store.renderJob(parentID, projectID: pid)
+            guard ["waitingForModel", "paused", "failed"].contains(parent.state),
+                  parent.document["spec"]?["task"]?.string != "separate_only",
+                  parent.document["publication"]?.string != "committed",
+                  try store.query("SELECT type FROM projects WHERE id=?", params: [.text(pid)]).first?.first == .text("full_song") else {
+                throw DatabaseError.invalidMutation("processing.fallbackScopeUnavailable")
+            }
+            let current = try store.projectIntent(projectID: pid)
+            guard current.revision == revision, var intent = current.intent.object else { throw DatabaseError.casConflict(entity: "project:\(pid)", expected: revision) }
+            intent["task"] = .string("master_only")
+            let childRequest = IPCRequestEnvelope(sessionId: request.sessionId, command: "processing.start", projectId: pid, expectedRevision: revision, jsonPayload: [:])
+            let child = try store.enqueueRender(childRequest, intentJSON: CanonicalJSON.serialize(JSONValue.object(intent).foundation))
+            guard let id = child.result?["jobId"] else { throw DatabaseError.integrityCheckFailed("processing.fallbackAdmissionFailed") }
+            try store.execute("UPDATE jobs SET parent_id=?,document=json_set(document,'$.spec.parentJobId',?,'$.fallbackReason','stereo_master_only') WHERE id=?", params: [.text(parentID), .text(parentID), .text(id)])
+            if parent.state == "paused" { _ = try store.transitionRenderJob(parentID, to: "cancelling") }
+            if parent.state != "failed" { _ = try store.transitionRenderJob(parentID, to: "cancelled") }
+            return (child.result ?? [:]).merging(["parentJobId": parentID, "fallbackDSP": "true", "task": "master_only"]) { _, new in new }
+        }
+    }
+
     public func snapshotPluginContextAndModels(projectID: String) throws -> (pluginContext: SnapshotPluginContext, verifiedModelPins: [JSONValue], modelSources: [String: String], hasVerifiedSeparationModel: Bool) {
         let settingsRows = try query("SELECT document, revision FROM plugin_settings WHERE key='global'")
         var globalAuto = false
@@ -186,6 +212,7 @@ extension DatabaseStore {
 
     public func claimNextRenderJob() throws -> RenderJobRecord? {
         try inTransaction {
+            let storageLease = try acquireStorageLease()
             if try pluginHostIsBusy() { return nil }
             let paused = try query("SELECT json_extract(document,'$.paused') FROM settings WHERE key='queue.control'")
             if paused.first?.first == .int(1) { return nil }
@@ -193,7 +220,8 @@ extension DatabaseStore {
             guard busy.isEmpty else { return nil }
             let rows = try query("SELECT id FROM jobs WHERE (state='queued' OR (state='paused' AND json_extract(document,'$.resumeRequested')=1)) AND COALESCE(json_extract(document,'$.recoveryHold'),0)=0 ORDER BY queue_order,rowid LIMIT 1")
             guard let row=rows.first,case .text(let id)=row[0] else { return nil }
-            let job = try transitionRenderJob(id,to:"preflight")
+            var job = try transitionRenderJob(id,to:"preflight")
+            job.storageLease = storageLease
             try execute("UPDATE jobs SET document=json_set(document,'$.ownerPID',?) WHERE id=?",params:[.int(Int64(ProcessInfo.processInfo.processIdentifier)),.text(id)])
             return job
         }
@@ -248,6 +276,7 @@ extension DatabaseStore {
             let next=UUID().uuidString
             spec["jobId"] = .string(next);spec["attempt"] = .integer(attempt);spec["parentJobId"] = .string(id)
             spec["state"] = .string("queued");spec["createdAt"] = .string(ISO8601DateFormatter().string(from:Date()))
+            let outputRequirements = metadata["outputRequirements"]
             metadata = [
                 "spec": .object(spec),
                 "sources": metadata["sources"] ?? .object([:]),
@@ -256,6 +285,7 @@ extension DatabaseStore {
                 "publication": .string("pending"),
                 "recoveryHold": .bool(false),
             ]
+            if let outputRequirements { metadata["outputRequirements"] = outputRequirements }
             try store.execute("INSERT INTO jobs(id,snapshot_hash,parent_id,state,queue_order,document) VALUES(?,?,?,'queued',(SELECT COALESCE(MAX(queue_order),-1)+1 FROM jobs),?)",params:[.text(next),.text(job.snapshotHash),.text(id),.text(try CanonicalJSON.serialize(JSONValue.object(metadata).foundation))])
             try store.execute("INSERT OR IGNORE INTO job_models(job_id,model_id,version) SELECT ?,model_id,version FROM job_models WHERE job_id=?",params:[.text(next),.text(id)])
             try store.appendRenderEvent(jobID:next,stage:"queued",state:"queued",progress:0)
@@ -273,9 +303,15 @@ extension DatabaseStore {
                 for pid in ids {
                     let rows=try store.query("SELECT revision FROM projects WHERE id=?",params:[.text(pid)])
                     guard let row=rows.first,case .int(let revision)=row[0] else { throw DatabaseError.scopeMismatch }
+                    if ids.count == 1, let expected = request.expectedRevision {
+                        guard request.projectId == nil || request.projectId == pid else { throw DatabaseError.scopeMismatch }
+                        guard Int(revision) == expected else { throw DatabaseError.casConflict(entity: "project:\(pid)", expected: expected) }
+                    }
                     let child=IPCRequestEnvelope(command:"processing.start",projectId:pid,expectedRevision:Int(revision))
                     let response=try store.enqueueRender(child,intentJSON:intentJSON)
-                    guard let id=response.result?["jobId"] else { throw DatabaseError.integrityCheckFailed("Queue job missing") };jobs.append(id)
+                    guard let id=response.result?["jobId"] else { throw DatabaseError.integrityCheckFailed("Queue job missing") }
+                    if let output = request.jsonPayload?["outputRequirements"] { try store.execute("UPDATE jobs SET document=json_set(document,'$.outputRequirements',json(?)) WHERE id=?", params:[.text(try CanonicalJSON.serialize(output.foundation)),.text(id)]) }
+                    jobs.append(id)
                 }
                 return ["jobIdsJson":try CanonicalJSON.serialize(jobs),"count":String(jobs.count)]
             case "queue.reorder":
@@ -305,21 +341,32 @@ extension DatabaseStore {
                 guard let id=request.payload["jobId"],let intent=request.jsonPayload?["intent"] else { throw DatabaseError.invalidMutation("queue.jobAndIntentRequired") }
                 let old=try store.renderJob(id)
                 guard old.state=="queued",let pid=old.document["spec"]?["projectId"]?.string else { throw DatabaseError.invalidMutation("queue.onlyPendingEdit") }
-                let rows=try store.query("SELECT revision FROM projects WHERE id=?",params:[.text(pid)])
-                guard let row=rows.first,case .int(let revision)=row[0] else { throw DatabaseError.scopeMismatch }
-                let temporary=try store.enqueueRender(IPCRequestEnvelope(command:"processing.start",projectId:pid,expectedRevision:Int(revision)),intentJSON:CanonicalJSON.serialize(intent.foundation))
-                guard let temporaryID=temporary.result?["jobId"] else { throw DatabaseError.integrityCheckFailed("Queue replacement missing") }
-                let replacement=try store.renderJob(temporaryID)
-                guard var metadata=replacement.document.object,var spec=metadata["spec"]?.object else { throw DatabaseError.integrityCheckFailed("Queue replacement invalid") }
-                spec["jobId"] = .string(id);spec["createdAt"] = old.document["spec"]?["createdAt"] ?? spec["createdAt"];metadata["spec"] = .object(spec)
-                try store.execute("UPDATE jobs SET snapshot_hash=?,document=? WHERE id=? AND state='queued'",params:[.text(replacement.snapshotHash),.text(try CanonicalJSON.serialize(JSONValue.object(metadata).foundation)),.text(id)])
-                try store.execute("DELETE FROM job_models WHERE job_id=?",params:[.text(id)])
-                try store.execute("INSERT OR IGNORE INTO job_models(job_id,model_id,version) SELECT ?,model_id,version FROM job_models WHERE job_id=?",params:[.text(id),.text(temporaryID)])
-                try store.execute("DELETE FROM job_models WHERE job_id=?",params:[.text(temporaryID)])
-                try store.execute("DELETE FROM job_events WHERE job_id=?",params:[.text(temporaryID)])
-                try store.execute("DELETE FROM jobs WHERE id=?",params:[.text(temporaryID)])
+                guard request.projectId == nil || request.projectId == pid else { throw DatabaseError.scopeMismatch }
+                try ProjectIntent.validate(intent, repoRoot: store.repoRoot)
+                guard intent["task"] == old.document["spec"]?["task"], intent["permissions"] == old.document["spec"]?["intent"]?["permissions"] else { throw DatabaseError.invalidMutation("queue.scopeChangeRequiresNewJob") }
+                guard case .text(let raw) = try store.query("SELECT document FROM snapshots WHERE hash=?", params:[.text(old.snapshotHash)]).first?.first,
+                      var snapshot = try JSONValue.decode(Data(raw.utf8)).object,
+                      var metadata = old.document.object, var spec = metadata["spec"]?.object else { throw DatabaseError.integrityCheckFailed("queue.snapshotMissing") }
+                if let reference = intent["referenceId"]?.string {
+                    guard snapshot["assets"]?.array?.contains(where: { $0["id"] == .string(reference) }) == true,
+                          metadata["sources"]?[reference]?.string != nil,
+                          snapshot["tracks"]?.array?.contains(where: { $0["assetId"] == .string(reference) }) != true else {
+                        throw DatabaseError.invalidMutation("snapshot.referenceMissing")
+                    }
+                }
+                snapshot["intent"] = intent; snapshot.removeValue(forKey:"snapshotHash")
+                let hash = try CanonicalJSON.sha256Hex(of:JSONValue.object(snapshot).foundation)
+                snapshot["snapshotHash"] = .string(hash)
+                let json = try CanonicalJSON.serialize(JSONValue.object(snapshot).foundation)
+                let domain = try JSONValue.decode(Data(contentsOf:store.repoRoot.appendingPathComponent("contracts/domain.schema.json")))
+                try JSONSchemaValidator(root:domain).validate(.object(snapshot))
+                try store.execute("INSERT OR IGNORE INTO snapshots(hash,project_id,revision,document) SELECT ?,project_id,revision,? FROM snapshots WHERE hash=?", params:[.text(hash),.text(json),.text(old.snapshotHash)])
+                try store.execute("INSERT OR IGNORE INTO plugin_snapshot_pins(snapshot_hash,effect_id,installation_id,profile_id,state_artifact_id,document) SELECT ?,effect_id,installation_id,profile_id,state_artifact_id,document FROM plugin_snapshot_pins WHERE snapshot_hash=?",params:[.text(hash),.text(old.snapshotHash)])
+                spec["intent"] = intent; spec["snapshotHash"] = .string(hash); metadata["spec"] = .object(spec)
+                if let output = request.jsonPayload?["outputRequirements"] { metadata["outputRequirements"] = output }
+                try store.execute("UPDATE jobs SET snapshot_hash=?,document=? WHERE id=? AND state='queued'",params:[.text(hash),.text(try CanonicalJSON.serialize(JSONValue.object(metadata).foundation)),.text(id)])
                 try store.appendRenderEvent(jobID:id,stage:"snapshotReplaced",state:"queued",progress:0)
-                return ["jobId":id,"snapshotHash":replacement.snapshotHash,"state":"queued"]
+                return ["jobId":id,"snapshotHash":hash,"state":"queued"]
             default:throw DatabaseError.invalidMutation("queue.unknownCommand")
             }
         }

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+    "before_sha256": "1f1d38e883104a8287da9fd5c11a0c2a575ea8fd3f27b89e33093aaad5b5823f",
+    "after_sha256": "e2ddccab28418721048a32bfa4f5512081e57c557d18e0e5449af7c2d86b1f8d",
+    "qa_sha256": "e2ddccab28418721048a32bfa4f5512081e57c557d18e0e5449af7c2d86b1f8d"
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift",
+    "before_sha256": "13814323b94d889fbdb829f890bf2948f44193c01b5adbd4500d2d5876c79ca4",
+    "after_sha256": "eb2ea3c3d00977740958a0b79918f943444e5d88e12930eada7774fea88eeb04",
+    "qa_sha256": "eb2ea3c3d00977740958a0b79918f943444e5d88e12930eada7774fea88eeb04"
+  }
+]

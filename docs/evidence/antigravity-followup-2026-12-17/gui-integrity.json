@@ -1,0 +1,42 @@
+{
+  "integrity": [
+    [
+      "ok"
+    ]
+  ],
+  "foreign_keys": [],
+  "projects": [
+    [
+      "qa-post-review",
+      6,
+      "E3C046FB-6FF7-40E9-88D2-9873F713F6BD",
+      0
+    ]
+  ],
+  "presets": [
+    [
+      "42AAF0D3-345A-4452-A3B4-D5FFE6CD84D5",
+      "QA Followup Imported"
+    ]
+  ],
+  "jobs": [
+    [
+      "5F6C8E75-62A0-4E4F-94D0-A6E915D26619",
+      "partial",
+      null,
+      null
+    ],
+    [
+      "0D876732-96A9-4600-84D8-399BAB2BDC2A",
+      "partial",
+      null,
+      null
+    ]
+  ],
+  "tracks_unchanged_after_undo": true,
+  "effects_unchanged_after_undo": true,
+  "buses_unchanged_after_undo": true,
+  "routing_edges_unchanged_after_undo": true,
+  "original_versions_preserved": true,
+  "original_snapshots_preserved": true
+}

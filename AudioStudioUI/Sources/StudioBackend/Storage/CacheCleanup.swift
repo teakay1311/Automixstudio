@@ -10,16 +10,14 @@ private struct PendingCacheFile: Codable {
 extension DatabaseStore {
     /// Single source of truth for the managed artifacts root directory (supports `storage.move` for cache/artifacts).
     public func artifactsRootURL() -> URL {
-        if let rows = try? query("SELECT document FROM settings WHERE key='storage.resolved.cache'"),
-           case .text(let path) = rows.first?.first, !path.isEmpty {
-            return URL(fileURLWithPath: path, isDirectory: true).resolvingSymlinksInPath()
-        }
-        return dbURL.deletingLastPathComponent().appendingPathComponent("artifacts", isDirectory: true).resolvingSymlinksInPath()
+        managedStorageRoot("cache")
     }
 
     /// Evicts recreatable cache entries that exceed `maxAgeDays` or total `maxBytes` (LRU by rowid/access),
     /// protecting `refcount > 0`, plugin pins, evidence logs, version artifacts, and source files (`BUG-15`).
     func evictManagedCache(maxBytes: Int64, maxAgeDays: Int) throws -> CacheCleanupReport {
+        let storageLease = try acquireStorageLease()
+        defer { storageLease.closeOnce() }
         let root = artifactsRootURL()
         let cutoff = Date().addingTimeInterval(-Double(max(0, maxAgeDays)) * 86_400.0)
         var removedCount = 0
@@ -68,30 +66,19 @@ extension DatabaseStore {
                 freedBytes += item.bytes
             }
         }
-        // Also sweep expired recreatable quick-preview files in artifacts/previews/
-        let previewsDir = root.appendingPathComponent("previews", isDirectory: true)
-        if let previewFiles = try? FileManager.default.contentsOfDirectory(at: previewsDir, includingPropertiesForKeys: [.isRegularFileKey, .contentModificationDateKey, .fileSizeKey], options: [.skipsHiddenFiles]) {
-            for url in previewFiles {
-                let std = url.standardizedFileURL
-                guard std.path.hasPrefix(previewsDir.path + "/"), std.resolvingSymlinksInPath() == std,
-                      let vals = try? std.resourceValues(forKeys: [.isRegularFileKey, .contentModificationDateKey, .fileSizeKey]),
-                      vals.isRegularFile == true else { continue }
-                let mod = vals.contentModificationDate ?? Date.distantPast
-                let sz = Int64(max(0, vals.fileSize ?? 0))
-                if maxAgeDays >= 0 && mod < cutoff {
-                    if (try? FileManager.default.removeItem(at: std)) != nil {
-                        removedCount += 1
-                        freedBytes += sz
-                    }
-                }
-            }
-        }
+        let retained = try query("SELECT COALESCE(SUM(bytes),0) FROM artifacts WHERE kind IN ('cache','decode','features','temp','preview')")
+        let retainedBytes: Int64 = { if case .int(let n) = retained.first?.first { return max(0, n) }; return 0 }()
+        let previews = try evictManagedPreviews(maxBytes: max(0, maxBytes - retainedBytes), maxAgeDays: maxAgeDays)
+        removedCount += previews.removedEntries
+        freedBytes += previews.freedBytes
         return CacheCleanupReport(removedEntries: removedCount, freedBytes: freedBytes)
     }
 
     /// Cache metadata and the pending-unlink manifest commit together. File removal
     /// follows the commit, so an interrupted cleanup is safe to retry.
     func clearManagedCache() throws -> CacheCleanupReport {
+        let storageLease = try acquireStorageLease()
+        defer { storageLease.closeOnce() }
         let root = artifactsRootURL()
         let key = "cache.cleanup.pending"
         func scoped(_ relative: String) -> URL? {
@@ -169,6 +156,25 @@ extension DatabaseStore {
         }
         try save(remaining)
         if let failure { throw failure }
-        return CacheCleanupReport(removedEntries:removed,freedBytes:freed)
+        let previews = try evictManagedPreviews(maxBytes: 0, maxAgeDays: 0)
+        return CacheCleanupReport(removedEntries:removed + previews.removedEntries,freedBytes:freed + previews.freedBytes)
+    }
+}
+
+extension DatabaseStore {
+    public func managedCacheBytes() throws -> Int64 {
+        let root = artifactsRootURL()
+        let rows = try query("SELECT relative_path FROM artifacts a WHERE kind IN ('cache','decode','features','temp','preview') AND NOT EXISTS(SELECT 1 FROM cache_entries c WHERE c.artifact_id=a.id AND c.refcount>0) AND NOT EXISTS(SELECT 1 FROM version_artifacts v WHERE v.artifact_id=a.id) AND NOT EXISTS(SELECT 1 FROM plugin_saved_pins p WHERE p.state_artifact_id=a.id) AND NOT EXISTS(SELECT 1 FROM plugin_effect_pins p WHERE p.state_artifact_id=a.id) AND NOT EXISTS(SELECT 1 FROM plugin_snapshot_pins p WHERE p.state_artifact_id=a.id) AND NOT EXISTS(SELECT 1 FROM plugin_evidence e WHERE e.log_artifact_id=a.id)")
+        var paths = Set(rows.compactMap { row -> String? in if case .text(let p) = row[0] { return p }; return nil })
+        for row in try query("SELECT document FROM settings WHERE key LIKE 'preview.manifest.v1.%'") {
+            guard case .text(let raw) = row[0], let doc = try? JSONValue.decode(Data(raw.utf8)), doc["phase"] == .string("ready"), let relative = doc["relativePath"]?.string else { continue }
+            for name in doc["files"]?.object?.keys ?? Dictionary<String, JSONValue>().keys { paths.insert(relative + "/" + name) }
+        }
+        return paths.reduce(Int64(0)) { total, path in
+            let file = root.appendingPathComponent(path).standardizedFileURL
+            guard !path.hasPrefix("/"), file.path.hasPrefix(root.path + "/"), file.path == file.resolvingSymlinksInPath().path,
+                  let attributes = try? FileManager.default.attributesOfItem(atPath:file.path), attributes[.type] as? FileAttributeType == .typeRegular else { return total }
+            return total + ((attributes[.size] as? NSNumber)?.int64Value ?? 0)
+        }
     }
 }

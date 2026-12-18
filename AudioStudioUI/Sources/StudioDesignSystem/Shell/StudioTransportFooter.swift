@@ -7,6 +7,7 @@ public struct StudioTransportFooter: View {
     public let isPlaying: Bool
     public let showAB: Bool
     public let abSelected: String
+    public let abStatusText: String?
     public let progressText: String?
     public let progressValue: Double
     public let seekProgress: Double
@@ -25,6 +26,7 @@ public struct StudioTransportFooter: View {
         isPlaying: Bool = false,
         showAB: Bool = false,
         abSelected: String = "B",
+        abStatusText: String? = nil,
         progressText: String? = nil,
         progressValue: Double = 0.62,
         seekProgress: Double = 0.33,
@@ -42,6 +44,7 @@ public struct StudioTransportFooter: View {
         self.isPlaying = isPlaying
         self.showAB = showAB
         self.abSelected = abSelected
+        self.abStatusText = abStatusText
         self.progressText = progressText
         self.progressValue = progressValue
         self.seekProgress = seekProgress
@@ -88,10 +91,12 @@ public struct StudioTransportFooter: View {
                         StudioButton("B", kind: abSelected == "B" ? .primary : .secondary, width: 42, height: 34) {
                             onSelectAB?("B")
                         }
-                        Text(StudioStrings.t("Cùng loudness", language: lang))
+                        Text(abStatusText ?? StudioStrings.t("Cùng loudness", language: lang))
                             .studioFont(11)
                             .foregroundStyle(StudioColors.muted)
                             .padding(.leading, 6)
+                            .lineLimit(2)
+                            .frame(maxWidth: abStatusText == nil ? nil : 200, alignment: .leading)
                     }
                 }
 

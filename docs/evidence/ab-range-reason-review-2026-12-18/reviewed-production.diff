@@ -1,0 +1,11 @@
+--- pre-fix/AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
++++ current/AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
+@@ -269,7 +269,7 @@
+             comparison.measurement = verified ? pinned : nil
+             comparison.status = verified ? "ready" : "unavailable"
+         } else {
+-            comparison.measurement = result.reason == nil ? result : nil
++            comparison.measurement = result
+             comparison.status = result.reason == nil ? "ready" : "unavailable"
+         }
+         comparison.measurementID = nil

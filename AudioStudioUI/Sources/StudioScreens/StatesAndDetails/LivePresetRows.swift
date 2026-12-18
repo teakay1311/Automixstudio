@@ -27,6 +27,9 @@ struct LivePresetRows: View {
                 }
                 Rectangle().fill(StudioColors.line).frame(height: 1)
             }
+            StudioButton("Nhập preset JSON", kind: .secondary, width: 200, height: 34, isDisabled: state.livePresetBusy) {
+                state.dispatchAction("preset.import")
+            }
             StudioButton("Lưu cấu hình hiện tại", kind: .secondary, width: 200, height: 34, isDisabled: state.liveProjectId == nil) {
                 state.activeDialog = .a115_save_preset
             }

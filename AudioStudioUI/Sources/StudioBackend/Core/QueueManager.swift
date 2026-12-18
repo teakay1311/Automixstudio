@@ -7,13 +7,15 @@ public actor QueueManager {
     public init(db:DatabaseStore,resourceManager:ResourceManager,fsm:StateMachineEngine) { self.db=db }
 
     public func listJobs() async throws -> [QueueJobItem] {
-        let rows=try await db.query("SELECT j.id,p.name,j.state,p.id,json_extract(j.document,'$.versionId') FROM jobs j JOIN snapshots s ON s.hash=j.snapshot_hash JOIN projects p ON p.id=s.project_id ORDER BY j.queue_order,j.rowid")
+        let rows=try await db.query("SELECT j.id,p.name,j.state,p.id,json_extract(j.document,'$.versionId'),json_extract(j.document,'$.outputExport.state') FROM jobs j JOIN snapshots s ON s.hash=j.snapshot_hash JOIN projects p ON p.id=s.project_id ORDER BY j.queue_order,j.rowid")
         var items: [QueueJobItem] = rows.compactMap { row in
             guard case .text(let id)=row[0],case .text(let name)=row[1],case .text(let state)=row[2] else { return nil }
             guard case .text(let project) = row[3] else { return nil }
             let version: String? = if case .text(let value) = row[4] { value } else { nil }
             let title = ["completed", "partial"].contains(state) && version != nil ? "Mở kết quả" : ["queued": "Xóa tác vụ", "running": "Tạm dừng", "paused": "Tiếp tục", "failed": "Thử lại", "cancelled": "Thử lại", "partial": "Thử lại"][state] ?? "Chi tiết"
-            return QueueJobItem(id:id,title:name,subtitle:state,actionTitle:title,reorderDisabled:state != "queued",kind:.audio,isPaused:state=="paused",runtimeState:state,projectID:project,versionID:version)
+            let exportState: String? = if case .text(let value) = row[5] { value } else { nil }
+            let subtitle = exportState.map { state + " · export." + $0 } ?? state
+            return QueueJobItem(id:id,title:name,subtitle:subtitle,actionTitle:title,reorderDisabled:state != "queued",kind:.audio,isPaused:state=="paused",runtimeState:state,projectID:project,versionID:version)
         }
         let pluginRows = try await db.query("""
             SELECT j.job_id, c.native_id, c.format, j.state
@@ -21,7 +23,6 @@ public actor QueueManager {
             JOIN plugin_installations i ON i.installation_id = j.installation_id
             JOIN plugin_catalog c ON c.plugin_id = i.plugin_id
             ORDER BY CASE WHEN j.state IN ('running','queued','paused','pause_requested','cancel_requested') THEN 0 ELSE 1 END, j.rowid DESC
-            LIMIT 50
         """)
         for row in pluginRows {
             guard row.count == 4,
@@ -48,7 +49,7 @@ public actor QueueManager {
             items.append(QueueJobItem(
                 id: jid,
                 title: "Quét Plugin · \(displayName)",
-                subtitle: "\(stateLabel) · \(fmt)",
+                subtitle: "\(st) · \(fmt)",
                 actionTitle: actionTitle,
                 reorderDisabled: true,
                 kind: .plugin,
@@ -123,7 +124,13 @@ public actor QueueManager {
                 guard player.isCurrentPlayback(req) else { throw DatabaseError.scopeMismatch }
                 let matchDB = req.jsonPayload?["loudnessMatchDB"]?.number ?? req.payload["loudnessMatchDB"].flatMap(Double.init) ?? player.loudnessMatchGainDB
                 let timeSync = req.jsonPayload?["timeSync"]?.bool ?? req.payload["timeSync"].map { $0 != "false" } ?? player.timeSyncEnabled
-                player.selectAB(stream, loudnessMatchDB: matchDB, timeSync: timeSync)
+                if let enabled = req.nativeLoudnessMatching {
+                    player.selectMatchedAB(stream, enabled: enabled, timeSync: timeSync)
+                } else if player.usesNativeMatching {
+                    player.selectAB(stream, timeSync: timeSync)
+                } else {
+                    player.selectAB(stream, loudnessMatchDB: matchDB, timeSync: timeSync)
+                }
                 let side = player.hasOriginal || player.hasProcessed ? player.selectedStream : stream
                 return .success(requestId: req.requestId, result: ["stream": side.rawValue, "loudnessMatchDB": String(matchDB), "timeSync": String(timeSync)])
             }

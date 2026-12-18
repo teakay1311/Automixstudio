@@ -1,0 +1,288 @@
+--- a/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
++++ b/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
+@@ -422,10 +422,23 @@
+         }
+     }
+ 
++    func noticeOwner(for command: String, payload: [String: String] = [:], state: StudioUIState) -> Int {
++        switch command {
++        case "import.addFile", "ui.chooseFile", "export.chooseFolder", "preset.import", "qc.exportReport":
++            return state.captureToastOperation()
++        case "export.start" where payload["destPath"] == nil:
++            return state.captureToastOperation()
++        case "diagnostics.export" where payload["path"] == nil:
++            return state.captureToastOperation()
++        default:
++            return state.toastOperation(for: command)
++        }
++    }
++
+     func handleUICommand(_ command: String, extraPayload: [String: String] = [:], state: StudioUIState,
+                          reviewedModel: [String: String]? = nil) async {
+         guard let router else { return }
+-        let toastOwner = state.toastOperation(for: command)
++        let toastOwner = noticeOwner(for: command, payload: extraPayload, state: state)
+         let selection = projectSelectionToken
+ 
+         if handleTimelineEdit(command, payload: extraPayload, state: state) { return }
+@@ -496,10 +509,11 @@
+             let selection = projectSelectionToken
+             let panel = NSSavePanel(); panel.nameFieldStringValue = "QC-\(version).json"; panel.allowedContentTypes = [.json]
+             guard panel.runModal() == .OK, let destination = panel.url, projectSelectionToken == selection else { return }
++            let owner = state.beginToastOperation()
+             do {
+                 _ = try await DiagnosticsExporter.exportQC(db: db, projectID: project, versionID: version, to: destination)
+-                if projectSelectionToken == selection { state.toastMessage = "Đã xuất báo cáo QC của phiên bản đã chọn." }
+-            } catch { if projectSelectionToken == selection { state.showError(error.localizedDescription, owner: toastOwner) } }
++                if projectSelectionToken == selection, state.ownsToastOperation(owner) { state.toastMessage = state.t("Đã xuất báo cáo QC của phiên bản đã chọn.") }
++            } catch { if projectSelectionToken == selection { state.showError(error.localizedDescription, owner: owner) } }
+             return
+         case "processing.preview":
+             guard let pid = activeProjectId else { return }
+@@ -601,7 +615,11 @@
+             if state.liveTracks.isEmpty {
+                 state.toastMessage = state.t("Chưa có file âm thanh để phân tích.")
+             } else {
+-                if let error = await analyzeProjectTracks(state: state) { state.toastMessage = error }
++                let project = activeProjectId
++                let error = await analyzeProjectTracks(state: state, noticeOwner: toastOwner)
++                guard activeProjectId == project, projectSelectionToken == selection else { return }
++                if let error { state.showError(error, owner: toastOwner) }
++                else if state.ownsToastOperation(toastOwner) { state.toastMessage = state.t("Đã hoàn tất phân tích âm thanh.") }
+             }
+             return
+         case "project.save":
+@@ -1092,7 +1110,7 @@
+                     idempotencyKey: UUID().uuidString,
+                     jsonPayload: ["installationId": .string(iid), "expectedRevision": .integer(rev)]
+                 ))
+-                if resp.ok { state.toastMessage = "Đã quét plugin: \(resp.result?["support"] ?? "manual")" } else { state.showError(resp.error?.messageKey ?? "Quét thất bại", owner: toastOwner) }
++                if resp.ok { state.toastMessage = "Đã quét plugin: \(resp.result?["support"] ?? "manual")" } else { state.showError(resp.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "plugin.scanFailed", owner: toastOwner) }
+                 await refreshPluginListOnly(state: state)
+             } else {
+                 state.toastMessage = "Hãy chọn plugin trong thư viện trước khi quét."
+@@ -1221,7 +1239,7 @@
+             ))
+             await refreshPluginListOnly(state: state)
+             await refreshQueue(state: state)
+-            if !resp.ok { state.showError(resp.error?.messageKey ?? "\(cmd).failed", owner: toastOwner) }
++            if !resp.ok { state.showError(resp.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "operation.failed", owner: toastOwner) }
+             return
+         case "plugin.ui.diagnose":
+             guard let iid = extraPayload["installationId"], !iid.isEmpty else { return }
+@@ -1293,7 +1311,7 @@
+                 jsonPayload: body
+             ))
+             await refreshQueue(state: state)
+-            if !resp.ok { state.showError(resp.error?.messageKey ?? "\(cmd).failed", owner: toastOwner) }
++            if !resp.ok { state.showError(resp.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "processing.failed", owner: toastOwner) }
+             return
+         case "plugin.ui.picker":
+             guard let pid = activeProjectId,
+@@ -1462,7 +1480,7 @@
+                 if cmd == "plugin.editorClose", resp.error?.messageKey == "plugin.editorSessionExpired" {
+                     activePluginEditorSessionID = nil; state.livePluginEditorEffectID = nil
+                 }
+-                state.showError(resp.error?.messageKey ?? "\(cmd).failed", owner: toastOwner)
++                state.showError(resp.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "operation.failed", owner: toastOwner)
+             }
+             return
+         case "effect.setMode", "effect.setParams", "effect.reset", "effect.lock", "eq.addBand", "eq.removeBand":
+@@ -1537,7 +1555,7 @@
+                 await refreshCurrentProject(state: state)
+                 state.toastMessage = command == "effect.reset" ? "Đã khôi phục thông số mặc định." : "Đã lưu thay đổi hiệu ứng."
+             } else {
+-                state.showError(resp.error?.messageKey ?? "\(ipcCmd).failed", owner: toastOwner)
++                state.showError(resp.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "operation.failed", owner: toastOwner)
+             }
+             return
+         case "automation.deletePoint", "automation.resetSegment", "automation.savePoint":
+@@ -1825,15 +1843,16 @@
+         }
+     }
+ 
+-    private func refreshPresets(state:StudioUIState) async {
+-        guard let router else { return }
+-        let noticeOwner = state.captureToastOperation()
++    @discardableResult private func refreshPresets(state:StudioUIState, noticeOwner: Int? = nil) async -> Bool {
++        guard let router else { return false }
++        let noticeOwner = noticeOwner ?? state.captureToastOperation()
+         let result=await router.dispatch(IPCRequestEnvelope(command:"preset.list",jsonPayload:[:]))
+-        guard result.ok,let raw=result.result?["presetsJson"],let rows=try? JSONValue.decode(Data(raw.utf8)).array else { state.showError(result.error?.messageKey ?? "preset.listFailed", owner: noticeOwner);return }
++        guard result.ok,let raw=result.result?["presetsJson"],let rows=try? JSONValue.decode(Data(raw.utf8)).array else { state.showError(result.error?.messageKey ?? "preset.listFailed", owner: noticeOwner);return false }
+         state.livePresets=rows.compactMap { row in
+             guard let id=row["id"]?.string,let name=row["name"]?.string else { return nil }
+             return LivePresetItem(id:id,name:name,detail:"\(row["intent"]?["task"]?.string ?? "") · \(row["intent"]?["styleTarget"]?.string ?? "")")
+         }
++        return true
+     }
+ 
+     private func handlePresetCommand(_ command:String,payload:[String:String],state:StudioUIState) async {
+@@ -1852,7 +1871,10 @@
+                 let clean = try await db.sanitizeImportedPreset(value)
+                 guard let name = clean["name"]?.string else { return }
+                 let response = await router.dispatch(IPCRequestEnvelope(command:"preset.save",idempotencyKey:UUID().uuidString,jsonPayload:["name":.string(name),"intent":clean["intent"] ?? .null,"importedPreset":clean]))
+-                if response.ok { await refreshPresets(state:state);state.toastMessage="Đã nhập cấu hình." }
++                if response.ok {
++                    let refreshed = await refreshPresets(state:state, noticeOwner:owner)
++                    if refreshed, state.ownsToastOperation(owner) { state.toastMessage=state.t("Đã nhập cấu hình.") }
++                }
+                 else { state.showError(response.error?.messageKey ?? "preset.importFailed", owner:owner) }
+             } catch { state.showError(error.localizedDescription, owner:owner) }
+             return
+@@ -2524,7 +2546,7 @@
+         let projectRate=state.liveProjectSampleRate
+         let selection = projectSelectionToken, intent = UUID()
+         exportPresentationToken = intent
+-        let noticeOwner = state.beginToastOperation()
++        let noticeOwner = state.captureToastOperation()
+         Task { @MainActor in
+             var context: LiveExportContext?
+             do {
+@@ -2554,9 +2576,15 @@
+                 }
+                 let rows=try await db.query("SELECT v.project_id,v.snapshot_hash,q.document FROM render_versions v JOIN qc_reports q ON q.version_id=v.id WHERE v.id=?",params:[.text(versionID)])
+                 guard self.activeProjectId == projectID, self.projectSelectionToken == selection, self.exportPresentationToken == intent else { return }
+-                guard let row=rows.first,case .text(let owner)=row[0],owner==projectID,case .text(let snapshotHash)=row[1],case .text(let qcJSON)=row[2] else { state.toastMessage=state.t("Không tìm thấy kết quả QC của phiên bản này.");return }
++                guard let row=rows.first,case .text(let owner)=row[0],owner==projectID,case .text(let snapshotHash)=row[1],case .text(let qcJSON)=row[2] else {
++                    if state.ownsToastOperation(noticeOwner) { state.showError("Không tìm thấy kết quả QC của phiên bản này.") }
++                    return
++                }
+                 let qc=try JSONValue.decode(Data(qcJSON.utf8))
+-                guard qc["overall"]?.string != "FAIL" else { state.toastMessage=state.t("Phiên bản chưa đạt QC. Hãy xem báo cáo trước khi xuất.");return }
++                guard qc["overall"]?.string != "FAIL" else {
++                    if state.ownsToastOperation(noticeOwner) { state.showError("Phiên bản chưa đạt QC. Hãy xem báo cáo trước khi xuất.") }
++                    return
++                }
+                 var reviewToken:String?
+                 if qc["overall"]?.string=="WARN" {
+                     let alert=NSAlert();alert.alertStyle = .warning
+@@ -2580,7 +2608,7 @@
+                     folderPanel.canChooseFiles = false
+                     folderPanel.canChooseDirectories = true
+                     folderPanel.allowsMultipleSelection = false
+-                    folderPanel.prompt = "Chọn thư mục xuất stem"
++                    folderPanel.prompt = state.t("Chọn thư mục xuất stem")
+                     guard folderPanel.runModal() == .OK, let folder = folderPanel.url else { return }
+                     accessingURL = folder
+                     format = ["mp3", "flac", "aac", "wav"].contains(defaultFmt) ? defaultFmt : "wav"
+@@ -2616,7 +2644,7 @@
+             } catch {
+                 let current = self.activeProjectId == projectID && self.projectSelectionToken == selection
+                 if let context { state.finishLiveExport(context, outcome: .failed(error.localizedDescription), selectionIsCurrent: current) }
+-                else if current, self.exportPresentationToken == intent { state.showError(error.localizedDescription, owner: noticeOwner) }
++                else if current, self.exportPresentationToken == intent, state.ownsToastOperation(noticeOwner) { state.showError(error.localizedDescription) }
+             }
+         }
+     }
+@@ -2626,11 +2654,14 @@
+         panel.nameFieldStringValue = "AutoMix_Diagnostics.txt"
+         panel.allowedContentTypes = [.plainText]
+         if panel.runModal() == .OK, let dest = panel.url {
++            let owner = state.beginToastOperation()
+             Task { @MainActor in
+                 guard let router = self.router else { return }
+                 let token = await router.securityStore.registerExportDestination(dest)
+                 let resp = await router.dispatch(IPCRequestEnvelope(command: "diagnostics.export", idempotencyKey: UUID().uuidString, jsonPayload: ["destinationToken": .string(token), "redacted": .bool(true)]))
+-                if resp.ok { state.toastMessage = "Đã xuất báo cáo: \(dest.lastPathComponent)" } else { state.showError("Lỗi xuất báo cáo") }
++                if resp.ok {
++                    if state.ownsToastOperation(owner) { state.toastMessage = String(format: state.t("Đã xuất báo cáo: %@"), dest.lastPathComponent) }
++                } else { state.showError(resp.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "diagnostics.exportFailed", owner: owner) }
+             }
+         }
+     }
+@@ -2643,16 +2674,18 @@
+     }
+ 
+     private func enqueueImport(_ urls: [URL], state: StudioUIState) {
++        guard !urls.isEmpty else { return }
++        let owner = state.beginToastOperation()
+         let previous = mutationTail, selection = projectSelectionToken
+         mutationTail = Task { @MainActor [weak self] in
+             await previous?.value
+             guard let self, self.projectSelectionToken == selection else { return }
+-            await self.importAudioURLs(urls, state: state)
++            await self.importAudioURLs(urls, state: state, noticeOwner: owner)
+         }
+     }
+ 
+     @discardableResult
+-    private func analyzeProjectTracks(state: StudioUIState) async -> String? {
++    private func analyzeProjectTracks(state: StudioUIState, noticeOwner: Int) async -> String? {
+         guard let router, let projectId = activeProjectId else { return "analysis.projectRequired" }
+         let selection = projectSelectionToken
+         let ana = await router.dispatch(IPCRequestEnvelope(
+@@ -2663,14 +2696,13 @@
+             jsonPayload: ["force": .bool(true)]
+         ))
+         guard projectSelectionToken == selection else { return nil }
+-        guard ana.ok else { return ana.error?.messageKey ?? "analysis.failed" }
++        guard ana.ok else { return ana.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "analysis.failed" }
+         if let revision = ana.result?["revision"].flatMap(Int.init), revision >= activeProjectRevision { activeProjectRevision = revision }
+-        await refreshCurrentProject(state: state)
+-        state.toastMessage = "Đã hoàn tất phân tích âm thanh."
+-        return nil
+-    }
+-
+-    private func importAudioURLs(_ urls: [URL], state: StudioUIState) async {
++        let refreshed = await refreshCurrentProject(state: state, noticeOwner: noticeOwner)
++        return refreshed ? nil : "analysis.failed"
++    }
++
++    private func importAudioURLs(_ urls: [URL], state: StudioUIState, noticeOwner: Int) async {
+         guard let router, let projectId = activeProjectId, !urls.isEmpty else { return }
+         let selection = projectSelectionToken, wasEmpty = state.liveTracks.isEmpty
+         var tokens: [String] = []
+@@ -2681,24 +2713,25 @@
+         guard projectSelectionToken == selection else { return }
+         guard response.ok, let next = response.result?["revision"].flatMap(Int.init), let raw = response.result?["filesJson"],
+               let outcomes = try? JSONValue.decode(Data(raw.utf8)).array, outcomes.count == urls.count else {
+-            await refreshCurrentProject(state: state)
++            await refreshCurrentProject(state: state, noticeOwner: noticeOwner)
+             guard projectSelectionToken == selection else { return }
+-            state.showError(response.error?.messageKey ?? "asset.invalidImportReport"); return
++            state.showError(response.error?.messageKey ?? "asset.invalidImportReport", owner: noticeOwner); return
+         }
+         activeProjectRevision = next
+-        await refreshCurrentProject(state: state)
++        await refreshCurrentProject(state: state, noticeOwner: noticeOwner)
+         guard projectSelectionToken == selection else { return }
+         var failures: [String] = []
+         for (index, outcome) in outcomes.enumerated() {
+             guard projectSelectionToken == selection else { return }
+             if outcome["status"] == .string("failed") {
+-                failures.append("\(urls[index].lastPathComponent): \(outcome["error"]?.string ?? "asset.import.failed")")
++                let error = StudioStrings.localizeError(outcome["error"]?.string.flatMap { $0.isEmpty ? nil : $0 } ?? "asset.import.failed", language: state.language)
++                failures.append("\(urls[index].lastPathComponent): \(error)")
+             }
+         }
+         if outcomes.contains(where: { $0["status"] == .string("imported") }),
+-           let error = await analyzeProjectTracks(state: state) { failures.append(error) }
++           let error = await analyzeProjectTracks(state: state, noticeOwner: noticeOwner) { failures.append(StudioStrings.localizeError(error, language: state.language)) }
+         guard projectSelectionToken == selection else { return }
+-        await refreshCurrentProject(state: state)
++        await refreshCurrentProject(state: state, noticeOwner: noticeOwner)
+         guard projectSelectionToken == selection else { return }
+         if wasEmpty, let first = state.liveTracks.first {
+             do {
+@@ -2708,7 +2741,10 @@
+             catch { failures.append(error.localizedDescription) }
+         }
+         if !state.liveTracks.isEmpty && state.currentRoute == .home { state.currentRoute = .overview(state.liveOverviewVariant) }
+-        state.toastMessage = "Đã nhập \(response.result?["importedCount"] ?? "0") tệp." + (failures.isEmpty ? "" : " Lỗi: " + failures.joined(separator: "; "))
++        guard state.ownsToastOperation(noticeOwner) else { return }
++        let summary = String(format: state.t("Đã nhập %@ tệp."), response.result?["importedCount"] ?? "0")
++        if failures.isEmpty { state.toastMessage = summary }
++        else { state.showError(summary + " " + state.t("Lỗi:") + " " + failures.joined(separator: "; "), owner: noticeOwner) }
+     }
+ 
+     private func emitAndPersistNotification(code: String, scopeKey: String, variables: [String: String] = [:], state: StudioUIState) async {
+@@ -2761,5 +2797,8 @@
+         activeProjectId = projectID; activeProjectRevision = revision
+         projectSelectionToken = UUID()
+     }
++
++    func waitForPendingMutationsForTesting() async { await mutationTail?.value }
++    func holdMutationsForTesting(_ task: Task<Void, Never>) { mutationTail = task }
+ }
+ #endif

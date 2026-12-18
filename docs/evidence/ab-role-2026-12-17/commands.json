@@ -1,0 +1,66 @@
+{
+  "commonEnv": {
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache",
+    "CLANG_MODULE_CACHE_PATH": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache"
+  },
+  "nativeCoreAudio": "Executed outside filesystem sandbox after authorized automatic approval; isolated QA roots",
+  "commands": [
+    {
+      "name": "worker-pair",
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source",
+      "command": "AudioEngine/.venv/bin/python -m pytest -q -s AudioEngine/tests/test_playback_loudness_pair.py",
+      "exit": 0,
+      "log": "python-pair.log"
+    },
+    {
+      "name": "final-build-role-locale",
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+      "command": "swift test --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter 'RoleConfirmationTests|RenderAndLocaleTests'",
+      "qaRoot": "/private/tmp/AutoMixStudio-ABRole-noqilywe/qa-handoff",
+      "exit": 0,
+      "log": "handoff-build-final.log"
+    },
+    {
+      "name": "related-native-regression",
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+      "command": "swift test --skip-build --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter 'PlaybackLoudnessPairTests|PreviewPairTests|QuickPreviewClockTests|MeterTapBoundaryTests|LiveProjectStateRegressionTests|NoticeAndAnalysisTests|StemVersionPlaybackTests|ApprovedRemediationTests.linkedEditsPreviewAndExport'",
+      "qaRoot": "/private/tmp/AutoMixStudio-ABRole-noqilywe/qa-native-final",
+      "exit": 1,
+      "log": "native-final.log",
+      "note": "One new preview fixture lacked snapshotHash/previewPath in its response; production guard correctly rejected it. Fixed fixture; reran the full PlaybackLoudnessPairTests suite successfully."
+    },
+    {
+      "name": "pair-acceptance-after-fixture-fix",
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+      "command": "swift test --skip-build --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter PlaybackLoudnessPairTests",
+      "qaRoot": "/private/tmp/AutoMixStudio-ABRole-noqilywe/qa-pair-acceptance",
+      "exit": 0,
+      "log": "pair-acceptance.log"
+    },
+    {
+      "name": "legacy-and-selection",
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+      "command": "swift test --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter 'PlaybackLayerTests|SelectionPlaybackRegressionTests'",
+      "qaRoot": "/private/tmp/AutoMixStudio-ABRole-noqilywe/qa-legacy-final",
+      "exit": 0,
+      "log": "legacy-selection.log"
+    },
+    {
+      "name": "role-with-linked-effect-routing-automation",
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+      "command": "swift test --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter RoleConfirmationTests",
+      "qaRoot": "/private/tmp/AutoMixStudio-ABRole-noqilywe/qa-linked-role",
+      "exit": 0,
+      "log": "linked-role-final.log"
+    }
+  ],
+  "versions": {
+    "macOS": "27.3 (26C62), arm64",
+    "swift": "6.4.2",
+    "python": "3.13.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pyloudnorm": "0.2.0",
+    "pytest": "9.2.0"
+  }
+}

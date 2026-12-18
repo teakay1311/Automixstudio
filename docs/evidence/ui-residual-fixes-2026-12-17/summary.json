@@ -1,0 +1,52 @@
+{
+  "scope": "Approved five UI/notice/localization residuals",
+  "production_files": 5,
+  "test_files": 2,
+  "baseline_files": 633,
+  "unchanged_baseline_files": 627,
+  "unexpected_changes": [],
+  "corrected_control": {
+    "failed_methods": 6,
+    "assertion_failures": 60,
+    "exit": 1,
+    "note": "Controller, StudioUIState and localization restored from baseline in QA; valid asset/track/master fixture; view helpers current but not exercised by these six probes"
+  },
+  "final_suites": {
+    "FollowupRoutingAndNoticeTests": {
+      "tests": 3,
+      "failures": 0
+    },
+    "PostReviewPresentationTests": {
+      "tests": 7,
+      "failures": 0
+    },
+    "RenderAndLocaleTests": {
+      "tests": 10,
+      "failures": 0
+    },
+    "RoutingDraftRecoveryTests": {
+      "tests": 10,
+      "failures": 0
+    },
+    "NoticeAndAnalysisTests": {
+      "tests": 9,
+      "failures": 0
+    },
+    "SaveCompletionTests": {
+      "tests": 13,
+      "failures": 0
+    }
+  },
+  "final_tests_passed": 52,
+  "final_failures": 0,
+  "final_exit": 0,
+  "DB_fixtures": 21,
+  "metadata_import_CAS_fixtures": 5,
+  "qa_parity_files": 173,
+  "gui_smoke_runs": 0,
+  "DSP_runs": 0,
+  "native_tests_rerun": false,
+  "default_app_data_exists": false,
+  "commit_or_push": false,
+  "temporary_run": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll"
+}

@@ -1,0 +1,284 @@
+[
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/export-recovery-00532DDA-D7B0-46AF-A1B5-9DE85B3A31FF/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": [],
+    "job_count": 6,
+    "linked_jobs": [
+      [
+        "FAIL",
+        "partial",
+        "version",
+        "{\"error\":\"export.interrupted\",\"exportId\":\"auto-FAIL\",\"state\":\"failed\",\"versionId\":\"version\"}"
+      ],
+      [
+        "WARN",
+        "partial",
+        "version",
+        "{\"error\":\"export.interrupted\",\"exportId\":\"auto-WARN\",\"state\":\"failed\",\"versionId\":\"version\"}"
+      ]
+    ],
+    "exports": [
+      [
+        "auto-FAIL",
+        "version",
+        "failed",
+        "export.interrupted",
+        null,
+        "automatic.wav"
+      ],
+      [
+        "auto-WARN",
+        "version",
+        "failed",
+        "export.interrupted",
+        null,
+        "automatic.wav"
+      ]
+    ]
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/export-recovery-0D831B12-4F04-4F75-95AF-A0436D4F6E99/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": [],
+    "job_count": 1,
+    "linked_jobs": [
+      [
+        "job",
+        "completed",
+        "version",
+        "{\"error\":\"export.interrupted\",\"exportId\":\"auto-job\",\"state\":\"failed\",\"versionId\":\"version\"}"
+      ]
+    ],
+    "exports": [
+      [
+        "ACA005A0-0544-456B-95D5-3CDA9F7E1384",
+        "version",
+        "failed",
+        "export.failed",
+        "auto-job",
+        "automatic.wav"
+      ],
+      [
+        "auto-job",
+        "version",
+        "failed",
+        "export.interrupted",
+        null,
+        "automatic.wav"
+      ]
+    ]
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/export-recovery-F14A14BF-D311-447A-9C1C-F0175F5E1D31/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": [],
+    "job_count": 1003,
+    "linked_jobs": [
+      [
+        "after-page",
+        "completed",
+        "version",
+        "{\"error\":\"export.interrupted\",\"exportId\":\"auto-after-page\",\"state\":\"failed\",\"versionId\":\"version\"}"
+      ],
+      [
+        "busy",
+        "completed",
+        "version",
+        "{\"error\":\"export.interrupted\",\"exportId\":\"auto-busy\",\"state\":\"failed\",\"versionId\":\"version\"}"
+      ]
+    ],
+    "exports": [
+      [
+        "auto-after-page",
+        "version",
+        "failed",
+        "export.interrupted",
+        null,
+        "automatic.wav"
+      ],
+      [
+        "auto-busy",
+        "version",
+        "failed",
+        "export.interrupted",
+        null,
+        "automatic.wav"
+      ]
+    ]
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/export-recovery-39E24621-B8D6-42FD-B64F-30C6A9A01018/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": [],
+    "job_count": 1,
+    "linked_jobs": [
+      [
+        "job",
+        "completed",
+        "version",
+        "{\"error\":\"export.interrupted\",\"exportId\":\"auto-job\",\"state\":\"failed\",\"versionId\":\"version\"}"
+      ]
+    ],
+    "exports": [
+      [
+        "auto-job",
+        "version",
+        "failed",
+        "export.interrupted",
+        null,
+        "automatic.wav"
+      ]
+    ]
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/export-recovery-1080342A-BD73-4C86-84AD-768DC18B7274/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": [],
+    "job_count": 1,
+    "linked_jobs": [
+      [
+        "job",
+        "completed",
+        "version",
+        "{\"error\":\"export.interrupted\",\"exportId\":\"auto-job\",\"state\":\"failed\",\"versionId\":\"version\"}"
+      ]
+    ],
+    "exports": [
+      [
+        "auto-job",
+        "version",
+        "failed",
+        "export.interrupted",
+        null,
+        "automatic.wav"
+      ]
+    ]
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/export-recovery-E0FA4A49-3C46-4F29-893B-4753DD4424C7/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": [],
+    "job_count": 4,
+    "linked_jobs": [
+      [
+        "cancelled",
+        "completed",
+        "version",
+        "{\"error\":\"original-outcome\",\"exportId\":\"auto-cancelled\",\"state\":\"cancelled\",\"versionId\":\"version\"}"
+      ],
+      [
+        "completed",
+        "completed",
+        "version",
+        "{\"error\":\"original-outcome\",\"exportId\":\"auto-completed\",\"state\":\"completed\",\"versionId\":\"version\"}"
+      ],
+      [
+        "failed",
+        "completed",
+        "version",
+        "{\"error\":\"original-outcome\",\"exportId\":\"auto-failed\",\"state\":\"failed\",\"versionId\":\"version\"}"
+      ],
+      [
+        "partial",
+        "completed",
+        "version",
+        "{\"error\":\"original-outcome\",\"exportId\":\"auto-partial\",\"state\":\"partial\",\"versionId\":\"version\"}"
+      ]
+    ],
+    "exports": [
+      [
+        "auto-cancelled",
+        "version",
+        "cancelled",
+        "original-outcome",
+        null,
+        "automatic.wav"
+      ],
+      [
+        "auto-completed",
+        "version",
+        "completed",
+        "original-outcome",
+        null,
+        "automatic.wav"
+      ],
+      [
+        "auto-failed",
+        "version",
+        "failed",
+        "original-outcome",
+        null,
+        "automatic.wav"
+      ],
+      [
+        "auto-partial",
+        "version",
+        "partial",
+        "original-outcome",
+        null,
+        "automatic.wav"
+      ]
+    ]
+  },
+  {
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/export-recovery-02C6BB12-64BB-466C-A8EB-828C025EC09D/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": [],
+    "job_count": 2,
+    "linked_jobs": [
+      [
+        "valid",
+        "completed",
+        "version",
+        "{\"error\":\"export.interrupted\",\"exportId\":\"auto-valid\",\"state\":\"failed\",\"versionId\":\"version\"}"
+      ]
+    ],
+    "exports": [
+      [
+        "auto-job",
+        "version",
+        "failed",
+        "export.interrupted",
+        null,
+        null
+      ],
+      [
+        "auto-valid",
+        "version",
+        "failed",
+        "export.interrupted",
+        null,
+        "automatic.wav"
+      ]
+    ]
+  }
+]

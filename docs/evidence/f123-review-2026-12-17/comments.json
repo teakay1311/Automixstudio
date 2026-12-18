@@ -1,0 +1,10 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "content": "F2 chưa đầy đủ: trên Overview, nếu render của đúng revision sau Lưu commit trong lúc project.inspect đang chờ, DB đã renderStale=false/currentVersionId mới nhưng điều kiện PID/token/revision/route/selectedVersion vẫn đúng; dòng 598 phục hồi wasStale=true cũ. Fixture dùng handleUICommand(project.save), backend Save, finishRenderJob và projectArchive thật: revision=1, DB stale=0, UI stale=true. Ca cùng timing ở Results và ca không có render đều đạt. Khi chuyển tab Results, cờ này làm hiện trạng thái cũ và nút Xử lý lại. Cần giữ trạng thái hydrate khi nguồn render/currentVersionId đã đổi; chỉ phục hồi trình bày cũ khi kết quả render vẫn cùng ngữ cảnh, giữ fallback legacy và historical.",
+    "start_line": 596,
+    "end_line": 599,
+    "category": "bug",
+    "severity": "medium"
+  }
+]

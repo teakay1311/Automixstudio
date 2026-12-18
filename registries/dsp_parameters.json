@@ -3858,7 +3858,7 @@
             "en": "Region"
           },
           "type": [
-            "string",
+            "object",
             "null"
           ],
           "reference": "region",
@@ -3866,7 +3866,22 @@
           "control": "picker",
           "automatable": false,
           "lockable": true,
-          "invalidates": "target_dsp"
+          "invalidates": "target_dsp",
+          "required": [
+            "startFrame",
+            "endFrame"
+          ],
+          "properties": {
+            "startFrame": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "endFrame": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
         }
       ],
       "modes": [
@@ -3945,7 +3960,7 @@
             "en": "Region"
           },
           "type": [
-            "string",
+            "object",
             "null"
           ],
           "reference": "region",
@@ -3953,7 +3968,22 @@
           "control": "picker",
           "automatable": false,
           "lockable": true,
-          "invalidates": "target_dsp"
+          "invalidates": "target_dsp",
+          "required": [
+            "startFrame",
+            "endFrame"
+          ],
+          "properties": {
+            "startFrame": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "endFrame": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
         }
       ],
       "modes": [

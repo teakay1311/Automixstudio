@@ -14,9 +14,34 @@ public struct OverviewWorkspaceView: View {
     }
 
     private var isProcessing: Bool { StudioRenderEnvironment.isSnapshotMode ? variant == .a06_processing : state.liveActiveJobID != nil }
-    private var isMissingModel: Bool { variant == .a05_missing_model }
+    private var isMissingModel: Bool { StudioRenderEnvironment.isSnapshotMode ? variant == .a05_missing_model : state.liveTask == "separate_only" && !state.liveHasSeparationModel }
     private var isFullSong: Bool { variant == .a04_full_song || variant == .a05_missing_model }
     private var isMultitrack: Bool { variant == .a03_multitrack }
+
+    private var taskLabel: String {
+        StudioRenderEnvironment.isSnapshotMode ? (isFullSong ? "Mastering" : "Mix & Master") : state.t(["mix_master":"Mix & Master", "mix_only":"Chỉ Mixing", "master_only":"Chỉ Mastering", "restore_only":"Chỉ phục hồi", "separate_only":"Chỉ tách nhạc"][state.liveTask] ?? state.liveTask)
+    }
+
+    var primaryActionTitle: String {
+        if !StudioRenderEnvironment.isSnapshotMode, !isProcessing {
+            return isMissingModel ? state.t("Tải model") : state.t("Xử lý") + " · " + taskLabel
+        }
+        return isProcessing ? "Hủy xử lý" : (isMissingModel ? "Chờ lựa chọn model / DSP" : (isFullSong ? "Tự động Mastering" : "Tự động Mix & Master"))
+    }
+
+    func performPrimaryAction() {
+        if isProcessing {
+            state.activeDialog = .a46_cancel_job
+        } else if !StudioRenderEnvironment.isSnapshotMode, isMissingModel {
+            state.openModelDialog()
+        } else if !StudioRenderEnvironment.isSnapshotMode {
+            state.pinnedArtboard = nil
+            state.dispatchAction("processing.start", payload: ["profile": state.liveSelectedMasteringProfile])
+        } else {
+            state.pinnedArtboard = nil
+            state.currentRoute = .results(stale: false)
+        }
+    }
 
     private var kindLabel: String {
         if isFullSong { return state.t("Bài nhạc hoàn chỉnh") }
@@ -61,10 +86,6 @@ public struct OverviewWorkspaceView: View {
     public var body: some View {
         let sampleRate = StudioRenderEnvironment.isSnapshotMode ? "48 kHz" : "\(state.liveProjectSampleRate) Hz"
         let sub = "\(kindLabel) · \(trackItems.count) track · \(sampleRate) · " + state.t(isProcessing ? "Đang xử lý" : "Đã lưu")
-        let taskVal = isFullSong ? "Mastering" : "Mix & Master"
-        let primaryCTA = isProcessing
-            ? "Hủy xử lý"
-            : (isMissingModel ? "Chờ lựa chọn model / DSP" : (isFullSong ? "Tự động Mastering" : "Tự động Mix & Master"))
 
         StudioShellView(
             title: state.selectedProjectName,
@@ -83,10 +104,10 @@ public struct OverviewWorkspaceView: View {
             VStack(alignment: .leading, spacing: 18) {
                 StudioConfigBar(
                     items: [
-                        StudioConfigItem(label: "Công việc", value: taskVal),
-                        StudioConfigItem(label: "Chế độ", value: "Thông minh"),
-                        StudioConfigItem(label: "Phong cách", value: "Tự động"),
-                        StudioConfigItem(label: "Âm lượng", value: "Tự động")
+                        StudioConfigItem(label: "Công việc", value: taskLabel),
+                        StudioConfigItem(label: "Chế độ", value: StudioRenderEnvironment.isSnapshotMode ? "Thông minh" : state.t(["fast":"Nhanh", "smart":"Thông minh", "professional":"Chuyên nghiệp"][state.liveMode] ?? state.liveMode)),
+                        StudioConfigItem(label: "Phong cách", value: StudioRenderEnvironment.isSnapshotMode ? "Tự động" : state.liveSelectedMasteringProfile),
+                        StudioConfigItem(label: "Âm lượng", value: StudioRenderEnvironment.isSnapshotMode ? "Tự động" : state.liveLoudnessLabel)
                     ],
                     isLocked: isProcessing,
                     onSelectItem: { _ in state.currentRoute = .tableOrDetail(.a92_processing_modes) },
@@ -104,6 +125,11 @@ public struct OverviewWorkspaceView: View {
                     }
                 }
 
+                if !StudioRenderEnvironment.isSnapshotMode && isMissingModel && !trackItems.isEmpty {
+                    StudioNoticeBanner(title: state.t("Cần model tách nhạc"),
+                        body: state.t("Tải model tách nhạc đã xác minh để tiếp tục công việc này."), kind: .warn,
+                        actionTitle: state.t("Tải model")) { state.openModelDialog() }
+                }
                 if !StudioRenderEnvironment.isSnapshotMode && trackItems.isEmpty {
                     StudioNoticeBanner(
                         title: state.t("Dự án chưa có tệp âm thanh"),
@@ -115,7 +141,7 @@ public struct OverviewWorkspaceView: View {
                     }
                 } else if isFullSong {
                     stereoWaveformCard
-                    if isMissingModel {
+                    if isMissingModel && StudioRenderEnvironment.isSnapshotMode {
                         StudioNoticeBanner(
                             title: "Cần model tách giọng hát",
                             body: "Tải model hoặc tiếp tục mastering stereo không tách stem.",
@@ -124,7 +150,7 @@ public struct OverviewWorkspaceView: View {
                         HStack(spacing: 10) {
                             Spacer()
                             StudioButton("Dùng DSP", kind: .secondary, width: 142, height: 36) {
-                                state.dispatchAction("processing.fallbackDSP", payload: ["jobId": state.liveActiveJobID ?? ""])
+                                state.dispatchAction("processing.fallbackDSP")
                             }
                             StudioButton("Tải model", kind: .primary, width: 136, height: 36) {
                                 state.openModelDialog()
@@ -258,7 +284,7 @@ public struct OverviewWorkspaceView: View {
             }
         } footer: {
             StudioTransportFooter(
-                primaryTitle: primaryCTA,
+                primaryTitle: primaryActionTitle,
                 secondaryTitle: isProcessing ? nil : "Nghe thử nhanh",
                 isPlaying: state.isPlaying,
                 progressText: isProcessing ? (StudioRenderEnvironment.isSnapshotMode ? "Đang cân bằng track · 62%" : StudioStrings.jobStatus(state.liveJobStageLabel, language: state.language)) : nil,
@@ -274,17 +300,7 @@ public struct OverviewWorkspaceView: View {
                         state.dispatchAction("processing.preview")
                     }
                 },
-                onPrimary: {
-                    if isProcessing {
-                        state.activeDialog = .a46_cancel_job
-                    } else if !StudioRenderEnvironment.isSnapshotMode {
-                        state.pinnedArtboard = nil
-                        state.dispatchAction("processing.start", payload: ["profile": state.liveSelectedMasteringProfile])
-                    } else {
-                        state.pinnedArtboard = nil
-                        state.currentRoute = .results(stale: false)
-                    }
-                }
+                onPrimary: { performPrimaryAction() }
             )
         }
     }

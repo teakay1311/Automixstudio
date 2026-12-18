@@ -10,6 +10,7 @@ public actor AudioEngineBridge {
     private let repoRoot: URL
     private var isWorkerReady: Bool = false
     private var launchTask: Task<Void, Error>?
+    private var launchGeneration = UUID()
     private var analyses: [String: (projectID: String?, worker: AudioEngineBridge, task: Task<IPCResponseEnvelope, Error>)] = [:]
 
     public init(db: DatabaseStore, repoRoot: URL = RegistryLoader.locateRepoRoot()) {
@@ -26,39 +27,163 @@ public actor AudioEngineBridge {
         if let existing = launchTask {
             return try await existing.value
         }
+        let identity = UUID()
+        launchGeneration = identity
         let task = Task { [self] in
-            if await self.worker.isRunning && self.isWorkerReady { return }
-            try await self.startWorker()
+            let running = await self.worker.isRunning
+            guard launchGeneration == identity else { throw CancellationError() }
+            if running && self.isWorkerReady { return }
+            try await self.startWorker(generation: identity)
         }
         launchTask = task
         do {
             try await task.value
-            launchTask = nil
+            if launchGeneration == identity { launchTask = nil }
         } catch {
-            launchTask = nil
+            if launchGeneration == identity { launchTask = nil }
             throw error
         }
     }
 
-    private func startWorker() async throws {
+    private func startWorker(generation: UUID) async throws {
+        try Task.checkCancellation()
+        guard launchGeneration == generation else { throw CancellationError() }
         guard let runtime = RuntimeLocator.python(repoRoot: repoRoot) else { throw WorkerSupervisorError.processNotRunning }
         try await worker.launch(executableURL: runtime.executable, arguments: ["-m", "AudioEngine.worker_main"], workingDirectory: runtime.workingDirectory)
+        guard launchGeneration == generation else { throw CancellationError() }
         let hello = try await worker.sendAndReceiveData(jsonData: Data(#"{"op":"hello"}"#.utf8), timeoutSeconds: 5)
+        try Task.checkCancellation()
+        guard launchGeneration == generation else { throw CancellationError() }
         let response = try decodeJSON(hello)
         guard response["ok"] as? Bool == true, response["version"] as? String == "6.0" else { await worker.stop(); throw WorkerSupervisorError.launchTokenMismatch }
         isWorkerReady = true
     }
 
     public func stopWorker() async {
+        launchGeneration = UUID()
+        isWorkerReady = false
         launchTask?.cancel()
         launchTask = nil
         await worker.stop()
-        isWorkerReady = false
     }
 
     public func callWorkerData(jsonData: Data, timeoutSeconds: TimeInterval = 30.0) async throws -> Data {
         try await ensureWorkerRunning()
         return try await worker.sendAndReceiveData(jsonData: jsonData, timeoutSeconds: timeoutSeconds)
+    }
+
+    /// Native-only, read-only measurement of the installed, verified playback pair.
+    public func measurePlaybackPair(_ request: PlaybackLoudnessRequest, projectID: String,
+                                    versionID: String?, memoryBudgetBytes: Int64 = 4 * 1_073_741_824) async throws -> PlaybackLoudnessMeasurement {
+        let sources = request.sources
+        guard sources.count == 2 else { return .init(gainA: 0, gainB: 0, reason: "unmeasured") }
+        // The existing meter decodes a whole side. Reserve room for its filter/energy arrays;
+        // oversized pairs remain playable at unity instead of risking worker memory pressure.
+        guard memoryBudgetBytes > 0, sources.allSatisfy({
+            Double($0.frames) * Double($0.channels) * 4 * 10 <= Double(memoryBudgetBytes)
+        }) else { return .unavailable }
+        if let versionID {
+            let paths = try await db.verifiedVersionAudioOutputs(versionID: versionID, projectID: projectID)
+            guard paths.original == sources[0].url.path, paths.processed == sources[1].url.path else {
+                throw DatabaseError.scopeMismatch
+            }
+        } else if sources.contains(where: { $0.sha256 == nil }) {
+            return .init(gainA: 0, gainB: 0, reason: "unmeasured")
+        }
+        var hashes: [String] = []
+        var descriptors: [[String: Any]] = []
+        for source in sources {
+            try Task.checkCancellation()
+            guard try PlaybackLoudnessRequest.Source.identity(at: source.url) == source.identity else {
+                throw DatabaseError.integrityCheckFailed("playback.pairChanged")
+            }
+            let hash = try CanonicalJSON.sha256Hex(fileAt: source.url)
+            guard source.sha256 == nil || source.sha256 == hash else { throw DatabaseError.integrityCheckFailed("playback.pairChanged") }
+            hashes.append(hash)
+            descriptors.append(["path": source.url.path, "sha256": hash, "frames": source.frames,
+                                "rate": source.rate, "channels": source.channels])
+        }
+        // Cancellation stops only this measurement, never an import/analysis exchange.
+        let session = independentWorkerSession()
+        let responseData: Data
+        do {
+            responseData = try await session.callWorkerData(jsonData: encodeJSON(["op": "playback.measurePair", "sources": descriptors]), timeoutSeconds: 60)
+        } catch { await session.stopWorker(); throw error }
+        await session.stopWorker()
+        let response = try decodeJSON(responseData)
+        try Task.checkCancellation()
+        for (index, source) in sources.enumerated() {
+            guard try PlaybackLoudnessRequest.Source.identity(at: source.url) == source.identity,
+                  try CanonicalJSON.sha256Hex(fileAt: source.url) == hashes[index] else {
+                throw DatabaseError.integrityCheckFailed("playback.pairChanged")
+            }
+        }
+        guard response["ok"] as? Bool == true else { throw DatabaseError.invalidMutation("playback.measurementFailed") }
+        guard response["status"] as? String == "ready" else {
+            let reason = response["reason"] as? String ?? "unmeasured"
+            return .init(gainA: 0, gainB: 0, reason: ["format", "range", "unmeasured"].contains(reason) ? reason : "unmeasured")
+        }
+        guard response["method"] as? String == "bs1770_pair_v1",
+              let a = response["lufsA"] as? Double, let b = response["lufsB"] as? Double,
+              let ga = response["gainA"] as? Double, let gb = response["gainB"] as? Double,
+              [a,b,ga,gb].allSatisfy(\.isFinite), ga >= -12, gb >= -12, ga <= 0, gb <= 0,
+              abs(ga - (min(a,b)-a)) < 0.001, abs(gb - (min(a,b)-b)) < 0.001 else {
+            throw DatabaseError.invalidMutation("playback.measurementFailed")
+        }
+        return .init(gainA: ga, gainB: gb, reason: nil, sourceHashes: hashes)
+    }
+
+    /// Revalidate the pinned measurement without decoding PCM or touching project data.
+    public func verifyPlaybackPair(_ request: PlaybackLoudnessRequest) async -> PlaybackLoudnessMeasurement {
+        guard let cached = request.cachedMeasurement, let hashes = cached.sourceHashes, hashes.count == 2,
+              request.sources.count == 2, let deadline = request.deadline else { return .unavailable }
+        func unchanged() -> Bool {
+            request.sources.allSatisfy { (try? PlaybackLoudnessRequest.Source.identity(at: $0.url)) == $0.identity }
+        }
+        guard unchanged() else { return .init(gainA: 0, gainB: 0, reason: "changed") }
+        guard ContinuousClock.now < deadline, !Task.isCancelled else {
+            return .init(gainA: 0, gainB: 0, reason: "verificationFailed")
+        }
+        let session = independentWorkerSession()
+        // The watchdog includes launch/hello time; it owns only this session.
+        let watchdog = Task {
+            do { try await ContinuousClock().sleep(until: deadline) } catch { return }
+            await session.stopWorker()
+        }
+        defer { watchdog.cancel() }
+        do {
+            let raw = try await withTaskCancellationHandler {
+                try await session.verifyPairData(request, hashes: hashes, deadline: deadline)
+            } onCancel: { Task { await session.stopWorker() } }
+            await session.stopWorker()
+            try Task.checkCancellation()
+            guard ContinuousClock.now < deadline else { throw WorkerSupervisorError.timeout }
+            guard unchanged() else { return .init(gainA: 0, gainB: 0, reason: "changed") }
+            let response = try decodeJSON(raw)
+            if response["ok"] as? Bool == true, response["status"] as? String == "unavailable",
+               response["reason"] as? String == "changed" { return .init(gainA: 0, gainB: 0, reason: "changed") }
+            guard response["ok"] as? Bool == true, response["status"] as? String == "verified",
+                  response["hashes"] as? [String] == hashes else { throw WorkerSupervisorError.invalidFrame }
+            return cached
+        } catch {
+            await session.stopWorker()
+            return .init(gainA: 0, gainB: 0, reason: unchanged() ? "verificationFailed" : "changed")
+        }
+    }
+
+    private func verifyPairData(_ request: PlaybackLoudnessRequest, hashes: [String],
+                                deadline: ContinuousClock.Instant) async throws -> Data {
+        try Task.checkCancellation()
+        guard ContinuousClock.now < deadline else { throw WorkerSupervisorError.timeout }
+        try await ensureWorkerRunning()
+        try Task.checkCancellation()
+        let remaining = ContinuousClock.now.duration(to: deadline).components
+        let seconds = Double(remaining.seconds) + Double(remaining.attoseconds) / 1e18
+        guard seconds > 0 else { throw WorkerSupervisorError.timeout }
+        let sources = zip(request.sources, hashes).map { ["path": $0.0.url.path, "sha256": $0.1] }
+        // Send directly: a watchdog stop must never trigger another launch.
+        return try await worker.sendAndReceiveData(jsonData: encodeJSON(["op": "playback.verifyPair",
+            "sources": sources, "timeoutSeconds": min(10, seconds)]), timeoutSeconds: seconds)
     }
 
     private nonisolated func encodeJSON(_ dict: [String: Any]) throws -> Data {
@@ -92,10 +217,7 @@ public actor AudioEngineBridge {
     private func validateParameters(_ patch: [String: JSONValue], definitions: [String: JSONValue]) throws {
         for (key, value) in patch {
             guard let definition = definitions[key] else { throw DatabaseError.invalidMutation("effect.unknownParameter") }
-            var shape: [String: JSONValue] = [:]
-            for field in ["type", "enum"] { shape[field] = definition[field] }
-            shape["minimum"] = definition["min"]; shape["maximum"] = definition["max"]
-            do { try JSONSchemaValidator(root: .object(shape)).validate(value) }
+            do { try NativeParameterSchema.validate(value, definition: definition) }
             catch { throw DatabaseError.invalidMutation("effect.invalidParameter") }
         }
     }
@@ -322,7 +444,16 @@ public actor AudioEngineBridge {
                 .text(encoded),
             ])]
         }
-        return try await db.requestTransaction(req) { [checks, statements, rowID] store in
+        return try await db.requestTransaction(req) { [checks, statements, rowID, parameters, targetTrack] store in
+            for key in ["pitch.region", "timing.region"] where parameters[key] != nil && parameters[key] != .null {
+                let bounds = try store.query("SELECT t.document,a.document,p.sample_rate FROM tracks t JOIN assets a ON a.id=t.asset_id JOIN projects p ON p.id=t.project_id WHERE t.project_id=? AND t.id=COALESCE(?,(SELECT target_track_id FROM effects WHERE id=? AND project_id=?))", params: [.text(pid), targetTrack.map(SQLiteValue.text) ?? .null, .text(rowID), .text(pid)])
+                guard let row = bounds.first, case .text(let tr) = row[0], case .text(let ar) = row[1], case .int(let projectRate) = row[2], projectRate > 0 else { throw DatabaseError.invalidMutation("effect.regionRequiresTrack") }
+                let track = try JSONValue.decode(Data(tr.utf8)), asset = try JSONValue.decode(Data(ar.utf8))
+                let rate = Double(projectRate)
+                let offset = track["offsetFrames"]?.integer ?? Int64(((track["offsetMs"]?.number ?? 0) * rate / 1000).rounded())
+                let length = Int64(((asset["frames"]?.number ?? 0) * rate / (asset["sampleRate"]?.number ?? asset["rate"]?.number ?? rate)).rounded())
+                guard let start = parameters[key]?["startFrame"]?.integer, let end = parameters[key]?["endFrame"]?.integer, start >= offset, end <= offset + length else { throw DatabaseError.invalidMutation("effect.regionOutsideTrack") }
+            }
             let next = try store.mutateProject(projectID: pid, expectedRevision: revision, checks: checks, statements: statements)
             return ["effectId": rowID, "effectType": kind, "revision": String(next), "persisted": "true"]
         }

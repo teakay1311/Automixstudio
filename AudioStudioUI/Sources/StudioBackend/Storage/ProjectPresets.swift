@@ -93,15 +93,16 @@ extension DatabaseStore {
                 let root = archive?.tables["projects"]?.first
                 let project: JSONValue
                 if case .text(let raw) = root?["document"] { project = try JSONValue.decode(Data(raw.utf8)) } else { project = .object([:]) }
-                guard var intent = (request.jsonPayload?["intent"] ?? ProjectIntent.read(document: project)).object else { throw DatabaseError.invalidMutation("preset.intentRequired") }
+                let imported = try request.jsonPayload?["importedPreset"].map { try store.sanitizeImportedPreset($0) }
+                guard var intent = (imported?["intent"] ?? request.jsonPayload?["intent"] ?? ProjectIntent.read(document: project)).object else { throw DatabaseError.invalidMutation("preset.intentRequired") }
                 intent["permissions"] = .array([]); intent["referenceId"] = .null
                 let now = ISO8601DateFormatter().string(from: Date())
                 let created: JSONValue
                 if case .text(let raw) = previous.first?.first { created = try store.presetDocument(raw)["createdAt"] ?? .string(now) } else { created = .string(now) }
-                let targets = try archive.map { try store.capturedPresetTargets($0) } ?? []
+                let targets = try imported?["roleParams"]?["targets"]?.array ?? archive.map { try store.capturedPresetTargets($0) } ?? []
                 let document: JSONValue = .object(["id": .string(id), "name": .string(name), "schemaVersion": .integer(1),
-                    "intent": .object(intent), "policies": .object([:]),
-                    "roleParams": .object(["sourceProjectId": request.projectId.map(JSONValue.string) ?? .null, "targets": .array(targets)]),
+                    "intent": .object(intent), "policies": imported?["policies"] ?? .object([:]),
+                    "roleParams": .object(["sourceProjectId": imported == nil ? (request.projectId.map(JSONValue.string) ?? .null) : .null, "targets": .array(targets)]),
                     "createdAt": created, "updatedAt": .string(now)])
                 try store.validatePreset(document)
                 let json = try CanonicalJSON.serialize(document.foundation)
@@ -187,5 +188,41 @@ extension DatabaseStore {
             }
         }
         return statements
+    }
+}
+
+extension DatabaseStore {
+    /// Canonical JSON import is data. It cannot import permission, source or plugin ownership.
+    public func sanitizeImportedPreset(_ value: JSONValue) throws -> JSONValue {
+        let schema = try JSONValue.decode(Data(contentsOf:repoRoot.appendingPathComponent("contracts/domain.schema.json")))
+        try JSONSchemaValidator(root:schema).validate(value,schema:.object(["$ref":.string("#/$defs/preset")]))
+        var intent = value["intent"]!.object!
+        intent["permissions"] = .array([]); intent["referenceId"] = .null
+        var targets: [JSONValue] = []
+        guard let sourceTargets = value["roleParams"]?["targets"]?.array else { throw DatabaseError.invalidMutation("preset.invalidTargets") }
+        for target in sourceTargets {
+            guard let kind = target["kind"]?.string, ["track","bus"].contains(kind), let effects = target["effects"]?.array else { throw DatabaseError.invalidMutation("preset.invalidTarget") }
+            var cleaned: [JSONValue] = []
+            for effect in effects {
+                let type = effect["type"]?.string ?? effect["effectType"]?.string ?? effect["effectId"]?.string
+                if ["external_plugin","reference"].contains(type ?? "") { continue }
+                var native = try NativeEffectState.read(effect,repoRoot:repoRoot)
+                var params = native["params"]?.object ?? [:]
+                let registry = try JSONValue.decode(Data(contentsOf:repoRoot.appendingPathComponent("registries/dsp_parameters.json")))
+                let definitions = registry["effects"]?.array?.first { $0["id"]?.string == native["type"]?.string }?["parameters"]?.array ?? []
+                for definition in definitions where definition["reference"] != nil {
+                    if let id = definition["id"]?.string { params[id] = definition["default"] ?? .null }
+                }
+                native["params"] = .object(params)
+                cleaned.append(.object(native))
+            }
+            targets.append(.object(["kind":.string(kind),"role":target["role"] ?? .string("other"),"name":target["name"] ?? .string(""),"busType":target["busType"] ?? .string("group"),"effects":.array(cleaned)]))
+        }
+        var clean = value.object!
+        clean["intent"] = .object(intent); clean["roleParams"] = .object(["sourceProjectId":.null,"targets":.array(targets)])
+        // The current preset application has no executable policy/import context.
+        clean["policies"] = .object([:])
+        try validatePreset(.object(clean))
+        return .object(clean)
     }
 }

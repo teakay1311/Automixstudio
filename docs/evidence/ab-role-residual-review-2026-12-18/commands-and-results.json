@@ -1,0 +1,149 @@
+{
+  "review_mode": "delegation",
+  "ocr_version": "1.14.10 (30b06060), darwin/arm64",
+  "root": "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio",
+  "qa": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source",
+  "review_work": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma",
+  "ocr_commands": [
+    {
+      "cwd": "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio",
+      "argv": [
+        "ocr",
+        "delegate",
+        "preview",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "cwd": "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio",
+      "argv": [
+        "ocr",
+        "delegate",
+        "preview",
+        "--format",
+        "json",
+        "--exclude",
+        "AudioEngine/dsp.py,AudioEngine/graph.py,AudioEngine/intent_parser.py,AudioEngine/plugin_probe.py,AudioEngine/role_classifier.py,AudioEngine/snapshot_renderer.py,AudioStudioUI/Package.swift,AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift,AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift,AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift,AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift,AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift,AudioStudioUI/Sources/StudioBackend/Core/ProjectIntent.swift,AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift,AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift,AudioStudioUI/Sources/StudioBackend/Core/StateMachineEngine.swift,AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift,AudioStudioUI/Sources/StudioBackend/IPC/WorkerSupervisor.swift,AudioStudioUI/Sources/StudioBackend/Plugin/NativePluginEditor.swift,AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift,AudioStudioUI/Sources/StudioBackend/Plugin/PluginLogExport.swift,AudioStudioUI/Sources/StudioBackend/Storage/ApplicationSettings.swift,AudioStudioUI/Sources/StudioBackend/Storage/BackupRestoration.swift,AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift,AudioStudioUI/Sources/StudioBackend/Storage/DraftHistory.swift,AudioStudioUI/Sources/StudioBackend/Storage/PluginSettings.swift,AudioStudioUI/Sources/StudioBackend/Storage/ProjectArchive.swift,AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift,AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift,AudioStudioUI/Sources/StudioBackend/Storage/VersionRestoration.swift,AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTrackListView.swift,AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTransportFooter.swift,AudioStudioUI/Sources/StudioFixtures/EffectParamCodec.swift,AudioStudioUI/Sources/StudioFixtures/RegistryLoader.swift,AudioStudioUI/Sources/StudioScreens/CoreFlows/HomeNewProjectView.swift,AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift,AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift,AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift,AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift,AudioStudioUI/Sources/StudioScreens/CoreFlows/ResultsWorkspaceView.swift,AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift,AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift,AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift,AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift,AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift,AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginKnowledgePopupView.swift,AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginLibraryView.swift,AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift,AudioStudioUI/Sources/StudioScreens/StatesAndDetails/InlineStateWorkspaceView.swift,AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LivePresetRows.swift,NativeWorkers/PluginWorker/src/main.cpp,Plugin_Engine/registries/parameter_aliases.json,Plugin_Engine/semantic_validator.py,contracts/ipc_commands.json,contracts/ipc_request.schema.json,registries/dsp_parameters.json,AudioStudioUI/Sources/StudioBackend/Storage/NotificationPersistence.swift,AudioStudioUI/Sources/StudioBackend/Storage/PreviewCache.swift,AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift,AudioStudioUI/Sources/StudioFixtures/LiveWorkflowState.swift,AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LiveRoutingRows.swift,NativeWorkers/tests/run_identity_selection.py,docs/evidence/ab-role-2026-12-17/baseline-manifest.json,docs/evidence/ab-role-2026-12-17/commands.json,docs/evidence/ab-role-2026-12-17/gui-db-invariants.json,docs/evidence/ab-role-2026-12-17/scope-and-parity.json,docs/evidence/ab-role-residual-fix-2026-12-18/baseline-manifest.json,docs/evidence/ab-role-residual-fix-2026-12-18/commands-and-results.json,docs/evidence/ab-role-residual-fix-2026-12-18/database-checks.json,docs/evidence/ab-role-residual-fix-2026-12-18/patch-roundtrip.json,docs/evidence/ab-role-residual-fix-2026-12-18/preservation-and-parity.json,docs/evidence/ab-role-residual-fix-2026-12-18/scope-manifest.json,docs/evidence/ab-role-review-2026-12-17/ABRoleReviewProbes.swift,docs/evidence/ab-role-review-2026-12-17/commands.json,docs/evidence/ab-role-review-2026-12-17/comments.json,docs/evidence/ab-role-review-2026-12-17/file-coverage.json,docs/evidence/ab-role-review-2026-12-17/page-plan-access.json,docs/evidence/ab-role-review-2026-12-17/preview-full.json,docs/evidence/ab-role-review-2026-12-17/preview-scoped.json,docs/evidence/ab-role-review-2026-12-17/probe-db-checks.json,docs/evidence/ab-role-review-2026-12-17/qa-parity-before.json,docs/evidence/ab-role-review-2026-12-17/rules.json,docs/evidence/ab-role-review-2026-12-17/source-unchanged.json,docs/evidence/antigravity-followup-2026-12-17/copy-manifest.json,docs/evidence/antigravity-followup-2026-12-17/final-verification.json,docs/evidence/antigravity-followup-2026-12-17/gui-integrity.json,docs/evidence/antigravity-followup-2026-12-17/native-identity.json,docs/evidence/antigravity-followup-2026-12-17/source-before.json,docs/evidence/antigravity-followup-2026-12-17/static-checks.json,docs/evidence/f123-remediation-2026-12-17/baseline-manifest.json,docs/evidence/f123-remediation-2026-12-17/disk-probe.json,docs/evidence/f123-remediation-2026-12-17/guard10.json,docs/evidence/f123-remediation-2026-12-17/incremental-manifest.json,docs/evidence/f123-remediation-2026-12-17/native-compile-command.json,docs/evidence/f123-remediation-2026-12-17/native-final-result.json,docs/evidence/f123-remediation-2026-12-17/qa-database-evidence.json,docs/evidence/f123-remediation-2026-12-17/qa-source-verification.json,docs/evidence/f123-remediation-2026-12-17/summary.json,docs/evidence/f123-remediation-2026-12-17/swift-final-command.json,docs/evidence/f123-review-2026-12-17/baseline-manifest.json,docs/evidence/f123-review-2026-12-17/checklist.json,docs/evidence/f123-review-2026-12-17/comments.json,docs/evidence/f123-review-2026-12-17/guard10.json,docs/evidence/f123-review-2026-12-17/integrity-summary.json,docs/evidence/f123-review-2026-12-17/native-command.json,docs/evidence/f123-review-2026-12-17/post-review-qa-parity.json,docs/evidence/f123-review-2026-12-17/preview.json,docs/evidence/f123-review-2026-12-17/qa-source-parity.json,docs/evidence/f123-review-2026-12-17/reviewed-diff-manifest.json,docs/evidence/f123-review-2026-12-17/rules.json,docs/evidence/f123-review-2026-12-17/same-revision-render-database.json,docs/evidence/f123-review-2026-12-17/scoped-checklist.json,docs/evidence/f123-review-2026-12-17/scoped-preview.json,docs/evidence/f123-review-2026-12-17/summary.json,docs/evidence/f123-review-2026-12-17/swift-command.json,docs/evidence/followup-review-2026-12-17/app-test-access-seam.swift,docs/evidence/followup-review-2026-12-17/baseline.json,docs/evidence/followup-review-2026-12-17/checklist.json,docs/evidence/followup-review-2026-12-17/comments.json,docs/evidence/followup-review-2026-12-17/final-integrity.json,docs/evidence/followup-review-2026-12-17/guard-runtime.json,docs/evidence/followup-review-2026-12-17/native-compile-command.json,docs/evidence/followup-review-2026-12-17/native-independent/identity_selection.cpp,docs/evidence/followup-review-2026-12-17/native-independent/run_identity_selection.py,docs/evidence/followup-review-2026-12-17/native-real-identities.json,docs/evidence/followup-review-2026-12-17/native-sentinel/identity_selection.cpp,docs/evidence/followup-review-2026-12-17/native-sentinel/run_identity_selection.py,docs/evidence/followup-review-2026-12-17/preview.json,docs/evidence/followup-review-2026-12-17/rules.json,docs/evidence/followup-review-2026-12-17/scoped-checklist.json,docs/evidence/followup-review-2026-12-17/scoped-preview.json,docs/evidence/followup-review-2026-12-17/scoped-rules.json,docs/evidence/followup-review-2026-12-17/summary.json,docs/evidence/import-permission-fix-2026-12-17/SHA256SUMS.json,docs/evidence/import-permission-fix-2026-12-17/baseline-manifest.json,docs/evidence/import-permission-fix-2026-12-17/changed-from-baseline.json,docs/evidence/import-permission-fix-2026-12-17/database-evidence.json,docs/evidence/import-permission-fix-2026-12-17/final-scope-check.json,docs/evidence/import-permission-fix-2026-12-17/green-command.json,docs/evidence/import-permission-fix-2026-12-17/green-exit.json,docs/evidence/import-permission-fix-2026-12-17/initial-compile-exit.json,docs/evidence/import-permission-fix-2026-12-17/qa-parity-before.json,docs/evidence/import-permission-fix-2026-12-17/qa-parity-final.json,docs/evidence/import-permission-fix-2026-12-17/red-command.json,docs/evidence/import-permission-fix-2026-12-17/red-exit.json,docs/evidence/import-permission-fix-2026-12-17/regression-command.json,docs/evidence/import-permission-fix-2026-12-17/regression-exit.json,docs/evidence/import-permission-fix-2026-12-17/run-tests.py,docs/evidence/import-permission-fix-2026-12-17/summary.json,docs/evidence/import-permission-review-2026-12-17/SHA256SUMS.json,docs/evidence/import-permission-review-2026-12-17/baseline-manifest.json,docs/evidence/import-permission-review-2026-12-17/checklist.json,docs/evidence/import-permission-review-2026-12-17/comments.json,docs/evidence/import-permission-review-2026-12-17/database-evidence.json,docs/evidence/import-permission-review-2026-12-17/diff-read-receipt.json,docs/evidence/import-permission-review-2026-12-17/final-verification.json,docs/evidence/import-permission-review-2026-12-17/implementation-scope-verification.json,docs/evidence/import-permission-review-2026-12-17/integrity-summary.json,docs/evidence/import-permission-review-2026-12-17/preview-full.json,docs/evidence/import-permission-review-2026-12-17/preview-scoped.json,docs/evidence/import-permission-review-2026-12-17/qa-parity-after-cleanup.json,docs/evidence/import-permission-review-2026-12-17/qa-parity.json,docs/evidence/import-permission-review-2026-12-17/rules.json,docs/evidence/import-permission-review-2026-12-17/scoped-checklist.json,docs/evidence/import-permission-review-2026-12-17/summary.json,docs/evidence/import-permission-review-2026-12-17/swift-command.json,docs/evidence/import-permission-review-2026-12-17/swift-exit.json,docs/evidence/save-render-state-fix-2026-12-17/baseline-environment.json,docs/evidence/save-render-state-fix-2026-12-17/baseline-manifest.json,docs/evidence/save-render-state-fix-2026-12-17/green-command.json,docs/evidence/save-render-state-fix-2026-12-17/guard10.json,docs/evidence/save-render-state-fix-2026-12-17/incremental-manifest.json,docs/evidence/save-render-state-fix-2026-12-17/qa-database-evidence.json,docs/evidence/save-render-state-fix-2026-12-17/qa-source-parity.json,docs/evidence/save-render-state-fix-2026-12-17/red-command.json,docs/evidence/save-render-state-fix-2026-12-17/summary.json,docs/evidence/save-render-state-review-2026-12-17/SaveFreshnessReviewTests-initial.swift,docs/evidence/save-render-state-review-2026-12-17/checklist.json,docs/evidence/save-render-state-review-2026-12-17/comments.json,docs/evidence/save-render-state-review-2026-12-17/database-evidence.json,docs/evidence/save-render-state-review-2026-12-17/diff-read-receipt.json,docs/evidence/save-render-state-review-2026-12-17/evidence-sha256.json,docs/evidence/save-render-state-review-2026-12-17/guard10.json,docs/evidence/save-render-state-review-2026-12-17/independent-command.json,docs/evidence/save-render-state-review-2026-12-17/integrity-summary.json,docs/evidence/save-render-state-review-2026-12-17/native-command.json,docs/evidence/save-render-state-review-2026-12-17/plan-snapshot.json,docs/evidence/save-render-state-review-2026-12-17/preview-full.json,docs/evidence/save-render-state-review-2026-12-17/preview-scoped.json,docs/evidence/save-render-state-review-2026-12-17/qa-parity-after-cleanup.json,docs/evidence/save-render-state-review-2026-12-17/qa-parity.json,docs/evidence/save-render-state-review-2026-12-17/rules.json,docs/evidence/save-render-state-review-2026-12-17/scoped-checklist.json,docs/evidence/save-render-state-review-2026-12-17/source-baseline.json,docs/evidence/save-render-state-review-2026-12-17/summary.json,docs/evidence/save-render-state-review-2026-12-17/swift-command.json,docs/evidence/save-render-state-review-2026-12-17/workspace-manifest.json,docs/evidence/ui-residual-fixes-2026-12-17/approved-plan.json,docs/evidence/ui-residual-fixes-2026-12-17/baseline-environment.json,docs/evidence/ui-residual-fixes-2026-12-17/baseline-manifest.json,docs/evidence/ui-residual-fixes-2026-12-17/corrected-baseline-fixture.swift,docs/evidence/ui-residual-fixes-2026-12-17/corrected-red-command.json,docs/evidence/ui-residual-fixes-2026-12-17/database-evidence.json,docs/evidence/ui-residual-fixes-2026-12-17/evidence-sha256.json,docs/evidence/ui-residual-fixes-2026-12-17/green-command.json,docs/evidence/ui-residual-fixes-2026-12-17/green-final-command.json,docs/evidence/ui-residual-fixes-2026-12-17/guard10.json,docs/evidence/ui-residual-fixes-2026-12-17/incremental-manifest.json,docs/evidence/ui-residual-fixes-2026-12-17/initial-qa-source-parity.json,docs/evidence/ui-residual-fixes-2026-12-17/localization-manifest.json,docs/evidence/ui-residual-fixes-2026-12-17/protected-logic.json,docs/evidence/ui-residual-fixes-2026-12-17/qa-source-parity.json,docs/evidence/ui-residual-fixes-2026-12-17/red-command.json,docs/evidence/ui-residual-fixes-2026-12-17/summary.json,docs/evidence/ui-residual-fixes-2026-12-17/toolchain.json,docs/evidence/ui-residual-fixes-2026-12-17/worker-hash.json,docs/evidence/ui-residual-review-2026-12-17/baseline-manifest.json,docs/evidence/ui-residual-review-2026-12-17/checklist.json,docs/evidence/ui-residual-review-2026-12-17/comments.json,docs/evidence/ui-residual-review-2026-12-17/database-evidence.json,docs/evidence/ui-residual-review-2026-12-17/diff-read-receipts.json,docs/evidence/ui-residual-review-2026-12-17/evidence-sha256.json,docs/evidence/ui-residual-review-2026-12-17/guard10.json,docs/evidence/ui-residual-review-2026-12-17/independent-command.json,docs/evidence/ui-residual-review-2026-12-17/integrity-summary.json,docs/evidence/ui-residual-review-2026-12-17/preview-full.json,docs/evidence/ui-residual-review-2026-12-17/preview-scoped.json,docs/evidence/ui-residual-review-2026-12-17/qa-parity-after-cleanup.json,docs/evidence/ui-residual-review-2026-12-17/qa-parity.json,docs/evidence/ui-residual-review-2026-12-17/rules.json,docs/evidence/ui-residual-review-2026-12-17/scoped-checklist.json,docs/evidence/ui-residual-review-2026-12-17/summary.json,docs/evidence/ui-residual-review-2026-12-17/swift-command.json",
+        "--background-file",
+        "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/background.md"
+      ],
+      "exit_code": 0
+    },
+    {
+      "cwd": "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio",
+      "argv": [
+        "ocr",
+        "delegate",
+        "rule",
+        "--format",
+        "json",
+        "AudioEngine/worker_main.py",
+        "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+        "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+        "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+        "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+        "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+        "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "swift_env": {
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache",
+    "CLANG_MODULE_CACHE_PATH": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache"
+  },
+  "runs": [
+    {
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+        "--filter",
+        "RoleConfirmation|RenderAndLocaleTests|PlaybackLoudnessPairTests|PlaybackPairVerificationTests|PreviewPairTests|QuickPreviewClockTests|MeterTapBoundaryTests|LiveProjectStateRegressionTests|NoticeAndAnalysisTests|StemVersionPlaybackTests|ApprovedRemediationTests.linkedEditsPreviewAndExport|PlaybackLayerTests|SelectionPlaybackRegressionTests"
+      ],
+      "AUTOMIX_QA_ROOT": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-regression",
+      "exit_code": 0,
+      "log": "swift-regression.log",
+      "source": "current root manifest"
+    },
+    {
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+        "--filter",
+        "R1R2Review"
+      ],
+      "AUTOMIX_QA_ROOT": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-probes",
+      "exit_code": 1,
+      "log": "probes.log",
+      "source": "current root manifest"
+    },
+    {
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+        "--filter",
+        "R1R2ReviewRangeProbe"
+      ],
+      "AUTOMIX_QA_ROOT": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-baseline-control",
+      "exit_code": 0,
+      "log": "baseline-control.log",
+      "source": "exact pre-R1/R2 dirty baseline"
+    },
+    {
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+        "--filter",
+        "R1R2Review"
+      ],
+      "AUTOMIX_QA_ROOT": "/private/tmp/AutoMixStudio-R1R2-review-3og9smma/qa-current-confirmation",
+      "exit_code": 1,
+      "log": "current-confirmation.log",
+      "source": "current root manifest"
+    },
+    {
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source",
+      "argv": [
+        "AudioEngine/.venv/bin/python",
+        "-m",
+        "pytest",
+        "AudioEngine/tests/test_playback_loudness_pair.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "log": "python-regression.log"
+    }
+  ],
+  "production_edits": false,
+  "gui_smoke": "not run; CoreAudio offline/controller/DB/worker and computed UI labels only",
+  "results": {
+    "swift_functions_passed": 58,
+    "python_cases_passed": 24,
+    "additional_probes_passed": 1,
+    "additional_probes_failed": 1,
+    "distinct_defects": 1,
+    "failed_probe_assertions": 3,
+    "baseline_probe_passed": 1,
+    "repeat_current_probe": "same failure and FIFO pass",
+    "production_files_reviewed": 7,
+    "existing_workspace_files_modified": 0
+  }
+}

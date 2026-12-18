@@ -1,0 +1,11 @@
+PAIR 1 44100 {'ok': True, 'status': 'ready', 'method': 'bs1770_pair_v1', 'lufsA': -17.71544022597262, 'lufsB': -23.736040139252246, 'gainA': -6.020599913279625, 'gainB': 0.0} postGainLU 0.0
+.PAIR 2 48000 {'ok': True, 'status': 'ready', 'method': 'bs1770_pair_v1', 'lufsA': -14.705081733263729, 'lufsB': -20.725681646543354, 'gainA': -6.020599913279625, 'gainB': 0.0} postGainLU 0.0
+.PAIR 2 96000 {'ok': True, 'status': 'ready', 'method': 'bs1770_pair_v1', 'lufsA': -14.704842238679385, 'lufsB': -20.725442151959005, 'gainA': -6.02059991327962, 'gainB': 0.0} postGainLU 0.0
+.PAIR 1 44100 {'ok': True, 'status': 'ready', 'method': 'bs1770_pair_v1', 'lufsA': -23.736040139252246, 'lufsB': -17.71544022597262, 'gainA': 0.0, 'gainB': -6.020599913279625} postGainLU 0.0
+.PAIR 2 48000 {'ok': True, 'status': 'ready', 'method': 'bs1770_pair_v1', 'lufsA': -20.725681646543354, 'lufsB': -14.705081733263729, 'gainA': 0.0, 'gainB': -6.020599913279625} postGainLU 0.0
+.PAIR 2 96000 {'ok': True, 'status': 'ready', 'method': 'bs1770_pair_v1', 'lufsA': -20.725442151959005, 'lufsB': -14.704842238679385, 'gainA': 0.0, 'gainB': -6.02059991327962} postGainLU 0.0
+.PAIR 1 44100 {'ok': True, 'status': 'ready', 'method': 'bs1770_pair_v1', 'lufsA': -23.736040139252246, 'lufsB': -23.736040139252246, 'gainA': 0.0, 'gainB': 0.0} postGainLU 0.0
+.PAIR 2 48000 {'ok': True, 'status': 'ready', 'method': 'bs1770_pair_v1', 'lufsA': -20.725681646543354, 'lufsB': -20.725681646543354, 'gainA': 0.0, 'gainB': 0.0} postGainLU 0.0
+.PAIR 2 96000 {'ok': True, 'status': 'ready', 'method': 'bs1770_pair_v1', 'lufsA': -20.725442151959005, 'lufsB': -20.725442151959005, 'gainA': 0.0, 'gainB': 0.0} postGainLU 0.0
+......
+14 passed in 1.17s

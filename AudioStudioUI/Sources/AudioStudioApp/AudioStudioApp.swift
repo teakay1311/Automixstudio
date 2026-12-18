@@ -185,7 +185,8 @@ private struct MainStudioRootView: View {
                 } else if state.activePluginModal != nil {
                     state.activePluginModal = nil
                 } else if state.activeDialog != nil {
-                    state.activeDialog = nil
+                    if state.activeDialog == .a31_track_classify { state.cancelRoleDraft() }
+                    else { state.activeDialog = nil }
                 }
             }
             .onAppear {

@@ -1,0 +1,138 @@
+[
+  {
+    "path": "AudioEngine/intent_parser.py",
+    "before": "d4f8fde1d15cac0195f359a7ada4582f4a2cc63f17fa3795295fe4e297e65408",
+    "after": "fb483fbe511d7e3c3e8a69dd21eb3ef8cf1b3fd240d8fecc34b6e8956229fede"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "before": "348cba172bbebe755f0301d6d3042ed57fb87ca38ead78b71d203cab927e34ae",
+    "after": "08d20b8df58610e8d425f20ee1cc8ede235bdef3a89e2c55337d777a9c7b9555"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift",
+    "before": "0ec2674c62d8e70dcb134502d6cc0ea1e71f4005a33fcb58cd49405edfef53d2",
+    "after": "e047a28f9f17f0b91b52b9bd4fb7cf1fe8a4e9b6c9abf9726b5ba45dedc28c0a"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+    "before": "263f76f3220ebe520b0faa45c81fd8bd717a8ae23d55ab4158dff295f61b29cb",
+    "after": "5ffe955724b14f3eef41669c13dd8a1158c6dee4429662c68d4f93039d26b1d9"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectIntent.swift",
+    "before": "679c2fa21490a7ed1d5cdda085ad914ef15a2a1873dea5f081ad2e1bc29b9180",
+    "after": "9f8b58670e9f4dc013b90f144b29a66444b2657388f61ec5a664d5cf96f85f6e"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+    "before": "a3c19278b68377b4ca6a949cf9810d6a26bc8f30ff7c1f4e4bed99a73eeb540d",
+    "after": "550c4dd1baf4142f5669763682e0c7bedddede72d6612c00e248875fd5483276"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+    "before": "06280dffb77aebd903cca6a21d5d7bad464d20ce9c68bd60ffb53c97878231b3",
+    "after": "ec4da802048eadbd68a7a4b4d7f0ccb5c97bcd58afee070bbdd3c960c7b4caca"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+    "before": "4adf06192e82631e5daa5d336040a984a54a620099c04564833bf2dc7f3192c3",
+    "after": "473778097698072088719aefbb8bf4cd38beb20b2844c1ad0d4380794698ae0e"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTrackListView.swift",
+    "before": "8c56fc9fddabd19495476541333eb43edd75f6b65f4fa388e9b61df503a3a094",
+    "after": "454ea981619e8dfd878e8eb62d8071be0b26fd732ae4f8d5b2093afeffbb80e1"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "before": "1dceca391e4fb41012f16d0fa0624f696b5d6cf28de7722a2c6ea46e7811eeab",
+    "after": "d66de6987fa9f72c5084a36ab3c7c98a0db55db82ed5811174a1992579c1d760"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "before": "e82fff5b920d641d57af3da949bf2e4c3e804ed78d3bbee0e6a3bb44ae9ff9e2",
+    "after": "cfe34cb250ee9691bde60dd2710e80a34a8614f96f7c85f8c9fea55805b7f950"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/HomeNewProjectView.swift",
+    "before": "e48abb919ed31f25038930027a48d875ca92c4927ada3f3480df42bdba85d37c",
+    "after": "ad3257b8fd73523100bf85a921e20d250459c0233add27f21176e5a65ae014cb"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+    "before": "c942ec23b7ef2e696f8a62444e6f8f1d278b4e69b7c95a668033ca050b75df2f",
+    "after": "d6e9bb3c1bad63bf5f273a1ad21e103a142615794a50e713942a71befce780a5"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+    "before": "097b5282d67a4dc79ff37c852aec78fc4d6a090539c7c1c38f70216f1574ee25",
+    "after": "b93cdf22eb1a9e23463d17ea8d01ba228eb167dbe11788f0cc82a92fb4278023"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+    "before": "e05278151cbca0a73a3482ac3bef6eae663c0920b7230b1aed9575023d31bfa3",
+    "after": "8aeab66e3282541ce9492fe56ffe79562718941990ee651a3d52ca4170f6fdfa"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+    "before": "ffe1c2160e023840fac4e126771e073cd6d775dc696d75be6861c142e9a6e22f",
+    "after": "b2d0058a5103b90c150a9c015e4f8e437fc358a44e0928a82dbca7ef1409802f"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+    "before": "4cdfaa868b1620ac9c0b48f636296b9e83815adae919403fe81fb0237686207a",
+    "after": "7499c0be118c7253facc6f07013f556c460f43338aa4344bb2ccd2fa5abb6a84"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LiveRoutingRows.swift",
+    "before": "a71d89797dcc594e3ca9dc6e33232055e4306385b2945709ac5b30be3619773b",
+    "after": "5a377542eb1c32692ffbb45a07ce2c251806e927700e9d2f199322226960cbda"
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift",
+    "before": "d5d2640d91f06792dc9384bc241e45df83a9427e78a14dd6133936cf1c759402",
+    "after": "d04ade2e09dfc4a5534a44c21c451d216b1aca90c7f0b2bed68f9a5a0a52a040"
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioUITests/RoutingDraftRecoveryTests.swift",
+    "before": "464d9ba0c253b83f7790889d7da5a26749b5d7c0b4a0a2babf09f64a1986db55",
+    "after": "76e6b3345adabeea4a9c95744c188d6e16c37ca71fcc5aeb713b2f4dc4a55d94"
+  },
+  {
+    "path": "NativeWorkers/PluginWorker/src/main.cpp",
+    "before": "69ffa5794cbe28bdc64fe9606d398e569e15c9414ff879fd7d28afca96887d86",
+    "after": "7b4cff5434cfa88d9a9ef1f58680a4c2ac983aece06c2650c90afb94edc422d1"
+  },
+  {
+    "path": "Plugin_Engine/semantic_validator.py",
+    "before": "5d46ecdc628d85b10ec13f7f666c631a60e8350d6acfdc41d56467197ed79ec6",
+    "after": "aeb3f5d1cb4083b1d74b72fc1ad051faec3e09f7be839e1bd2ec0fcc038940be"
+  },
+  {
+    "path": "AudioEngine/tests/test_followup_20261217.py",
+    "before": null,
+    "after": "d89e50c13b33212104ba74f7624884cf5c1b0147fb265c9971cd83b4fb3487f3"
+  },
+  {
+    "path": "AudioStudioUI/Tests/StudioBackendTests/QueuedAutoExportWorkflowTests.swift",
+    "before": null,
+    "after": "becf0ef0e8f56411b8743cc69252b89440519231ab9aaa2a1824a87f1467fdaa"
+  },
+  {
+    "path": "NativeWorkers/tests/identity_selection.cpp",
+    "before": null,
+    "after": "d62f3d1bc641829a1e4813cc5399e8809f93733c0453c16e806426383267fd29"
+  },
+  {
+    "path": "NativeWorkers/tests/run_identity_selection.py",
+    "before": null,
+    "after": "1fced0d7a653a6a2927f579433b755953462b7c2d539469e08a9fc4ef5373b93"
+  },
+  {
+    "path": "NativeWorkers/build/PluginWorker_artefacts/PluginWorker",
+    "before": "369a7a3ddb99c0126ce3895e6ec25c6c40f7682ab3e96a1eb6f1bb8561cb53fa",
+    "after": "d3a9fcbb7772c3c40902fbeb1f97d860d3c6c464d4f837224b9ad199fb80d844",
+    "kind": "ignored native build artifact"
+  }
+]

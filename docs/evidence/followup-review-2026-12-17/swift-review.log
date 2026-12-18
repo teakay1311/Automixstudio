@@ -1,0 +1,250 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 414]
+[Planning deferred tasks]
+[1 / 2] StudioScreens-product
+[11 / 22] StudioBackendTests-product
+[13 / 24] StudioBackendTests-product
+[19 / 23] StudioBackendTests-product
+Build complete! (2,38 giây)
+Test Suite 'Selected tests' started at 2026-12-17 15:11:50.392.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 15:11:50.393.
+Test Suite 'FollowupRoutingAndNoticeTests' started at 2026-12-17 15:11:50.393.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testBackgroundReadsPreservePendingMutationNotice]' started.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testBackgroundReadsPreservePendingMutationNotice]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testExistingFootersDispatchSaveUndoAndPresetImport]' started.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testExistingFootersDispatchSaveUndoAndPresetImport]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testLegacyEdgesHydrateCanonicalizeAndRetainDraft]' started.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testLegacyEdgesHydrateCanonicalizeAndRetainDraft]' passed (0.001 seconds).
+Test Suite 'FollowupRoutingAndNoticeTests' passed at 2026-12-17 15:11:50.396.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'LiveModelDialogRegressionTests' started at 2026-12-17 15:11:50.396.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testBug28LocalizationAndErrorKeys]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testBug28LocalizationAndErrorKeys]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingListWarningDoesNotCancelPendingModelOrRepairList]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingListWarningDoesNotCancelPendingModelOrRepairList]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingPreviousToastPreservesPendingModelResponse]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingPreviousToastPreservesPendingModelResponse]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD25ConfirmationDisplaysSelectedModelAndNeverFixtureFallback]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD25ConfirmationDisplaysSelectedModelAndNeverFixtureFallback]' passed (0.010 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD28DeleteDialogDisplaysReviewedProjectInsteadOfFixture]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD28DeleteDialogDisplaysReviewedProjectInsteadOfFixture]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadLeavesModelDataUntranslated]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadLeavesModelDataUntranslated]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadPackFieldsFollowLanguage]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadPackFieldsFollowLanguage]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadTextIsScopedToLiveDownloadDialog]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadTextIsScopedToLiveDownloadDialog]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testEmptyLibraryDistinguishesFilterAndRefreshFailure]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testEmptyLibraryDistinguishesFilterAndRefreshFailure]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testExactVersionConfirmation]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testExactVersionConfirmation]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testInvalidSingleDownloadCannotBecomePackOrReplaceNewSelection]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testInvalidSingleDownloadCannotBecomePackOrReplaceNewSelection]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelActionMessagesSeparateRefreshFromMutation]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelActionMessagesSeparateRefreshFromMutation]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelDismissalNavigationAndRepeatedText]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelDismissalNavigationAndRepeatedText]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelErrorOwnershipAndRecovery]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelErrorOwnershipAndRecovery]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelOutcomesSurviveOverlappingRefreshAndRecovery]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelOutcomesSurviveOverlappingRefreshAndRecovery]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelTransferMessagesPreservePrimaryOutcome]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelTransferMessagesPreservePrimaryOutcome]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPackDoesNotInferEligibilityFromMetadataOrMissingRegistry]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPackDoesNotInferEligibilityFromMetadataOrMissingRegistry]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPauseAndPackWarningsAreIndependent]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPauseAndPackWarningsAreIndependent]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPluginQueuePreservesNamesFormatsAndRawStatus]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPluginQueuePreservesNamesFormatsAndRawStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRecommendedCheckNeverClaimsRuntimeReadiness]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRecommendedCheckNeverClaimsRuntimeReadiness]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRefreshFailureInvalidatesOnlySingleModelConfirmation]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRefreshFailureInvalidatesOnlySingleModelConfirmation]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testReg02RecommendedPackDownloadAndJsonDocumentMetadata]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testReg02RecommendedPackDownloadAndJsonDocumentMetadata]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRepeatedOrdinaryToastIgnoresStaleCloseAndExpiryWithoutCommands]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRepeatedOrdinaryToastIgnoresStaleCloseAndExpiryWithoutCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRuntimeRequiresExplicitWorkerStatus]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRuntimeRequiresExplicitWorkerStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testVersionedBackendAgreesWithSearchAndDialog]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testVersionedBackendAgreesWithSearchAndDialog]' passed (0.001 seconds).
+Test Suite 'LiveModelDialogRegressionTests' passed at 2026-12-17 15:11:50.416.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.018 (0.020) seconds
+Test Suite 'RenderAndLocaleTests' started at 2026-12-17 15:11:50.416.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' passed (0.001 seconds).
+Test Suite 'RenderAndLocaleTests' passed at 2026-12-17 15:11:50.419.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'RoutingDraftRecoveryTests' started at 2026-12-17 15:11:50.419.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' passed (0.000 seconds).
+Test Suite 'RoutingDraftRecoveryTests' passed at 2026-12-17 15:11:50.427.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 15:11:50.427.
+	 Executed 45 tests, with 0 failures (0 unexpected) in 0.031 (0.034) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:11:50.427.
+	 Executed 45 tests, with 0 failures (0 unexpected) in 0.031 (0.035) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:11:50.530.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 15:11:50.532.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 15:11:50.532.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:11:50.532.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:11:50.636.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 15:11:50.637.
+Test Suite 'AntigravityRemediationTests' started at 2026-12-17 15:11:50.637.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupPresetImportDropsLegacyAliasesForForeignEffects]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupPresetImportDropsLegacyAliasesForForeignEffects]' passed (0.674 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupQueueCASRejectsStaleReviewWithoutCreatingJobs]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupQueueCASRejectsStaleReviewWithoutCreatingJobs]' passed (0.946 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupRecoveryMaterializesClaimAndDoesNotRepeatTerminalCancellation]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupRecoveryMaterializesClaimAndDoesNotRepeatTerminalCancellation]' passed (0.136 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupRegionUsesSQLRateAndOffsetWithoutDocumentSampleRate]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupRegionUsesSQLRateAndOffsetWithoutDocumentSampleRate]' passed (1.032 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupTerminalCancellationsDoNotStarveRecoveryLimit]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupTerminalCancellationsDoNotStarveRecoveryLimit]' passed (0.137 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR01FallbackCreatesNewStereoAttemptWithoutMutatingIntentOrParentSnapshot]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR01FallbackCreatesNewStereoAttemptWithoutMutatingIntentOrParentSnapshot]' passed (1.101 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR01LegacyFallbackReadIsPureAndRevisionStable]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR01LegacyFallbackReadIsPureAndRevisionStable]' passed (0.232 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR02RequiredPluginCancellationScopesThroughSnapshotsAndReplays]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR02RequiredPluginCancellationScopesThroughSnapshotsAndReplays]' passed (0.162 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR03StorageCollisionAndActiveLeaseLeaveSettingsUnchanged]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR03StorageCollisionAndActiveLeaseLeaveSettingsUnchanged]' passed (0.164 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR03StorageMoveVerifiesFilesCommitsRootAndKeepsOldRoot]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR03StorageMoveVerifiesFilesCommitsRootAndKeepsOldRoot]' passed (0.234 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR04NotificationPersistsDeduplicatesAndSurvivesReopen]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR04NotificationPersistsDeduplicatesAndSurvivesReopen]' passed (0.097 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR08UndoKeepsCurrentConsentAndCopyDropsHistoricalLedger]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR08UndoKeepsCurrentConsentAndCopyDropsHistoricalLedger]' passed (0.133 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR12CanonicalStateIdentityReusesLegacyArtifactWithoutRewritingIt]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR12CanonicalStateIdentityReusesLegacyArtifactWithoutRewritingIt]' passed (0.093 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR21FailedAndCancelledCheckpointsCreateNewAttemptWhilePausedResumesInPlace]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR21FailedAndCancelledCheckpointsCreateNewAttemptWhilePausedResumesInPlace]' passed (1.167 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR22PreviewLeaseProtectsPlaybackAndCleanupRetainsUnknownFolders]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR22PreviewLeaseProtectsPlaybackAndCleanupRetainsUnknownFolders]' passed (0.131 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR22PreviewLinkedAsSourceCannotBeEvicted]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR22PreviewLinkedAsSourceCannotBeEvicted]' passed (0.127 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24AtomicPublicationCommitsTerminalBeforeLateCancel]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24AtomicPublicationCommitsTerminalBeforeLateCancel]' passed (0.134 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24CancelBeforePublicationWinsAndIsDurable]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24CancelBeforePublicationWinsAndIsDurable]' passed (0.133 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24RecoveryDoesNotReencodeOrDeleteJournalPaths]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24RecoveryDoesNotReencodeOrDeleteJournalPaths]' passed (0.130 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24RetryKeepsSessionOwnershipAndParentHistory]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24RetryKeepsSessionOwnershipAndParentHistory]' passed (0.127 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR25CompositeCursorDoesNotDropEqualQueueOrders]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR25CompositeCursorDoesNotDropEqualQueueOrders]' passed (0.091 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26AutoExportBindsTheActualVersionRunsOnceAndPreservesFailedOutputHistory]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26AutoExportBindsTheActualVersionRunsOnceAndPreservesFailedOutputHistory]' passed (0.126 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26CanonicalPresetImportDropsPermissionsAndForeignOwnership]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26CanonicalPresetImportDropsPermissionsAndForeignOwnership]' passed (0.293 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26QueueEditPreservesFrozenSourcesAndDoesNotWriteProjectOrSettings]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26QueueEditPreservesFrozenSourcesAndDoesNotWriteProjectOrSettings]' passed (1.080 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR33NestedRegionValidationRejectsMalformedValues]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR33NestedRegionValidationRejectsMalformedValues]' passed (0.035 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR33OutOfTrackRegionIsRejectedBeforeCreatingEffect]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR33OutOfTrackRegionIsRejectedBeforeCreatingEffect]' passed (0.850 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR34RejectsUnknownAndTerminalSelfTransitionsButKeepsInstanceCleanup]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR34RejectsUnknownAndTerminalSelfTransitionsButKeepsInstanceCleanup]' passed (0.001 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR35aSettingsRepairPreservesRootsAndRevision]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR35aSettingsRepairPreservesRootsAndRevision]' passed (0.166 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR35BundleIdentityDetectsSameLengthEditWithRestoredMtime]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR35BundleIdentityDetectsSameLengthEditWithRestoredMtime]' passed (0.002 seconds).
+Test Suite 'AntigravityRemediationTests' passed at 2026-12-17 15:12:00.373.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 9.733 (9.736) seconds
+Test Suite 'IndependentFollowupReviewTests' started at 2026-12-17 15:12:00.373.
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testClaimedAutoExportRecoveryStillWorks]' started.
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testClaimedAutoExportRecoveryStillWorks]' passed (0.130 seconds).
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testCommittedAutoExportCannotDisappearBeforeClaim]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioBackendTests/IndependentFollowupReviewTests.swift:28: error: -[StudioBackendTests.IndependentFollowupReviewTests testCommittedAutoExportCannotDisappearBeforeClaim] : XCTAssertNotNil failed - Committed render with auto-export enabled is silently forgotten after restart before claim
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioBackendTests/IndependentFollowupReviewTests.swift:29: error: -[StudioBackendTests.IndependentFollowupReviewTests testCommittedAutoExportCannotDisappearBeforeClaim] : XCTAssertEqual failed: ("0") is not equal to ("1") - Recovery must preserve a retryable attempt or resume the requested export
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testCommittedAutoExportCannotDisappearBeforeClaim]' failed (0.592 seconds).
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testLegacyReadRemainsPureAndPreservesOtherProjects]' started.
+Test Case '-[StudioBackendTests.IndependentFollowupReviewTests testLegacyReadRemainsPureAndPreservesOtherProjects]' passed (0.222 seconds).
+Test Suite 'IndependentFollowupReviewTests' failed at 2026-12-17 15:12:01.317.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.944 (0.944) seconds
+Test Suite 'NativeEditorLifecycleTests' started at 2026-12-17 15:12:01.317.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testAppliedEditorStateUndoRedoKeepsImmutableArtifacts]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testAppliedEditorStateUndoRedoKeepsImmutableArtifacts]' passed (0.278 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testApplyReceiptFailureRollsBackDraftAndNewStateFile]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testApplyReceiptFailureRollsBackDraftAndNewStateFile]' passed (0.236 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testApplyRechecksRevokedInstallationPolicy]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testApplyRechecksRevokedInstallationPolicy]' passed (0.336 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testBundleFingerprintMatchesPythonDirectoryOrder]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testBundleFingerprintMatchesPythonDirectoryOrder]' passed (0.002 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testCrashedEditorWorkerReleasesLeaseAndExpiresReplay]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testCrashedEditorWorkerReleasesLeaseAndExpiresReplay]' passed (0.192 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testDeletingOwnerProjectClosesEditorAndReleasesItsLease]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testDeletingOwnerProjectClosesEditorAndReleasesItsLease]' passed (0.215 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorApplyReadsStateAndParamsCommitsCASAndReplaysWithoutDuplicate]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorApplyReadsStateAndParamsCommitsCASAndReplaysWithoutDuplicate]' passed (0.272 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorApplyRejectsStaleRevisionAndLockedOpaqueChanges]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorApplyRejectsStaleRevisionAndLockedOpaqueChanges]' passed (0.677 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorLeaseBlocksRenderAndScanClaimsAcrossConnectionsUntilCancel]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorLeaseBlocksRenderAndScanClaimsAcrossConnectionsUntilCancel]' passed (0.350 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorOpenReplayRejectsClosedSessionInsteadOfReportingItOpen]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorOpenReplayRejectsClosedSessionInsteadOfReportingItOpen]' passed (0.218 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorOpenUsesIsolatedWorkerAndCancelPreservesDraft]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorOpenUsesIsolatedWorkerAndCancelPreservesDraft]' passed (0.310 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorRejectsChangedStateAndBundleBeforeLaunchingWorker]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testEditorRejectsChangedStateAndBundleBeforeLaunchingWorker]' passed (0.257 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testExitedEditorWorkerReleasesLeaseWithoutAnotherUIRequest]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testExitedEditorWorkerReleasesLeaseWithoutAnotherUIRequest]' passed (0.254 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testFailedOpenReceiptStopsUnacknowledgedWorkerAndReleasesLease]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testFailedOpenReceiptStopsUnacknowledgedWorkerAndReleasesLease]' passed (0.276 seconds).
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testRemovingOwnerEffectClosesItsEditorAndPreservesOtherEffects]' started.
+Test Case '-[StudioBackendTests.NativeEditorLifecycleTests testRemovingOwnerEffectClosesItsEditorAndPreservesOtherEffects]' passed (0.248 seconds).
+Test Suite 'NativeEditorLifecycleTests' passed at 2026-12-17 15:12:05.440.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 4.121 (4.123) seconds
+Test Suite 'StudioBackendTests.xctest' failed at 2026-12-17 15:12:05.440.
+	 Executed 47 tests, with 2 failures (0 unexpected) in 14.798 (14.804) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 15:12:05.440.
+	 Executed 47 tests, with 2 failures (0 unexpected) in 14.798 (14.805) seconds
+REVIEW_UNCLAIMED completed nil exports []
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Linked project/import/intent/render/QC/export workflow" started.
+◇ Suite "Queued render automatically exports its committed version" started.
+◇ Test testLinkedUserWorkflowAndContractGuards() started.
+◇ Test queueAddRendersAndExportsWithoutCallingTheHelper() started.
+✔ Test testLinkedUserWorkflowAndContractGuards() passed after 5.416 seconds.
+✔ Suite "Linked project/import/intent/render/QC/export workflow" passed after 5.417 seconds.
+QUEUED_AUTO_EXPORT 7774BB45-FE8B-4BCC-9326-BFABECBEE95F 08D51041-D80F-4058-93D2-CEF9BF3B3029 object(["versionId": StudioBackend.JSONValue.string("08D51041-D80F-4058-93D2-CEF9BF3B3029"), "error": StudioBackend.JSONValue.null, "exportId": StudioBackend.JSONValue.string("auto-7774BB45-FE8B-4BCC-9326-BFABECBEE95F"), "state": StudioBackend.JSONValue.string("completed")]) [[StudioBackend.SQLiteValue.text("{\"gateCount\":10,\"gates\":[{\"detail\":\"True peak measured at -5.54 dBTP\",\"id\":\"true_peak\",\"status\":\"PASS\",\"threshold\":\"<= -1.0 dBTP\",\"value\":-5.535},{\"detail\":\"Integrated loudness -14.00 LUFS (target -14.0)\",\"id\":\"integrated_lufs\",\"status\":\"PASS\",\"threshold\":\"-14.0 +/- 0.5 LUFS\",\"value\":-14},{\"detail\":\"Loudness range 14.05 LU\",\"id\":\"lra\",\"status\":\"PASS\",\"threshold\":\"2.0 .. 18.0 LU\",\"value\":14.054},{\"detail\":\"Crest factor 17.24 dB\",\"id\":\"crest_factor\",\"status\":\"PASS\",\"threshold\":\">= 6.0 dB\",\"value\":17.243},{\"detail\":\"DC offset 0.00012\",\"id\":\"dc_offset\",\"status\":\"PASS\",\"threshold\":\"<= 0.005\",\"value\":0},{\"detail\":\"Mono fold-down loss 0.00 dB\",\"id\":\"mono_compatibility\",\"status\":\"PASS\",\"threshold\":\"<= 3.0 dB loss\",\"value\":0},{\"detail\":\"Phase correlation 1.00\",\"id\":\"stereo_correlation\",\"status\":\"PASS\",\"threshold\":\">= +0.20\",\"value\":1},{\"detail\":\"Head silence 0.00s, tail silence 0.00s\",\"id\":\"silence_head_tail\",\"status\":\"PASS\",\"threshold\":\"<= 5.0 s\",\"value\":0},{\"detail\":\"Detected 0 digital clipping plateaus\",\"id\":\"clipping_plateaus\",\"status\":\"PASS\",\"threshold\":\"0 plateaus\",\"value\":0},{\"detail\":\"High/low spectral tilt -1.68 dB\",\"id\":\"spectral_tilt\",\"status\":\"PASS\",\"threshold\":\"-18 .. +18 dB\",\"value\":-1.681}],\"integratedLUFS\":-14.000000473607132,\"overall\":\"PASS\",\"truePeakDBTP\":-5.535288057965696}")]]
+✔ Test queueAddRendersAndExportsWithoutCallingTheHelper() passed after 6.859 seconds.
+✔ Suite "Queued render automatically exports its committed version" passed after 6.860 seconds.
+✔ Test run with 2 tests in 2 suites passed after 6.860 seconds.
+Note: Some test targets reported failures:
+  - StudioBackendTests (XCTest)

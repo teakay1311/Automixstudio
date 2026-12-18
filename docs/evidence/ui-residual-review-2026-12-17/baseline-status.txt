@@ -1,0 +1,94 @@
+ M AudioEngine/dsp.py
+ M AudioEngine/graph.py
+ M AudioEngine/intent_parser.py
+ M AudioEngine/plugin_probe.py
+ M AudioEngine/role_classifier.py
+ M AudioEngine/snapshot_renderer.py
+ M AudioEngine/tests/test_remediation_v2_regressions.py
+ M AudioEngine/tests/test_snapshot_graph.py
+ M AudioEngine/worker_main.py
+ M AudioStudioUI/Package.swift
+ M AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
+ M AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProjectIntent.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/StateMachineEngine.swift
+ M AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift
+ M AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift
+ M AudioStudioUI/Sources/StudioBackend/IPC/WorkerSupervisor.swift
+ M AudioStudioUI/Sources/StudioBackend/Plugin/NativePluginEditor.swift
+ M AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift
+ M AudioStudioUI/Sources/StudioBackend/Plugin/PluginLogExport.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/ApplicationSettings.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/BackupRestoration.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/DraftHistory.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/PluginSettings.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/ProjectArchive.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/VersionRestoration.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTrackListView.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
+ M AudioStudioUI/Sources/StudioFixtures/EffectParamCodec.swift
+ M AudioStudioUI/Sources/StudioFixtures/RegistryLoader.swift
+ M AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/HomeNewProjectView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift
+ M AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift
+ M AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift
+ M AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift
+ M AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift
+ M AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginKnowledgePopupView.swift
+ M AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginLibraryView.swift
+ M AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift
+ M AudioStudioUI/Sources/StudioScreens/StatesAndDetails/InlineStateWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LivePresetRows.swift
+ M AudioStudioUI/Tests/StudioBackendTests/AuditRegressionTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/PlanPhase4And5RegressionTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/PluginScanPersistenceTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/PluginSnapshotEligibilityTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/RemediationRegressionTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/WorkerOwnershipRegressionTests.swift
+ M AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift
+ M NativeWorkers/PluginWorker/src/main.cpp
+ M Plugin_Engine/registries/parameter_aliases.json
+ M Plugin_Engine/semantic_validator.py
+ M contracts/ipc_commands.json
+ M contracts/ipc_request.schema.json
+ M registries/dsp_parameters.json
+?? AudioEngine/tests/test_antigravity_20261216.py
+?? AudioEngine/tests/test_followup_20261217.py
+?? AudioStudioUI/Sources/StudioBackend/Storage/NotificationPersistence.swift
+?? AudioStudioUI/Sources/StudioBackend/Storage/PreviewCache.swift
+?? AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift
+?? AudioStudioUI/Sources/StudioFixtures/LiveWorkflowState.swift
+?? AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LiveRoutingRows.swift
+?? AudioStudioUI/Tests/AudioStudioAppTests/
+?? AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift
+?? AudioStudioUI/Tests/StudioBackendTests/ExportRecoveryCompletionTests.swift
+?? AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift
+?? AudioStudioUI/Tests/StudioBackendTests/QueuedAutoExportWorkflowTests.swift
+?? AudioStudioUI/Tests/StudioUITests/AntigravityPresentationTests.swift
+?? AudioStudioUI/Tests/StudioUITests/PostReviewPresentationTests.swift
+?? AudioStudioUI/Tests/StudioUITests/RoutingDraftRecoveryTests.swift
+?? NativeWorkers/tests/
+?? docs/ANTIGRAVITY_FOLLOWUP_IMPLEMENTATION_2026-12-17.md
+?? docs/ANTIGRAVITY_REMEDIATION_2026-12-16.md
+?? docs/F123_IMPLEMENTATION_2026-12-17.md
+?? docs/OPEN_CODE_REVIEW_F123_2026-12-17.md
+?? docs/OPEN_CODE_REVIEW_FOLLOWUP_2026-12-17.md
+?? docs/OPEN_CODE_REVIEW_SAVE_RENDER_2026-12-17.md
+?? docs/POST_REVIEW_FIXES_2026-12-16.md
+?? docs/ROUTING_DRAFT_FIX_2026-12-17.md
+?? docs/SAVE_RENDER_STATE_FIX_2026-12-17.md
+?? docs/UI_RESIDUAL_FIXES_2026-12-17.md
+?? docs/evidence/

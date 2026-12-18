@@ -131,6 +131,7 @@ public struct RefineWorkspaceView: View {
                 isPlaying: state.isPlaying,
                 showAB: true,
                 abSelected: state.abSelection,
+                abStatusText: StudioRenderEnvironment.isSnapshotMode ? nil : state.loudnessStatusText,
                 seekProgress: StudioRenderEnvironment.isSnapshotMode ? 0.33 : state.livePlayheadProgress,
                 timeLabel: StudioRenderEnvironment.isSnapshotMode ? "01:24 / 04:12" : state.liveTimeLabel ?? "00:00 / 00:00",
                 onTogglePlay: { state.togglePlayback() },

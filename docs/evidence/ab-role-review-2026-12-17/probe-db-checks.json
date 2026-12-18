@@ -1,0 +1,52 @@
+{
+  "qa-probes-rendered": {
+    "db": "/private/tmp/AutoMixStudio-ABRole-Review-9g0eqt31/qa-probes-rendered/native-app/studio.sqlite",
+    "revision": [
+      [
+        2
+      ]
+    ],
+    "track": [
+      [
+        "review-track",
+        "review-asset",
+        "review-master",
+        "lead_vocal",
+        1,
+        -2
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "actualJobs": 0
+  },
+  "qa-controls-rendered": {
+    "db": "/private/tmp/AutoMixStudio-ABRole-Review-9g0eqt31/qa-controls-rendered/native-app/studio.sqlite",
+    "revision": [
+      [
+        1
+      ]
+    ],
+    "track": [
+      [
+        "review-track",
+        "review-asset",
+        "review-master",
+        "lead_vocal",
+        0,
+        -2
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeys": [],
+    "actualJobs": 0
+  }
+}

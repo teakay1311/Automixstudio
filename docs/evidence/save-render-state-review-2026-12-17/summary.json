@@ -1,0 +1,43 @@
+{
+  "review_mode": "delegation",
+  "selection_mode": "workspace",
+  "scope": "Latest Save render-state fix, two-file implementation manifest",
+  "full_preview": {
+    "total_files": 170,
+    "reviewable_files": 123,
+    "default_excluded": 47,
+    "reviewed_files": 1,
+    "skipped_files": 122,
+    "coverage_rate": 0.81
+  },
+  "scoped_preview": {
+    "total_files": 170,
+    "reviewable_files": 1,
+    "reviewed_files": 1,
+    "skipped_files": 0,
+    "excluded_files": 169,
+    "coverage_rate": 100
+  },
+  "default_excluded_latest_test": "AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift",
+  "severity_findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "current_tests": {
+    "existing_focused": 40,
+    "independent": 5,
+    "xctest_total": 45,
+    "failures": 0,
+    "native_checks": 11,
+    "native_negative_control_exit": 73
+  },
+  "databases": 10,
+  "source_parity_files": 172,
+  "production_code_modified_during_review": false,
+  "ordinary_single_window_GUI_reproduction_verified": false,
+  "gui_smoke_runs": 0,
+  "DSP_runs": 0,
+  "temp_run": "/private/tmp/AutoMixStudio-SaveRender-review-no6t4cxl"
+}

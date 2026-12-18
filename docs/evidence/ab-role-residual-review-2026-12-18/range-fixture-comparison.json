@@ -1,0 +1,14 @@
+[
+  {
+    "side": "A.wav",
+    "current_sha256": "ece976ea3c12544a3415199fedcbd37f04d5332b5486bcd7c30ce91272edb0cf",
+    "baseline_sha256": "ece976ea3c12544a3415199fedcbd37f04d5332b5486bcd7c30ce91272edb0cf",
+    "identical_bytes": true
+  },
+  {
+    "side": "B.wav",
+    "current_sha256": "fbf84e0f4fb9dafcd61e3678f85e9014b7d68a460f699b5279dcf43fb8ff1378",
+    "baseline_sha256": "fbf84e0f4fb9dafcd61e3678f85e9014b7d68a460f699b5279dcf43fb8ff1378",
+    "identical_bytes": true
+  }
+]

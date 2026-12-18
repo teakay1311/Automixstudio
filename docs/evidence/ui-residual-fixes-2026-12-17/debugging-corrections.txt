@@ -1,0 +1,3 @@
+Initial control used a fixture without a master bus; its 76 assertions must not be counted as valid application evidence. Corrected fixture inserts a master bus and requires the track with XCTUnwrap. Corrected baseline control: six methods, 60 assertions, exit 1.
+Intermediate build corrections: retain shared taskLabel referenced by Overview config; use for-await in the DEBUG test barrier rather than first(where:) actor-isolated closure. Compiler checks and assertions were kept.
+Final source-matched regression: 52 tests, zero failures, exit 0. No GUI, DSP, or full backend/native runtime executed.

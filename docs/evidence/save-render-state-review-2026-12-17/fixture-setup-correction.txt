@@ -1,0 +1,1 @@
+Initial QA-only fixture omitted liveProjectId=A before hydrate(resetPresentation:false). Both independent new tests correctly failed at existing precondition StudioUIState.swift:833 before Save was exercised. Added required fixture project binding; production code unchanged. Initial log retained.

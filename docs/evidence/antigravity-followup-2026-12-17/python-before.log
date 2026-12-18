@@ -1,0 +1,111 @@
+FF..FFF.F                                                                [100%]
+=================================== FAILURES ===================================
+_ test_shared_direction_crosses_middle_absolute_value[gi\u1ea3m \u0111\u1ed3ng th\u1eddi bass 30% v\xe0 vocal 20% v\xe0 punch-expected0] _
+
+text = 'giảm đồng thời bass 30% và vocal 20% và punch'
+expected = {'bass': 30, 'vocal': 20, 'punch': 35}
+
+    @pytest.mark.parametrize("text,expected", [
+        ("giảm đồng thời bass 30% và vocal 20% và punch", {"bass":30,"vocal":20,"punch":35}),
+        ("giảm đồng thời bass và vocal 20% và punch", {"bass":35,"vocal":20,"punch":35}),
+        ("tăng đồng thời bass 30% và vocal 20% và punch", {"bass":30,"vocal":20,"punch":65}),
+    ])
+    def test_shared_direction_crosses_middle_absolute_value(text,expected):
+        result=parse_intent(text)
+        assert result["status"]=="INTENT_OK"
+>       for key,value in expected.items(): assert result["goals"][key]==value
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 65 == 35
+
+AudioEngine/tests/test_followup_20261217.py:16: AssertionError
+_ test_shared_direction_crosses_middle_absolute_value[gi\u1ea3m \u0111\u1ed3ng th\u1eddi bass v\xe0 vocal 20% v\xe0 punch-expected1] _
+
+text = 'giảm đồng thời bass và vocal 20% và punch'
+expected = {'bass': 35, 'vocal': 20, 'punch': 35}
+
+    @pytest.mark.parametrize("text,expected", [
+        ("giảm đồng thời bass 30% và vocal 20% và punch", {"bass":30,"vocal":20,"punch":35}),
+        ("giảm đồng thời bass và vocal 20% và punch", {"bass":35,"vocal":20,"punch":35}),
+        ("tăng đồng thời bass 30% và vocal 20% và punch", {"bass":30,"vocal":20,"punch":65}),
+    ])
+    def test_shared_direction_crosses_middle_absolute_value(text,expected):
+        result=parse_intent(text)
+        assert result["status"]=="INTENT_OK"
+>       for key,value in expected.items(): assert result["goals"][key]==value
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 65 == 35
+
+AudioEngine/tests/test_followup_20261217.py:16: AssertionError
+____________ test_polite_suffix_is_not_an_unknown_instruction[nha] _____________
+
+suffix = 'nha'
+
+    @pytest.mark.parametrize("suffix",["nhé","nha","đi","ạ"])
+    def test_polite_suffix_is_not_an_unknown_instruction(suffix):
+        result=parse_intent("giảm mạnh đồng thời bass và punch "+suffix)
+        control=parse_intent("giảm mạnh đồng thời bass và punch")
+>       assert result["status"]==control["status"]=="INTENT_OK"
+E       AssertionError: assert 'INTENT_AMBIGUOUS' == 'INTENT_OK'
+E         
+E         - INTENT_OK
+E         + INTENT_AMBIGUOUS
+
+AudioEngine/tests/test_followup_20261217.py:22: AssertionError
+__________ test_polite_suffix_is_not_an_unknown_instruction[\u0111i] ___________
+
+suffix = 'đi'
+
+    @pytest.mark.parametrize("suffix",["nhé","nha","đi","ạ"])
+    def test_polite_suffix_is_not_an_unknown_instruction(suffix):
+        result=parse_intent("giảm mạnh đồng thời bass và punch "+suffix)
+        control=parse_intent("giảm mạnh đồng thời bass và punch")
+>       assert result["status"]==control["status"]=="INTENT_OK"
+E       AssertionError: assert 'INTENT_AMBIGUOUS' == 'INTENT_OK'
+E         
+E         - INTENT_OK
+E         + INTENT_AMBIGUOUS
+
+AudioEngine/tests/test_followup_20261217.py:22: AssertionError
+___________ test_polite_suffix_is_not_an_unknown_instruction[\u1ea1] ___________
+
+suffix = 'ạ'
+
+    @pytest.mark.parametrize("suffix",["nhé","nha","đi","ạ"])
+    def test_polite_suffix_is_not_an_unknown_instruction(suffix):
+        result=parse_intent("giảm mạnh đồng thời bass và punch "+suffix)
+        control=parse_intent("giảm mạnh đồng thời bass và punch")
+>       assert result["status"]==control["status"]=="INTENT_OK"
+E       AssertionError: assert 'INTENT_AMBIGUOUS' == 'INTENT_OK'
+E         
+E         - INTENT_OK
+E         + INTENT_AMBIGUOUS
+
+AudioEngine/tests/test_followup_20261217.py:22: AssertionError
+_________ test_bool_evidence_cannot_satisfy_numeric_zero_measurements __________
+
+    def test_bool_evidence_cannot_satisfy_numeric_zero_measurements():
+        plugin=Path(__file__).resolve().parents[2]/"Plugin_Engine"
+        sys.path.insert(0,str(plugin))
+        import semantic_validator as sv
+        import test_semantic as fixtures
+        profile,evidence=fixtures.fixture()
+        assert sv.profile(profile,evidence,fixtures.INST)
+        rows=copy.deepcopy(evidence)
+        changed=0
+        for row in rows:
+            if row["metricId"]=="mapping_roundtrip_normalized" and row["canonicalValue"]==0:
+                row["canonicalValue"]=False;changed+=1
+        assert changed==2
+>       with pytest.raises(ValueError,match="mapping measurement"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+AudioEngine/tests/test_followup_20261217.py:45: Failed
+=========================== short test summary info ============================
+FAILED AudioEngine/tests/test_followup_20261217.py::test_shared_direction_crosses_middle_absolute_value[gi\u1ea3m \u0111\u1ed3ng th\u1eddi bass 30% v\xe0 vocal 20% v\xe0 punch-expected0]
+FAILED AudioEngine/tests/test_followup_20261217.py::test_shared_direction_crosses_middle_absolute_value[gi\u1ea3m \u0111\u1ed3ng th\u1eddi bass v\xe0 vocal 20% v\xe0 punch-expected1]
+FAILED AudioEngine/tests/test_followup_20261217.py::test_polite_suffix_is_not_an_unknown_instruction[nha]
+FAILED AudioEngine/tests/test_followup_20261217.py::test_polite_suffix_is_not_an_unknown_instruction[\u0111i]
+FAILED AudioEngine/tests/test_followup_20261217.py::test_polite_suffix_is_not_an_unknown_instruction[\u1ea1]
+FAILED AudioEngine/tests/test_followup_20261217.py::test_bool_evidence_cannot_satisfy_numeric_zero_measurements
+6 failed, 3 passed in 0.09s

@@ -1,0 +1,185 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[2 / 11] StudioDesignSystem
+[4 / 13] StudioDesignSystem
+[9 / 18] StudioDesignSystem
+[18 / 27] StudioDesignSystem
+[22 / 31] StudioFixtures
+[26 / 35] StudioScreens
+[27 / 36] StudioScreens
+[30 / 39] StudioBackend
+[31 / 40] StudioBackend
+[34 / 43] AudioStudioApp
+[35 / 44] AudioStudioApp
+[40 / 48] AudioStudioApp-product
+[41 / 49] StudioFixtures
+[54 / 60] StudioScreens
+[55 / 60] StudioScreens
+[59 / 65] AudioStudioApp
+[64 / 71] AudioStudioApp-product
+[66 / 72] AudioStudioApp-product
+[69 / 72] AudioStudioAppTests-product
+[72 / 75] AudioStudioAppTests-product
+[75 / 81] AudioStudioAppTests-product
+[78 / 80] AudioStudioAppTests-product
+[83 / 98] StudioScreens-product
+[87 / 100] StudioSnapshotTests-product
+[97 / 111] StudioUITests-product
+[98 / 111] StudioSnapshotTests-product
+[110 / 122] StudioBackendTests-product
+[112 / 122] StudioBackendTests-product
+[113 / 122] StudioUITests-product
+[115 / 122] StudioSnapshotTests-product
+[118 / 123] StudioBackendTests-product
+[119 / 126] StudioUITests-product
+[121 / 127] StudioBackendTests-product
+[123 / 127] StudioBackendTests-product
+Build complete! (84,62 giây)
+Test Suite 'Selected tests' started at 2026-12-17 20:51:12.287.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 20:51:12.288.
+Test Suite 'FollowupRoutingAndNoticeTests' started at 2026-12-17 20:51:12.288.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testBackgroundReadsPreservePendingMutationNotice]' started.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testBackgroundReadsPreservePendingMutationNotice]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testExistingFootersDispatchSaveUndoAndPresetImport]' started.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testExistingFootersDispatchSaveUndoAndPresetImport]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testLegacyEdgesHydrateCanonicalizeAndRetainDraft]' started.
+Test Case '-[StudioUITests.FollowupRoutingAndNoticeTests testLegacyEdgesHydrateCanonicalizeAndRetainDraft]' passed (0.001 seconds).
+Test Suite 'FollowupRoutingAndNoticeTests' passed at 2026-12-17 20:51:12.292.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'PostReviewPresentationTests' started at 2026-12-17 20:51:12.292.
+Test Case '-[StudioUITests.PostReviewPresentationTests testCancelledExportRetryKeepsOriginAndOldCallbackCannotCancelNewAttempt]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testCancelledExportRetryKeepsOriginAndOldCallbackCannotCancelNewAttempt]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportCompletionPreservesNewNoticeAndCurrentRenderStaleness]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportCompletionPreservesNewNoticeAndCurrentRenderStaleness]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportSuccessAndFailureReturnToWorkingScreenAndClearActiveID]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportSuccessAndFailureReturnToWorkingScreenAndClearActiveID]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testLateCancellationNoticeStillBelongsToTheSameExport]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testLateCancellationNoticeStillBelongsToTheSameExport]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testNavigationProjectChangeAndNewerExportOwnTheirPresentation]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testNavigationProjectChangeAndNewerExportOwnTheirPresentation]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingCycleAndLockedOrMissingTargetsNeverDispatch]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingCycleAndLockedOrMissingTargetsNeverDispatch]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingPartialNoticeTranslatesAndRetainsError]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingPartialNoticeTranslatesAndRetainsError]' passed (0.000 seconds).
+Test Suite 'PostReviewPresentationTests' passed at 2026-12-17 20:51:12.295.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'RenderAndLocaleTests' started at 2026-12-17 20:51:12.295.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' passed (0.010 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' passed (0.001 seconds).
+Test Suite 'RenderAndLocaleTests' passed at 2026-12-17 20:51:12.310.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.014 (0.015) seconds
+Test Suite 'RoutingDraftRecoveryTests' started at 2026-12-17 20:51:12.310.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' passed (0.000 seconds).
+Test Suite 'RoutingDraftRecoveryTests' passed at 2026-12-17 20:51:12.316.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 20:51:12.317.
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.026 (0.028) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:51:12.317.
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.026 (0.029) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:51:12.422.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 20:51:12.423.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 20:51:12.423.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:51:12.423.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:51:12.528.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 20:51:12.529.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 20:51:12.529.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:51:12.529.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:51:12.631.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 20:51:12.632.
+Test Suite 'NoticeAndAnalysisTests' started at 2026-12-17 20:51:12.632.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' passed (0.295 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' passed (0.274 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' passed (0.133 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' passed (0.133 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' passed (1.057 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' passed (0.549 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' passed (0.132 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' passed (0.133 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' passed (0.139 seconds).
+Test Suite 'NoticeAndAnalysisTests' passed at 2026-12-17 20:51:15.477.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2.844 (2.845) seconds
+Test Suite 'SaveCompletionTests' started at 2026-12-17 20:51:15.477.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness]' passed (0.149 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testInspectFailureDoesNotReportSuccessfulSynchronization]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testInspectFailureDoesNotReportSuccessfulSynchronization]' passed (0.130 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace]' passed (0.797 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyStaleAndHistoricalSelectionsStayStale]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyStaleAndHistoricalSelectionsStayStale]' passed (0.265 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testMalformedRefreshCannotReplaceANewerNotice]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testMalformedRefreshCannotReplaceANewerNotice]' passed (0.139 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewerRevisionHydratesWithoutRestoringOldStaleState]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewerRevisionHydratesWithoutRestoringOldStaleState]' passed (0.132 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewNoticeAndChangedPresentationArePreserved]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewNoticeAndChangedPresentationArePreserved]' passed (0.264 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRealSavePreservesStoredRenderStateAndDoesNotAddUndoEntry]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRealSavePreservesStoredRenderStateAndDoesNotAddUndoEntry]' passed (0.138 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces]' passed (0.556 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState]' passed (0.537 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump]' passed (1.334 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringHistoryAwaitCannotApplyOldCompletion]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringHistoryAwaitCannotApplyOldCompletion]' passed (0.139 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringInspectAndSwitchBackCannotApplyOldCompletion]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringInspectAndSwitchBackCannotApplyOldCompletion]' passed (0.254 seconds).
+Test Suite 'SaveCompletionTests' passed at 2026-12-17 20:51:20.312.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 4.834 (4.835) seconds
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-17 20:51:20.313.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 7.678 (7.681) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:51:20.313.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 7.678 (7.682) seconds

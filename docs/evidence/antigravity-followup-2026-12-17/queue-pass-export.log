@@ -1,0 +1,40 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 1]
+[2 / 7] StudioBackendTests-product
+[5 / 10] StudioBackendTests-product
+[9 / 12] StudioBackendTests-product
+[11 / 15] StudioBackendTests-product
+Build complete! (2,84 giây)
+Test Suite 'Selected tests' started at 2026-12-17 15:05:12.882.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 15:05:12.883.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 15:05:12.883.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:05:12.883.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:05:12.975.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 15:05:12.976.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 15:05:12.976.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:05:12.976.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:05:13.046.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 15:05:13.047.
+Test Suite 'AntigravityRemediationTests' started at 2026-12-17 15:05:13.047.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupTerminalCancellationsDoNotStarveRecoveryLimit]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupTerminalCancellationsDoNotStarveRecoveryLimit]' passed (0.155 seconds).
+Test Suite 'AntigravityRemediationTests' passed at 2026-12-17 15:05:13.202.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.155 (0.155) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 15:05:13.202.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.155 (0.155) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:05:13.202.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.155 (0.156) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Queued render automatically exports its committed version" started.
+◇ Test queueAddRendersAndExportsWithoutCallingTheHelper() started.
+QUEUED_AUTO_EXPORT 326A1CAE-4DCA-4B72-A2B4-3BB789583A3C 7A16E0DD-37AE-474D-9CAF-C893D9E650E6 object(["error": StudioBackend.JSONValue.null, "versionId": StudioBackend.JSONValue.string("7A16E0DD-37AE-474D-9CAF-C893D9E650E6"), "exportId": StudioBackend.JSONValue.string("auto-326A1CAE-4DCA-4B72-A2B4-3BB789583A3C"), "state": StudioBackend.JSONValue.string("completed")]) [[StudioBackend.SQLiteValue.text("{\"gateCount\":10,\"gates\":[{\"detail\":\"True peak measured at -5.54 dBTP\",\"id\":\"true_peak\",\"status\":\"PASS\",\"threshold\":\"<= -1.0 dBTP\",\"value\":-5.535},{\"detail\":\"Integrated loudness -14.00 LUFS (target -14.0)\",\"id\":\"integrated_lufs\",\"status\":\"PASS\",\"threshold\":\"-14.0 +/- 0.5 LUFS\",\"value\":-14},{\"detail\":\"Loudness range 14.05 LU\",\"id\":\"lra\",\"status\":\"PASS\",\"threshold\":\"2.0 .. 18.0 LU\",\"value\":14.054},{\"detail\":\"Crest factor 17.24 dB\",\"id\":\"crest_factor\",\"status\":\"PASS\",\"threshold\":\">= 6.0 dB\",\"value\":17.243},{\"detail\":\"DC offset 0.00012\",\"id\":\"dc_offset\",\"status\":\"PASS\",\"threshold\":\"<= 0.005\",\"value\":0},{\"detail\":\"Mono fold-down loss 0.00 dB\",\"id\":\"mono_compatibility\",\"status\":\"PASS\",\"threshold\":\"<= 3.0 dB loss\",\"value\":0},{\"detail\":\"Phase correlation 1.00\",\"id\":\"stereo_correlation\",\"status\":\"PASS\",\"threshold\":\">= +0.20\",\"value\":1},{\"detail\":\"Head silence 0.00s, tail silence 0.00s\",\"id\":\"silence_head_tail\",\"status\":\"PASS\",\"threshold\":\"<= 5.0 s\",\"value\":0},{\"detail\":\"Detected 0 digital clipping plateaus\",\"id\":\"clipping_plateaus\",\"status\":\"PASS\",\"threshold\":\"0 plateaus\",\"value\":0},{\"detail\":\"High/low spectral tilt -1.68 dB\",\"id\":\"spectral_tilt\",\"status\":\"PASS\",\"threshold\":\"-18 .. +18 dB\",\"value\":-1.681}],\"integratedLUFS\":-14.000000473607132,\"overall\":\"PASS\",\"truePeakDBTP\":-5.535288057965696}")]]
+✔ Test queueAddRendersAndExportsWithoutCallingTheHelper() passed after 6.676 seconds.
+✔ Suite "Queued render automatically exports its committed version" passed after 6.676 seconds.
+✔ Test run with 1 test in 1 suite passed after 6.676 seconds.

@@ -1,0 +1,226 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[1 / 11]
+[2 / 12] StudioDesignSystem
+[4 / 14] StudioDesignSystem
+[9 / 19] StudioFixtures
+[18 / 28] StudioDesignSystem
+[20 / 29] StudioFixtures
+[24 / 33] StudioScreens
+[25 / 34] StudioScreens
+[28 / 37] StudioBackend
+[29 / 38] StudioBackend
+[35 / 43] AudioStudioApp-product
+[36 / 44] AudioStudioApp-product
+[38 / 47] AudioStudioApp
+[39 / 48] AudioStudioApp
+[44 / 51] StudioFixtures
+[48 / 55] StudioBackend
+[49 / 56] StudioBackend
+[56 / 63] StudioBackend
+[68 / 75] StudioScreens
+[74 / 81] AudioStudioApp
+[79 / 87] AudioStudioApp-product
+[81 / 88] AudioStudioApp-product
+[84 / 88] AudioStudioAppTests-product
+[85 / 88] AudioStudioAppTests-product
+[90 / 93] AudioStudioAppTests-product
+[96 / 98] AudioStudioAppTests-product
+[98 / 98] AudioStudioAppTests-product
+[111 / 130] StudioSnapshotTests-product
+[121 / 141] StudioUITests-product
+[124 / 142] StudioBackendTests-product
+[133 / 154] StudioBackendTests-product
+[134 / 154] StudioBackendTests-product
+[137 / 154] StudioBackendTests-product
+[138 / 154] StudioUITests-product
+[140 / 154] StudioSnapshotTests-product
+[142 / 154] StudioBackendTests-product
+[148 / 155] StudioSnapshotTests-product
+[149 / 155] StudioBackendTests-product
+[151 / 155] StudioBackendTests-product
+Build complete! (104,54 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PlaybackPairVerificationTests started.
+◇ Suite PlaybackLoudnessPairTests started.
+◇ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() started.
+◇ Test changedFileInvalidatesReadyMeasurement() started.
+◇ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() started.
+◇ Test playRendersUnityThenVerifiesPinnedHashesAndRejectsSameMetadataReplacement() started.
+◇ Test timeoutCancellationToggleAndLateResultsNeverRestoreStaleGain() started.
+◇ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() started.
+◇ Test bridgeHonorsExpiredAndCancelledVerificationWithoutWorkerOrMutation() started.
+2026-12-17 23:38:05.288 swiftpm-testing-helper[33753:2659424] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 23:38:05.300 swiftpm-testing-helper[33753:2659424] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 23:38:05.327 swiftpm-testing-helper[33753:2659424] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 23:38:05.338 swiftpm-testing-helper[33753:2659424] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 23:38:05.369 swiftpm-testing-helper[33753:2659424] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 23:38:05.380 swiftpm-testing-helper[33753:2659424] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test timeoutCancellationToggleAndLateResultsNeverRestoreStaleGain() passed after 0.429 seconds.
+✔ Test changedFileInvalidatesReadyMeasurement() passed after 0.429 seconds.
+2026-12-17 23:38:05.445 swiftpm-testing-helper[33753:2659424] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 23:38:05.457 swiftpm-testing-helper[33753:2659424] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() passed after 0.493 seconds.
+✔ Test bridgeHonorsExpiredAndCancelledVerificationWithoutWorkerOrMutation() passed after 0.504 seconds.
+✘ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() recorded an issue at PlaybackLoudnessPairTests.swift:42:9: Expectation failed: zip(unity, attenuated).map { abs($1 - $0 * scale) }.max()! < 0.00001
+↳ zip(unity, attenuated).map { abs($1 - $0 * scale) }.max()! < 0.00001 → false
+↳   zip(unity, attenuated).map { abs($1 - $0 * scale) }.max()! → 0.07910135
+↳   0.00001 → 1e-05
+✘ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() failed after 0.518 seconds with 1 issue.
+✘ Test playRendersUnityThenVerifiesPinnedHashesAndRejectsSameMetadataReplacement() recorded an issue at PlaybackPairVerificationTests.swift:57:9: Expectation failed: try PlaybackLoudnessRequest.Source.identity(at: b) == verify.sources[1].identity
+↳ try PlaybackLoudnessRequest.Source.identity(at: b) == verify.sources[1].identity → <not evaluated>
+✘ Test playRendersUnityThenVerifiesPinnedHashesAndRejectsSameMetadataReplacement() recorded an issue at PlaybackPairVerificationTests.swift:60:34: Expectation failed: player.beginLoudnessMeasurement()
+↳ player.beginLoudnessMeasurement() → nil
+↳   player → StudioBackend.AudioPlayerService
+↳     engine → 
+      ________ GraphDescription ________
+      AVAudioEngineGraph 0x7552afc500: initialized = 1, running = 1, number of nodes = 6
+      
+      	 ******** output chain ********
+      
+      	 node 0x755300a340 {auou genr appl}, 'I'
+      		 inputs = 1
+      			 (bus0, en1) <- (bus0) 0x755300a1c0, {aumx mcmx appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      
+      	 node 0x755300a1c0 {aumx mcmx appl}, 'I'
+      		 inputs = 3
+      			 (bus0, en1) <- (bus0) 0x7553009f80, {aumx mcmx appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      			 (bus1, en0) <- (bus-1) 0x0, {}, [ 2 ch,  44100 Hz, Float32, deinterleaved]
+      			 (bus2, en1) <- (bus0) 0x7553009ec0, {aumx mcmx appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      		 outputs = 1
+      			 (bus0, en1) -> (bus0) 0x755300a340, {auou genr appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      
+      	 node 0x7553009f80 {aumx mcmx appl}, 'I'
+      		 inputs = 2
+      			 (bus0, en0) <- (bus-1) 0x0, {}, [ 2 ch,  44100 Hz, Float32, deinterleaved]
+      			 (bus1, en1) <- (bus0) 0x75535ea1c0, {augn sspl appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      		 outputs = 1
+      			 (bus0, en1) -> (bus0) 0x755300a1c0, {aumx mcmx appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      
+      	 node 0x7553009ec0 {aumx mcmx appl}, 'I'
+      		 inputs = 2
+      			 (bus0, en0) <- (bus-1) 0x0, {}, [ 2 ch,  44100 Hz, Float32, deinterleaved]
+      			 (bus1, en1) <- (bus0) 0x75535ea080, {augn sspl appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      		 outputs = 1
+      			 (bus0, en1) -> (bus2) 0x755300a1c0, {aumx mcmx appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      
+      	 node 0x75535ea1c0 {augn sspl appl}, 'I'
+      		 outputs = 1
+      			 (bus0, en1) -> (bus1) 0x7553009f80, {aumx mcmx appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      
+      	 node 0x75535ea080 {augn sspl appl}, 'I'
+      		 outputs = 1
+      			 (bus0, en1) -> (bus1) 0x7553009ec0, {aumx mcmx appl}, [ 2 ch,  48000 Hz, Float32, deinterleaved]
+      ______________________________________
+      
+      
+↳     playerA → <AVAudioPlayerNode: 0x75536c43a0>
+↳     playerB → <AVAudioPlayerNode: 0x75536c43b0>
+↳     mixerA → <AVAudioMixerNode: 0x75536c43c0>
+↳     mixerB → <AVAudioMixerNode: 0x75536c43d0>
+↳     fileA → <AVAudioFile: 0x75536c4430>
+↳       some → <AVAudioFile: 0x75536c4430>
+↳     fileB → <AVAudioFile: 0x75536c4440>
+↳       some → <AVAudioFile: 0x75536c4440>
+↳     primary → Pair(original: Optional(<AVAudioFile: 0x75536c4430>), processed: Optional(<AVAudioFile: 0x75536c4440>), side: StudioBackend.PlaybackStreamKind.processed, id: 73B2958F-C45D-4CC7-8DFD-EFF2F2C018D3, sources: [StudioBackend.PlaybackLoudnessRequest.Source(url: file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/0CDB917D-B597-4B9C-99F2-7C6E1F9AD028/A.wav, frames: 48000, rate: 48000, channels: 2, identity: "16777231:121450387:388096:1797525485.327952", sha256: nil), StudioBackend.PlaybackLoudnessRequest.Source(url: file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/0CDB917D-B597-4B9C-99F2-7C6E1F9AD028/B.wav, frames: 48000, rate: 48000, channels: 2, identity: "16777231:121450388:388096:1797525485.3394322", sha256: nil)], status: "unavailable", measurement: nil, measurementID: nil, verificationDeadline: Optional(Swift.ContinuousClock.Instant(_value: 224969.823297083 seconds)), legacyGainDB: 0.0)
+↳       original → <AVAudioFile: 0x75536c4430>
+↳         some → <AVAudioFile: 0x75536c4430>
+↳       processed → <AVAudioFile: 0x75536c4440>
+↳         some → <AVAudioFile: 0x75536c4440>
+↳       side → .processed
+↳       id → 73B2958F-C45D-4CC7-8DFD-EFF2F2C018D3
+↳       sources → [StudioBackend.PlaybackLoudnessRequest.Source(url: file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/0CDB917D-B597-4B9C-99F2-7C6E1F9AD028/A.wav, frames: 48000, rate: 48000, channels: 2, identity: "16777231:121450387:388096:1797525485.327952", sha256: nil), StudioBackend.PlaybackLoudnessRequest.Source(url: file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/0CDB917D-B597-4B9C-99F2-7C6E1F9AD028/B.wav, frames: 48000, rate: 48000, channels: 2, identity: "16777231:121450388:388096:1797525485.3394322", sha256: nil)]
+↳       status → "unavailable"
+↳       measurement → nil
+↳       measurementID → nil
+↳       verificationDeadline → Instant(_value: 224969.823297083 seconds)
+↳         some → Instant(_value: 224969.823297083 seconds)
+↳           _value → 224969.823297083 seconds
+↳             _low → 11779318195018042880
+↳             _high → 12195
+↳       legacyGainDB → 0.0
+↳     audition → nil
+↳     auditionTrackID → nil
+↳     auditionToken → F49559CA-C1F2-4AAB-95B5-1AD90974D4A8
+↳     comparisonToken → E34EA131-0912-4888-9416-41810DC9E424
+↳     playScope → nil
+↳     pauseScope → nil
+↳     seekScope → nil
+↳     regionGeneration → 28D6E5E5-B081-49CB-8D43-DAB449028C78
+↳     monitorGainLinear → 1.0
+↳     usesNativeMatching → true
+↳     matchingEnabled → true
+↳     currentBufferFrames → 512
+↳     underrunTimestamps → []
+↳     lastMeterTapTime → 2026-12-17 16:38:06 +0000
+↳       some → 2026-12-17 16:38:06 +0000
+↳         timeIntervalSinceReferenceDate → 819218286.299901
+↳     lastMeterEmitTime → nil
+↳     currentFrameOffset → 1024
+↳     meterTapInstalled → true
+↳     selectionRange → nil
+↳     requestedSelection → nil
+↳     finishExistingLoop → false
+↳     preview → nil
+↳     fileGeneration → B69177F7-0BF1-4A76-AADD-16755164E52A
+↳     tapGeneration → 9BBF779C-75F6-4BA0-866E-3D1ED60A241F
+↳     abFadeTask → nil
+↳     configObserver → <__NSObserver: 0x7553629840>
+↳       some → <__NSObserver: 0x7553629840>
+↳     outputDeviceID → "system-default"
+↳     onDeviceChange → nil
+↳     isPlaying → true
+↳     lastMeter → AudioMeterSnapshot(peakDB: -120.0, rmsDB: -120.0, currentFrame: 1024, totalFrames: 48000, sampleRate: 48000.0, isPlaying: true)
+↳       peakDB → -120.0
+↳       rmsDB → -120.0
+↳       currentFrame → 1024
+↳       totalFrames → 48000
+↳       sampleRate → 48000.0
+↳       isPlaying → true
+↳     timeSyncEnabled → true
+✘ Test playRendersUnityThenVerifiesPinnedHashesAndRejectsSameMetadataReplacement() failed after 1.354 seconds with 2 issues.
+✘ Suite PlaybackPairVerificationTests failed after 1.354 seconds with 2 issues.
+PAIR_BRIDGE_OK legacy-version preview read-only 0.0 -6.020599913279625 DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/E704C51A-4EE9-4466-9FB6-91F2B2AD1B46/test.sqlite
+✔ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() passed after 3.981 seconds.
+✘ Suite PlaybackLoudnessPairTests failed after 3.981 seconds with 1 issue.
+✘ Test run with 7 tests in 2 suites failed after 3.981 seconds with 3 issues.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RoleConfirmationFIFOTests started.
+◇ Suite RoleConfirmationTests started.
+◇ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() started.
+◇ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() started.
+◇ Test testCommittedRefreshFailureRetriesOnlyRead() started.
+◇ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() started.
+◇ Test testTaskProjectAndConfirmedDuetBypassGate() started.
+◇ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() started.
+◇ Test testConflictRefreshFailureRequiresReadOnlyReloadThenFreshConfirmation() started.
+◇ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() started.
+◇ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() started.
+◇ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() started.
+2026-12-17 23:38:10.032 swiftpm-testing-helper[33900:2659666] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() passed after 1.379 seconds.
+✔ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() passed after 2.232 seconds.
+✔ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() passed after 2.263 seconds.
+ROLE_LINKS_OK /private/tmp/AutoMixStudio-ABRole-Fix-azicrkg8/qa-focused/roles-E33306A4-54F3-4C3F-BE6B-C019BE859675/studio.sqlite resumeRevision 1
+✔ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() passed after 2.266 seconds.
+✔ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() passed after 2.269 seconds.
+✘ Test testConflictRefreshFailureRequiresReadOnlyReloadThenFreshConfirmation() recorded an issue at RoleConfirmationTests.swift:178:9: Expectation failed: await requests.values.count == 1
+↳ await requests.values.count == 1 → <not evaluated>
+✔ Test testCommittedRefreshFailureRetriesOnlyRead() passed after 2.335 seconds.
+✘ Test testConflictRefreshFailureRequiresReadOnlyReloadThenFreshConfirmation() failed after 2.335 seconds with 1 issue.
+REVIEW_FIFO_CONFLICT actualRevision 1 expected 1 processingStart 0 roleLocks [[StudioBackend.SQLiteValue.int(0)]] dialog Optional(StudioFixtures.ArtboardID.a31_track_classify)
+✔ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() passed after 2.695 seconds.
+✔ Suite RoleConfirmationFIFOTests passed after 2.695 seconds.
+✔ Test testTaskProjectAndConfirmedDuetBypassGate() passed after 2.786 seconds.
+✔ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() passed after 2.896 seconds.
+✘ Suite RoleConfirmationTests failed after 2.896 seconds with 1 issue.
+✘ Test run with 10 tests in 2 suites failed after 2.897 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - StudioBackendTests (Swift Testing)
+  - AudioStudioAppTests (Swift Testing)

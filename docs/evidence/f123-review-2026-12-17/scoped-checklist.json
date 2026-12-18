@@ -1,0 +1,34 @@
+[
+  {
+    "path": "AudioStudioUI/Package.swift",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 1,
+    "review_status": "reviewed",
+    "reason": "Read full workspace diff/new file, rules, latest implementation patch and required caller context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "status": "modified",
+    "insertions": 333,
+    "deletions": 139,
+    "review_status": "reviewed",
+    "reason": "Read full workspace diff/new file, rules, latest implementation patch and required caller context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift",
+    "status": "modified",
+    "insertions": 284,
+    "deletions": 125,
+    "review_status": "reviewed",
+    "reason": "Read full workspace diff/new file, rules, latest implementation patch and required caller context"
+  },
+  {
+    "path": "NativeWorkers/tests/run_identity_selection.py",
+    "status": "added",
+    "insertions": 41,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Read full workspace diff/new file, rules, latest implementation patch and required caller context"
+  }
+]

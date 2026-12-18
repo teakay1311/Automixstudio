@@ -63,12 +63,8 @@ public actor PluginCoordinator {
         await router.setNativeEditorCoordinator(self)
         // 1. plugin.settingsGet
         await router.registerHandler(for: "plugin.settingsGet") { [self] req in
-            let rows = try await self.db.query("SELECT document,revision FROM plugin_settings WHERE key = 'global'")
-            let doc = rows.first.flatMap { row -> String? in
-                if case .text(let s) = row.first { return s }
-                return nil
-            } ?? "{}"
-            return .success(requestId: req.requestId, result: ["settingsJson": doc, "revision": rows.first.flatMap { row -> String? in if case .int(let n) = row[1] { return String(n) }; return nil } ?? "0"])
+            let current = try await self.db.pluginSettings()
+            return .success(requestId: req.requestId, result: ["settingsJson": try CanonicalJSON.serialize(current.document.foundation), "revision": String(current.revision)])
         }
 
         for command in ["plugin.setDiscoveryConsent", "plugin.setAutoEnabled", "plugin.addRoot", "plugin.removeRoot"] {
@@ -96,13 +92,14 @@ public actor PluginCoordinator {
             guard consented else {
                 return .failure(requestId: req.requestId, code: "CONSENT_REQUIRED", messageKey: "plugin.discover.consentRequired")
             }
-            let settings = try await self.db.query("SELECT document FROM plugin_settings WHERE key='global'")
+            let settings = try await self.db.pluginSettings()
+            let locators = try await self.db.pluginRootLocators()
             var customRoots: [String] = []
-            if let row = settings.first, case .text(let json) = row[0] {
-                let value = try JSONValue.decode(Data(json.utf8))
+            do {
+                let value = settings.document
                 for token in value["customRootTokens"]?.array?.compactMap(\.string) ?? [] {
                     if token.hasPrefix("/") { customRoots.append(token) }
-                    else if let path = value["customRootLocators"]?[token]?.string { customRoots.append(path) }
+                    else if let path = locators[token]?.string { customRoots.append(path) }
                     else if let url = await router.securityStore.resolveURL(token: token) { customRoots.append(url.path) }
                     else { return .failure(requestId: req.requestId, code: "ROOT_UNAVAILABLE", messageKey: "plugin.rootUnavailable") }
                 }
@@ -151,7 +148,7 @@ public actor PluginCoordinator {
         await router.registerHandler(for: "plugin.list") { [self] req in
             let queryText = (req.jsonPayload?["query"]?.string ?? req.payload["query"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
             let filter = (req.jsonPayload?["filter"]?.string ?? req.payload["filter"] ?? "all").lowercased()
-            let cursor = req.jsonPayload?["cursor"]?.string ?? req.payload["cursor"]
+            let cursor = req.jsonPayload?["cursor"]?.string ?? (req.jsonPayload == nil ? req.payload["cursor"] : nil)
             let limit = max(1, min(200, Int(req.jsonPayload?["limit"]?.integer ?? 200)))
             let rows = try await self.db.query("""
                 SELECT c.plugin_id, c.format, c.native_id, i.installation_id, i.availability, i.support, i.policy,
@@ -590,16 +587,21 @@ public actor PluginCoordinator {
 
         await router.registerHandler(for: "plugin.jobs") { [self] req in
             let limit = max(1, min(200, Int(req.jsonPayload?["limit"]?.integer ?? 100)))
-            let cursor = req.jsonPayload?["cursor"]?.string ?? req.payload["cursor"]
+            let cursor = req.jsonPayload?["cursor"]?.string ?? (req.jsonPayload == nil ? req.payload["cursor"] : nil)
             let rows: [[SQLiteValue]]
-            if let cursor, !cursor.isEmpty, let ord = Int64(cursor) {
+            if let cursor, !cursor.isEmpty {
+                let parts = cursor.split(separator: ":", maxSplits: 2, omittingEmptySubsequences: false)
+                guard parts.count == 3, parts[0] == "v1", let ord = Int64(parts[1]),
+                      let bytes = Data(base64Encoded: String(parts[2])), let id = String(data: bytes, encoding: .utf8), !id.isEmpty, id.utf8.count <= 128 else {
+                    throw DatabaseError.invalidMutation("plugin.jobs.invalidCursor")
+                }
                 rows = try await self.db.query(
-                    "SELECT job_id, installation_id, state, queue_order, revision FROM plugin_scan_jobs WHERE queue_order > ? ORDER BY queue_order ASC LIMIT ?",
-                    params: [.int(ord), .int(Int64(limit))]
+                    "SELECT job_id, installation_id, state, queue_order, revision FROM plugin_scan_jobs WHERE queue_order > ? OR (queue_order = ? AND job_id > ?) ORDER BY queue_order ASC,job_id ASC LIMIT ?",
+                    params: [.int(ord), .int(ord), .text(id), .int(Int64(limit))]
                 )
             } else {
                 rows = try await self.db.query(
-                    "SELECT job_id, installation_id, state, queue_order, revision FROM plugin_scan_jobs ORDER BY queue_order ASC LIMIT ?",
+                    "SELECT job_id, installation_id, state, queue_order, revision FROM plugin_scan_jobs ORDER BY queue_order ASC,job_id ASC LIMIT ?",
                     params: [.int(Int64(limit))]
                 )
             }
@@ -608,7 +610,9 @@ public actor PluginCoordinator {
                 return ["jobId": jid, "installationId": iid, "state": st, "queueOrder": "\(ord)", "revision": "\(rev)"]
             }
             var result: [String: String] = ["count": "\(items.count)", "jobsJson": self.jsonString(items)]
-            if let lastOrd = items.last?["queueOrder"], items.count == limit { result["nextCursor"] = lastOrd }
+            if let last = items.last, let lastOrd = last["queueOrder"], let id = last["jobId"], items.count == limit {
+                result["nextCursor"] = "v1:\(lastOrd):\(Data(id.utf8).base64EncodedString())"
+            }
             return .success(requestId: req.requestId, result: result)
         }
 
@@ -855,34 +859,48 @@ public actor PluginCoordinator {
                 return CanonicalJSON.sha256Hex(data: Data("\(pluginId)|\(loc)".utf8))
             }()
             let requestedCap = req.jsonPayload?["capabilityId"]?.string
+            let profiles = try await self.db.query("SELECT p.profile_id,p.profile_hash,p.document FROM plugin_active_profiles a JOIN plugin_profiles p ON p.profile_id=a.profile_id WHERE a.installation_id=? AND p.fingerprint=?", params: [.text(iid), .text(fp)])
+            let profileRow = profiles.first
+            func text(_ value: SQLiteValue?) -> String? { if case .text(let text) = value { return text }; return nil }
+            let hydrated = try await self.resolveVerifiedProfilePin(profileId: text(profileRow?[0]), profileHash: text(profileRow?[1]), profileDocRaw: text(profileRow?[2]), requestedCapId: requestedCap)
+            if let requestedCap, !requestedCap.isEmpty {
+                guard hydrated.capabilityId != nil, hydrated.profileId != nil, hydrated.profileHash != nil,
+                      hydrated.stateArtifactId != nil, hydrated.stateHash != nil else { throw DatabaseError.invalidMutation("plugin.capabilityNotVerified") }
+            }
+            let useProfile = requestedCap?.isEmpty == false
+            var pin = existingDoc["pluginPin"]?.object ?? [:]
+            pin["installationId"] = .string(iid); pin["pluginId"] = .string(pluginId)
+            pin["fingerprint"] = .string(fp); pin["format"] = .string(fmt)
+            pin["environmentHash"] = useProfile ? (try profileRow.flatMap { row -> JSONValue? in
+                guard case .text(let raw) = row[2] else { return nil }; return try JSONValue.decode(Data(raw.utf8))["environmentHash"]
+            } ?? .string(CanonicalJSON.sha256Hex(data: Data("arm64:macos:6.1:isolated".utf8)))) : .string(CanonicalJSON.sha256Hex(data: Data("arm64:macos:6.1:isolated".utf8)))
+            pin["profileId"] = useProfile ? hydrated.profileId.map(JSONValue.string) ?? .null : .null
+            pin["profileHash"] = useProfile ? hydrated.profileHash.map(JSONValue.string) ?? .null : .null
+            pin["capabilityId"] = useProfile ? hydrated.capabilityId.map(JSONValue.string) ?? .null : .null
+            pin["stateArtifactId"] = useProfile ? hydrated.stateArtifactId.map(JSONValue.string) ?? .null : .null
+            pin["stateHash"] = useProfile ? hydrated.stateHash.map(JSONValue.string) ?? .null : .null
+            pin["nativeParams"] = .object([:]); pin["nativeParamLocks"] = .array([])
+            let replacementPin = JSONValue.object(pin)
+            var effect = existingDoc.object ?? [:]
+            effect["pluginPin"] = replacementPin
+            if effect["mode"] == .string("auto") { effect["mode"] = .string("manual") }
+            let replacementEffect = JSONValue.object(effect)
+            _ = try ExternalPluginEffectState.read(replacementEffect)
             return try await self.db.requestTransaction(req) { store in
-                var capSQLVal: SQLiteValue = .null
-                if let requestedCap, !requestedCap.isEmpty {
-                    let profRows = try store.query("""
-                        SELECT p.document FROM plugin_active_profiles ap
-                        JOIN plugin_profiles p ON p.profile_id = ap.profile_id
-                        WHERE ap.installation_id = ? LIMIT 1
-                    """, params: [.text(iid)])
-                    guard case .text(let profRaw) = profRows.first?.first,
-                          let profDoc = try? JSONValue.decode(Data(profRaw.utf8)),
-                          profDoc["capabilities"]?.array?.contains(where: { $0["capabilityId"]?.string == requestedCap && $0["state"]?.string == "verified" }) == true else {
-                        throw DatabaseError.invalidMutation("plugin.capabilityNotVerified")
-                    }
-                    capSQLVal = .text(requestedCap)
+                guard try store.query("SELECT document FROM effects WHERE id=? AND project_id=?", params: [.text(eid), .text(pid)]).first?.first == .text(existingRaw),
+                      try store.query("SELECT fingerprint FROM plugin_installations WHERE installation_id=? AND availability='present' AND quarantined=0 AND policy<>'disabled' AND support<>'incompatible'", params: [.text(iid)]).first?.first == .text(fp) else { throw DatabaseError.invalidMutation("plugin.replaceContextChanged") }
+                if useProfile {
+                    guard try store.query("SELECT p.profile_hash FROM plugin_active_profiles a JOIN plugin_profiles p ON p.profile_id=a.profile_id WHERE a.installation_id=? AND p.profile_id=?", params: [.text(iid), hydrated.profileId.map(SQLiteValue.text) ?? .null]).first?.first == hydrated.profileHash.map(SQLiteValue.text) else { throw DatabaseError.invalidMutation("plugin.profileStale") }
                 }
-                let next = try store.mutateProject(
-                    projectID: pid, expectedRevision: rev,
-                    checks: [("SELECT 1 FROM effects WHERE id=? AND project_id=? AND json_extract(document,'$.type')='external_plugin'", [.text(eid), .text(pid)])],
-                    statements: [
-                        ("UPDATE plugin_effect_pins SET installation_id=?, profile_id=NULL, state_artifact_id=NULL, document=json_set(document,'$.installationId',?,'$.pluginId',?,'$.fingerprint',?,'$.format',?,'$.profileId',json('null'),'$.profileHash',json('null'),'$.capabilityId',?,'$.stateArtifactId',json('null'),'$.stateHash',json('null'),'$.nativeParams',json('{}'),'$.nativeParamLocks',json('[]')) WHERE effect_id=?", [
-                            .text(iid), .text(iid), .text(pluginId), .text(fp), .text(fmt), capSQLVal, .text(eid),
-                        ]),
-                        ("UPDATE effects SET document=json_set(document,'$.mode',CASE WHEN json_extract(document,'$.mode')='auto' THEN 'manual' ELSE json_extract(document,'$.mode') END,'$.pluginPin.installationId',?,'$.pluginPin.pluginId',?,'$.pluginPin.fingerprint',?,'$.pluginPin.format',?,'$.pluginPin.profileId',json('null'),'$.pluginPin.profileHash',json('null'),'$.pluginPin.capabilityId',?,'$.pluginPin.stateArtifactId',json('null'),'$.pluginPin.stateHash',json('null'),'$.pluginPin.nativeParams',json('{}'),'$.pluginPin.nativeParamLocks',json('[]')) WHERE id=? AND project_id=?", [
-                            .text(iid), .text(pluginId), .text(fp), .text(fmt), capSQLVal, .text(eid), .text(pid),
-                        ]),
-                    ]
-                )
-                return ["effectId": eid, "installationId": iid, "revision": "\(next)"]
+                guard case .text(let oldRaw) = try store.query("SELECT document FROM plugin_effect_pins WHERE effect_id=?", params: [.text(eid)]).first?.first,
+                      var tablePin = try JSONValue.decode(Data(oldRaw.utf8)).object else { throw DatabaseError.invalidMutation("plugin.pinMissing") }
+                for (key,value) in replacementPin.object ?? [:] { tablePin[key] = value }
+                tablePin["mode"] = replacementEffect["mode"]
+                let next = try store.mutateProject(projectID: pid, expectedRevision: rev, statements: [
+                    ("UPDATE plugin_effect_pins SET installation_id=?,profile_id=?,state_artifact_id=?,document=? WHERE effect_id=?", [.text(iid), useProfile ? hydrated.profileId.map(SQLiteValue.text) ?? .null : .null, useProfile ? hydrated.stateArtifactId.map(SQLiteValue.text) ?? .null : .null, .text(try CanonicalJSON.serialize(JSONValue.object(tablePin).foundation)), .text(eid)]),
+                    ("UPDATE effects SET document=? WHERE id=? AND project_id=?", [.text(try CanonicalJSON.serialize(replacementEffect.foundation)), .text(eid), .text(pid)]),
+                ])
+                return ["effectId": eid, "installationId": iid, "revision": String(next)]
             }
         }
 
@@ -1114,7 +1132,12 @@ public actor PluginCoordinator {
                         }
                     }
                 } else if choice == "cancel" {
-                    statements.append(("UPDATE jobs SET state='cancelled' WHERE project_id=? AND state IN ('queued','paused','waitingForConsent','waitingForModel')", [.text(pid)]))
+                    let pending = try store.query("SELECT j.id FROM jobs j JOIN snapshots s ON s.hash=j.snapshot_hash WHERE s.project_id=? AND j.state IN ('queued','paused','waitingForConsent','waitingForModel')", params: [.text(pid)])
+                    for row in pending {
+                        guard case .text(let id) = row[0] else { throw DatabaseError.integrityCheckFailed("processing.jobIDRequired") }
+                        if try store.renderJob(id, projectID: pid).state == "paused" { _ = try store.transitionRenderJob(id, projectID: pid, to: "cancelling") }
+                        _ = try store.transitionRenderJob(id, projectID: pid, to: "cancelled")
+                    }
                 }
                 let next = try store.mutateProject(projectID: pid, expectedRevision: rev, statements: statements)
                 return ["resolutionId": resId, "choice": choice, "affectedEffects": "\(affected)", "revision": "\(next)"]
@@ -1122,7 +1145,7 @@ public actor PluginCoordinator {
         }
     }
 
-    private struct VerifiedProfilePin {
+    private struct VerifiedProfilePin: Sendable {
         let profileId: String?
         let profileHash: String?
         let capabilityId: String?
@@ -1161,6 +1184,7 @@ public actor PluginCoordinator {
         guard case .text(let artSha) = artRows.first?.first, artSha.count == 64 else {
             return VerifiedProfilePin(profileId: profileId, profileHash: profileHash, capabilityId: capId, stateArtifactId: nil, stateHash: nil)
         }
+        guard baseline["stateHash"]?.string == artSha else { throw DatabaseError.invalidMutation("plugin.stateHashMismatch") }
         return VerifiedProfilePin(
             profileId: profileId,
             profileHash: profileHash,
@@ -1238,6 +1262,7 @@ public actor PluginCoordinator {
             guard let job = claimed.job else {
                 return
             }
+            defer { job.storageLease?.closeOnce() }
             activeScanBatchId = job.batchId
             activeScanJobId = job.jobId
             defer {
@@ -1324,13 +1349,35 @@ public actor PluginCoordinator {
             "path": path,
             "format": fmt,
         ]
-        if let installationId { probePayload["installationId"] = installationId }
+        if let installationId {
+            probePayload["installationId"] = installationId
+            let classes = try await db.query("SELECT c.native_id FROM plugin_installations i JOIN plugin_catalog c ON c.plugin_id=i.plugin_id WHERE i.installation_id=?", params: [.text(installationId)])
+            if case .text(let nativeID) = classes.first?.first { probePayload["nativeId"] = nativeID }
+        }
         if let pluginvalHash { probePayload["pluginvalHash"] = pluginvalHash }
         if let pluginvalExit { probePayload["pluginvalExit"] = pluginvalExit }
         let probeReq = try encodeJSON(probePayload)
         let respData = try await bridge.callWorkerData(jsonData: probeReq, timeoutSeconds: 45.0)
         let resp = try decodeJSON(respData)
-        let probeObj = (resp["probe"] as? [String: Any]) ?? resp
+        var probeObj = (resp["probe"] as? [String: Any]) ?? resp
+        if let profile = probeObj["profile"] as? [String: Any], let encodedState = probeObj["baselineStateBase64"] as? String,
+           let state = Data(base64Encoded: encodedState) {
+            let hash = CanonicalJSON.sha256Hex(data: state)
+            let identity = try await db.pluginStateArtifactIdentity(hash: hash, bytes: state.count)
+            let ids = (profile["capabilities"] as? [[String: Any]] ?? []).compactMap { ($0["baseline"] as? [String: Any])?["stateArtifactId"] as? String }
+            if ids.contains(where: { $0 != identity }) {
+                let normalized = try decodeJSON(await bridge.callWorkerData(jsonData: encodeJSON([
+                    "op": "plugin.rebindProfile", "profile": profile, "stateArtifactId": identity, "stateHash": hash,
+                ]), timeoutSeconds: 5))
+                guard normalized["ok"] as? Bool == true, let rebound = normalized["profile"] as? [String: Any],
+                      let caps = rebound["capabilities"] as? [[String: Any]], caps.count == ids.count,
+                      caps.allSatisfy({ cap in
+                          guard let baseline = cap["baseline"] as? [String: Any] else { return false }
+                          return baseline["stateArtifactId"] as? String == identity && baseline["stateHash"] as? String == hash
+                      }) else { throw DatabaseError.invalidMutation("plugin.invalidDraftProfile") }
+                probeObj["profile"] = rebound
+            }
+        }
         let ok = (probeObj["ok"] as? Bool) == true
         let quarantined = (probeObj["quarantined"] as? Bool) == true
         let rawSupport = (probeObj["support"] as? String) ?? "manual"
@@ -1349,7 +1396,6 @@ public actor PluginCoordinator {
             let profileObj = probeObj["profile"] as? [String: Any]
             let fp = (profileObj?["fingerprint"] as? String).flatMap { $0.count == 64 ? $0 : nil }
             let envHash = (profileObj?["environmentHash"] as? String).flatMap { $0.count == 64 ? $0 : nil }
-            let profId = profileObj?["profileId"] as? String
             let profileValue = try profileObj.map { try JSONValue.decode(encodeJSON($0)) }
             let observations = try (probeObj["observations"] as? [[String: Any]] ?? []).map { try JSONValue.decode(encodeJSON($0)) }
             let logSummary: [String: Any] = ["probeOK": ok, "support": support, "quarantined": quarantined,
@@ -1371,7 +1417,6 @@ public actor PluginCoordinator {
                 ),
             ]
             if let stateB64 = probeObj["baselineStateBase64"] as? String,
-               !stateB64.isEmpty,
                let stateData = Data(base64Encoded: stateB64) {
                 var stateArtifactIds = Set<String>()
                 if let caps = profileObj?["capabilities"] as? [[String: Any]] {
@@ -1382,8 +1427,8 @@ public actor PluginCoordinator {
                         }
                     }
                 }
-                if stateArtifactIds.isEmpty, let profId {
-                    stateArtifactIds.insert("art-state-\(profId)")
+                if stateArtifactIds.isEmpty {
+                    stateArtifactIds.insert(try await db.pluginStateArtifactIdentity(hash: CanonicalJSON.sha256Hex(data: stateData), bytes: stateData.count))
                 }
                 stateArtifacts = stateArtifactIds.sorted()
                 baselineState = stateData
@@ -1437,7 +1482,7 @@ public actor PluginCoordinator {
             "quarantined": quarantined ? "true" : "false",
             "support": support,
             "pluginval": pluginvalPassed,
-            "probeJson": String(data: respData, encoding: .utf8) ?? "{}",
+            "probeJson": jsonString(["probe": probeObj]),
         ]
     }
 }
@@ -1449,9 +1494,18 @@ struct ClaimedPluginScanJob: Sendable {
     let path: String
     let format: String
     let diagnosticStrictness: Int?
+    var storageLease: PluginHostLease? = nil
 }
 
 extension DatabaseStore {
+    func pluginStateArtifactIdentity(hash: String, bytes: Int) throws -> String {
+        let relative = "plugin-states/\(hash).bin"
+        let rows = try query("SELECT id,sha256,kind,bytes,state FROM artifacts WHERE relative_path=?", params: [.text(relative)])
+        guard let row = rows.first else { return "plugin-state-" + hash }
+        guard case .text(let id) = row[0], row[1] == .text(hash), row[2] == .text("plugin_state"), row[3] == .int(Int64(bytes)), row[4] == .text("ready") else { throw DatabaseError.invalidMutation("plugin.stateArtifactConflict") }
+        return id
+    }
+
     func pluginCommitScanResultAtomic(
         jobId: String?,
         statements: [(String, [SQLiteValue])],
@@ -1498,6 +1552,8 @@ extension DatabaseStore {
 
                 if let stateData, !stateArtifactIDs.isEmpty {
                     let hash = CanonicalJSON.sha256Hex(data: stateData)
+                    let identity = try pluginStateArtifactIdentity(hash: hash, bytes: stateData.count)
+                    guard stateArtifactIDs.allSatisfy({ $0 == identity }) else { throw DatabaseError.invalidMutation("plugin.stateIdentityChanged") }
                     for cap in profile?["capabilities"]?.array ?? [] {
                         if let aid = cap["baseline"]?["stateArtifactId"]?.string, stateArtifactIDs.contains(aid),
                            cap["baseline"]?["stateHash"]?.string != hash {
@@ -1771,7 +1827,10 @@ extension DatabaseStore {
     }
 
     func pluginClaimNextQueuedJobAtomic() throws -> (busyRender: Bool, job: ClaimedPluginScanJob?) {
-        try inTransaction {
+        let storageLease: PluginHostLease
+        do { storageLease = try acquireStorageLease() }
+        catch DatabaseError.invalidMutation("storage.busy") { return (true, nil) }
+        return try inTransaction {
             if try pluginHostIsBusy() { return (true, nil) }
             try execute(
                 """
@@ -1826,7 +1885,7 @@ extension DatabaseStore {
             guard case .int(let n) = changed.first?.first, n == 1 else {
                 return (false, nil)
             }
-            return (false, ClaimedPluginScanJob(jobId: jid, batchId: bid, installationId: iid, path: path, format: fmt, diagnosticStrictness: strictness))
+            return (false, ClaimedPluginScanJob(jobId: jid, batchId: bid, installationId: iid, path: path, format: fmt, diagnosticStrictness: strictness, storageLease: storageLease))
         }
     }
 }

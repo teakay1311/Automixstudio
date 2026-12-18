@@ -1,0 +1,44 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[2 / 5] AudioStudioAppTests-product
+[4 / 7] AudioStudioAppTests-product
+[10 / 12] AudioStudioAppTests-product
+[12 / 12] StudioUITests-product
+Build complete! (2,75 giây)
+Test Suite 'Selected tests' started at 2026-12-17 20:08:24.027.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 20:08:24.028.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 20:08:24.028.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:08:24.028.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:08:24.153.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 20:08:24.153.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 20:08:24.153.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:08:24.153.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:08:24.263.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 20:08:24.264.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 20:08:24.264.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:08:24.264.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:08:24.342.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 20:08:24.342.
+Test Suite 'SaveCompletionTests' started at 2026-12-17 20:08:24.342.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:295: error: -[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness] : XCTAssertFalse failed - Legacy fresh status lost on consecutive Save 2
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:296: error: -[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:295: error: -[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness] : XCTAssertFalse failed - Legacy fresh status lost on consecutive Save 3
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:296: error: -[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testConsecutiveRealLegacySavesKeepVerifiedFreshness]' failed (0.617 seconds).
+Test Suite 'SaveCompletionTests' failed at 2026-12-17 20:08:24.959.
+	 Executed 1 test, with 4 failures (0 unexpected) in 0.617 (0.617) seconds
+Test Suite 'AudioStudioAppTests.xctest' failed at 2026-12-17 20:08:24.960.
+	 Executed 1 test, with 4 failures (0 unexpected) in 0.617 (0.617) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 20:08:24.960.
+	 Executed 1 test, with 4 failures (0 unexpected) in 0.617 (0.618) seconds
+Note: Some test targets reported failures:
+  - AudioStudioAppTests (XCTest)

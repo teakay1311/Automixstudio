@@ -1,0 +1,16 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ABRoleReviewProbes started.
+◇ Test changedPairMustNotKeepMatchedGainOnPlay() started.
+◇ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() started.
+2026-12-17 22:39:49.648 swiftpm-testing-helper[16619:2561967] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:39:49.660 swiftpm-testing-helper[16619:2561967] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:39:49.872 swiftpm-testing-helper[16619:2561967] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:39:50.450 swiftpm-testing-helper[16619:2561967] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+REVIEW_CHANGED_PAIR actualStatus unavailable actualGainB 0.0 hashChanged true renderedPeak 0.1 unityExpectedPeak 0.1
+✔ Test changedPairMustNotKeepMatchedGainOnPlay() passed after 0.839 seconds.
+REVIEW_FIFO_CONFLICT actualRevision 1 expected 1 processingStart 0 roleLocks [[StudioBackend.SQLiteValue.int(0)]] dialog Optional(StudioFixtures.ArtboardID.a31_track_classify)
+✔ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() passed after 1.314 seconds.
+✔ Suite ABRoleReviewProbes passed after 1.315 seconds.
+✔ Test run with 2 tests in 1 suite passed after 1.315 seconds.

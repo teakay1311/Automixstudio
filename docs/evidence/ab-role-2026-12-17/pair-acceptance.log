@@ -1,0 +1,17 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PlaybackLoudnessPairTests started.
+◇ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() started.
+◇ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() started.
+◇ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() started.
+◇ Test changedFileInvalidatesReadyMeasurement() started.
+✔ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() passed after 0.142 seconds.
+✔ Test changedFileInvalidatesReadyMeasurement() passed after 0.288 seconds.
+✔ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() passed after 0.288 seconds.
+2026-12-17 22:19:43.631 swiftpm-testing-helper[9211:2523373] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:19:43.643 swiftpm-testing-helper[9211:2523373] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PAIR_BRIDGE_OK legacy-version preview read-only 0.0 -6.020599913279625 DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/03EABD11-A390-44D9-8052-05991712CE40/test.sqlite
+✔ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() passed after 1.772 seconds.
+✔ Suite PlaybackLoudnessPairTests passed after 1.773 seconds.
+✔ Test run with 4 tests in 1 suite passed after 1.773 seconds.

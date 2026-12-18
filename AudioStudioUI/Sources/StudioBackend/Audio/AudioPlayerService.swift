@@ -17,6 +17,49 @@ public struct AudioMeterSnapshot: Sendable, Equatable {
     public let isPlaying: Bool
 }
 
+public struct PlaybackLoudnessRequest: Sendable {
+    let id: UUID
+    let pairID: UUID
+    let sources: [Source]
+    let lease: PluginHostLease?
+    var cachedMeasurement: PlaybackLoudnessMeasurement? = nil
+    var deadline: ContinuousClock.Instant? = nil
+    package var isVerification: Bool { cachedMeasurement != nil }
+
+    struct Source: Sendable {
+        let url: URL
+        let frames: Int64
+        let rate: Int
+        let channels: Int
+        let identity: String
+        var sha256: String? = nil
+
+        static func identity(at url: URL) throws -> String {
+            let a = try FileManager.default.attributesOfItem(atPath: url.path)
+            guard let inode = a[.systemFileNumber] as? NSNumber,
+                  let device = a[.systemNumber] as? NSNumber,
+                  let size = a[.size] as? NSNumber, let date = a[.modificationDate] as? Date else {
+                throw DatabaseError.integrityCheckFailed("playback.pairChanged")
+            }
+            return "\(device):\(inode):\(size):\(date.timeIntervalSince1970)"
+        }
+
+        @MainActor init(_ file: AVAudioFile) throws {
+            url = file.url; frames = file.length
+            rate = Int(file.processingFormat.sampleRate); channels = Int(file.processingFormat.channelCount)
+            identity = try Self.identity(at: url)
+        }
+    }
+}
+
+public struct PlaybackLoudnessMeasurement: Sendable {
+    let gainA: Double
+    let gainB: Double
+    let reason: String?
+    var sourceHashes: [String]? = nil
+    public static let unavailable = Self(gainA: 0, gainB: 0, reason: "unmeasured")
+}
+
 /// Real-time non-blocking Core Audio playback & A/B monitor service (`CORE-03`).
 /// - Monitor gain / loudness-match only affects playback, never exported files.
 /// - Metering throttled to ~20 Hz while playing; stopped when paused.
@@ -36,6 +79,21 @@ public final class AudioPlayerService {
         let original: AVAudioFile?
         let processed: AVAudioFile?
         var side: PlaybackStreamKind = .processed
+        let id = UUID()
+        var sources: [PlaybackLoudnessRequest.Source] = []
+        var status = "pending"
+        var measurement: PlaybackLoudnessMeasurement?
+        var measurementID: UUID?
+        var verificationDeadline: ContinuousClock.Instant?
+        var legacyGainDB: Double = 0
+
+        @MainActor init(original: AVAudioFile?, processed: AVAudioFile?, side: PlaybackStreamKind = .processed) {
+            self.original = original; self.processed = processed; self.side = side
+            if let original, let processed,
+               let a = try? PlaybackLoudnessRequest.Source(original),
+               let b = try? PlaybackLoudnessRequest.Source(processed) { sources = [a,b] }
+            else { status = "unavailable" }
+        }
     }
     private var primary = Pair(original: nil, processed: nil)
     private var audition: AVAudioFile?
@@ -63,7 +121,9 @@ public final class AudioPlayerService {
     private var seekScope: TransportScope?
     private var regionGeneration = UUID()
     private var monitorGainLinear: Float = 1.0
-    public private(set) var loudnessMatchGainDB: Double = 0.0
+    public var loudnessMatchGainDB: Double { comparison.legacyGainDB }
+    public private(set) var usesNativeMatching = false
+    private var matchingEnabled = true
     private var currentBufferFrames: Int = 512
     private var underrunTimestamps: [Date] = []
     private var lastMeterTapTime: Date?
@@ -80,6 +140,7 @@ public final class AudioPlayerService {
         let length: Int64
         let sourceOffset: Int64
         var pair: Pair
+        var lease: PluginHostLease? = nil
     }
     private var preview: Preview?
     public private(set) var fileGeneration = UUID()
@@ -139,12 +200,97 @@ public final class AudioPlayerService {
         auditionTrackID = nil
         auditionToken = UUID()
         comparisonToken = UUID()
-        loudnessMatchGainDB = 0
         activate(nil)
     }
 
     // Solo occupies the A node, but it is not the version's verified A.
-    private var comparison: Pair { preview?.pair ?? primary }
+    private var comparison: Pair {
+        get { preview?.pair ?? primary }
+        set { if preview != nil { preview?.pair = newValue } else { primary = newValue } }
+    }
+    public var loudnessStatus: String { preview == nil && audition != nil ? "unavailable" : comparison.status }
+    public var loudnessReason: String { preview == nil && audition != nil ? "solo" : comparison.measurement?.reason ?? "unmeasured" }
+
+    private func prepareComparison(revalidate: Bool = false) {
+        guard usesNativeMatching, preview != nil || audition == nil else { return }
+        if comparison.measurement != nil, comparison.sources.contains(where: {
+            (try? PlaybackLoudnessRequest.Source.identity(at: $0.url)) != $0.identity
+        }) {
+            comparison.measurement = nil; comparison.status = "unavailable"; comparison.measurementID = nil
+        } else if revalidate && matchingEnabled && ["ready", "verificationFailed"].contains(comparison.status) {
+            guard comparison.measurement?.sourceHashes?.count == 2 else {
+                comparison.measurement = nil; comparison.status = "unavailable"; comparison.measurementID = nil
+                return
+            }
+            comparison.status = "verificationPending"
+            comparison.verificationDeadline = .now.advanced(by: .seconds(10))
+        }
+    }
+
+    public func beginLoudnessMeasurement() -> PlaybackLoudnessRequest? {
+        guard preview != nil || audition == nil else { return nil }
+        prepareComparison()
+        if comparison.status != "ready" { applyABGains(animated: false) }
+        let verifying = comparison.status == "verificationPending"
+        guard comparison.status == "pending" || (verifying && matchingEnabled) else { return nil }
+        let token = UUID()
+        comparison.status = verifying ? "verifying" : "measuring"
+        comparison.measurementID = token
+        return PlaybackLoudnessRequest(id: token, pairID: comparison.id, sources: comparison.sources, lease: preview?.lease,
+            cachedMeasurement: verifying ? comparison.measurement : nil, deadline: verifying ? comparison.verificationDeadline : nil)
+    }
+
+    package func isCurrentLoudnessRequest(_ request: PlaybackLoudnessRequest) -> Bool {
+        comparison.id == request.pairID && comparison.measurementID == request.id && ["measuring", "verifying"].contains(comparison.status)
+    }
+
+    public func cancelLoudnessMeasurement(_ request: PlaybackLoudnessRequest) {
+        if primary.measurementID == request.id && primary.status == "measuring" { primary.status = "pending"; primary.measurementID = nil }
+        if preview?.pair.measurementID == request.id && preview?.pair.status == "measuring" { preview?.pair.status = "pending"; preview?.pair.measurementID = nil }
+        if primary.measurementID == request.id && primary.status == "verifying" { primary.status = "verificationFailed"; primary.measurementID = nil }
+        if preview?.pair.measurementID == request.id && preview?.pair.status == "verifying" { preview?.pair.status = "verificationFailed"; preview?.pair.measurementID = nil }
+    }
+
+    public func finishLoudnessMeasurement(_ request: PlaybackLoudnessRequest, result: PlaybackLoudnessMeasurement) {
+        let result = result.reason == nil && (![result.gainA,result.gainB].allSatisfy(\.isFinite)
+            || result.gainA < -12 || result.gainB < -12 || result.gainA > 0 || result.gainB > 0
+            || result.sourceHashes?.count != 2)
+            ? .unavailable : result
+        guard isCurrentLoudnessRequest(request) else { return }
+        let unchanged = request.sources.allSatisfy { (try? PlaybackLoudnessRequest.Source.identity(at: $0.url)) == $0.identity }
+        if !unchanged || result.reason == "changed" {
+            comparison.measurement = nil; comparison.status = "unavailable"
+        } else if request.isVerification && (result.reason == "verificationFailed"
+                    || request.deadline.map { ContinuousClock.now >= $0 } != false) {
+            comparison.status = "verificationFailed" // Keep only the pinned cache for a later explicit retry.
+        } else if request.isVerification, result.reason == nil {
+            let pinned = request.cachedMeasurement
+            let verified = pinned?.sourceHashes == result.sourceHashes
+            comparison.measurement = verified ? pinned : nil
+            comparison.status = verified ? "ready" : "unavailable"
+        } else {
+            comparison.measurement = result
+            comparison.status = result.reason == nil ? "ready" : "unavailable"
+        }
+        comparison.measurementID = nil
+        applyABGains(animated: isPlaying)
+    }
+
+    public var matchingGains: (a: Double, b: Double) {
+        guard !(preview == nil && audition != nil) else { return (0,0) }
+        if usesNativeMatching {
+            guard matchingEnabled, comparison.status == "ready", let m = comparison.measurement, m.reason == nil else { return (0,0) }
+            return (m.gainA,m.gainB)
+        }
+        return (0,comparison.legacyGainDB)
+    }
+
+    public func selectMatchedAB(_ stream: PlaybackStreamKind, enabled: Bool, timeSync: Bool? = nil) {
+        let enabling = !usesNativeMatching || (!matchingEnabled && enabled)
+        usesNativeMatching = true; matchingEnabled = enabled
+        prepareComparison(revalidate: enabling && enabled)
+        selectAB(stream, timeSync: timeSync)
+    }
     public var selectedStream: PlaybackStreamKind { comparison.side }
     public var hasOriginal: Bool { comparison.original != nil }
     public var hasProcessed: Bool { comparison.processed != nil }
@@ -297,6 +443,11 @@ public final class AudioPlayerService {
         let previous = preview, position = playbackFrame(), loop = selectionRange, playing = isPlaying
         try installPreview(a: a, b: b, projectID: projectID, sampleRate: sampleRate,
                            startFrame: startFrame, endFrame: endFrame, originalOffsetFrames: startFrame)
+        preview?.lease = pair.lease
+        if preview?.pair.sources.count == 2 {
+            preview?.pair.sources[0].sha256 = pair.baselineHash
+            preview?.pair.sources[1].sha256 = pair.processedHash
+        }
         if startPlayback {
             do { try play() }
             catch {
@@ -362,6 +513,7 @@ public final class AudioPlayerService {
         fileB = processed
         if let original { engine.connect(playerA, to: mixerA, format: original.processingFormat) }
         if let processed { engine.connect(playerB, to: mixerB, format: processed.processingFormat) }
+        prepareComparison(revalidate: true)
         applyABGains()
         updateMeter(peakDB: -120, rmsDB: -120)
     }
@@ -384,7 +536,13 @@ public final class AudioPlayerService {
     }
 
     public func play(fromFrame: AVAudioFramePosition? = nil) throws {
+        try startPlayback(fromFrame: fromFrame, revalidate: true)
+    }
+
+    private func startPlayback(fromFrame: AVAudioFramePosition? = nil, revalidate: Bool) throws {
         guard fileA != nil || fileB != nil else { return }
+        prepareComparison(revalidate: revalidate && !isPlaying)
+        applyABGains(animated: isPlaying)
         if isPlaying && fromFrame == nil { return }
         let end = totalFrames
         let start = fromFrame ?? (currentFrameOffset < end ? currentFrameOffset : 0)
@@ -441,7 +599,7 @@ public final class AudioPlayerService {
         if totalFrames > 0 && currentFrameOffset == totalFrames {
             removeMeterTap()
             updateMeter(peakDB: -120, rmsDB: -120)
-        } else if wasPlaying { try play() }
+        } else if wasPlaying { try startPlayback(revalidate: false) }
         else { updateMeter(peakDB: -120, rmsDB: -120) }
     }
 
@@ -520,10 +678,14 @@ public final class AudioPlayerService {
         } else if (stream == .original && hasOriginal) || (stream == .processed && hasProcessed) {
             primary.side = stream
         }
-        if let loudnessMatchDB { self.loudnessMatchGainDB = loudnessMatchDB }
+        if let loudnessMatchDB, loudnessMatchDB.isFinite {
+            usesNativeMatching = false
+            comparison.legacyGainDB = loudnessMatchDB
+        }
         if let timeSync { timeSyncEnabled = timeSync }
         guard preview != nil || audition == nil else { return }
-        if !timeSyncEnabled && isPlaying && preview == nil {
+        prepareComparison()
+        if !timeSyncEnabled && isPlaying && preview == nil && (!usesNativeMatching || oldSide != audibleStream) {
             try? seek(toFrame: 0)
         } else if isPlaying, oldSide != audibleStream, let requestedSelection {
             // A sync-on switch already beyond the shorter side's end keeps
@@ -617,9 +779,11 @@ public final class AudioPlayerService {
     private func applyABGains(animated: Bool = false) {
         abFadeTask?.cancel()
         abFadeTask = nil
-        let matchScale = min(max(Float(pow(10.0, loudnessMatchGainDB / 20.0)), 0.05), 2.0)
-        let targetA: Float = audibleStream == .original ? 1.0 : 0.0
-        let targetB: Float = audibleStream == .original ? 0.0 : matchScale
+        let gains = matchingGains
+        let scaleA = min(max(Float(pow(10.0, gains.a / 20.0)), 0.05), 2.0)
+        let scaleB = min(max(Float(pow(10.0, gains.b / 20.0)), 0.05), 2.0)
+        let targetA: Float = audibleStream == .original ? scaleA : 0.0
+        let targetB: Float = audibleStream == .original ? 0.0 : scaleB
         guard animated else {
             mixerA.outputVolume = targetA
             mixerB.outputVolume = targetB

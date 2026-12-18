@@ -1,0 +1,160 @@
+--- a/AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
++++ b/AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
+@@ -269,7 +269,7 @@
+             comparison.measurement = verified ? pinned : nil
+             comparison.status = verified ? "ready" : "unavailable"
+         } else {
+-            comparison.measurement = result.reason == nil ? result : nil
++            comparison.measurement = result
+             comparison.status = result.reason == nil ? "ready" : "unavailable"
+         }
+         comparison.measurementID = nil
+--- a/AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift
++++ b/AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift
+@@ -1,6 +1,7 @@
+ import AVFoundation
+ import Foundation
+ import Testing
++import StudioFixtures
+ @testable import StudioBackend
+ 
+ @MainActor
+@@ -194,6 +195,138 @@
+         #expect(player.loudnessStatus == "unavailable" && player.matchingGains.b == 0)
+     }
+ 
++    @Test func rangeReasonReachesLocalizedStatusWithoutChangingAudio() async throws {
++        let base = ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"].map { URL(fileURLWithPath: $0) }
++            ?? FileManager.default.temporaryDirectory
++        let root = base.appendingPathComponent("range-\(UUID().uuidString)")
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        let a = root.appendingPathComponent("A.wav"), b = root.appendingPathComponent("B.wav")
++        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2))
++        for (url, amplitude) in [(a, Float(0.001)), (b, Float(0.1))] {
++            let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 48000))
++            buffer.frameLength = 48000
++            for channel in 0..<2 { for frame in 0..<48000 {
++                buffer.floatChannelData![channel][frame] = amplitude * sin(Float(frame) * 2 * .pi * 440 / 48000)
++            } }
++            try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
++        }
++        let hashes = try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) }
++        let snapshot = String(repeating: "a", count: 64)
++        var response = IPCResponseEnvelope.success(requestId: "range", result: ["snapshotHash": snapshot, "previewPath": b.path])
++        response.previewPair = .init(project: "P", revision: 0, snapshotHash: snapshot, start: 0,
++            frames: 48000, rate: 48000, baseline: a, processed: b, baselineHash: hashes[0], processedHash: hashes[1])
++        let player = AudioPlayerService()
++        try player.loadPreview(response: response, projectID: "P", revision: 0, sampleRate: 48000, startFrame: 0, endFrame: 48000)
++        player.selectMatchedAB(.processed, enabled: true)
++        let request = try #require(player.beginLoudnessMeasurement())
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
++        let router = try IPCCommandRouter(db: db, backupDirectory: root.appendingPathComponent("backups"))
++        let created = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: "P", idempotencyKey: "create-range",
++            jsonPayload: ["name": .string("Range QA"), "type": .string("multitrack")]))
++        try #require(created.ok)
++        let before = try await db.projectArchive(projectID: "P").json()
++        let bridge = AudioEngineBridge(db: db)
++        let result = try await bridge.measurePlaybackPair(request, projectID: "P", versionID: nil)
++        await bridge.stopWorker()
++        try #require(result.reason == "range")
++        player.finishLoudnessMeasurement(request, result: result)
++        let state = StudioUIState()
++        state.liveLoudnessStatus = player.loudnessStatus
++        state.liveLoudnessReason = player.loudnessReason
++        #expect(state.liveLoudnessReason == "range")
++        state.language = .vi
++        #expect(state.loudnessStatusText == "Chênh lệch quá lớn để cân độ to an toàn.")
++        state.language = .en
++        #expect(state.loudnessStatusText == "The loudness difference exceeds the safe matching range.")
++        #expect(player.loudnessStatus == "unavailable" && player.matchingGains.a == 0 && player.matchingGains.b == 0)
++        #expect(player.beginLoudnessMeasurement() == nil)
++        #expect(try [a,b].map { try CanonicalJSON.sha256Hex(fileAt: $0) } == hashes)
++        #expect(try await db.projectArchive(projectID: "P").json() == before)
++        #expect(try await db.query("PRAGMA integrity_check") == [[.text("ok")]])
++        #expect(try await db.query("PRAGMA foreign_key_check").isEmpty)
++        print("RANGE_REASON_OK worker", result.reason ?? "nil", "player", player.loudnessReason,
++              "status", player.loudnessStatus, "gains", player.matchingGains, "DB", (await db.dbURL).path)
++    }
++
++    @Test func rangeReasonStaysWithItsPairAcrossMonitorTransitions() throws {
++        let base = ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"].map { URL(fileURLWithPath: $0) }
++            ?? FileManager.default.temporaryDirectory
++        let root = base.appendingPathComponent("range-pair-\(UUID().uuidString)")
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let a = root.appendingPathComponent("A.wav"), b = root.appendingPathComponent("B.wav")
++        try BackendTestFixtures.writeProgram(to: a, seconds: 1, seed: 1)
++        try BackendTestFixtures.writeProgram(to: b, seconds: 1, seed: 2)
++        let player = AudioPlayerService()
++        try player.loadFiles(originalURL: a, processedURL: b)
++        player.selectMatchedAB(.processed, enabled: true)
++        player.finishLoudnessMeasurement(try #require(player.beginLoudnessMeasurement()),
++            result: .init(gainA: 0, gainB: 0, reason: "range"))
++        try player.seek(toFrame: 12000)
++        let generation = player.fileGeneration, clock = player.lastMeter.currentFrame
++        let state = StudioUIState()
++        for enabled in [false,true] {
++            player.selectMatchedAB(.processed, enabled: enabled)
++            state.isLoudnessMatched = enabled
++            state.liveLoudnessStatus = player.loudnessStatus; state.liveLoudnessReason = player.loudnessReason
++            #expect(state.loudnessStatusText == (enabled ? "Chênh lệch quá lớn để cân độ to an toàn." : "Đã tắt cân độ to"))
++            #expect(player.loudnessStatus == "unavailable" && player.loudnessReason == "range")
++            #expect(player.matchingGains.a == 0 && player.matchingGains.b == 0)
++            #expect(player.beginLoudnessMeasurement() == nil)
++            #expect(player.fileGeneration == generation && player.lastMeter.currentFrame == clock)
++        }
++        try player.loadPreview(originalURL: a, processedURL: b, projectID: "P", sampleRate: 48000,
++            startFrame: 0, endFrame: 48000, originalOffsetFrames: 0)
++        #expect(player.loudnessStatus == "pending" && player.loudnessReason == "unmeasured")
++        player.finishLoudnessMeasurement(try #require(player.beginLoudnessMeasurement()), result: .unavailable)
++        #expect(player.loudnessStatus == "unavailable" && player.loudnessReason == "unmeasured")
++        player.exitPreview()
++        #expect(player.loudnessReason == "range")
++        try player.setAuditionSource(a, trackID: "solo")
++        #expect(player.loudnessStatus == "unavailable" && player.loudnessReason == "solo")
++        #expect(player.matchingGains.a == 0 && player.matchingGains.b == 0)
++        try player.setAuditionSource(nil)
++        #expect(player.loudnessReason == "range" && player.beginLoudnessMeasurement() == nil)
++        try FileManager.default.setAttributes([.modificationDate: Date().addingTimeInterval(10)], ofItemAtPath: b.path)
++        player.selectMatchedAB(.processed, enabled: true)
++        #expect(player.loudnessStatus == "unavailable" && player.loudnessReason == "unmeasured")
++        #expect(player.matchingGains.a == 0 && player.matchingGains.b == 0)
++        #expect(player.beginLoudnessMeasurement() == nil)
++        print("RANGE_PAIR_LIFECYCLE_OK toggle preview solo identity-change")
++    }
++
++    @Test func obsoleteResultsCannotReplaceRangeReason() throws {
++        let base = ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"].map { URL(fileURLWithPath: $0) }
++            ?? FileManager.default.temporaryDirectory
++        let root = base.appendingPathComponent("range-stale-\(UUID().uuidString)")
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let a = root.appendingPathComponent("A.wav"), b = root.appendingPathComponent("B.wav")
++        try BackendTestFixtures.writeProgram(to: a, seconds: 1, seed: 1)
++        try BackendTestFixtures.writeProgram(to: b, seconds: 1, seed: 2)
++        let player = AudioPlayerService()
++        try player.loadFiles(originalURL: a, processedURL: b)
++        player.selectMatchedAB(.processed, enabled: true)
++        let old = try #require(player.beginLoudnessMeasurement())
++        let refused = PlaybackLoudnessMeasurement(gainA: 0, gainB: 0, reason: "range")
++        player.finishLoudnessMeasurement(old, result: refused)
++        try player.loadFiles(originalURL: a, processedURL: b)
++        let generation = player.fileGeneration
++        player.finishLoudnessMeasurement(old, result: refused)
++        #expect(player.loudnessStatus == "pending" && player.loudnessReason == "unmeasured")
++        let cancelled = try #require(player.beginLoudnessMeasurement())
++        player.cancelLoudnessMeasurement(cancelled)
++        player.finishLoudnessMeasurement(cancelled, result: refused)
++        #expect(player.loudnessStatus == "pending" && player.loudnessReason == "unmeasured")
++        let current = try #require(player.beginLoudnessMeasurement())
++        player.finishLoudnessMeasurement(current, result: refused)
++        player.finishLoudnessMeasurement(cancelled, result: .unavailable)
++        #expect(player.loudnessStatus == "unavailable" && player.loudnessReason == "range")
++        #expect(player.fileGeneration == generation && player.beginLoudnessMeasurement() == nil)
++        #expect(player.matchingGains.a == 0 && player.matchingGains.b == 0)
++        print("RANGE_STALE_RESULTS_OK old-pair cancelled late-result")
++    }
++
+     @Test func changedFileInvalidatesReadyMeasurement() throws {
+         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)

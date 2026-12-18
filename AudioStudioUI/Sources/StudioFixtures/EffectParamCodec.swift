@@ -98,6 +98,7 @@ public enum EffectParamCodec {
                 "B major", "B minor",
             ]
         }
+        if entry?.type == "object", entry?.reference == "region" { return ["Toàn bộ track", "Vùng đã chọn"] }
         switch entry?.id {
         case "dehum.mode":
             return ["Tự động", "50 Hz", "60 Hz", "Tùy chỉnh"]
@@ -218,6 +219,10 @@ public enum EffectParamCodec {
         allowDisabled: Bool = false
     ) -> Any? {
         guard param.kind != .read && (allowDisabled || !param.isDisabled) else { return nil }
+        if entry.type == "object", entry.reference == "region" {
+            // A selected region needs the actual timeline context supplied by the editor.
+            return foldVietnamese(selectValue ?? param.value).contains("vung da chon") ? nil : NSNull()
+        }
         switch param.kind {
         case .slider:
             let p = Double(sliderProgress ?? defaultProgress(for: param, entry: entry, sampleRate: sampleRate))

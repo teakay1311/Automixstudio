@@ -3367,7 +3367,7 @@
       ],
       "unit": null,
       "type": [
-        "string",
+        "object",
         "null"
       ],
       "autoRange": null,
@@ -3383,7 +3383,22 @@
       ],
       "min": null,
       "max": null,
-      "default": null
+      "default": null,
+      "required": [
+        "startFrame",
+        "endFrame"
+      ],
+      "properties": {
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
     },
     {
       "canonicalId": "timing.stretch",
@@ -3442,7 +3457,7 @@
       ],
       "unit": null,
       "type": [
-        "string",
+        "object",
         "null"
       ],
       "autoRange": null,
@@ -3458,7 +3473,22 @@
       ],
       "min": null,
       "max": null,
-      "default": null
+      "default": null,
+      "required": [
+        "startFrame",
+        "endFrame"
+      ],
+      "properties": {
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
     },
     {
       "canonicalId": "offset_phase.source",

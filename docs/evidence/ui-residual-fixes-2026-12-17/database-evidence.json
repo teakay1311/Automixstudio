@@ -1,0 +1,693 @@
+[
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-02444F53-FA85-4AA1-8307-C8D9EE129AB6/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        1,
+        1
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 2,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-065DE190-7256-47C6-A108-F364FB68907B/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-0BDA1ED6-7DFE-4BB6-A99F-9F3871BC135A/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-170E0DD8-DC18-442A-BD40-B3D248088117/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        1,
+        1
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 2,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-2202A410-9E86-40A7-AAF2-4ACFDE1B6813/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-294B6475-57AA-45EC-A049-F59174CFA353/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-321E51FA-1A08-4339-9838-80EA763C4BD4/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-324EB3A7-E774-4E3F-8D8F-8917E977FA09/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-48046BDB-C15C-426F-95C1-577A2F4DE97A/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        1,
+        1
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 2,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-531C1137-18FD-46E1-9A4C-F1FA15CC8DAA/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-639B330A-0AC8-422E-A51B-DA825D4C26E4/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-668495A0-EAEF-4318-AB82-DDD659CE0F0B/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-89BA36BB-DB83-44D3-8C71-15DF51BE0940/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-A3E91FAA-BF42-4BD7-AE07-8C35D3C632A6/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        1,
+        1
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 2,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-A5118B92-DC0C-45AB-A6E5-25C7D58C9809/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-AA5700A5-C18B-43EB-810B-37AFD14BC984/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-AFC49BA3-981A-4F13-BF67-9A44825A56B6/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-B012AE9E-18F1-414B-96F5-40F77A64A250/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-B928DC7A-DEB5-4239-B180-9BE825939DD3/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-ECB7D9F6-8888-482A-B387-AFE198D39BFE/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        0,
+        null
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 1,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "database": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-final/notice-analysis-F8593572-709F-4EDC-BB5B-00891545AC2D/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        "A",
+        "multitrack",
+        1,
+        1
+      ]
+    ],
+    "track_asset_bus_links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "asset_count": 2,
+    "version_count": 0,
+    "snapshot_count": 0,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  }
+]

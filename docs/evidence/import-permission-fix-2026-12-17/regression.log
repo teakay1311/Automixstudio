@@ -1,0 +1,100 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[1 / 14] StudioBackendTests-product
+Build complete! (0,51 giây)
+Test Suite 'Selected tests' started at 2026-12-17 21:33:13.450.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 21:33:13.451.
+Test Suite 'PostReviewPresentationTests' started at 2026-12-17 21:33:13.451.
+Test Case '-[StudioUITests.PostReviewPresentationTests testCancelledExportRetryKeepsOriginAndOldCallbackCannotCancelNewAttempt]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testCancelledExportRetryKeepsOriginAndOldCallbackCannotCancelNewAttempt]' passed (0.001 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportCompletionPreservesNewNoticeAndCurrentRenderStaleness]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportCompletionPreservesNewNoticeAndCurrentRenderStaleness]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportSuccessAndFailureReturnToWorkingScreenAndClearActiveID]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testExportSuccessAndFailureReturnToWorkingScreenAndClearActiveID]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testLateCancellationNoticeStillBelongsToTheSameExport]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testLateCancellationNoticeStillBelongsToTheSameExport]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testNavigationProjectChangeAndNewerExportOwnTheirPresentation]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testNavigationProjectChangeAndNewerExportOwnTheirPresentation]' passed (0.000 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingCycleAndLockedOrMissingTargetsNeverDispatch]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingCycleAndLockedOrMissingTargetsNeverDispatch]' passed (0.001 seconds).
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingPartialNoticeTranslatesAndRetainsError]' started.
+Test Case '-[StudioUITests.PostReviewPresentationTests testRoutingPartialNoticeTranslatesAndRetainsError]' passed (0.000 seconds).
+Test Suite 'PostReviewPresentationTests' passed at 2026-12-17 21:33:13.455.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'RenderAndLocaleTests' started at 2026-12-17 21:33:13.455.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' passed (0.010 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' passed (0.001 seconds).
+Test Suite 'RenderAndLocaleTests' passed at 2026-12-17 21:33:13.470.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.014 (0.015) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 21:33:13.470.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.017 (0.019) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:33:13.470.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.017 (0.020) seconds
+Test Suite 'Selected tests' started at 2026-12-17 21:33:13.566.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 21:33:13.567.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 21:33:13.567.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:33:13.567.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 21:33:13.662.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 21:33:13.662.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 21:33:13.663.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:33:13.663.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 21:33:13.758.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 21:33:13.758.
+Test Suite 'NoticeAndAnalysisTests' started at 2026-12-17 21:33:13.758.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' passed (0.275 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' passed (0.263 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' passed (0.127 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshFailureCannotReportSuccess]' passed (0.135 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' passed (1.020 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportMissingSourceAndMappedControlKeepReadableErrorsAndData]' passed (0.658 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testImportSummaryKeepsLinkedSuccessfulFilesAndLocalizedFailures]' passed (0.852 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' passed (0.124 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testPickerEntryDoesNotClaimNoticeButRealPayloadAndCancelDo]' passed (0.130 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testQueuedImportClaimsAtConfirmationAndCannotOverwriteLaterNotice]' passed (0.137 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError]' started.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testReferenceMissingSourcePreservesIntentAndLocalizesSharedError]' passed (0.231 seconds).
+Test Suite 'NoticeAndAnalysisTests' passed at 2026-12-17 21:33:17.712.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 3.952 (3.954) seconds
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-17 21:33:17.712.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 3.952 (3.954) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 21:33:17.712.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 3.952 (3.955) seconds
+IMPORT_PERMISSION_CHECK real-missing-source Tiếng Việt Đã nhập 0 tệp. Lỗi: removed-before-import.wav: Không thể đọc tệp âm thanh. Hãy kiểm tra tệp còn tồn tại và quyền truy cập. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-24A3E511-89EC-4572-B01A-72F48A38E2AE/studio.sqlite
+IMPORT_PERMISSION_CHECK real-missing-source English Files imported: 0. Errors: removed-before-import.wav: Could not read the audio file. Check that it still exists and that access is allowed. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-A1E42F4C-0D48-465D-A48F-268FF0B085FF/studio.sqlite
+IMPORT_PERMISSION_CHECK mapped-control Tiếng Việt Đã nhập 0 tệp. Lỗi: removed-before-import.wav: Không thể nhập tệp âm thanh. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-C751D751-E3A6-4556-B273-FB64EC246AD5/studio.sqlite
+IMPORT_PERMISSION_CHECK mapped-control English Files imported: 0. Errors: removed-before-import.wav: Could not import the audio file. DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-8CFB8751-A99B-44CA-9AC3-C0FAB6B62085/studio.sqlite
+IMPORT_PERMISSION_CHECK reference-preserved asset.permissionRequired revision 1 DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/AutoMixStudio-import-permission-c071vlw3/qa-regression/notice-analysis-E3CD68FC-E825-47F2-8F92-5E506C54A65D/studio.sqlite

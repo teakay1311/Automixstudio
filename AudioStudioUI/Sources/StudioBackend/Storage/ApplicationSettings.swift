@@ -83,7 +83,7 @@ extension DatabaseStore {
         }
     }
 
-    func moveStorageLocation(_ request: IPCRequestEnvelope, destinationToken: String) throws -> IPCResponseEnvelope {
+    func moveStorageLocation(_ request: IPCRequestEnvelope, destinationToken: String, resolvedRoot: URL? = nil) throws -> IPCResponseEnvelope {
         try requestTransaction(request) { store in
             let current = try store.applicationSettings()
             if let expected = request.expectedRevision, expected != current.revision {
@@ -101,9 +101,16 @@ extension DatabaseStore {
             }
             let updated = try store.replacingSetting(current.document, path: ["storage", storageKey], value: .string(destinationToken))
             try store.validateApplicationSettings(updated)
+            guard current.revision < Int.max else { throw DatabaseError.invalidMutation("settings.revisionLimit") }
             let next = current.revision + 1
             let wrapper: JSONValue = .object(["revision": .integer(Int64(next)), "settings": updated])
             try store.execute("INSERT INTO settings(key,document) VALUES('application.settings',?) ON CONFLICT(key) DO UPDATE SET document=excluded.document", params: [.text(try CanonicalJSON.serialize(wrapper.foundation))])
+            if let resolvedRoot {
+                let canonical = kind == "project" ? "projects" : kind == "model" ? "models" : kind == "export" ? "exports" : kind
+                let root: JSONValue = .object(["version": .integer(1), "path": .string(resolvedRoot.path)])
+                try store.execute("INSERT INTO settings(key,document) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET document=excluded.document", params: [.text("storage.resolved.\(canonical)"), .text(try CanonicalJSON.serialize(root.foundation))])
+                try store.execute("UPDATE settings SET document=json_set(document,'$.phase','committed') WHERE key='storage.move.pending'")
+            }
             return ["kind": kind, "destinationToken": destinationToken, "revision": String(next), "settingsJson": try CanonicalJSON.serialize(updated.foundation)]
         }
     }

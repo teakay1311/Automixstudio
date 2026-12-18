@@ -1,0 +1,46 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 8] AudioStudioApp
+[2 / 5] AudioStudioAppTests-product
+[4 / 7] AudioStudioAppTests-product
+[9 / 11] AudioStudioAppTests-product
+Build complete! (2,07 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ABRoleReviewProbes started.
+◇ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() started.
+◇ Test changedPairMustNotKeepMatchedGainOnPlay() started.
+2026-12-17 22:39:14.903 swiftpm-testing-helper[16498:2561174] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:39:14.915 swiftpm-testing-helper[16498:2561174] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:39:15.042 swiftpm-testing-helper[16498:2561174] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-17 22:39:15.926 swiftpm-testing-helper[16498:2561174] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+REVIEW_CHANGED_PAIR actualStatus ready actualGainB -6.020599913279625 hashChanged true renderedPeak 0.05 unityExpectedPeak 0.1
+✘ Test changedPairMustNotKeepMatchedGainOnPlay() recorded an issue at ABRoleReviewProbes.swift:105:9: Expectation failed: status == "unavailable"
+↳ Changed PCM must not retain a ready label
+↳ status == "unavailable" → false
+↳   status → "ready"
+✘ Test changedPairMustNotKeepMatchedGainOnPlay() recorded an issue at ABRoleReviewProbes.swift:106:9: Expectation failed: gain == 0
+↳ Changed pair must fall back to unity before playback
+↳ gain == 0 → false
+↳   gain → -6.020599913279625
+↳   0 → 0.0
+✘ Test changedPairMustNotKeepMatchedGainOnPlay() failed after 1.160 seconds with 2 issues.
+REVIEW_FIFO_CONFLICT actualRevision 2 expected 1 processingStart 1 roleLocks [[StudioBackend.SQLiteValue.int(1)]] dialog nil
+✘ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() recorded an issue at ABRoleReviewProbes.swift:59:9: Expectation failed: revision == 1
+↳ A queued second click must not retry a stale batch without review
+↳ revision == 1 → false
+↳   revision → 2
+✘ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() recorded an issue at ABRoleReviewProbes.swift:60:9: Expectation failed: count == 0
+↳ A conflict must not resume processing before new confirmation
+↳ count == 0 → false
+↳   count → 1
+✘ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() recorded an issue at ABRoleReviewProbes.swift:61:9: Expectation failed: state.activeDialog == .a31_track_classify
+↳ state.activeDialog == .a31_track_classify → false
+↳   state.activeDialog → nil
+↳     some → .a31_track_classify
+✘ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() failed after 1.450 seconds with 3 issues.
+✘ Suite ABRoleReviewProbes failed after 1.450 seconds with 5 issues.
+✘ Test run with 2 tests in 1 suite failed after 1.451 seconds with 5 issues.
+Note: Some test targets reported failures:
+  - AudioStudioAppTests (Swift Testing)

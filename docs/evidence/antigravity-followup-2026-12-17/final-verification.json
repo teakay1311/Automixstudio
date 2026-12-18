@@ -1,0 +1,13 @@
+{
+  "scope": "NEW-1..NEW-10 and R-1..R-5",
+  "source_matches_tested_QA": true,
+  "unchanged_baseline_files": 488,
+  "guard10_unchanged": true,
+  "default_app_data_exists": false,
+  "python": "1108 passed, 11 skipped",
+  "swift_full": "311 cases, 1 skipped, zero failures",
+  "additional_swift": "QC PASS queue auto-export and recovery after 1001 cancellations passed",
+  "native": "AUv2/VST3 runtime and 11 identity assertions passed",
+  "gui": "preset footer import; lock/save/undo; queue review/add/complete passed",
+  "commit_push_release": false
+}

@@ -31,7 +31,7 @@ final class PlanPhase4And5RegressionTests: XCTestCase {
         XCTAssertEqual(resolved2?.standardizedFileURL.resolvingSymlinksInPath().path, targetDir.standardizedFileURL.resolvingSymlinksInPath().path)
     }
 
-    func testBug15CacheManagerEvictIfNeededDeletesExpiredPreviewFiles() async throws {
+    func testBug15CacheManagerEvictsOwnedPreviewAndRetainsUnmanagedFiles() async throws {
         let dir = try makeTempDir("CacheEvict")
         defer { try? FileManager.default.removeItem(at: dir) }
         let db = try DatabaseStore(dbURL: dir.appendingPathComponent("studio.sqlite"))
@@ -44,11 +44,19 @@ final class PlanPhase4And5RegressionTests: XCTestCase {
         let oldDate = Date().addingTimeInterval(-40 * 86_400)
         try FileManager.default.setAttributes([.modificationDate: oldDate], ofItemAtPath: staleFile.path)
 
+        let owned = previewsDir.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:owned,withIntermediateDirectories:true)
+        let file = owned.appendingPathComponent("b.wav"), data = Data(repeating:0x55,count:4096)
+        try data.write(to:file)
+        let lease = try DatabaseStore.acquirePreviewLease(directory:owned);lease.closeOnce()
+        try await db.registerManagedPreview(directory:owned,projectID:"qa",snapshotHash:String(repeating:"a",count:64),files:["b.wav":CanonicalJSON.sha256Hex(data:data)])
+        try await db.execute("UPDATE settings SET document=json_set(document,'$.createdAt',?) WHERE key LIKE 'preview.manifest.v1.%'",params:[.double(oldDate.timeIntervalSince1970)])
         let mgr = CacheManager(db: db)
         try await mgr.configure(maxGB: 10, maxAgeDays: 7)
         let evicted = try await mgr.evictIfNeeded()
         XCTAssertGreaterThanOrEqual(evicted.freedBytes, 4096)
-        XCTAssertFalse(FileManager.default.fileExists(atPath: staleFile.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: owned.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: staleFile.path))
     }
 
     func testReg04ReconcilePreservesDiagnoseScanStateAndAvoidsSeqCollision() async throws {

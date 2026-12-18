@@ -1,0 +1,717 @@
+[
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-14E259C0-0541-476A-BEE7-DA6D134DD203/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-1906546E-8EF6-4BB9-8B0C-CADEB0405B71/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        1,
+        1
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-1CE426CC-EB8E-46BC-B1FD-2D46898EC17A/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-2930C3FA-EFE8-4478-9B3D-6AF481B20C97/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-45BA6481-B938-4555-B7EF-29772801F3B6/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-557C10F1-3D0D-41A7-A2DF-A8687C9A48BD/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-636FC7EE-DF5B-477F-9261-DC4A24FFE713/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-64219025-A917-48D2-B198-EA35148D105A/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-6C7AC6A1-1A36-489E-B9DF-C89A0C0EDD53/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        1,
+        1
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-780CD3F5-96CE-4AA7-85A2-A054C124C927/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-85B4F205-F5B2-47ED-A3AE-6E53862470F1/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-85DE7313-9DBC-492B-97AA-8FF7113E5858/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-919A2F89-F748-43EA-893C-46DF56C3FFE5/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-A1A53FFB-C961-4FA7-9C82-894E190E3B0C/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-A7CA497F-4B3C-4609-AF9D-8640E0F105FF/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        1,
+        1
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-A9C9C58D-4A95-4F28-B44D-CE4F4330DAA1/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-AAB74220-ECD1-4D8D-89BD-7543715F93A3/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-BA095FDD-0486-466D-9DD0-CEC113CD1D28/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        1,
+        1
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-C0AF747A-D36A-4EA0-9FB0-636FEC97F984/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-F91F8BC8-7F31-4FBB-BE4A-EAAEE22C982E/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        1,
+        1
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ],
+      [
+        "track-new",
+        "A",
+        "asset-new",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-regression",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-regression/notice-analysis-FF6D1A33-254F-46AA-A4BD-C386C202590A/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-independent",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent/import-review-5D54E403-974F-411D-B462-0B35B90B9E11/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-independent",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent/import-review-7B4CE5B8-D626-4644-95B5-686A690434EE/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-independent",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent/import-review-DB3716F1-1445-45C2-BFB5-CA0E362D645E/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  },
+  {
+    "group": "qa-independent",
+    "database": "/private/tmp/AutoMixStudio-UIResidual-review-db6wv8au/qa-independent/import-review-DD6836A1-DA51-43BC-9781-718A96B1E50E/studio.sqlite",
+    "projects": [
+      [
+        "A",
+        0,
+        null
+      ]
+    ],
+    "links": [
+      [
+        "track-A",
+        "A",
+        "asset-A",
+        "A",
+        "master-A",
+        "A"
+      ]
+    ],
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_issues": []
+  }
+]

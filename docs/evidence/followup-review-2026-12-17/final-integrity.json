@@ -1,0 +1,15 @@
+{
+  "mode": "delegation",
+  "scope_reviewed": 21,
+  "scope_skipped": 0,
+  "coverage_rate": 100,
+  "initial_70_accounted": true,
+  "all_original_reviewable_files_unchanged": true,
+  "implementation_manifest_26_sources_and_native_unchanged": true,
+  "only_review_artifacts_added": true,
+  "findings": 3,
+  "critical": 0,
+  "high": 0,
+  "medium": 3,
+  "product_fixes_applied": false
+}

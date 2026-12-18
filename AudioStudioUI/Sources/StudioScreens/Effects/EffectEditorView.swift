@@ -10,6 +10,7 @@ public struct EffectEditorView: View {
     @State private var activeMode: String
     @State private var activeBand = StudioRenderEnvironment.isSnapshotMode ? "Dải 2" : "Dải 1"
     @State private var abLoudnessMatch = true
+    @State private var editedRegions = Set<String>()
     @State private var liveSelectValues: [String: String] = [:]
 
     public init(state: StudioUIState, spec: EffectSpec, sidebarWidth: CGFloat = StudioMetrics.sidebarWidth) {
@@ -97,6 +98,7 @@ public struct EffectEditorView: View {
 
     private func hydrateFromPersistedEffect() {
         guard !StudioRenderEnvironment.isSnapshotMode else { return }
+        editedRegions = []
         if !variantPairs.isEmpty,
            let kindCtrl = spec.controls.first(where: { EffectParamCodec.foldVietnamese($0.label) == "kieu" }) {
             let kindKey = scopedKey(for: kindCtrl)
@@ -167,6 +169,10 @@ public struct EffectEditorView: View {
                 }
             }
             if let eff = persistedEffect(forGroup: resolved.groupID), let rawVal = eff.params[entry.id] {
+                if entry.type == "object", entry.reference == "region" {
+                    liveSelectValues[key] = rawVal == "null" ? "Toàn bộ track" : "Vùng đã chọn"
+                    continue
+                }
                 switch ctrl.kind {
                 case .slider:
                     if let num = Double(rawVal), let lo = entry.min, let hi = entry.max, hi > lo {
@@ -236,7 +242,7 @@ public struct EffectEditorView: View {
     }
 
     private func buildGroupedParamsJSON() -> [(groupID: String, effectID: String, json: String)] {
-        let grouped = EffectParamCodec.buildGroupedParams(
+        var grouped = EffectParamCodec.buildGroupedParams(
             spec: spec,
             store: .shared,
             keyFor: { scopedKey(for: $0) },
@@ -245,6 +251,25 @@ public struct EffectEditorView: View {
             selects: liveSelectValues,
             sampleRate: state.liveProjectSampleRate
         )
+        for group in ["pitch", "timing"] where grouped[group] != nil {
+            let control = spec.controls.first { resolveParameter(forLabel: $0.label)?.entry.id == group + ".region" }
+            let selected = control.map { liveSelectValues[scopedKey(for: $0)] ?? $0.value } ?? "Toàn bộ track"
+            if EffectParamCodec.foldVietnamese(selected).contains("vung da chon") {
+                if !editedRegions.contains(group), let raw = persistedEffect(forGroup:group)?.params[group + ".region"],
+                   let region = try? JSONSerialization.jsonObject(with:Data(raw.utf8)) as? [String:Int],
+                   let start = region["startFrame"], let end = region["endFrame"], start < end {
+                    grouped[group]?[group + ".region"] = region
+                } else {
+                    guard let start = state.liveSelectionStartSec, let end = state.liveSelectionEndSec, start < end else {
+                        state.showError("effect.regionSelectionRequired")
+                        return []
+                    }
+                    grouped[group]?[group + ".region"] = ["startFrame": Int((start * Double(state.liveProjectSampleRate)).rounded()), "endFrame": Int((end * Double(state.liveProjectSampleRate)).rounded())]
+                }
+            } else {
+                grouped[group]?[group + ".region"] = NSNull()
+            }
+        }
         var results: [(groupID: String, effectID: String, json: String)] = []
         let orderedKeys = grouped.keys.sorted { lhs, rhs in
             if lhs == canonicalEffectType { return true }
@@ -401,22 +426,24 @@ public struct EffectEditorView: View {
                                     state.effectCheckboxValues[sliderKey] = on
                                     if !StudioRenderEnvironment.isSnapshotMode && isPitchPermissionToggle && on {
                                         let tr = state.liveTracks.first(where: { $0.id == resolvedTargetID }) ?? state.liveTracks.first
-                                        let endFrame = Int(max(1.0, (tr?.durationSec ?? 1.0) * Double(tr?.sampleRate ?? state.liveProjectSampleRate)))
+                                        let startFrame = tr?.offsetFrames ?? 0
+                                        let endFrame = startFrame + Int64(max(1.0, (tr?.durationSec ?? 1.0) * Double(state.liveProjectSampleRate)))
                                         state.dispatchAction("pitch.allow", payload: [
                                             "trackId": tr?.id ?? resolvedTargetID,
                                             "sourceHash": tr?.sha256 ?? "",
-                                            "startFrame": "0",
+                                            "startFrame": String(startFrame),
                                             "endFrame": String(endFrame),
                                         ])
                                         if activeMode == "Tắt" { activeMode = "Thủ công" }
                                     }
                                     if !StudioRenderEnvironment.isSnapshotMode && isTimingPermissionToggle && on {
                                         let tr = state.liveTracks.first(where: { $0.id == resolvedTargetID }) ?? state.liveTracks.first
-                                        let endFrame = Int(max(1.0, (tr?.durationSec ?? 1.0) * Double(tr?.sampleRate ?? state.liveProjectSampleRate)))
+                                        let startFrame = tr?.offsetFrames ?? 0
+                                        let endFrame = startFrame + Int64(max(1.0, (tr?.durationSec ?? 1.0) * Double(state.liveProjectSampleRate)))
                                         state.dispatchAction("timing.allow", payload: [
                                             "trackId": tr?.id ?? resolvedTargetID,
                                             "sourceHash": tr?.sha256 ?? "",
-                                            "startFrame": "0",
+                                            "startFrame": String(startFrame),
                                             "endFrame": String(endFrame),
                                         ])
                                         if activeMode == "Tắt" { activeMode = "Thủ công" }
@@ -427,6 +454,7 @@ public struct EffectEditorView: View {
                                 },
                                 onSelectOption: { chosen in
                                     liveSelectValues[sliderKey] = chosen
+                                    if let resolved = resolveParameter(forLabel:param.label), resolved.entry.reference == "region", resolved.entry.type == "object" { editedRegions.insert(resolved.groupID) }
                                     if !StudioRenderEnvironment.isSnapshotMode && EffectParamCodec.foldVietnamese(param.label) == "kieu" {
                                         hydrateFromPersistedEffect()
                                     }
@@ -456,6 +484,7 @@ public struct EffectEditorView: View {
                                         }
                                     }
                                     let groupedPayloads = buildGroupedParamsJSON()
+                                    guard !groupedPayloads.isEmpty else { return }
                                     for item in groupedPayloads {
                                         var payload = [
                                             "effectId": item.effectID,

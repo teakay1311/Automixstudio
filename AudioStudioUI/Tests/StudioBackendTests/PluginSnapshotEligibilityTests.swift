@@ -63,3 +63,29 @@ final class PluginSnapshotEligibilityTests: XCTestCase {
         XCTAssertNoThrow(try ProjectSnapshot.build(archive: archive, intentJSON: nil, pluginContext: disabled, artifactsRoot: root))
     }
 }
+
+extension PluginSnapshotEligibilityTests {
+    func testR09ReplacementKeepsTypedAndJSONPinsConsistentAndRollsBackInvalidCapability() async throws {
+        for capability in ["cap","unverified"] {
+            let (db,root) = try await fixture()
+            let router = try IPCCommandRouter(db:db,backupDirectory:root.appendingPathComponent("backups"))
+            let coordinator = PluginCoordinator(db:db,bridge:AudioEngineBridge(db:db));await coordinator.registerHandlers(on:router)
+            let before = try await db.query("SELECT profile_id,state_artifact_id,document FROM plugin_effect_pins WHERE effect_id='effect'")
+            let response = await router.dispatch(IPCRequestEnvelope(command:"plugin.replaceEffect",projectId:"A",expectedRevision:0,idempotencyKey:"replace",jsonPayload:["effectId":.string("effect"),"installationId":.string("installation"),"capabilityId":.string(capability),"confirmationToken":.null]))
+            let rows = try await db.query("SELECT profile_id,state_artifact_id,document FROM plugin_effect_pins WHERE effect_id='effect'")
+            if capability == "unverified" {
+                XCTAssertFalse(response.ok);XCTAssertEqual(rows,before)
+            } else {
+                XCTAssertTrue(response.ok,response.error?.messageKey ?? "")
+                XCTAssertEqual(rows[0][0],.text("profile"));XCTAssertEqual(rows[0][1],.text("state"))
+                guard case .text(let raw) = rows[0][2] else { return XCTFail("missing pin") }
+                let pin = try JSONValue.decode(Data(raw.utf8))
+                XCTAssertEqual(pin["profileId"],.string("profile"));XCTAssertEqual(pin["stateArtifactId"],.string("state"));XCTAssertEqual(pin["capabilityId"],.string("cap"))
+                let effectRows = try await db.query("SELECT document FROM effects WHERE id='effect'")
+                guard case .text(let effect) = effectRows[0][0] else { return XCTFail("missing effect") }
+                let effectPin = try JSONValue.decode(Data(effect.utf8))["pluginPin"]
+                for key in ["profileId","profileHash","capabilityId","stateArtifactId","stateHash","installationId"] { XCTAssertEqual(effectPin?[key],pin[key]) }
+            }
+        }
+    }
+}

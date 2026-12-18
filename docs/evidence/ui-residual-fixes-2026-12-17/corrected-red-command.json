@@ -1,0 +1,24 @@
+{
+  "args": [
+    "swift",
+    "test",
+    "--disable-sandbox",
+    "--cache-path",
+    "/private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache",
+    "--filter",
+    "NoticeAndAnalysisTests|RenderAndLocaleTests/testResidualLabelsAndKnownErrorsHaveTranslations"
+  ],
+  "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+  "qa_root": "/private/tmp/AutoMixStudio-UIResidual-fix-ntedjvll/qa-red-corrected",
+  "baseline_production_files": [
+    "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift"
+  ],
+  "baseline_hashes": {
+    "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift": "1c1a4fd2c5e07a1afb8b71e1b0f5ba21e4266c3560407585874123fbeceac2d4",
+    "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift": "cfe34cb250ee9691bde60dd2710e80a34a8614f96f7c85f8c9fea55805b7f950",
+    "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift": "d66de6987fa9f72c5084a36ab3c7c98a0db55db82ed5811174a1992579c1d760"
+  },
+  "other_view_helpers": "current, unchanged by these six probes"
+}

@@ -48,26 +48,25 @@ public final class StateMachineEngine: Sendable {
         self.pluginInstanceTransitions = (instRaw?["transitions"] as? [String: [String]]) ?? [:]
     }
 
-    private static let terminalStates: Set<String> = ["deleted", "completed", "released"]
-
-    public func validateV5Transition(axis: String, from: String, to: String) throws {
-        if from == to && !Self.terminalStates.contains(from) { return }
-        guard let trans = v5Axes[axis], let allowed = trans[from], allowed.contains(to) else {
+    private func validate(_ transitions: [String: [String]], axis: String, from: String, to: String) throws {
+        guard let allowed = transitions[from], transitions[to] != nil,
+              allowed.contains(to) || (from == to && !allowed.isEmpty) else {
             throw StateTransitionError.invalidTransition(axis: axis, from: from, to: to)
         }
     }
 
-    public func validatePluginJobTransition(from: String, to: String) throws {
-        if from == to && !Self.terminalStates.contains(from) { return }
-        guard let allowed = pluginJobTransitions[from], allowed.contains(to) else {
-            throw StateTransitionError.invalidTransition(axis: "plugin.job", from: from, to: to)
+    public func validateV5Transition(axis: String, from: String, to: String) throws {
+        guard let trans = v5Axes[axis] else {
+            throw StateTransitionError.invalidTransition(axis: axis, from: from, to: to)
         }
+        try validate(trans, axis: axis, from: from, to: to)
+    }
+
+    public func validatePluginJobTransition(from: String, to: String) throws {
+        try validate(pluginJobTransitions, axis: "plugin.job", from: from, to: to)
     }
 
     public func validatePluginInstanceTransition(from: String, to: String) throws {
-        if from == to && !Self.terminalStates.contains(from) { return }
-        guard let allowed = pluginInstanceTransitions[from], allowed.contains(to) else {
-            throw StateTransitionError.invalidTransition(axis: "plugin.instance", from: from, to: to)
-        }
+        try validate(pluginInstanceTransitions, axis: "plugin.instance", from: from, to: to)
     }
 }

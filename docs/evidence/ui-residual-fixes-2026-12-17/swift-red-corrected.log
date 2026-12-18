@@ -1,0 +1,143 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[2 / 11] StudioDesignSystem
+[4 / 13] StudioDesignSystem
+[9 / 18] StudioDesignSystem
+[18 / 27] StudioDesignSystem
+[22 / 31] StudioFixtures
+[26 / 35] StudioScreens
+[27 / 36] StudioScreens
+[30 / 39] StudioBackend
+[31 / 40] StudioBackend
+[34 / 43] AudioStudioApp
+[35 / 44] AudioStudioApp
+[40 / 48] AudioStudioApp-product
+[41 / 49] StudioFixtures
+[54 / 61] AudioStudioApp-product
+[54 / 60] StudioScreens
+[56 / 61] StudioBackend
+[59 / 65] AudioStudioApp
+[64 / 71] AudioStudioApp-product
+[66 / 72] AudioStudioApp-product
+[69 / 72] AudioStudioAppTests-product
+[72 / 75] AudioStudioAppTests-product
+[78 / 80] AudioStudioAppTests-product
+[86 / 98] StudioBackendTests-product
+[87 / 100] StudioSnapshotTests-product
+[97 / 111] StudioUITests-product
+[98 / 111] StudioSnapshotTests-product
+[109 / 122] StudioBackendTests-product
+[113 / 122] StudioBackendTests-product
+[114 / 122] StudioUITests-product
+[117 / 123] StudioBackendTests-product
+[119 / 126] StudioUITests-product
+[121 / 127] StudioBackendTests-product
+[123 / 127] StudioBackendTests-product
+Build complete! (74,62 giây)
+Test Suite 'Selected tests' started at 2026-12-17 20:49:42.874.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 20:49:42.875.
+Test Suite 'RenderAndLocaleTests' started at 2026-12-17 20:49:42.875.
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Plugin không còn trong danh sách.") is equal to ("Plugin không còn trong danh sách.") - Plugin không còn trong danh sách.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Không có thao tác để hoàn tác") is equal to ("Không có thao tác để hoàn tác") - Không có thao tác để hoàn tác
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Không có thao tác để làm lại") is equal to ("Không có thao tác để làm lại") - Không có thao tác để làm lại
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Chưa chọn vùng thời gian") is equal to ("Chưa chọn vùng thời gian") - Chưa chọn vùng thời gian
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Dự án chưa có tuyến âm thanh.") is equal to ("Dự án chưa có tuyến âm thanh.") - Dự án chưa có tuyến âm thanh.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Đánh dấu đã đọc") is equal to ("Đánh dấu đã đọc") - Đánh dấu đã đọc
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Quay lại Model AI") is equal to ("Quay lại Model AI") - Quay lại Model AI
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Lưu thông số") is equal to ("Lưu thông số") - Lưu thông số
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Lưu Routing") is equal to ("Lưu Routing") - Lưu Routing
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Kiểm tra routing") is equal to ("Kiểm tra routing") - Kiểm tra routing
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Sao lưu ngay") is equal to ("Sao lưu ngay") - Sao lưu ngay
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Lưu cấu hình mới") is equal to ("Lưu cấu hình mới") - Lưu cấu hình mới
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Nhập cấu hình") is equal to ("Nhập cấu hình") - Nhập cấu hình
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Xử lý theo kế hoạch") is equal to ("Xử lý theo kế hoạch") - Xử lý theo kế hoạch
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Quay lại kết quả") is equal to ("Quay lại kết quả") - Quay lại kết quả
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Đóng hướng dẫn") is equal to ("Đóng hướng dẫn") - Đóng hướng dẫn
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Áp dụng ngôn ngữ") is equal to ("Áp dụng ngôn ngữ") - Áp dụng ngôn ngữ
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Đã hoàn tất phân tích âm thanh.") is equal to ("Đã hoàn tất phân tích âm thanh.") - Đã hoàn tất phân tích âm thanh.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Đã nhập %@ tệp.") is equal to ("Đã nhập %@ tệp.") - Đã nhập %@ tệp.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Lỗi:") is equal to ("Lỗi:") - Lỗi:
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:85: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("Chọn thư mục xuất stem") is equal to ("Chọn thư mục xuất stem") - Chọn thư mục xuất stem
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.projectRequired") is equal to ("analysis.projectRequired")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.projectRequired") is equal to ("analysis.projectRequired")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.sourceMissing") is equal to ("analysis.sourceMissing")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.sourceMissing") is equal to ("analysis.sourceMissing")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.noTracks") is equal to ("analysis.noTracks")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.noTracks") is equal to ("analysis.noTracks")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.sourceChanged") is equal to ("analysis.sourceChanged")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.sourceChanged") is equal to ("analysis.sourceChanged")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.alreadyRunning") is equal to ("analysis.alreadyRunning")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.alreadyRunning") is equal to ("analysis.alreadyRunning")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.cancelled") is equal to ("analysis.cancelled")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("analysis.cancelled") is equal to ("analysis.cancelled")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("asset.import.failed") is equal to ("asset.import.failed")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("asset.import.failed") is equal to ("asset.import.failed")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("plugin.scanFailed") is equal to ("plugin.scanFailed")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("plugin.scanFailed") is equal to ("plugin.scanFailed")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("diagnostics.exportFailed") is equal to ("diagnostics.exportFailed")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift:89: error: -[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations] : XCTAssertNotEqual failed: ("diagnostics.exportFailed") is equal to ("diagnostics.exportFailed")
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' failed (0.180 seconds).
+Test Suite 'RenderAndLocaleTests' failed at 2026-12-17 20:49:43.055.
+	 Executed 1 test, with 39 failures (0 unexpected) in 0.180 (0.180) seconds
+Test Suite 'StudioUITests.xctest' failed at 2026-12-17 20:49:43.055.
+	 Executed 1 test, with 39 failures (0 unexpected) in 0.180 (0.180) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 20:49:43.056.
+	 Executed 1 test, with 39 failures (0 unexpected) in 0.180 (0.181) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:49:43.154.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 20:49:43.155.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 20:49:43.155.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:49:43.155.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:49:43.255.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 20:49:43.256.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 20:49:43.256.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:49:43.256.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:49:43.356.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 20:49:43.357.
+Test Suite 'NoticeAndAnalysisTests' started at 2026-12-17 20:49:43.357.
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:70: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertEqual failed: ("Optional("Đã hoàn tất phân tích âm thanh.")") is not equal to ("Optional("Không thể hoàn tất thao tác. Hãy xem Chẩn đoán để biết chi tiết.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:71: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:70: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertEqual failed: ("Optional("analysis.failed")") is not equal to ("Optional("Không thể hoàn tất thao tác. Hãy xem Chẩn đoán để biết chi tiết.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:71: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice] : XCTAssertTrue failed
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisCompletionCannotOverwriteNewNotice]' failed (0.525 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:50: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("Optional("analysis.sourceChanged")") is not equal to ("Optional("Tệp âm thanh nguồn đã thay đổi; hãy kiểm tra lại tệp.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:51: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:54: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("analysis.sourceChanged")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:50: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("Optional("analysis.sourceChanged")") is not equal to ("Optional("The source audio file changed. Check the file and try again.")")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:51: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:54: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("analysis.sourceChanged")")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisErrorIsLocalizedPersistentAndKeepsProjectData]' failed (0.272 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:89: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection] : XCTAssertEqual failed: ("Optional("Đã hoàn tất phân tích âm thanh.")") is not equal to ("Optional("Project B")")
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testAnalysisRefreshCannotPublishNoticeIntoDifferentSelection]' failed (0.129 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:107: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("Optional("")") is not equal to ("Optional("Could not complete the operation. See Diagnostics for details.")") - plugin.ui.jobPause
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:107: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("Optional("")") is not equal to ("Optional("Audio processing failed.")") - processing.reviewStems
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:107: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("Optional("")") is not equal to ("Optional("Could not complete the operation. See Diagnostics for details.")") - plugin.ui.setParams
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:107: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey] : XCTAssertEqual failed: ("Optional("")") is not equal to ("Optional("Could not complete the operation. See Diagnostics for details.")") - effect.setMode
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testEmptyFallbackUsesKnownTranslationAndPreservesBackendKey]' failed (1.043 seconds).
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:35: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController] : XCTAssertTrue failed - plugin.ui.closeDetail
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:37: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:35: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController] : XCTAssertTrue failed - plugin.ui.selectRows
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:37: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController] : XCTAssertTrue failed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:35: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController] : XCTAssertTrue failed - plugin.ui.copyLog
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/NoticeAndAnalysisTests.swift:37: error: -[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController] : XCTAssertTrue failed
+Test Case '-[AudioStudioAppTests.NoticeAndAnalysisTests testLocalPluginActionsPreservePendingNoticeThroughController]' failed (0.131 seconds).
+Test Suite 'NoticeAndAnalysisTests' failed at 2026-12-17 20:49:45.459.
+	 Executed 5 tests, with 21 failures (0 unexpected) in 2.101 (2.102) seconds
+Test Suite 'AudioStudioAppTests.xctest' failed at 2026-12-17 20:49:45.459.
+	 Executed 5 tests, with 21 failures (0 unexpected) in 2.101 (2.102) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 20:49:45.459.
+	 Executed 5 tests, with 21 failures (0 unexpected) in 2.101 (2.103) seconds
+Note: Some test targets reported failures:
+  - StudioUITests (XCTest)
+  - AudioStudioAppTests (XCTest)

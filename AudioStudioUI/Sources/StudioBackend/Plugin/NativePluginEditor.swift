@@ -9,21 +9,27 @@ private final class NativeEditorPublication: @unchecked Sendable {
     var createdFile: URL? { lock.withLock { file } }
 }
 
-final class PluginHostLease: @unchecked Sendable {
+final class PluginHostLease: @unchecked Sendable, Equatable {
+    static func == (lhs: PluginHostLease, rhs: PluginHostLease) -> Bool { lhs === rhs }
     private let lock = NSLock()
     private var handle: FileHandle?
+    private var storageLease: PluginHostLease?
 
-    init(fileDescriptor: Int32) {
+    init(fileDescriptor: Int32, storageLease: PluginHostLease? = nil) {
         self.handle = FileHandle(fileDescriptor: fileDescriptor, closeOnDealloc: true)
+        self.storageLease = storageLease
     }
 
     func closeOnce() {
-        let taken: FileHandle? = lock.withLock {
+        let taken: (FileHandle?, PluginHostLease?) = lock.withLock {
             let current = handle
+            let storage = storageLease
             handle = nil
-            return current
+            storageLease = nil
+            return (current, storage)
         }
-        try? taken?.close()
+        try? taken.0?.close()
+        taken.1?.closeOnce()
     }
 
     func close() throws {
@@ -44,6 +50,7 @@ struct NativeEditorInputs: Sendable {
     let fingerprint: String
     let path: String
     let format: String
+    let nativeID: String
     let sampleRate: Int
     let channels: Int
     let pin: JSONValue
@@ -59,6 +66,38 @@ struct NativePluginEditorSession: Sendable {
 }
 
 enum PluginBundleFingerprint {
+    struct Measurement: Sendable {
+        let hash: String
+        let identity: [String: [Int64]]
+        func isCurrent(_ url: URL) throws -> Bool { try identity == PluginBundleFingerprint.identity(url) }
+    }
+
+    private static func identity(_ url: URL) throws -> [String: [Int64]] {
+        var result: [String: [Int64]] = [:]
+        func stamp(_ file: URL) throws -> [Int64] {
+            var value = stat()
+            guard lstat(file.path, &value) == 0 else { throw DatabaseError.invalidMutation("plugin.bundleUnreadable") }
+            return [Int64(value.st_dev), Int64(bitPattern: UInt64(value.st_ino)), value.st_size,
+                    Int64(value.st_mtimespec.tv_sec), Int64(value.st_mtimespec.tv_nsec),
+                    Int64(value.st_ctimespec.tv_sec), Int64(value.st_ctimespec.tv_nsec)]
+        }
+        func walk(_ file: URL) throws {
+            let values = try file.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+            result[file.path] = try stamp(file) + stamp(file.resolvingSymlinksInPath())
+            if values.isDirectory == true && values.isSymbolicLink != true {
+                for child in try FileManager.default.contentsOfDirectory(at: file, includingPropertiesForKeys: nil) { try walk(child) }
+            }
+        }
+        try walk(url)
+        return result
+    }
+
+    static func measure(_ url: URL) throws -> Measurement {
+        let before = try identity(url), hash = try hash(url)
+        guard try identity(url) == before else { throw DatabaseError.invalidMutation("plugin.bundleChangedDuringHash") }
+        return Measurement(hash: hash, identity: before)
+    }
+
     /// Matches Python bundle_sha256: files in each directory first, then sorted subdirectories.
     static func hash(_ url: URL) throws -> String {
         var hash = SHA256()
@@ -91,10 +130,11 @@ enum PluginBundleFingerprint {
 extension DatabaseStore {
     /// Keep this lock inode. FD lifetime spans the worker operation; a crash releases the lease.
     private func openPluginHostLease() throws -> PluginHostLease {
+        let storage = try acquireStorageLease()
         let descriptor = Darwin.open(dbURL.appendingPathExtension("plugin-host.lock").path, O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW, 0o600)
         guard descriptor >= 0 else { throw DatabaseError.invalidMutation("plugin.hostLockUnavailable") }
         guard flock(descriptor, LOCK_EX | LOCK_NB) == 0 else { close(descriptor); throw DatabaseError.invalidMutation("plugin.hostBusy") }
-        return PluginHostLease(fileDescriptor: descriptor)
+        return PluginHostLease(fileDescriptor: descriptor, storageLease: storage)
     }
 
     func pluginHostIsBusy() throws -> Bool {
@@ -112,25 +152,30 @@ extension DatabaseStore {
         }
     }
 
-    func captureNativeEditor(_ request: IPCRequestEnvelope) throws -> NativeEditorInputs {
+    func captureNativeEditor(_ request: IPCRequestEnvelope) async throws -> NativeEditorInputs {
         guard let projectID = request.projectId, let revision = request.expectedRevision, let effectID = request.payload["effectId"] else { throw DatabaseError.scopeMismatch }
+        let lease = try acquirePluginHostLease()
+        let locations = try query("SELECT i.locator_token FROM effects e JOIN plugin_effect_pins p ON p.effect_id=e.id JOIN plugin_installations i ON i.installation_id=p.installation_id WHERE e.id=? AND e.project_id=?", params: [.text(effectID), .text(projectID)])
+        guard case .text(let measuredPath) = locations.first?.first else { throw DatabaseError.scopeMismatch }
+        let measured = try await Task.detached(priority: .utility) { try PluginBundleFingerprint.measure(URL(fileURLWithPath: measuredPath)) }.value
+        try Task.checkCancellation()
         return try inTransaction {
             let rows = try query("""
                 SELECT p.revision,p.sample_rate,e.document,ep.installation_id,ep.state_artifact_id,
-                       i.fingerprint,i.locator_token,c.format,i.availability,i.quarantined,i.policy,i.support,a.document
+                       i.fingerprint,i.locator_token,c.format,i.availability,i.quarantined,i.policy,i.support,a.document,c.native_id
                 FROM effects e JOIN projects p ON p.id=e.project_id JOIN plugin_effect_pins ep ON ep.effect_id=e.id
                 JOIN plugin_installations i ON i.installation_id=ep.installation_id JOIN plugin_catalog c ON c.plugin_id=i.plugin_id
                 LEFT JOIN tracks t ON t.id=e.target_track_id LEFT JOIN assets a ON a.id=t.asset_id
                 WHERE e.id=? AND e.project_id=?
                 """, params: [.text(effectID), .text(projectID)])
-            guard let row = rows.first, row.count == 13, case .int(let actual) = row[0], case .int(let rate) = row[1], case .text(let raw) = row[2],
-                  case .text(let installation) = row[3], case .text(let fingerprint) = row[5], case .text(let path) = row[6], case .text(let format) = row[7] else { throw DatabaseError.scopeMismatch }
+            guard let row = rows.first, row.count == 14, case .int(let actual) = row[0], case .int(let rate) = row[1], case .text(let raw) = row[2],
+                  case .text(let installation) = row[3], case .text(let fingerprint) = row[5], case .text(let path) = row[6], case .text(let format) = row[7], case .text(let nativeID) = row[13] else { throw DatabaseError.scopeMismatch }
             guard actual == revision else { throw DatabaseError.casConflict(entity: "project:\(projectID)", expected: revision) }
             guard row[8] == .text("present"), row[9] == .int(0), row[10] != .text("disabled"), row[11] != .text("incompatible") else { throw DatabaseError.invalidMutation("plugin.unavailable") }
             let effect = try JSONValue.decode(Data(raw.utf8))
             let state = try ExternalPluginEffectState.read(effect)
             guard let pin = state["pluginPin"], pin["installationId"]?.string == installation, pin["fingerprint"]?.string == fingerprint, pin["format"]?.string == format else { throw DatabaseError.invalidMutation("plugin.pinMismatch") }
-            guard try PluginBundleFingerprint.hash(URL(fileURLWithPath: path)) == fingerprint else { throw DatabaseError.invalidMutation("plugin.fingerprintMismatch") }
+            guard path == measuredPath, measured.hash == fingerprint, try measured.isCurrent(URL(fileURLWithPath: path)) else { throw DatabaseError.invalidMutation("plugin.fingerprintMismatch") }
             var stateData: Data?
             if let artifactID = pin["stateArtifactId"]?.string {
                 guard row[4] == .text(artifactID), let expected = pin["stateHash"]?.string else { throw DatabaseError.invalidMutation("plugin.statePinMismatch") }
@@ -148,15 +193,28 @@ extension DatabaseStore {
             var channels = 2
             if case .text(let asset) = row[12], let value = try JSONValue.decode(Data(asset.utf8))["channels"]?.integer, [1, 2].contains(value) { channels = Int(value) }
             return NativeEditorInputs(projectID: projectID, effectID: effectID, revision: revision, effectHash: CanonicalJSON.sha256Hex(data: Data(raw.utf8)),
-                installationID: installation, fingerprint: fingerprint, path: path, format: format, sampleRate: Int(rate), channels: channels,
-                pin: pin, state: stateData, lease: try acquirePluginHostLease())
+                installationID: installation, fingerprint: fingerprint, path: path, format: format, nativeID: nativeID, sampleRate: Int(rate), channels: channels,
+                pin: pin, state: stateData, lease: lease)
         }
     }
 
-    func commitNativeEditor(_ request: IPCRequestEnvelope, inputs: NativeEditorInputs, state: Data, parameters: [String: Double]) throws -> IPCResponseEnvelope {
+    func commitNativeEditor(_ request: IPCRequestEnvelope, inputs: NativeEditorInputs, state: Data, parameters: [String: Double]) async throws -> IPCResponseEnvelope {
         let publication = NativeEditorPublication()
         let hash = CanonicalJSON.sha256Hex(data: state), relative = "plugin-states/\(CanonicalJSON.sha256Hex(data: state)).bin"
+        guard request.projectId == inputs.projectID, request.expectedRevision == inputs.revision else { throw DatabaseError.casConflict(entity: "project:\(inputs.projectID)", expected: inputs.revision) }
+        let file = artifactsRootURL().appendingPathComponent(relative)
         do {
+            let measured = try await Task.detached(priority: .utility) {
+                let measured = try PluginBundleFingerprint.measure(URL(fileURLWithPath: inputs.path))
+                guard measured.hash == inputs.fingerprint else { throw DatabaseError.invalidMutation("plugin.fingerprintMismatch") }
+                try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+                guard file.resolvingSymlinksInPath().path == file.path else { throw DatabaseError.invalidMutation("plugin.statePathInvalid") }
+                if FileManager.default.fileExists(atPath: file.path) {
+                    guard try CanonicalJSON.sha256Hex(fileAt: file) == hash else { throw DatabaseError.invalidMutation("plugin.stateHashMismatch") }
+                } else { try state.write(to: file, options: .withoutOverwriting); publication.record(file) }
+                return (measured, try PluginBundleFingerprint.measure(file))
+            }.value
+            try Task.checkCancellation()
             return try requestTransaction(request) { store in
                 guard request.projectId == inputs.projectID, request.expectedRevision == inputs.revision else { throw DatabaseError.casConflict(entity: "project:\(inputs.projectID)", expected: inputs.revision) }
                 let rows = try store.query("SELECT document FROM effects WHERE id=? AND project_id=?", params: [.text(inputs.effectID), .text(inputs.projectID)])
@@ -164,14 +222,10 @@ extension DatabaseStore {
                 let installation = try store.query("SELECT fingerprint,locator_token,availability,quarantined,policy,support FROM plugin_installations WHERE installation_id=?", params: [.text(inputs.installationID)])
                 guard let installed = installation.first, installed.count == 6,
                       Array(installed.prefix(4)) == [.text(inputs.fingerprint), .text(inputs.path), .text("present"), .int(0)],
-                      try PluginBundleFingerprint.hash(URL(fileURLWithPath: inputs.path)) == inputs.fingerprint else { throw DatabaseError.invalidMutation("plugin.fingerprintMismatch") }
+                      try measured.0.isCurrent(URL(fileURLWithPath: inputs.path)) else { throw DatabaseError.invalidMutation("plugin.fingerprintMismatch") }
                 guard installed[4] != .text("disabled"), installed[5] != .text("incompatible") else { throw DatabaseError.invalidMutation("plugin.unavailable") }
-                let root = store.artifactsRootURL(), file = root.appendingPathComponent(relative)
-                try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-                guard file.resolvingSymlinksInPath().path == file.path else { throw DatabaseError.invalidMutation("plugin.statePathInvalid") }
-                if FileManager.default.fileExists(atPath: file.path) {
-                    guard try CanonicalJSON.sha256Hex(fileAt: file) == hash else { throw DatabaseError.invalidMutation("plugin.stateHashMismatch") }
-                } else { try state.write(to: file, options: .withoutOverwriting); publication.record(file) }
+                guard store.artifactsRootURL().appendingPathComponent(relative).path == file.path,
+                      measured.1.hash == hash, try measured.1.isCurrent(file) else { throw DatabaseError.invalidMutation("plugin.stateHashMismatch") }
                 let existing = try store.query("SELECT id,sha256,kind,state FROM artifacts WHERE relative_path=?", params: [.text(relative)])
                 let artifactID: String
                 if let row = existing.first, case .text(let id) = row[0] {
@@ -246,7 +300,7 @@ extension PluginCoordinator {
             try await worker.launch(executableURL: binary, arguments: [], onExit: { inputs.lease.closeOnce() })
             let hello = try await editorCall(worker, ["op": .string("hello")])
             guard hello["version"] == .string("6.1") else { throw DatabaseError.invalidMutation("plugin.workerVersionMismatch") }
-            _ = try await editorCall(worker, ["op": .string("load"), "path": .string(inputs.path), "format": .string(inputs.format)])
+            _ = try await editorCall(worker, ["op": .string("load"), "path": .string(inputs.path), "format": .string(inputs.format), "nativeId": .string(inputs.nativeID)])
             do {
                 _ = try await editorCall(worker, ["op": .string("prepare"), "sampleRate": .integer(Int64(inputs.sampleRate)), "channels": .integer(Int64(inputs.channels)), "blockSize": .integer(512), "keyChannels": .integer(0)])
             } catch DatabaseError.invalidMutation("plugin.editorWorker.UNSUPPORTED_BUS_LAYOUT") where inputs.channels == 1 {

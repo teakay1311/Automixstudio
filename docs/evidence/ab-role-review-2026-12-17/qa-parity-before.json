@@ -1,0 +1,25 @@
+{
+  "mismatches": [],
+  "sourceHashes": {
+    "AudioEngine/worker_main.py": "825aa39ad8a6dfa34f1c30926a7cc8a7a204c4656db4cbb5545c2a3efd30ae8c",
+    "AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift": "9c221ddbfca7d6c91d8aad50aa3efbaa05b770aa1c09f80aa35d7d874b107427",
+    "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift": "dfe52301460ca21ca4ab31e9e6aa3cee24c27a4a26cf002e4f9c84512718dbc2",
+    "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift": "f1daf0b615a530e5708fe21a4d8df64b4550a013a1214eab0edf15ddb9dca930",
+    "AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift": "4c9a015309f1c3b5bd9cf8c141133bff78d007c6f364680fa00ff18c44f3eef2",
+    "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift": "bcdcb45df1e47cfce11e7e266c70b5b90144fe5ef7332603216a1d4ba7c966fe",
+    "AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift": "431aa7dc744adde51da29f3f862262bf0f2aadc3bbca27b93a642995c48564c3",
+    "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTransportFooter.swift": "a1f4b608e90efb2b03531e545f0df3680aaaf3d7914baf10be927a01dfb73f22",
+    "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift": "5898ffcfe47ced005ac53a4784a2b0c6ea21447edd0da69f67e3d155841c202f",
+    "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift": "9c5ba8f62238a87557d6fe3762911bde2548872f1e43c81a3506eabc3d07f080",
+    "AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift": "a7205811103e1cf33a432b80e55b5d4e47f89582194f1110157df1e8b440acb2",
+    "AudioStudioUI/Sources/StudioScreens/CoreFlows/ResultsWorkspaceView.swift": "586fb53557015ef6ee606b3388bb795e1e12a1020a191a58295b13588b595e70",
+    "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartA.swift": "5874eaff4b4e1a89954f2aeb810dc5e27ecd423e1b3d04590ec3685c59649d12",
+    "AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift": "71498528621a9f74ab4b0a23d7dc3817bfbecf81ca5d80c36c4c56057389a683",
+    "AudioStudioUI/Tests/StudioBackendTests/ApprovedRemediationTests.swift": "74f7acd77686e7b3af1f65564222d59e12ad1556cd1d7d6a5212aeccf830253d",
+    "AudioStudioUI/Tests/StudioUITests/RenderAndLocaleTests.swift": "089129b19db78c2f475ba0de2d4f56afdcca804229c6a3349a845fcdc501a398",
+    "AudioEngine/tests/test_playback_loudness_pair.py": "3da47340154118845ea0001e5de22e57d520774e702bd6c824e0a54be00fed09",
+    "AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift": "a25470c62a6e6b36e050e7adf76b6f376bae0ab10e061e305f1ef261fb607fc4",
+    "AudioStudioUI/Tests/AudioStudioAppTests/RoleConfirmationTests.swift": "10c74a0d2bf63468869158e5abb597ce13d29c2b2854685ab91563c391585cf6",
+    "AudioStudioUI/Tests/StudioBackendTests/PlaybackLayerTests.swift": "53b731fc59efcf93a935e21ad48028056fe6d78e8287bdd80583a5df687d732d"
+  }
+}

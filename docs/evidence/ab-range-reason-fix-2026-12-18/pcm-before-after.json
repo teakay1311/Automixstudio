@@ -1,0 +1,18 @@
+[
+  {
+    "file": "A.wav",
+    "before_path": "/private/tmp/AutoMixStudio-range-fix-nfw33ywk/qa-before/range-4BF99F50-463E-4B2F-ACCC-18A175366575/A.wav",
+    "after_path": "/private/tmp/AutoMixStudio-range-fix-nfw33ywk/qa-acceptance/range-F5369F85-D2EF-4FEE-A67A-BD132E90C975/A.wav",
+    "before_sha256": "ece976ea3c12544a3415199fedcbd37f04d5332b5486bcd7c30ce91272edb0cf",
+    "after_sha256": "ece976ea3c12544a3415199fedcbd37f04d5332b5486bcd7c30ce91272edb0cf",
+    "identical_bytes": true
+  },
+  {
+    "file": "B.wav",
+    "before_path": "/private/tmp/AutoMixStudio-range-fix-nfw33ywk/qa-before/range-4BF99F50-463E-4B2F-ACCC-18A175366575/B.wav",
+    "after_path": "/private/tmp/AutoMixStudio-range-fix-nfw33ywk/qa-acceptance/range-F5369F85-D2EF-4FEE-A67A-BD132E90C975/B.wav",
+    "before_sha256": "fbf84e0f4fb9dafcd61e3678f85e9014b7d68a460f699b5279dcf43fb8ff1378",
+    "after_sha256": "fbf84e0f4fb9dafcd61e3678f85e9014b7d68a460f699b5279dcf43fb8ff1378",
+    "identical_bytes": true
+  }
+]

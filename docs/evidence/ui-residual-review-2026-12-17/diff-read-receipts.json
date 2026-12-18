@@ -1,0 +1,32 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "lines": 1442,
+    "sha256": "3bb10ddb3b75e2a8bdf5bba07d9ca366b3a297041f4612523a475e8edfe3edba",
+    "fully_read": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "lines": 277,
+    "sha256": "eb08a4071f7489c5ab0942ebca2c14dbb2ae5a73c5d0b66bb841569d73d1ae34",
+    "fully_read": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "lines": 232,
+    "sha256": "e136c57a69ee1404abca1447217a001ed308c43c2fbea269e19656e24fd0fbe2",
+    "fully_read": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+    "lines": 125,
+    "sha256": "5cce1496c25e6a1b5a15d07a7634c05cd4931919524e6ac75dad05eef98d0cd8",
+    "fully_read": true
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+    "lines": 112,
+    "sha256": "a4ea77753f5f4d3afca609425c953421c14702fe5aef2da96906c652be366e56",
+    "fully_read": true
+  }
+]

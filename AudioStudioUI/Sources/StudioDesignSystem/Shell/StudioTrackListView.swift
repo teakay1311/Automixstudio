@@ -34,6 +34,7 @@ public struct StudioTrackItem: Identifiable, Sendable {
 }
 
 public struct StudioTrackListView: View {
+    @Environment(\.studioLanguage) private var language
     public let items: [StudioTrackItem]
     public let rowHeight: CGFloat
     public var mutedIDs: Set<String>
@@ -144,10 +145,10 @@ public struct StudioTrackListView: View {
                         StudioIcon(.more, size: 17, color: StudioColors.muted)
                     } else {
                         Menu {
-                            Button("Mở Track Inspector") { onSelectTrack?(item) }
+                            Button(StudioStrings.t("Mở Track Inspector", language: language)) { onSelectTrack?(item) }
                             if let onRemoveTrack {
                                 Divider()
-                                Button("Xóa track khỏi dự án", role: .destructive) { onRemoveTrack(item) }
+                                Button(StudioStrings.t("Xóa track khỏi dự án", language: language), role: .destructive) { onRemoveTrack(item) }
                             }
                         } label: {
                             StudioIcon(.more, size: 17, color: StudioColors.muted)

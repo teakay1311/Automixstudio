@@ -1,0 +1,88 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[7 / 16] AudioStudioAppTests-product
+[10 / 19] AudioStudioAppTests-product
+[14 / 18] AudioStudioAppTests-product
+[16 / 18] AudioStudioAppTests-product
+[18 / 18] AudioStudioAppTests-product
+Build complete! (2,81 giây)
+Test Suite 'Selected tests' started at 2026-12-17 20:04:46.981.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 20:04:46.983.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 20:04:46.983.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:04:46.983.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:04:47.085.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 20:04:47.086.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 20:04:47.086.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:04:47.086.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:04:47.191.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 20:04:47.192.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 20:04:47.192.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 20:04:47.192.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 20:04:47.270.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-17 20:04:47.271.
+Test Suite 'SaveCompletionTests' started at 2026-12-17 20:04:47.271.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testInspectFailureDoesNotReportSuccessfulSynchronization]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testInspectFailureDoesNotReportSuccessfulSynchronization]' passed (0.158 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:218: error: -[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace] : XCTAssertTrue failed - Unexpected legacy restoration for snapshot
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:218: error: -[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace] : XCTAssertTrue failed - Unexpected legacy restoration for presence
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:218: error: -[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace] : XCTAssertTrue failed - Unexpected legacy restoration for malformed
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:218: error: -[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace] : XCTAssertTrue failed - Unexpected legacy restoration for owner
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:218: error: -[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace] : XCTAssertTrue failed - Unexpected legacy restoration for unknown
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyFallbackRequiresKnownUnchangedPublicationAndWorkspace]' failed (1.109 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyStaleAndHistoricalSelectionsStayStale]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testLegacyStaleAndHistoricalSelectionsStayStale]' passed (0.263 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testMalformedRefreshCannotReplaceANewerNotice]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testMalformedRefreshCannotReplaceANewerNotice]' passed (0.134 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewerRevisionHydratesWithoutRestoringOldStaleState]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewerRevisionHydratesWithoutRestoringOldStaleState]' passed (0.133 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewNoticeAndChangedPresentationArePreserved]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testNewNoticeAndChangedPresentationArePreserved]' passed (0.264 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRealSavePreservesStoredRenderStateAndDoesNotAddUndoEntry]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRealSavePreservesStoredRenderStateAndDoesNotAddUndoEntry]' passed (0.137 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:266: error: -[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces] : XCTAssertFalse failed - overview
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:274: error: -[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:266: error: -[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces] : XCTAssertFalse failed - mixer
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:274: error: -[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:266: error: -[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces] : XCTAssertFalse failed - mastering
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:274: error: -[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testRenderCommitDuringSaveRefreshStaysFreshAcrossWorkspaces]' failed (0.552 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:196: error: -[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState] : XCTAssertEqual failed: ("true") is not equal to ("false") - Persisted publication lost to old UI state
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:196: error: -[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState] : XCTAssertEqual failed: ("false") is not equal to ("true") - Persisted publication lost to old UI state
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:196: error: -[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState] : XCTAssertEqual failed: ("true") is not equal to ("false") - Persisted publication lost to old UI state
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:196: error: -[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState] : XCTAssertEqual failed: ("false") is not equal to ("true") - Persisted publication lost to old UI state
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSavedPublicationAlwaysWinsOverPreviousUIState]' failed (0.533 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:171: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertFalse failed - Save-only invalidated legacy publication: [:], results=true
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:173: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:171: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertFalse failed - Save-only invalidated legacy publication: ["currentVersionId": StudioBackend.JSONValue.string("v")], results=true
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:173: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:171: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertFalse failed - Save-only invalidated legacy publication: ["renderStale": StudioBackend.JSONValue.bool(false)], results=true
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:173: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:171: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertFalse failed - Save-only invalidated legacy publication: ["renderStale": StudioBackend.JSONValue.null, "currentVersionId": StudioBackend.JSONValue.null], results=true
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:173: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:171: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertFalse failed - Save-only invalidated legacy publication: ["renderStale": StudioBackend.JSONValue.null, "currentVersionId": StudioBackend.JSONValue.string("v")], results=true
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift:173: error: -[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump] : XCTAssertEqual failed: ("results(stale: true)") is not equal to ("results(stale: false)")
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSaveKeepsFreshLegacyVersionAcrossSaveOnlyRevisionBump]' failed (1.325 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringHistoryAwaitCannotApplyOldCompletion]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringHistoryAwaitCannotApplyOldCompletion]' passed (0.137 seconds).
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringInspectAndSwitchBackCannotApplyOldCompletion]' started.
+Test Case '-[AudioStudioAppTests.SaveCompletionTests testSwitchDuringInspectAndSwitchBackCannotApplyOldCompletion]' passed (0.275 seconds).
+Test Suite 'SaveCompletionTests' failed at 2026-12-17 20:04:52.293.
+	 Executed 12 tests, with 25 failures (0 unexpected) in 5.020 (5.021) seconds
+Test Suite 'AudioStudioAppTests.xctest' failed at 2026-12-17 20:04:52.293.
+	 Executed 12 tests, with 25 failures (0 unexpected) in 5.020 (5.022) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 20:04:52.293.
+	 Executed 12 tests, with 25 failures (0 unexpected) in 5.020 (5.022) seconds
+Note: Some test targets reported failures:
+  - AudioStudioAppTests (XCTest)

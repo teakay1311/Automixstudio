@@ -17,7 +17,7 @@ final class PluginScanPersistenceTests: XCTestCase {
         let state = Data("isolated QA state".utf8)
         let profile: [String: Any] = ["profileId": "incoming", "installationId": "installation", "fingerprint": fp, "environmentHash": env,
             "profileHash": reuseHash ? hash : String(repeating: "d", count: 64), "evidenceIds": [reuseHash ? "evidence" : "missing"],
-            "capabilities": [["baseline": ["stateArtifactId": "state", "stateHash": CanonicalJSON.sha256Hex(data: state)]]]]
+            "capabilities": [["baseline": ["stateArtifactId": "plugin-state-" + CanonicalJSON.sha256Hex(data: state), "stateHash": CanonicalJSON.sha256Hex(data: state)]]]]
         let reply: [String: Any] = ["ok": true, "support": "auto", "profile": profile, "baselineStateBase64": state.base64EncodedString(),
             "evidenceRecords": [["evidenceId": "evidence", "testId": "qa", "outcome": "pass"]], "observations": [["metric": "qa"]]]
         let payload = root.appendingPathComponent("probe.json")

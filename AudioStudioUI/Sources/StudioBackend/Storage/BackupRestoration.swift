@@ -40,6 +40,7 @@ extension DatabaseStore {
             // A historical consent or a queued job must never silently authorize new work.
             if var root = restored.tables["projects"]?.first, case .text(let raw) = root["document"],
                var document = try JSONValue.decode(Data(raw.utf8)).object {
+                document.removeValue(forKey: "consentGrants")
                 if var intent = document["intent"]?.object { intent["permissions"] = .array([]); document["intent"] = .object(intent) }
                 root["document"] = .text(try CanonicalJSON.serialize(JSONValue.object(document).foundation))
                 restored.tables["projects"] = [root]

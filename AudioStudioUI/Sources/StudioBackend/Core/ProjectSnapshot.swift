@@ -142,9 +142,11 @@ public struct ProjectSnapshot: Sendable {
             }
         }
         var pluginCatalogFormat: [String: String] = [:]
+        var pluginCatalogNativeID: [String: String] = [:]
         for row in archive.tables["plugin_catalog"] ?? [] {
             if case .text(let plid) = row["plugin_id"], case .text(let fmt) = row["format"] {
                 pluginCatalogFormat[plid] = fmt
+                if case .text(let nativeID) = row["native_id"] { pluginCatalogNativeID[plid] = nativeID }
             }
         }
         var pluginSources: [String: [String: String]] = [:]
@@ -161,6 +163,7 @@ public struct ProjectSnapshot: Sendable {
                 pluginSources[iid] = [
                     "locatorToken": loc,
                     "format": pluginCatalogFormat[plid] ?? "VST3",
+                    "nativeId": pluginCatalogNativeID[plid] ?? "",
                 ]
             }
         }

@@ -1,0 +1,49 @@
+{
+  "common": {
+    "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI",
+    "env": {
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache",
+      "CLANG_MODULE_CACHE_PATH": "/private/tmp/AutoMixStudio-F123-izk7rojp/module-cache"
+    },
+    "nativeAccess": "CoreAudio approved execution outside filesystem sandbox, all DB/audio QA isolated"
+  },
+  "runs": [
+    {
+      "log": "swift-regression.log",
+      "exit": 0,
+      "qaRoot": "/private/tmp/AutoMixStudio-ABRole-Review-9g0eqt31/qa-regression",
+      "filter": "RoleConfirmationTests|RenderAndLocaleTests|PlaybackLoudnessPairTests|PreviewPairTests|QuickPreviewClockTests|MeterTapBoundaryTests|LiveProjectStateRegressionTests|NoticeAndAnalysisTests|StemVersionPlaybackTests|ApprovedRemediationTests.linkedEditsPreviewAndExport|PlaybackLayerTests|SelectionPlaybackRegressionTests",
+      "command": "swift test --skip-build --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter <filter>"
+    },
+    {
+      "log": "python-regression.log",
+      "exit": 0,
+      "cwd": "/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source",
+      "command": "AudioEngine/.venv/bin/python -m pytest -q -s AudioEngine/tests/test_playback_loudness_pair.py"
+    },
+    {
+      "log": "probes-rendered.log",
+      "exit": 1,
+      "qaRoot": "/private/tmp/AutoMixStudio-ABRole-Review-9g0eqt31/qa-probes-rendered",
+      "command": "swift test --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter ABRoleReviewProbes",
+      "note": "Two probes reproduce two defects; five failing assertions are not five distinct defects."
+    },
+    {
+      "log": "controls-rendered.log",
+      "exit": 0,
+      "qaRoot": "/private/tmp/AutoMixStudio-ABRole-Review-9g0eqt31/qa-controls-rendered",
+      "extraEnv": {
+        "REVIEW_CONTROL": "1"
+      },
+      "command": "swift test --skip-build --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter ABRoleReviewProbes",
+      "note": "Control uses one queued click and explicitly calls existing identity invalidation before Play. These are test-only controls, not production fixes."
+    },
+    {
+      "log": "qa-restored.log",
+      "exit": 0,
+      "qaRoot": "/private/tmp/AutoMixStudio-ABRole-Review-9g0eqt31/qa-restored",
+      "command": "swift test --disable-sandbox --cache-path /private/tmp/AutoMixStudio-F123-izk7rojp/swift-cache --filter RoleConfirmationTests",
+      "note": "Rebuilt the QA test target after removing review-only probes; original 8 role tests passed."
+    }
+  ]
+}

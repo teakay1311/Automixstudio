@@ -1,0 +1,31 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[2 / 5] AudioStudioAppTests-product
+[4 / 7] AudioStudioAppTests-product
+[9 / 11] AudioStudioAppTests-product
+Build complete! (3,70 giây)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RoleConfirmationTests started.
+◇ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() started.
+◇ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() started.
+◇ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() started.
+◇ Test testCommittedRefreshFailureRetriesOnlyRead() started.
+◇ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() started.
+◇ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() started.
+◇ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() started.
+◇ Test testTaskProjectAndConfirmedDuetBypassGate() started.
+✔ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() passed after 1.031 seconds.
+✔ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() passed after 1.769 seconds.
+✔ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() passed after 1.769 seconds.
+ROLE_LINKS_OK /private/tmp/AutoMixStudio-ABRole-noqilywe/qa-linked-role/roles-985C6194-5FCF-4EFE-A0B9-5B358B24AFF0/studio.sqlite resumeRevision 1
+✔ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() passed after 1.849 seconds.
+✔ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() passed after 1.855 seconds.
+✔ Test testCommittedRefreshFailureRetriesOnlyRead() passed after 1.896 seconds.
+✔ Test testTaskProjectAndConfirmedDuetBypassGate() passed after 2.278 seconds.
+✔ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() passed after 2.520 seconds.
+✔ Suite RoleConfirmationTests passed after 2.521 seconds.
+✔ Test run with 8 tests in 1 suite passed after 2.521 seconds.

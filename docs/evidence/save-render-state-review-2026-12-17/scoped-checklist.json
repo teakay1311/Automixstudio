@@ -1,0 +1,10 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "status": "modified",
+    "insertions": 383,
+    "deletions": 139,
+    "review_status": "reviewed",
+    "reason": "Read all 1303 HEAD diff lines, latest patch, Swift rules and Save/DB/hydrate/Results callers; executed matched QA regressions"
+  }
+]

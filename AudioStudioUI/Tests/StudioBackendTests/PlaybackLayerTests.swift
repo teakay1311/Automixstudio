@@ -96,7 +96,8 @@ struct PlaybackLayerTests {
         let ui = StudioUIState()
         ui.liveMixResult = LiveMixResultItem(versionId: "v", mixPath: "", masterPath: "b", achievedLUFS: -8,
                                              truePeakDBTP: nil, qcOverall: "PASS", profile: "")
-        #expect(ui.playbackMatchDB == -6)
+        // A master-only LUFS value is not a measured A/B pair, regardless of the -14 target.
+        #expect(ui.playbackMatchDB == 0 && ui.liveLoudnessStatus == "unavailable")
         ui.isLoudnessMatched = false
         #expect(ui.playbackMatchDB == 0)
     }

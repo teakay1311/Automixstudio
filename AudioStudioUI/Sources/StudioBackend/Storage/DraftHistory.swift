@@ -14,7 +14,7 @@ struct DraftHistoryEntry: Sendable {
 
 extension DatabaseStore {
     static let editableTables = ProjectArchive.owned.filter { ["projects", "tracks", "buses", "effects", "plugin_project_extensions", "plugin_effect_pins", "routing_edges", "automation"].contains($0.0) }
-    static let operationalProjectKeys: Set<String> = ["revision", "updatedAt", "renderStale", "currentVersionId", "activeVersionId"]
+    static let operationalProjectKeys: Set<String> = ["revision", "updatedAt", "renderStale", "currentVersionId", "activeVersionId", "consentGrants"]
 
     private static func primaryKeyColumn(for table: String) -> String {
         switch table {

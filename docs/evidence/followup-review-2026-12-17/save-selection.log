@@ -1,0 +1,54 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[13 / 78] AppReviewTests-product
+[27 / 58] StudioSnapshotTests-product
+[27 / 55] AudioStudioApp-product
+[29 / 57] AudioStudioApp
+[34 / 62] AudioStudioApp
+[34 / 62] AudioStudioApp-product
+[35 / 62] AudioStudioApp
+[43 / 62] AudioStudioApp
+[43 / 62] AudioStudioApp-product
+[46 / 63] AudioStudioApp
+[46 / 63] AudioStudioApp-product
+[48 / 63] AudioStudioApp-product
+[54 / 65] AppReviewTests-product
+[57 / 68] AppReviewTests-product
+[64 / 68] AppReviewTests-product
+[66 / 68] AppReviewTests-product
+Build complete! (37,65 giây)
+Test Suite 'Selected tests' started at 2026-12-17 15:13:26.687.
+Test Suite 'StudioUITests.xctest' started at 2026-12-17 15:13:26.689.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-17 15:13:26.689.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:13:26.689.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:13:26.782.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-17 15:13:26.782.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-17 15:13:26.782.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:13:26.782.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:13:26.879.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-17 15:13:26.880.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-17 15:13:26.880.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 15:13:26.880.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-17 15:13:26.954.
+Test Suite 'AppReviewTests.xctest' started at 2026-12-17 15:13:26.955.
+Test Suite 'SaveProjectSelectionReviewTests' started at 2026-12-17 15:13:26.955.
+Test Case '-[AppReviewTests.SaveProjectSelectionReviewTests testProjectSwitchDuringSaveRefreshCannotClearNewProjectsStaleFlag]' started.
+/private/tmp/AutoMixStudio-OCR-fixes-iknbnin2/source/AudioStudioUI/ReviewHarness/SaveProjectSelectionReviewTests.swift:29: error: -[AppReviewTests.SaveProjectSelectionReviewTests testProjectSwitchDuringSaveRefreshCannotClearNewProjectsStaleFlag] : XCTAssertTrue failed - Save completion for A changed the render validity of B after selection switched
+Test Case '-[AppReviewTests.SaveProjectSelectionReviewTests testProjectSwitchDuringSaveRefreshCannotClearNewProjectsStaleFlag]' failed (0.392 seconds).
+Test Suite 'SaveProjectSelectionReviewTests' failed at 2026-12-17 15:13:27.347.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.392 (0.392) seconds
+Test Suite 'AppReviewTests.xctest' failed at 2026-12-17 15:13:27.347.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.392 (0.392) seconds
+Test Suite 'Selected tests' failed at 2026-12-17 15:13:27.347.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.392 (0.393) seconds
+REVIEW_SAVE_SELECTION Optional("B") false Optional("Đã lưu dự án.")
+Note: Some test targets reported failures:
+  - AppReviewTests (XCTest)

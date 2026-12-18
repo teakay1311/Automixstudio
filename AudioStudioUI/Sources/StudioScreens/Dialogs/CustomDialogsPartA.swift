@@ -77,6 +77,12 @@ public struct CustomDialogsPartA: View {
         }
     }
 
+    private func submitRoleDraft(neutral: Bool) {
+        guard let context = state.liveRoleContext, let attempt = state.liveRoleAttempt else { return }
+        state.dispatchAction("track.setRoles", payload: ["roleConfirmation": context.uuidString,
+            "roleConfirmationAttempt": attempt.uuidString, "neutral": String(neutral)])
+    }
+
     public var body: some View {
         switch artboard {
         case .a30_import:
@@ -111,14 +117,55 @@ public struct CustomDialogsPartA: View {
 
         case .a31_track_classify:
             dialogFrame(title: "Xác nhận vai trò track", bodyText: "Chỉ cần xác nhận những track có kết quả phân loại chưa chắc chắn.", width: 820, height: 450, backdrop: .multi) {
-                StudioControlRow(label: "Take_03.wav", value: "Giọng bè")
-                StudioControlRow(label: "Take_04.wav", value: "Nhạc cụ khác")
-                StudioControlRow(label: "Room.wav", value: "Ambience")
+                if StudioRenderEnvironment.isSnapshotMode {
+                    StudioControlRow(label: "Take_03.wav", value: "Giọng bè")
+                    StudioControlRow(label: "Take_04.wav", value: "Nhạc cụ khác")
+                    StudioControlRow(label: "Room.wav", value: "Ambience")
+                } else {
+                    ScrollView {
+                        VStack(spacing: 12) {
+                            ForEach(state.liveRoleChoices) { row in
+                                HStack {
+                                    Text(row.name).studioFont(14).foregroundStyle(StudioColors.ink)
+                                    Spacer()
+                                    Picker(state.t("Vai trò"), selection: Binding(
+                                        get: { row.locked ? row.role : state.liveRoleDraft[row.id] ?? row.role },
+                                        set: { state.liveRoleDraft[row.id] = $0; state.liveRoleEdited.insert(row.id) }
+                                    )) {
+                                        ForEach(state.liveRoleOptions, id: \.self) { role in Text(state.roleTitle(role)).tag(role) }
+                                    }
+                                    .labelsHidden().frame(width: 230)
+                                    .accessibilityLabel(state.t("Vai trò") + ": " + row.name)
+                                    .disabled(row.locked || state.liveRoleApplying || state.liveRoleCommitted)
+                                    if row.locked { Text(state.t("Khóa")).studioFont(12).foregroundStyle(StudioColors.muted) }
+                                }
+                            }
+                        }
+                    }
+                    if let message = state.liveRoleMessage {
+                        Text(state.t(message)).studioFont(12).foregroundStyle(StudioColors.red).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
             } actions: {
-                StudioButton("Dùng trung tính", kind: .secondary, width: 148, height: 36) { state.activeDialog = nil }
-                StudioButton("Xác nhận", kind: .primary, width: 125, height: 36) {
-                    state.activeDialog = nil
-                    state.dispatchMockAction("import.confirmRoles", message: "Đã xác nhận vai trò track")
+                if StudioRenderEnvironment.isSnapshotMode {
+                    StudioButton("Dùng trung tính", kind: .secondary, width: 148, height: 36) { state.activeDialog = nil }
+                    StudioButton("Xác nhận", kind: .primary, width: 125, height: 36) {
+                        state.activeDialog = nil
+                        state.dispatchMockAction("import.confirmRoles", message: "Đã xác nhận vai trò track")
+                    }
+                } else {
+                    StudioButton(state.t("Hủy"), kind: .secondary, width: 95, height: 36, isDisabled: state.liveRoleApplying) { state.cancelRoleDraft() }
+                        .keyboardShortcut(.cancelAction)
+                    StudioButton(state.t("Dùng trung tính"), kind: .secondary, width: 148, height: 36,
+                                 isDisabled: state.liveRoleApplying || state.liveRoleCommitted || state.liveRoleNeedsReload || state.liveRoleAttempt == nil) {
+                        submitRoleDraft(neutral: true)
+                    }
+                    StudioButton(state.t(state.liveRoleCommitted || state.liveRoleNeedsReload ? "Tải lại" : (state.liveRoleApplying ? "Đang lưu…" : "Xác nhận")),
+                                 kind: .primary, width: 125, height: 36,
+                                 isDisabled: state.liveRoleApplying || state.liveRoleAttempt == nil) {
+                        submitRoleDraft(neutral: false)
+                    }
+                    .keyboardShortcut(.defaultAction)
                 }
             }
 
@@ -181,6 +228,7 @@ public struct CustomDialogsPartA: View {
                     advIntensity = CGFloat(state.savedProcessingIntensity) / 100
                 }
             }
+            .onChange(of: state.liveProjectPluginPolicy) { _, policy in advPluginPolicy = policy }
 
         case .a34_reference:
             dialogFrame(title: "Nhạc tham chiếu", bodyText: "So sánh ở cùng loudness; không sao chép giai điệu hay thay đổi cấu trúc.", width: 800, height: 550, backdrop: .result) {
@@ -412,14 +460,19 @@ public struct CustomDialogsPartA: View {
         ModalBackdropContainer(state: state, backdrop: backdrop, width: width, height: height, sidebarWidth: sidebarWidth) {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text(title).studioFont(21, weight: .semibold).foregroundStyle(StudioColors.ink)
+                    Text(artboard == .a31_track_classify ? state.t(title) : title).studioFont(21, weight: .semibold).foregroundStyle(StudioColors.ink)
                     Spacer()
-                    Button { state.activeDialog = nil } label: {
+                    Button {
+                        if artboard == .a31_track_classify && !StudioRenderEnvironment.isSnapshotMode { state.cancelRoleDraft() }
+                        else { state.activeDialog = nil }
+                    } label: {
                         StudioIcon(.close, size: 20, color: StudioColors.muted)
                     }.buttonStyle(.plain)
                         .disabled(state.liveIntentApplying && (artboard == .a33_advanced_processing || artboard == .a34_reference))
+                        .disabled(artboard == .a31_track_classify && state.liveRoleApplying)
+                        .accessibilityLabel(state.t("Đóng"))
                 }
-                Text(bodyText).studioFont(13).foregroundStyle(StudioColors.muted)
+                Text(artboard == .a31_track_classify ? state.t(bodyText) : bodyText).studioFont(13).foregroundStyle(StudioColors.muted)
                 content()
                 Spacer(minLength: 0)
                 Rectangle().fill(StudioColors.line).frame(height: 1)

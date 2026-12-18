@@ -131,7 +131,7 @@ def classify_track_role(
         coverage = w_sum
         final_scores[r] = (score, coverage)
 
-    ordered = sorted(final_scores.items(), key=lambda kv: kv[1][0], reverse=True)
+    ordered = sorted(final_scores.items(), key=lambda kv: (-kv[1][0], kv[0]))
     winner, (w_score, w_cov) = ordered[0]
     runner_score = ordered[1][1][0] if len(ordered) > 1 else 0.0
     margin = w_score - runner_score

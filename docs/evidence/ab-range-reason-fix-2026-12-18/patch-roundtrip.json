@@ -1,0 +1,15 @@
+{
+  "matches_current_then_restores_exact_dirty_baseline": true,
+  "steps": [
+    {
+      "reverse": false,
+      "exit_code": 0,
+      "output": "patching file 'AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift'\npatching file 'AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift'\n"
+    },
+    {
+      "reverse": true,
+      "exit_code": 0,
+      "output": "patching file 'AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift'\npatching file 'AudioStudioUI/Tests/StudioBackendTests/PlaybackLoudnessPairTests.swift'\n"
+    }
+  ]
+}

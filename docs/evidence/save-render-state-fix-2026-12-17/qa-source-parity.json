@@ -1,0 +1,14 @@
+{
+  "AudioStudioUI/Sources": {
+    "files": 125,
+    "identical": true
+  },
+  "AudioStudioUI/Tests": {
+    "files": 45,
+    "identical": true
+  },
+  "NativeWorkers/tests": {
+    "files": 2,
+    "identical": true
+  }
+}

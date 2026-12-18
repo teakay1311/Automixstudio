@@ -1,0 +1,149 @@
+[
+  {
+    "path": "AudioEngine/intent_parser.py",
+    "status": "modified",
+    "insertions": 8,
+    "deletions": 3,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "status": "modified",
+    "insertions": 307,
+    "deletions": 132,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ExportPublication.swift",
+    "status": "modified",
+    "insertions": 244,
+    "deletions": 128,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+    "status": "modified",
+    "insertions": 22,
+    "deletions": 11,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectIntent.swift",
+    "status": "modified",
+    "insertions": 4,
+    "deletions": 0,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+    "status": "modified",
+    "insertions": 28,
+    "deletions": 11,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+    "status": "modified",
+    "insertions": 41,
+    "deletions": 4,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+    "status": "modified",
+    "insertions": 63,
+    "deletions": 16,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioTrackListView.swift",
+    "status": "modified",
+    "insertions": 3,
+    "deletions": 2,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "status": "modified",
+    "insertions": 195,
+    "deletions": 0,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "status": "modified",
+    "insertions": 105,
+    "deletions": 5,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/HomeNewProjectView.swift",
+    "status": "modified",
+    "insertions": 4,
+    "deletions": 4,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 9,
+    "deletions": 1,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/OverviewWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 13,
+    "deletions": 8,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 7,
+    "deletions": 8,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+    "status": "modified",
+    "insertions": 32,
+    "deletions": 5,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/DetailPageView.swift",
+    "status": "modified",
+    "insertions": 32,
+    "deletions": 6,
+    "state": "reviewed"
+  },
+  {
+    "path": "NativeWorkers/PluginWorker/src/main.cpp",
+    "status": "modified",
+    "insertions": 28,
+    "deletions": 11,
+    "state": "reviewed"
+  },
+  {
+    "path": "Plugin_Engine/semantic_validator.py",
+    "status": "modified",
+    "insertions": 16,
+    "deletions": 5,
+    "state": "reviewed"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/StatesAndDetails/LiveRoutingRows.swift",
+    "status": "added",
+    "insertions": 93,
+    "deletions": 0,
+    "state": "reviewed"
+  },
+  {
+    "path": "NativeWorkers/tests/run_identity_selection.py",
+    "status": "added",
+    "insertions": 26,
+    "deletions": 0,
+    "state": "reviewed"
+  }
+]

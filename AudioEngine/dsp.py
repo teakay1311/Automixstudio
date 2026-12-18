@@ -382,6 +382,112 @@ def _phase_vocoder_stretch(x_mono: np.ndarray, rate: float, n_fft: int = 2048, h
     return padded
 
 
+def apply_time_effect(kind, arr, sr, raw, sidechain_pcm=None, envelopes=None):
+    """One uninterrupted delay/reverb kernel for static and automated parameters."""
+    params = clamp_params(kind, raw)
+    envelopes = envelopes or {}
+    n = arr.shape[1]
+    def value(name, default=0.0):
+        key = kind + "." + name
+        definition = load_dsp_schema()[kind].get(key, {})
+        result = np.asarray(envelopes.get(key, params.get(key, default)), dtype=np.float64)
+        result = np.clip(result, definition.get("min", -np.inf), definition.get("max", np.inf))
+        if result.ndim and result.size and np.all(result == result[0]):
+            result = np.asarray(result[0])
+        return result
+    def at(v, frame):
+        return float(v[frame] if v.ndim else v)
+    amount = value("dryWet", 20) / 100
+    if not n or np.max(amount) <= 1e-4:
+        return arr.copy()
+    source = arr.astype(np.float64)
+    step = 256
+    def comb(delay, feedback, stereo="stereo"):
+        if delay.ndim == 0 and feedback.ndim == 0:
+            d, fb = max(1, int(round(float(delay)))), float(feedback)
+            if stereo == "mono" and source.shape[0] >= 2:
+                return np.repeat(_feedback_delay(np.mean(source[:2], axis=0, keepdims=True), d, fb), source.shape[0], axis=0)
+            if stereo != "ping_pong" or source.shape[0] < 2:
+                return _feedback_delay(source, d, fb)
+        wet = np.zeros_like(source)
+        for pos in range(0, n, step):
+            end = min(n, pos + step)
+            d = max(1, int(round(at(delay, (pos + end) // 2))))
+            fb = at(feedback, (pos + end) // 2)
+            start = max(pos, d)
+            while start < end:
+                stop = min(end, start + d)
+                past = slice(start - d, stop - d)
+                if stereo == "ping_pong" and source.shape[0] >= 2:
+                    wet[0, start:stop] = 0.5 * (source[0, past] + source[1, past]) + fb * wet[1, past]
+                    wet[1, start:stop] = fb * wet[0, past]
+                elif stereo == "mono" and source.shape[0] >= 2:
+                    wet[:, start:stop] = 0.5 * (source[0, past] + source[1, past]) + fb * wet[0, past]
+                else:
+                    wet[:, start:stop] = source[:, past] + fb * wet[:, past]
+                start = stop
+        return wet
+    if kind == "delay":
+        milliseconds = value("time", 250)
+        if bool(raw.get("delay.sync", False)):
+            beats = {"1/1": 4., "1/2": 2., "1/4": 1., "1/8": .5, "1/16": .25, "1/8d": .75, "1/8t": 1/3, "1/4t": 2/3}
+            milliseconds = np.asarray(np.clip(500 * beats.get(str(params.get("delay.note", "1/4")), 1), 1, 2000))
+        wet = comb(milliseconds * .001 * sr, np.clip(value("feedback", 30) / 100, 0, .85), str(raw.get("delay.stereoMode", "stereo")).lower())
+    else:
+        scale = {"room": 1., "plate": .82, "chamber": 1.15, "hall": 1.45}.get(str(raw.get("reverb.type", "room")).lower(), 1.)
+        wet = np.zeros_like(source)
+        for ms in (29.7, 37.1, 41.1, 43.7):
+            ms *= scale
+            feedback = np.minimum(.85, 10 ** (-3 * ms * .001 / value("decay", 1.2)))
+            wet += .25 * comb(np.asarray(round(ms * .001 * sr)), feedback)
+    def filtered(wet, cutoff, order, btype, enabled):
+        # Keep the IIR state across automation boundaries.
+        if cutoff.ndim == 0:
+            return sosfilt(butter(order, float(cutoff), btype=btype, fs=sr, output="sos"), wet, axis=1) if enabled(float(cutoff)) and n >= 8 else wet
+        state = np.zeros((order // 2 + order % 2, wet.shape[0], 2))
+        result = np.empty_like(wet)
+        for pos in range(0, n, step):
+            end = min(n, pos + step)
+            hz = at(cutoff, (pos + end) // 2)
+            if enabled(hz) and n >= 8:
+                sos = butter(order, hz, btype=btype, fs=sr, output="sos")
+                result[:, pos:end], state = sosfilt(sos, wet[:, pos:end], axis=1, zi=state)
+            else:
+                result[:, pos:end] = wet[:, pos:end]
+        return result
+    if kind == "reverb" and (kind + ".damping" in raw or kind + ".damping" in envelopes):
+        damp = value("damping") / 100
+        cutoff = np.maximum(1200, np.minimum(.42 * sr, 14000 * (1 - .8 * damp)))
+        if np.max(damp) > .01:
+            wet = filtered(wet, cutoff, 1, "lowpass", lambda hz: True)
+    for name, order, btype, low, high in (("highPass", 2, "highpass", 20, .42 * sr), ("lowPass", 2, "lowpass", 500, .45 * sr)):
+        if kind + "." + name in raw or kind + "." + name in envelopes:
+            wet = filtered(wet, value(name), order, btype, lambda hz: low <= hz < high)
+    if kind == "reverb":
+        pre = np.rint(value("preDelay", 15) * .001 * sr).astype(np.int64)
+        indices = np.arange(n) - pre
+        wet = wet[:, np.clip(indices, 0, n-1)] * (indices >= 0)[None, :]
+    if kind + ".send" in raw or "send" in raw or kind + ".send" in envelopes:
+        wet *= 10 ** (value("send") / 20)
+    if params.get(kind + ".ducking") and sidechain_pcm is not None:
+        wet = _compress_array(wet, sr, -18, 3, 20, 150, key=sidechain_pcm, max_gr_db=4)
+    return ((1 - amount) * source + amount * wet).astype(np.float32)
+
+
+def processing_region(n, raw, perms, kind):
+    start, end = perms.get("_trackBounds", (0, n))
+    for region in (perms.get(kind + "_region"), raw.get(kind + ".region")):
+        if region is None:
+            continue
+        if (not isinstance(region, dict) or set(region) != {"startFrame", "endFrame"}
+                or any(type(region[k]) is not int for k in region)
+                or region["startFrame"] < 0 or region["endFrame"] < region["startFrame"]):
+            raise ValueError("effect.regionSelectionRequired")
+        start = max(start, region["startFrame"])
+        end = min(end, region["endFrame"])
+    return max(0, min(n, start)), max(0, min(n, end))
+
+
 def timing_segment(n, raw_params, perms):
     """Use the same consent, region and rounding in the EQ planner and the DSP."""
     p = clamp_params("timing", raw_params)
@@ -390,13 +496,9 @@ def timing_segment(n, raw_params, perms):
     stretch = float(_p(p, "timing.stretch", default=100.0)) / 100.0
     if abs(stretch - 1.0) < 1e-3:
         return None
-    region = perms.get("timing_region") if isinstance(perms.get("timing_region"), dict) else raw_params.get("timing.region")
-    s_idx, e_idx = 0, n
-    if isinstance(region, dict):
-        s_idx = max(0, min(n, int(region.get("startFrame", 0))))
-        e_idx = max(s_idx, min(n, int(region.get("endFrame", n))))
-        if e_idx - s_idx < 64:
-            return None
+    s_idx, e_idx = processing_region(n, raw_params, perms, "timing")
+    if e_idx - s_idx < 64:
+        return None
     seg_n = e_idx - s_idx
     new_seg_n = max(1, int(round(seg_n * stretch)))
     return s_idx, e_idx, new_seg_n, stretch
@@ -442,7 +544,10 @@ def apply_effect(
         slope = int(_p(p, "parametric_eq.slope", default=12))
         if ftype.lower() in ("bell", "peaking", "low_shelf", "high_shelf", "lowshelf", "highshelf") and abs(gdb) < 1e-4:
             return arr.copy(), 0
-        b, a = _rbj_biquad(sr, f0, gdb, q, ftype=ftype)
+        if slope == 6 and ftype.lower() in ("high_pass", "highpass", "hpf", "low_pass", "lowpass", "lpf"):
+            b, a = butter(1, max(20.0, min(0.45 * sr, f0)), btype="highpass" if ftype.lower().startswith("h") else "lowpass", fs=sr)
+        else:
+            b, a = _rbj_biquad(sr, f0, gdb, q, ftype=ftype)
         stages = max(1, min(4, slope // 12)) if ftype.lower() in ("high_pass", "highpass", "hpf", "low_pass", "lowpass", "lpf") else 1
         out = arr
         for _ in range(stages):
@@ -581,7 +686,7 @@ def apply_effect(
         env = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, att, rel)
         if hold_ms > 0.5:
             hold_n = max(1, int(round(hold_ms * 0.001 * sr)))
-            env = maximum_filter1d(env, size=hold_n, origin=-(hold_n // 2), mode="constant", cval=0.0)
+            env = maximum_filter1d(env, size=hold_n, origin=(hold_n - 1) // 2, mode="constant", cval=0.0)
         env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
         eff_thresh = thresh - hyst_db * 0.5
         under = np.maximum(0.0, eff_thresh - env_db)
@@ -662,7 +767,7 @@ def apply_effect(
             spectrum = np.sum(abs(np.fft.rfft(sample * np.hanning(sample.shape[1]))), axis=0)
             f0 = max((50, 60), key=lambda hz: spectrum[round(hz * sample.shape[1] / sr)])
         q = float(_p(p, "dehum.q", default=20.0))
-        n_harm = int(max(1, min(6, _p(p, "dehum.harmonics", default=3))))
+        n_harm = int(max(0, min(8, _p(p, "dehum.harmonics", default=3))))
         reduction = max(0, float(_p(p, "dehum.range", default=12)))
         if reduction == 0:
             return arr.copy(), 0
@@ -731,7 +836,7 @@ def apply_effect(
         return out.astype(np.float32), 0
 
     if effect_id == "dc_offset":
-        fc = max(5.0, min(40.0, float(_p(p, "dc_offset.cutoff", default=15.0))))
+        fc = max(1.0, min(15.0, float(_p(p, "dc_offset.cutoff", default=15.0))))
         sos = butter(2, fc / (0.5 * sr), btype="highpass", output="sos")
         return sosfilt(sos, arr, axis=1).astype(np.float32), 0
 
@@ -793,13 +898,9 @@ def apply_effect(
         if strength <= 1e-4 or max_shift < 0.1:
             return arr.copy(), 0
         n = arr.shape[1]
-        region = perms.get("pitch_region") if isinstance(perms.get("pitch_region"), dict) else raw_params.get("pitch.region")
-        s_idx, e_idx = 0, n
-        if isinstance(region, dict):
-            s_idx = max(0, min(n, int(region.get("startFrame", 0))))
-            e_idx = max(s_idx, min(n, int(region.get("endFrame", n))))
-            if e_idx - s_idx < 64:
-                return arr.copy(), 0
+        s_idx, e_idx = processing_region(n, raw_params, perms, "pitch")
+        if e_idx - s_idx < 64:
+            return arr.copy(), 0
         seg_len = e_idx - s_idx
         key_map = {"c": 0, "c#": 1, "db": 1, "d": 2, "d#": 3, "eb": 3, "e": 4, "f": 5, "f#": 6, "gb": 6, "g": 7, "g#": 8, "ab": 8, "a": 9, "a#": 10, "bb": 10, "b": 11}
         scale_map = {
@@ -911,7 +1012,7 @@ def apply_effect(
         dw = dw_raw / 100.0
         output = np.float32(10.0 ** (float(_p(p, "saturation.outputGain", default=0.0)) / 20.0))
         sat_mode = str(_p(p, "saturation.mode", default="tape")).lower()
-        if drive <= 1e-4 or dw <= 1e-4:
+        if sat_mode == "clean" or drive <= 1e-4 or dw <= 1e-4:
             return (arr * output).astype(np.float32), 0
         factor = int(p["saturation.oversampling"])
         if factor not in (1, 2, 4, 8):
@@ -922,8 +1023,12 @@ def apply_effect(
             wet_up = np.tanh(up * k + 0.12 * (up ** 2)) / math.tanh(k)
         elif sat_mode in ("transistor", "hard"):
             wet_up = (2.0 / math.pi) * np.arctan(up * k * 1.4)
-        elif sat_mode == "soft":
+        elif sat_mode in ("soft_clip", "soft"):
             wet_up = (up * k) / (1.0 + np.abs(up * k))
+        elif sat_mode == "exciter":
+            # Add high-band harmonics inside the same oversampling path.
+            high = sosfilt(butter(2, min(3000.0, sr * 0.2), btype="highpass", fs=sr * factor, output="sos"), up, axis=1)
+            wet_up = up + (np.tanh(high * k) - high * k) / k
         else:
             wet_up = np.tanh(up * k) / math.tanh(k)
         wet = resample_poly(wet_up, 1, factor, axis=1)[:, : arr.shape[1]].astype(np.float32)
@@ -933,79 +1038,8 @@ def apply_effect(
             wet = (wet * np.float32(rms_in / rms_w)).astype(np.float32)
         return ((dw * wet + (1.0 - dw) * arr) * output).astype(np.float32), 0
 
-    if effect_id == "reverb":
-        pre_ms = float(_p(p, "reverb.preDelay", default=15.0))
-        decay_s = float(np.clip(_p(p, "reverb.decay", default=1.2), 0.1, 8.0))
-        dw_raw = float(_p(p, "reverb.dryWet", "mix", default=20.0))
-        dw = dw_raw / 100.0
-        rev_type = str(raw_params.get("reverb.type", "room")).lower()
-        damping = float(np.clip(raw_params.get("reverb.damping", 0.0), 0.0, 100.0)) / 100.0 if "reverb.damping" in raw_params else 0.0
-        hp_hz = float(_p(p, "reverb.highPass", default=0.0)) if "reverb.highPass" in raw_params else 0.0
-        lp_hz = float(_p(p, "reverb.lowPass", default=0.0)) if "reverb.lowPass" in raw_params else 0.0
-        if dw <= 1e-4:
-            return arr.copy(), 0
-        # Schroeder parallel comb filters scaled by reverb type + optional damping/HP/LP
-        type_scale = {"room": 1.0, "plate": 0.82, "chamber": 1.15, "hall": 1.45}.get(rev_type, 1.0)
-        pre = int(round(pre_ms * 0.001 * sr))
-        comb_ms = [m * type_scale for m in (29.7, 37.1, 41.1, 43.7)]
-        wet = np.zeros_like(arr, dtype=np.float64)
-        for d_ms in comb_ms:
-            d = max(1, int(round(d_ms * 0.001 * sr)))
-            g = min(0.85, 10.0 ** (-3.0 * (d_ms * 0.001) / max(0.1, decay_s)))
-            wet += _feedback_delay(arr, d, g) * 0.25
-        if damping > 0.01 and arr.shape[1] >= 8:
-            damp_fc = max(1200.0, min(0.42 * sr, 14000.0 * (1.0 - 0.8 * damping)))
-            sos_dp = butter(1, damp_fc / (0.5 * sr), btype="lowpass", output="sos")
-            wet = sosfilt(sos_dp, wet, axis=1)
-        if hp_hz >= 20.0 and hp_hz < 0.42 * sr and arr.shape[1] >= 8:
-            sos_hp = butter(2, hp_hz / (0.5 * sr), btype="highpass", output="sos")
-            wet = sosfilt(sos_hp, wet, axis=1)
-        if lp_hz >= 500.0 and lp_hz < 0.45 * sr and arr.shape[1] >= 8:
-            sos_lp = butter(2, lp_hz / (0.5 * sr), btype="lowpass", output="sos")
-            wet = sosfilt(sos_lp, wet, axis=1)
-        if pre > 0:
-            shifted = np.zeros_like(wet)
-            if pre < arr.shape[1]:
-                shifted[:, pre:] = wet[:, :-pre]
-            wet = shifted
-        wet = _return_level(wet, effect_id, p, raw_params, sidechain_pcm, sr)
-        return ((1.0 - dw) * arr + dw * wet.astype(np.float32)).astype(np.float32), 0
-
-    if effect_id == "delay":
-        t_ms = float(np.clip(_p(p, "delay.time", "time_ms", default=250.0), 1.0, 2000.0))
-        if bool(raw_params.get("delay.sync", False)):
-            note = str(_p(p, "delay.note", default="1/4")).strip()
-            note_beats = {"1/1": 4.0, "1/2": 2.0, "1/4": 1.0, "1/8": 0.5, "1/16": 0.25, "1/8d": 0.75, "1/4t": 2.0 / 3.0}
-            t_ms = float(np.clip((60000.0 / 120.0) * note_beats.get(note, 1.0), 1.0, 2000.0))
-        fb = float(np.clip(_p(p, "delay.feedback", default=30.0) / 100.0, 0.0, 0.85))
-        dw_raw = float(_p(p, "delay.dryWet", "mix", default=20.0))
-        dw = dw_raw / 100.0
-        st_mode = str(raw_params.get("delay.stereoMode", "stereo")).lower()
-        hp_hz = float(_p(p, "delay.highPass", default=0.0)) if "delay.highPass" in raw_params else 0.0
-        lp_hz = float(_p(p, "delay.lowPass", default=0.0)) if "delay.lowPass" in raw_params else 0.0
-        if dw <= 1e-4:
-            return arr.copy(), 0
-        d = max(1, int(round(t_ms * 0.001 * sr)))
-        if st_mode == "ping_pong" and arr.shape[0] >= 2:
-            mono_in = (0.5 * (arr[0] + arr[1])).astype(np.float64)
-            wet = np.zeros((2, arr.shape[1]), dtype=np.float64)
-            for start in range(d, arr.shape[1], d):
-                end = min(arr.shape[1], start + d)
-                wet[0, start:end] = mono_in[start - d : end - d] + fb * wet[1, start - d : end - d]
-                wet[1, start:end] = fb * wet[0, start - d : end - d]
-        elif st_mode == "mono" and arr.shape[0] >= 2:
-            mono_w = _feedback_delay(0.5 * (arr[0:1] + arr[1:2]), d, fb)
-            wet = np.vstack([mono_w, mono_w])
-        else:
-            wet = _feedback_delay(arr, d, fb)
-        if hp_hz >= 20.0 and hp_hz < 0.42 * sr and arr.shape[1] >= 8:
-            sos_hp = butter(2, hp_hz / (0.5 * sr), btype="highpass", output="sos")
-            wet = sosfilt(sos_hp, wet, axis=1)
-        if lp_hz >= 500.0 and lp_hz < 0.45 * sr and arr.shape[1] >= 8:
-            sos_lp = butter(2, lp_hz / (0.5 * sr), btype="lowpass", output="sos")
-            wet = sosfilt(sos_lp, wet, axis=1)
-        wet = _return_level(wet, effect_id, p, raw_params, sidechain_pcm, sr)
-        return ((1.0 - dw) * arr + dw * wet.astype(np.float32)).astype(np.float32), 0
+    if effect_id in ("reverb", "delay"):
+        return apply_time_effect(effect_id, arr, sr, raw_params, sidechain_pcm=sidechain_pcm), 0
 
     if effect_id == "stereo":
         if arr.shape[0] < 2:
