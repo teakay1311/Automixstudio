@@ -1,0 +1,25 @@
+{
+  "database": "/private/tmp/automix-f1f4-20261218/main-app/native-app/studio.sqlite",
+  "integrity": "ok",
+  "foreignKeys": [],
+  "projectCount": 1,
+  "automation": {
+    "bounds": [
+      -24,
+      24
+    ],
+    "effectId": "45396512-1266-4893-BD49-875F37BF2EDE::gain",
+    "id": "qa-lane",
+    "interpolation": "linear",
+    "mode": "manual",
+    "points": [
+      {
+        "frame": 1200000,
+        "locked": true,
+        "value": -3
+      }
+    ],
+    "smoothingMs": 20,
+    "targetParam": "gain.db"
+  }
+}

@@ -197,11 +197,16 @@ public struct PluginGenericEditorView: View {
                         }
                         state.activePluginModal = .picker(targetName: pluginName, targetID: state.liveEffects.first { $0.id == state.liveSelectedEffectID }?.targetId)
                     }
-                    StudioButton("Sắp xếp", kind: .secondary, height: 32, isDisabled: !hasLiveEffectTarget || nativeEditorBusy, pluginStyle: true) {
-                        guard hasLiveEffectTarget else { return }
-                        flushNativeParameters()
-                        state.dispatchPluginUIAction("plugin.ui.reorderEffect", payload: ["effectId": state.liveSelectedEffectID ?? "", "insertIndex": "0"], message: "Đã cập nhật thứ tự chuỗi FX")
-                    }
+                    Menu(state.t("Sắp xếp")) {
+                        let chain=state.liveEffects.filter { $0.targetId == liveEffect?.targetId }
+                        let index=chain.firstIndex { $0.id == effectID } ?? -1
+                        ForEach([-1,1],id:\.self) { delta in
+                            Button(state.t(delta<0 ? "Di chuyển lên":"Di chuyển xuống")) {
+                                flushNativeParameters()
+                                state.dispatchPluginUIAction("plugin.ui.reorderEffect",payload:["effectId":effectID ?? "","insertIndex":String(index+delta)])
+                            }.disabled(index<0 || !chain.indices.contains(index+delta))
+                        }
+                    }.disabled(!hasLiveEffectTarget || nativeEditorBusy || liveEffect?.pluginLocked == true)
                     StudioButton("Gỡ", kind: .danger, width: 64, height: 32, isDisabled: !hasLiveEffectTarget || nativeEditorBusy) {
                         guard hasLiveEffectTarget else { return }
                         flushNativeParameters()

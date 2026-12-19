@@ -1,0 +1,32 @@
+[
+  {
+    "case": "revision3",
+    "exitCode": 0,
+    "result": {
+      "actualError": "processing.pitchBackendMismatch",
+      "bundle": "/private/tmp/automix-r1-bypass-20261218/negative-swift/revision3.app",
+      "expectedError": "processing.pitchBackendMismatch",
+      "negativeAccepted": false
+    }
+  },
+  {
+    "case": "hash",
+    "exitCode": 0,
+    "result": {
+      "actualError": "processing.pitchBackendMismatch",
+      "bundle": "/private/tmp/automix-r1-bypass-20261218/negative-swift/hash.app",
+      "expectedError": "processing.pitchBackendMismatch",
+      "negativeAccepted": false
+    }
+  },
+  {
+    "case": "missing",
+    "exitCode": 0,
+    "result": {
+      "actualError": "processing.pitchBackendUnavailable",
+      "bundle": "/private/tmp/automix-r1-bypass-20261218/negative-swift/missing.app",
+      "expectedError": "processing.pitchBackendUnavailable",
+      "negativeAccepted": false
+    }
+  }
+]

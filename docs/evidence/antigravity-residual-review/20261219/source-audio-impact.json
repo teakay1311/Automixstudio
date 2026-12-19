@@ -1,0 +1,8 @@
+{
+  "scenario": "same valid PCM and manual parallel effect; only source binding key -> null",
+  "frames": 4800,
+  "rate": 48000,
+  "maxAbsDifference": 0.41827189922332764,
+  "rmsWithSource": 0.5009999871253967,
+  "rmsAfterNull": 0.10099474340677261
+}

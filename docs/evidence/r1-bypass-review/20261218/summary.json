@@ -1,0 +1,44 @@
+{
+  "status": "no-new-findings-in-R1-scope",
+  "mode": "delegation",
+  "planConformance": "R1 requirements verified within stated test/platform coverage",
+  "findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "freshTests": {
+    "python": 144,
+    "swiftXCTest": 11,
+    "swiftTesting": 11,
+    "uniqueSwift": 22,
+    "failed": 0,
+    "skipped": 0
+  },
+  "independentProbe": {
+    "caseCount": 648,
+    "maxStaticReferenceDelta": 3.725290298461914e-09,
+    "maxScalarConstantDelta": 0.0,
+    "validationRejections": 4
+  },
+  "bundle": {
+    "matchedRuntimeFiles": 216,
+    "dspRevision": 4,
+    "codesignExitCode": 0,
+    "DBIntegrity": "ok",
+    "foreignKeys": 0,
+    "publishedArtifactHashesVerified": 2
+  },
+  "coverage": {
+    "total_files": 275,
+    "reviewed_files": 5,
+    "skipped_files": 270,
+    "coverage_rate": 1.8182,
+    "production_R1_reviewed": 5,
+    "production_R1_total": 5
+  },
+  "fullSmokeRepeated": false,
+  "priorEvidenceVerifiedBySHA256": 29,
+  "productionCodeEdited": false
+}

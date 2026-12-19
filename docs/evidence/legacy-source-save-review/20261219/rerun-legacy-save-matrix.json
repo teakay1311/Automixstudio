@@ -1,0 +1,101 @@
+{
+  "cases" : [
+    {
+      "kind" : "offset_phase",
+      "patch" : {
+        "offset_phase.autoAlign" : true
+      },
+      "preservedKeys" : [
+        "offset_phase.autoAlign",
+        "offset_phase.offsetFrames",
+        "offset_phase.polarity",
+        "offset_phase.source"
+      ],
+      "saveReopenSnapshotPresetUndoRedo" : true,
+      "source" : "legacy-detector",
+      "storage" : "legacy"
+    },
+    {
+      "kind" : "offset_phase",
+      "patch" : {
+        "offset_phase.autoAlign" : true
+      },
+      "preservedKeys" : [
+        "offset_phase.autoAlign",
+        "offset_phase.offsetFrames",
+        "offset_phase.polarity",
+        "offset_phase.source"
+      ],
+      "saveReopenSnapshotPresetUndoRedo" : true,
+      "source" : "legacy-detector",
+      "storage" : "mixed"
+    },
+    {
+      "kind" : "offset_phase",
+      "patch" : {
+        "offset_phase.autoAlign" : true
+      },
+      "preservedKeys" : [
+        "offset_phase.autoAlign",
+        "offset_phase.offsetFrames",
+        "offset_phase.polarity",
+        "offset_phase.source"
+      ],
+      "saveReopenSnapshotPresetUndoRedo" : true,
+      "source" : "legacy-detector",
+      "storage" : "modern"
+    },
+    {
+      "kind" : "parallel_compression",
+      "patch" : {
+        "parallel_compression.threshold" : -36.799999999999997
+      },
+      "preservedKeys" : [
+        "parallel_compression.attack",
+        "parallel_compression.knee",
+        "parallel_compression.makeup",
+        "parallel_compression.source",
+        "parallel_compression.threshold"
+      ],
+      "saveReopenSnapshotPresetUndoRedo" : true,
+      "source" : "legacy-detector",
+      "storage" : "legacy"
+    },
+    {
+      "kind" : "parallel_compression",
+      "patch" : {
+        "parallel_compression.threshold" : -36.799999999999997
+      },
+      "preservedKeys" : [
+        "parallel_compression.attack",
+        "parallel_compression.knee",
+        "parallel_compression.makeup",
+        "parallel_compression.source",
+        "parallel_compression.threshold"
+      ],
+      "saveReopenSnapshotPresetUndoRedo" : true,
+      "source" : "legacy-detector",
+      "storage" : "mixed"
+    },
+    {
+      "kind" : "parallel_compression",
+      "patch" : {
+        "parallel_compression.threshold" : -36.799999999999997
+      },
+      "preservedKeys" : [
+        "parallel_compression.attack",
+        "parallel_compression.knee",
+        "parallel_compression.makeup",
+        "parallel_compression.source",
+        "parallel_compression.threshold"
+      ],
+      "saveReopenSnapshotPresetUndoRedo" : true,
+      "source" : "legacy-detector",
+      "storage" : "modern"
+    }
+  ],
+  "foreignKeyCount" : 0,
+  "integrity" : "ok",
+  "qaDatabase" : "\/var\/folders\/wt\/rwss5xtd2wn2zlcfvz_wk5wc0000gn\/T\/automix-post-review-12F1D5BA-7F79-42A1-AB25-6312097A6C80\/studio.sqlite",
+  "sourceHash" : "f8b319347e49cfb203cf7619529c1a370a32029bea7e2fe4b520e3426a64d43a"
+}

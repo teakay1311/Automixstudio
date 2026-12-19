@@ -1,0 +1,43 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[1 / 5] StudioScreens
+[3 / 17] StudioUITests-product
+[8 / 22] StudioUITests-product
+[15 / 24] AudioStudioAppTests-product
+[19 / 25] AudioStudioAppTests-product
+[23 / 25] StudioUITests-product
+Build complete! (1,91 giây)
+error: Process '/Applications/Xcode.app/Contents/Developer/usr/bin/xctest -XCTest AudioStudioAppTests.QueueAddCompletionTests/testQueueAddRevisionRaceDoesNotCreateJobOrRetryAndPreservesNotice,AudioStudioAppTests.TimelineSelectionTests/testNilPlayerDoesNotCreateSelectionAndClearIsIdempotent,AudioStudioAppTests.TimelineSelectionTests/testSetClearUpdatesPlayerAndUIFromSameFrames /Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/.build/out/Products/Debug/AudioStudioAppTests.xctest' exited with unexpected signal code 6
+Test Suite 'Selected tests' started at 2026-12-19 00:04:13.157.
+Test Suite 'StudioUITests.xctest' started at 2026-12-19 00:04:13.158.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-19 00:04:13.158.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:04:13.158.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:04:13.258.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-19 00:04:13.259.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-19 00:04:13.259.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:04:13.259.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:04:13.361.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-19 00:04:13.362.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-19 00:04:13.362.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:04:13.362.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:04:13.438.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 00:04:13.439.
+Test Suite 'QueueAddCompletionTests' started at 2026-12-19 00:04:13.439.
+Test Case '-[AudioStudioAppTests.QueueAddCompletionTests testQueueAddRevisionRaceDoesNotCreateJobOrRetryAndPreservesNotice]' started.
+Test Case '-[AudioStudioAppTests.QueueAddCompletionTests testQueueAddRevisionRaceDoesNotCreateJobOrRetryAndPreservesNotice]' passed (0.347 seconds).
+Test Suite 'QueueAddCompletionTests' passed at 2026-12-19 00:04:13.786.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.347 (0.347) seconds
+Test Suite 'TimelineSelectionTests' started at 2026-12-19 00:04:13.786.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testNilPlayerDoesNotCreateSelectionAndClearIsIdempotent]' started.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testNilPlayerDoesNotCreateSelectionAndClearIsIdempotent]' passed (0.001 seconds).
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testSetClearUpdatesPlayerAndUIFromSameFrames]' started.
+freed pointer was not the last allocationNote: Some test targets reported failures:
+  - AudioStudioAppTests (XCTest)

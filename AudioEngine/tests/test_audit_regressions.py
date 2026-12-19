@@ -301,7 +301,7 @@ def test_V4_planner_timing_uses_percent_and_does_not_enable_without_consent():
     assert np.array_equal(unchanged, source)
 
 
-def test_V5_pitch_phase_vocoder_shifts_frequency_and_preserves_length():
+def test_V5_pitch_max_shift_is_limit_and_preserves_in_tune_pcm():
     sr = 48000
     x = tone(seconds=1.0, frequency=440.0)
     y, lat = apply_effect("pitch", x, sr, {"pitch.maxShift": 200.0, "pitch.strength": 100.0}, permissions={"pitch": True})
@@ -309,8 +309,9 @@ def test_V5_pitch_phase_vocoder_shifts_frequency_and_preserves_length():
     spec = np.abs(np.fft.rfft(y[0] * np.hanning(y.shape[1])))
     freqs = np.fft.rfftfreq(y.shape[1], 1.0 / sr)
     peak_hz = float(freqs[int(np.argmax(spec))])
-    expected_hz = 440.0 * (2.0 ** (200.0 / 1200.0))
-    assert abs(peak_hz - expected_hz) < 12.0
+    # maxShift caps correction; it must not force a +200c transposition.
+    assert np.array_equal(y,x)
+    assert abs(peak_hz-440.0)<1.0
 
 
 def test_V5_mixer_masking_confidence_applies_only_on_time_overlap():

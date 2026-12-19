@@ -1,0 +1,23 @@
+{
+  "baselineFiles": 1011,
+  "modifiedExistingFiles": [
+    "AudioEngine/pitch_time.py",
+    "AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift",
+    "AudioStudioUI/Tests/StudioUITests/FollowupUIBoundaryTests.swift",
+    "NativeWorkers/build_pitch_time.py",
+    "AudioEngine/dsp.py",
+    "AudioEngine/graph.py",
+    "AudioEngine/io_engine.py",
+    "AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift",
+    "AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift",
+    "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+    "AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift"
+  ],
+  "allOtherBaselineFilesUnchanged": 1000,
+  "unexpectedChangedFiles": [],
+  "newRegressionFile": "AudioEngine/tests/test_f1f4_regressions.py",
+  "runtimeMetadata": "NativeWorkers/build_pitch_time/bin/backend.json",
+  "newDependencies": false,
+  "schemaMigration": false,
+  "applicationSecurityStoreUnchanged": true
+}

@@ -41,6 +41,15 @@ extension DatabaseStore {
             guard try store.query("PRAGMA foreign_key_check").isEmpty else { throw DatabaseError.integrityCheckFailed("asset.references") }
             let archive = try store.projectArchive(projectID: pid)
             try RoutingGraph.validate(archive: archive)
+            for row in archive.tables["effects"] ?? [] {
+                guard case .text(let raw)=row["document"] else { continue }
+                let document=try JSONValue.decode(Data(raw.utf8))
+                let type=document["type"]?.string ?? document["effectType"]?.string ?? document["effectId"]?.string ?? ""
+                if ["offset_phase","parallel_compression"].contains(type),document["mode"] != .string("off"),
+                   try NativeEffectState.read(document,repoRoot:store.repoRoot)["params"]?[type+".source"] == .string(trackID) {
+                    throw DatabaseError.invalidMutation("effect.sourceInUse")
+                }
+            }
             // Sources/assets and immutable snapshot/version pins remain available for history/relink.
             return ["removed": trackID, "revision": String(next), "graphJson": try archive.json()]
         }

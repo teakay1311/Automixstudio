@@ -1,0 +1,883 @@
+....FFFFFF..........FFFFF.......                                         [100%]
+=================================== FAILURES ===================================
+_ test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.001-noise_reduction-noise_reduction.strength] _
+
+kind = 'noise_reduction', param = 'noise_reduction.strength', value = 0.001
+
+    @pytest.mark.parametrize("kind,param", [
+        ("noise_reduction", "noise_reduction.strength"), ("breath", "breath.amount"),
+    ])
+    @pytest.mark.parametrize("value", [0., .0005, .001, .05, .099,
+        np.nextafter(.1, 0.), .1, np.nextafter(.1, np.inf), .101, 50.])
+    def test_r1_scalar_and_constant_lane_keep_percentage_bypass(kind, param, value):
+        pcm = source(kind, seconds=.5)
+        params = {param: value, kind+(".reduction" if kind == "noise_reduction" else ".range"): 12}
+        effect = node(kind, params)
+        static, latency = apply_effect(kind, pcm, 48000, params, mode="manual")
+        curve = lane(kind, param, [value, value], pcm.shape[1])
+        curve["points"][0]["frame"] = 100  # Constant extrapolation before the first point.
+        automated = render(pcm, 48000, effect, [curve])
+        assert latency == 0 and static.shape == pcm.shape
+        if value/100 < 1e-3:
+>           np.testing.assert_array_equal(static, pcm)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 23955 / 24000 (99.8%)
+E           First 5 mismatches are at indices:
+E            [0, 0]: 0.014153484255075455 (ACTUAL), 0.014153586700558662 (DESIRED)
+E            [0, 1]: 0.01937512308359146 (ACTUAL), 0.019375242292881012 (DESIRED)
+E            [0, 2]: -0.01797528937458992 (ACTUAL), -0.017975477501749992 (DESIRED)
+E            [0, 3]: 0.012534026987850666 (ACTUAL), 0.012534117326140404 (DESIRED)
+E            [0, 4]: 0.030763359740376472 (ACTUAL), 0.030763475224375725 (DESIRED)
+E           Max absolute difference among violations: 6.7055225e-07
+E           Max relative difference among violations: 0.07586012
+E            ACTUAL: array([[ 0.014153,  0.019375, -0.017975, ...,  0.033589,  0.017747,
+E                    0.026254]], shape=(1, 24000), dtype=float32)
+E            DESIRED: array([[ 0.014154,  0.019375, -0.017975, ...,  0.033589,  0.017747,
+E                    0.026254]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:223: AssertionError
+_ test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.001-breath-breath.amount] _
+
+kind = 'breath', param = 'breath.amount', value = 0.001
+
+    @pytest.mark.parametrize("kind,param", [
+        ("noise_reduction", "noise_reduction.strength"), ("breath", "breath.amount"),
+    ])
+    @pytest.mark.parametrize("value", [0., .0005, .001, .05, .099,
+        np.nextafter(.1, 0.), .1, np.nextafter(.1, np.inf), .101, 50.])
+    def test_r1_scalar_and_constant_lane_keep_percentage_bypass(kind, param, value):
+        pcm = source(kind, seconds=.5)
+        params = {param: value, kind+(".reduction" if kind == "noise_reduction" else ".range"): 12}
+        effect = node(kind, params)
+        static, latency = apply_effect(kind, pcm, 48000, params, mode="manual")
+        curve = lane(kind, param, [value, value], pcm.shape[1])
+        curve["points"][0]["frame"] = 100  # Constant extrapolation before the first point.
+        automated = render(pcm, 48000, effect, [curve])
+        assert latency == 0 and static.shape == pcm.shape
+        if value/100 < 1e-3:
+>           np.testing.assert_array_equal(static, pcm)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 23960 / 24000 (99.8%)
+E           First 5 mismatches are at indices:
+E            [0, 38]: -0.006031572353094816 (ACTUAL), -0.0060315728187561035 (DESIRED)
+E            [0, 39]: -0.010300999507308006 (ACTUAL), -0.010301000438630581 (DESIRED)
+E            [0, 40]: -0.007133465260267258 (ACTUAL), -0.007133465725928545 (DESIRED)
+E            [0, 41]: -0.004634224809706211 (ACTUAL), -0.004634225275367498 (DESIRED)
+E            [0, 42]: -0.00025641589309088886 (ACTUAL), -0.0002564159221947193 (DESIRED)
+E           Max absolute difference among violations: 1.2293458e-06
+E           Max relative difference among violations: 1.3887536e-05
+E            ACTUAL: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                    0.001292]], shape=(1, 24000), dtype=float32)
+E            DESIRED: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                    0.001292]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:223: AssertionError
+_ test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.05-noise_reduction-noise_reduction.strength] _
+
+kind = 'noise_reduction', param = 'noise_reduction.strength', value = 0.05
+
+    @pytest.mark.parametrize("kind,param", [
+        ("noise_reduction", "noise_reduction.strength"), ("breath", "breath.amount"),
+    ])
+    @pytest.mark.parametrize("value", [0., .0005, .001, .05, .099,
+        np.nextafter(.1, 0.), .1, np.nextafter(.1, np.inf), .101, 50.])
+    def test_r1_scalar_and_constant_lane_keep_percentage_bypass(kind, param, value):
+        pcm = source(kind, seconds=.5)
+        params = {param: value, kind+(".reduction" if kind == "noise_reduction" else ".range"): 12}
+        effect = node(kind, params)
+        static, latency = apply_effect(kind, pcm, 48000, params, mode="manual")
+        curve = lane(kind, param, [value, value], pcm.shape[1])
+        curve["points"][0]["frame"] = 100  # Constant extrapolation before the first point.
+        automated = render(pcm, 48000, effect, [curve])
+        assert latency == 0 and static.shape == pcm.shape
+        if value/100 < 1e-3:
+>           np.testing.assert_array_equal(static, pcm)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 24000 / 24000 (100%)
+E           First 5 mismatches are at indices:
+E            [0, 0]: 0.014148524031043053 (ACTUAL), 0.014153586700558662 (DESIRED)
+E            [0, 1]: 0.01936936005949974 (ACTUAL), 0.019375242292881012 (DESIRED)
+E            [0, 2]: -0.01796610839664936 (ACTUAL), -0.017975477501749992 (DESIRED)
+E            [0, 3]: 0.012529576197266579 (ACTUAL), 0.012534117326140404 (DESIRED)
+E            [0, 4]: 0.03075764700770378 (ACTUAL), 0.030763475224375725 (DESIRED)
+E           Max absolute difference among violations: 3.3654273e-05
+E           Max relative difference among violations: 4.238017
+E            ACTUAL: array([[ 0.014149,  0.019369, -0.017966, ...,  0.033575,  0.01774 ,
+E                    0.026246]], shape=(1, 24000), dtype=float32)
+E            DESIRED: array([[ 0.014154,  0.019375, -0.017975, ...,  0.033589,  0.017747,
+E                    0.026254]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:223: AssertionError
+_ test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.05-breath-breath.amount] _
+
+kind = 'breath', param = 'breath.amount', value = 0.05
+
+    @pytest.mark.parametrize("kind,param", [
+        ("noise_reduction", "noise_reduction.strength"), ("breath", "breath.amount"),
+    ])
+    @pytest.mark.parametrize("value", [0., .0005, .001, .05, .099,
+        np.nextafter(.1, 0.), .1, np.nextafter(.1, np.inf), .101, 50.])
+    def test_r1_scalar_and_constant_lane_keep_percentage_bypass(kind, param, value):
+        pcm = source(kind, seconds=.5)
+        params = {param: value, kind+(".reduction" if kind == "noise_reduction" else ".range"): 12}
+        effect = node(kind, params)
+        static, latency = apply_effect(kind, pcm, 48000, params, mode="manual")
+        curve = lane(kind, param, [value, value], pcm.shape[1])
+        curve["points"][0]["frame"] = 100  # Constant extrapolation before the first point.
+        automated = render(pcm, 48000, effect, [curve])
+        assert latency == 0 and static.shape == pcm.shape
+        if value/100 < 1e-3:
+>           np.testing.assert_array_equal(static, pcm)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 23974 / 24000 (99.9%)
+E           First 5 mismatches are at indices:
+E            [0, 25]: -0.024379901587963104 (ACTUAL), -0.024379903450608253 (DESIRED)
+E            [0, 26]: 0.022525090724229813 (ACTUAL), 0.02252509444952011 (DESIRED)
+E            [0, 27]: -0.03992108628153801 (ACTUAL), -0.039921097457408905 (DESIRED)
+E            [0, 28]: 0.0009164721705019474 (ACTUAL), 0.0009164725197479129 (DESIRED)
+E            [0, 29]: 0.010246526449918747 (ACTUAL), 0.01024653110653162 (DESIRED)
+E           Max absolute difference among violations: 6.1415136e-05
+E           Max relative difference among violations: 0.00069058
+E            ACTUAL: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                    0.001292]], shape=(1, 24000), dtype=float32)
+E            DESIRED: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                    0.001292]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:223: AssertionError
+_ test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.099-noise_reduction-noise_reduction.strength] _
+
+kind = 'noise_reduction', param = 'noise_reduction.strength', value = 0.099
+
+    @pytest.mark.parametrize("kind,param", [
+        ("noise_reduction", "noise_reduction.strength"), ("breath", "breath.amount"),
+    ])
+    @pytest.mark.parametrize("value", [0., .0005, .001, .05, .099,
+        np.nextafter(.1, 0.), .1, np.nextafter(.1, np.inf), .101, 50.])
+    def test_r1_scalar_and_constant_lane_keep_percentage_bypass(kind, param, value):
+        pcm = source(kind, seconds=.5)
+        params = {param: value, kind+(".reduction" if kind == "noise_reduction" else ".range"): 12}
+        effect = node(kind, params)
+        static, latency = apply_effect(kind, pcm, 48000, params, mode="manual")
+        curve = lane(kind, param, [value, value], pcm.shape[1])
+        curve["points"][0]["frame"] = 100  # Constant extrapolation before the first point.
+        automated = render(pcm, 48000, effect, [curve])
+        assert latency == 0 and static.shape == pcm.shape
+        if value/100 < 1e-3:
+>           np.testing.assert_array_equal(static, pcm)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 24000 / 24000 (100%)
+E           First 5 mismatches are at indices:
+E            [0, 0]: 0.014143566600978374 (ACTUAL), 0.014153586700558662 (DESIRED)
+E            [0, 1]: 0.01936360076069832 (ACTUAL), 0.019375242292881012 (DESIRED)
+E            [0, 2]: -0.017956921830773354 (ACTUAL), -0.017975477501749992 (DESIRED)
+E            [0, 3]: 0.012525128200650215 (ACTUAL), 0.012534117326140404 (DESIRED)
+E            [0, 4]: 0.03075193613767624 (ACTUAL), 0.030763475224375725 (DESIRED)
+E           Max absolute difference among violations: 6.663054e-05
+E           Max relative difference among violations: 8.402233
+E            ACTUAL: array([[ 0.014144,  0.019364, -0.017957, ...,  0.033561,  0.017733,
+E                    0.026239]], shape=(1, 24000), dtype=float32)
+E            DESIRED: array([[ 0.014154,  0.019375, -0.017975, ...,  0.033589,  0.017747,
+E                    0.026254]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:223: AssertionError
+_ test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.099-breath-breath.amount] _
+
+kind = 'breath', param = 'breath.amount', value = 0.099
+
+    @pytest.mark.parametrize("kind,param", [
+        ("noise_reduction", "noise_reduction.strength"), ("breath", "breath.amount"),
+    ])
+    @pytest.mark.parametrize("value", [0., .0005, .001, .05, .099,
+        np.nextafter(.1, 0.), .1, np.nextafter(.1, np.inf), .101, 50.])
+    def test_r1_scalar_and_constant_lane_keep_percentage_bypass(kind, param, value):
+        pcm = source(kind, seconds=.5)
+        params = {param: value, kind+(".reduction" if kind == "noise_reduction" else ".range"): 12}
+        effect = node(kind, params)
+        static, latency = apply_effect(kind, pcm, 48000, params, mode="manual")
+        curve = lane(kind, param, [value, value], pcm.shape[1])
+        curve["points"][0]["frame"] = 100  # Constant extrapolation before the first point.
+        automated = render(pcm, 48000, effect, [curve])
+        assert latency == 0 and static.shape == pcm.shape
+        if value/100 < 1e-3:
+>           np.testing.assert_array_equal(static, pcm)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 23974 / 24000 (99.9%)
+E           First 5 mismatches are at indices:
+E            [0, 25]: -0.024379899725317955 (ACTUAL), -0.024379903450608253 (DESIRED)
+E            [0, 26]: 0.022525086998939514 (ACTUAL), 0.02252509444952011 (DESIRED)
+E            [0, 27]: -0.03992107883095741 (ACTUAL), -0.039921097457408905 (DESIRED)
+E            [0, 28]: 0.0009164719376713037 (ACTUAL), 0.0009164725197479129 (DESIRED)
+E            [0, 29]: 0.010246522724628448 (ACTUAL), 0.01024653110653162 (DESIRED)
+E           Max absolute difference among violations: 0.00012157
+E           Max relative difference among violations: 0.00136685
+E            ACTUAL: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                    0.001292]], shape=(1, 24000), dtype=float32)
+E            DESIRED: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                    0.001292]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:223: AssertionError
+_ test_r1_low_noise_strength_skips_profile_but_active_strength_validates[None] _
+
+region = None
+
+    @pytest.mark.parametrize("region", [None, {"startFrame": 5}, {"startFrame": 100, "endFrame": 110}])
+    def test_r1_low_noise_strength_skips_profile_but_active_strength_validates(region):
+        pcm = source("noise_reduction", seconds=.5)
+        params = {"noise_reduction.profile": "selection", "noise_reduction.region": region,
+                  "noise_reduction.strength": .05}
+>       np.testing.assert_array_equal(apply_effect("noise_reduction", pcm, 48000, params)[0], pcm)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+AudioEngine/tests/test_f1f4_regressions.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+effect_id = 'noise_reduction'
+pcm = array([[ 0.01415359,  0.01937524, -0.01797548, ...,  0.03358938,
+         0.01774697,  0.02625378]], shape=(1, 24000), dtype=float32)
+sr = 48000
+params = {'noise_reduction.profile': 'selection', 'noise_reduction.region': None, 'noise_reduction.strength': 0.05}
+mode = 'auto', sidechain_pcm = None, permissions = None, envelopes = None
+
+    def apply_effect(
+        effect_id: str,
+        pcm: np.ndarray,
+        sr: int,
+        params: dict[str, Any] | None = None,
+        mode: str = "auto",
+        sidechain_pcm: np.ndarray | None = None,
+        permissions: dict[str, bool] | None = None,
+        envelopes: dict[str, Any] | None = None,
+    ) -> tuple[np.ndarray, int]:
+        """Process `(channels, frames)` Float32 PCM through any of the 32 DSP groups.
+        Returns `(output_pcm, latency_samples)`. Mode `'off'`/`'bypass'` guarantees exact identity (`<= -100 dBFS`)."""
+        arr = pcm.astype(np.float32) if pcm.ndim == 2 else pcm[None, :].astype(np.float32)
+        if arr.shape[1] == 0:
+            return arr.copy(), 0
+        if mode in ("off", "bypass"):
+            return arr.copy(), 0
+    
+        raw_params = params or {}
+        p = clamp_params(effect_id, raw_params)
+        perms = permissions or {}
+        controls = envelopes or {}
+    
+        def control(key, positions=None):
+            return controls[key](positions) if key in controls else p[key]
+    
+        if effect_id == "gain":
+            if bool(_p(p, "gain.mute", "mute", default=False)):
+                return np.zeros_like(arr), 0
+            db = float(_p(p, "gain.db", "gain_db", "db", default=0.0))
+            pan = float(np.clip(_p(p, "gain.pan", "pan", default=0.0), -1.0, 1.0))
+            lin = np.float32(10.0 ** (db / 20.0))
+            out = arr * lin
+            if abs(pan) > 1e-5:
+                out = pan_and_gain(arr, db, pan)
+            return out.astype(np.float32), 0
+    
+        if effect_id == "parametric_eq":
+            if not bool(_p(p, "parametric_eq.bandEnabled", "bandEnabled", default=True)):
+                return arr.copy(), 0
+            ftype = str(_p(p, "parametric_eq.filterType", "type", "filterType", default="bell"))
+            f0 = float(_p(p, "parametric_eq.frequency", "freq_hz", "frequency", default=1000.0))
+            gdb = float(_p(p, "parametric_eq.gain", "gain_db", "gain", default=0.0))
+            q = float(_p(p, "parametric_eq.q", "q", default=1.0))
+            slope = int(_p(p, "parametric_eq.slope", default=12))
+            if ftype.lower() in ("bell", "peaking", "low_shelf", "high_shelf", "lowshelf", "highshelf") and abs(gdb) < 1e-4:
+                return arr.copy(), 0
+            if slope == 6 and ftype.lower() in ("high_pass", "highpass", "hpf", "low_pass", "lowpass", "lpf"):
+                b, a = butter(1, max(20.0, min(0.45 * sr, f0)), btype="highpass" if ftype.lower().startswith("h") else "lowpass", fs=sr)
+            else:
+                b, a = _rbj_biquad(sr, f0, gdb, q, ftype=ftype)
+            stages = max(1, min(4, slope // 12)) if ftype.lower() in ("high_pass", "highpass", "hpf", "low_pass", "lowpass", "lpf") else 1
+            out = arr
+            for _ in range(stages):
+                out = lfilter(b, a, out, axis=1)
+            return out.astype(np.float32), 0
+    
+        if effect_id in ("dynamic_eq", "spectral_masking"):
+            if effect_id == "dynamic_eq":
+                f0 = float(_p(p, "dynamic_eq.frequency", "freq_hz", default=1000.0))
+                q = float(_p(p, "dynamic_eq.q", "q", default=1.8))
+                thresh_db = float(_p(p, "dynamic_eq.threshold", "threshold_db", default=-18.0))
+                raw_range = float(_p(p, "dynamic_eq.range", "range_db", default=3.0))
+                direction = str(_p(p, "dynamic_eq.direction", default="cut")).lower()
+                max_range = -abs(raw_range) if direction == "cut" else abs(raw_range)
+                att = float(_p(p, "dynamic_eq.attack", "attack_ms", default=10.0))
+                rel = float(_p(p, "dynamic_eq.release", "release_ms", default=120.0))
+            else:
+                lo = float(_p(p, "spectral_masking.low", default=500.0))
+                hi = float(_p(p, "spectral_masking.high", default=4000.0))
+                f0 = math.sqrt(max(20.0, lo) * max(lo + 10.0, hi))
+                q = 1.4
+                thresh_db = -22.0
+                max_range = -abs(float(_p(p, "spectral_masking.range", default=3.0)))
+                att = float(_p(p, "spectral_masking.attack", default=10.0))
+                rel = float(_p(p, "spectral_masking.release", default=120.0))
+            if abs(max_range) < 1e-4:
+                return arr.copy(), 0
+            # Envelope-following dynamic bell: blend dry & full-cut band according to band envelope
+            detector = p.get("dynamic_eq.detector", "band_peak")
+            external = effect_id == "spectral_masking" or detector == "external"
+            if detector == "external" and sidechain_pcm is None:
+                return arr.copy(), 0
+            key_src = _aligned_key(sidechain_pcm, arr) if external and sidechain_pcm is not None else arr
+            lo_band = max(20.0, min(0.42 * sr, f0 / 1.4))
+            hi_band = min(0.45 * sr, max(lo_band + 20.0, f0 * 1.4))
+            if hi_band <= lo_band:
+                return arr.copy(), 0
+            sos_bp = butter(2, [lo_band / (0.5 * sr), hi_band / (0.5 * sr)], btype="bandpass", output="sos")
+            det_band = np.max(_detector(sosfilt(sos_bp, key_src, axis=1), sr, detector), axis=0)
+            env = _envelope_follower(det_band, sr, att, rel)
+            env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+            depth = np.clip((env_db - thresh_db) / 12.0, 0.0, 1.0).astype(np.float32)
+            if effect_id == "dynamic_eq":
+                slope = 1 - 1 / max(1, p["dynamic_eq.ratio"])
+                depth = np.clip((env_db - thresh_db) * slope / abs(max_range), 0, 1).astype(np.float32)
+            b, a = _rbj_biquad(sr, f0, max_range, q, ftype="bell")
+            cut_sig = lfilter(b, a, arr, axis=1).astype(np.float32)
+            return (arr * (1.0 - depth[None, :]) + cut_sig * depth[None, :]).astype(np.float32), 0
+    
+        if effect_id in ("compressor", "parallel_compression"):
+            pref = effect_id
+            thresh = float(_p(p, f"{pref}.threshold", "threshold_db", "threshold", default=-18.0))
+            ratio = max(1.0, float(_p(p, f"{pref}.ratio", "ratio", default=3.0)))
+            att = float(_p(p, f"{pref}.attack", "attack_ms", "attack", default=10.0))
+            rel = float(_p(p, f"{pref}.release", "release_ms", "release", default=100.0))
+            makeup = float(_p(p, f"{pref}.makeup", "makeup_db", "makeup", default=0.0))
+            knee = float(_p(p, f"{pref}.knee", default=0.0))
+            link = float(_p(p, f"{pref}.stereoLink", default=100.0))
+            dw_raw = float(_p(p, f"{pref}.dryWet", "mix", "dryWet", default=100.0 if effect_id == "compressor" else 35.0))
+            dw = dw_raw / 100.0
+            return _compress_array(arr, sr, thresh, ratio, att, rel, makeup_db=makeup, dry_wet=dw,
+                                   knee_db=knee, stereo_link=link, detector=p[f"{pref}.detector"],
+                                   lookahead_ms=p[f"{pref}.lookahead"],
+                                   key=sidechain_pcm if effect_id == "parallel_compression" and p.get("parallel_compression.source") is not None else None), 0
+    
+        if effect_id == "multiband":
+            dw = float(_p(p, "multiband.dryWet", default=100.0)) / 100.0
+            if not bool(_p(p, "multiband.bandEnabled", default=True)) or dw <= 0:
+                return arr.copy(), 0
+            thresh = float(_p(p, "multiband.threshold", default=-20.0))
+            ratio = max(1.0, float(_p(p, "multiband.ratio", default=2.5)))
+            att = float(_p(p, "multiband.attack", default=10.0))
+            rel = float(_p(p, "multiband.release", default=120.0))
+            makeup = float(_p(p, "multiband.makeup", default=0.0))
+            knee = float(_p(p, "multiband.knee", default=0.0))
+            link = float(_p(p, "multiband.stereoLink", default=100.0))
+            count = int(p["multiband.bands"])
+            cuts = [p[f"multiband.crossover{i}"] for i in range(1, count)]
+            if any(a >= b for a, b in zip(cuts, cuts[1:])):
+                raise ValueError("multiband.invalidCrossover")
+            cuts = [f for f in cuts if f < sr / 2]
+            # Complementary zero-phase LR4 bands sum to the original, including at partial wet.
+            from scipy.signal import sosfiltfilt
+            previous = np.zeros_like(arr)
+            wet = np.zeros_like(arr)
+            for i, cutoff in enumerate([*cuts, None]):
+                if cutoff is None:
+                    low = arr
+                else:
+                    sos = butter(2, cutoff, fs=sr, output="sos")
+                    low = sosfiltfilt(sos, arr, axis=1, padlen=min(9, arr.shape[1] - 1)).astype(np.float32)
+                band = low - previous
+                previous = low
+                attack = att * 1.5 if i == 0 else max(2, att * 0.5) if cutoff is None else att
+                release = rel * 1.5 if i == 0 else max(30, rel * 0.7) if cutoff is None else rel
+                wet += _compress_array(band, sr, thresh, ratio, attack, release, makeup_db=makeup,
+                                       knee_db=knee, stereo_link=link, detector=p["multiband.detector"],
+                                       lookahead_ms=p["multiband.lookahead"])
+            return ((1 - dw) * arr + dw * wet).astype(np.float32), 0
+    
+        if effect_id == "deesser":
+            center_f = _p(p, "deesser.frequency", default=None)
+            if center_f is not None and "deesser.low" not in raw_params and "deesser.high" not in raw_params:
+                cf = max(2000.0, min(0.4 * sr, float(center_f)))
+                lo = max(1000.0, cf * 0.75)
+                hi = min(0.45 * sr, cf * 1.35)
+            else:
+                lo = max(1000.0, min(0.42 * sr, float(_p(p, "deesser.low", default=5000.0))))
+                hi = min(0.45 * sr, float(_p(p, "deesser.high", default=9500.0)))
+            if hi <= lo:
+                hi = min(0.45 * sr, lo + 500.0)
+            if hi <= lo:
+                return arr.copy(), 0
+            thresh_db = float(_p(p, "deesser.threshold", default=-24.0))
+            max_red = abs(float(_p(p, "deesser.range", "reduction_db", default=4.0)))
+            d_att = float(_p(p, "deesser.attack", default=2.0))
+            d_rel = float(_p(p, "deesser.release", default=40.0))
+            d_mode = str(_p(p, "deesser.mode", default="split")).lower()
+            sos_bp = butter(2, [lo / (0.5 * sr), hi / (0.5 * sr)], btype="bandpass", output="sos")
+            sib = sosfilt(sos_bp, arr, axis=1).astype(np.float32)
+            env = _envelope_follower(np.mean(np.abs(sib), axis=0), sr, d_att, d_rel)
+            env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+            red_db = -np.clip(env_db - thresh_db, 0.0, max_red)
+            gain = (10.0 ** (red_db / 20.0)).astype(np.float32)
+            if d_mode in ("wide", "wideband", "broad"):
+                return (arr * gain[None, :]).astype(np.float32), 0
+            return ((arr - sib) + sib * gain[None, :]).astype(np.float32), 0
+    
+        if effect_id in ("gate", "expander"):
+            thresh = float(_p(p, f"{effect_id}.threshold", "threshold_db", default=-45.0))
+            rng = -abs(float(_p(p, f"{effect_id}.range", default=24.0 if effect_id == "gate" else 12.0)))
+            ratio = max(1.0, float(_p(p, "expander.ratio", default=2.0))) if effect_id == "expander" else 10.0
+            att = float(_p(p, f"{effect_id}.attack", default=3.0))
+            rel = float(_p(p, f"{effect_id}.release", default=120.0))
+            hold_ms = max(0.0, float(_p(p, f"{effect_id}.hold", default=0.0)))
+            hyst_db = max(0.0, float(_p(p, f"{effect_id}.hysteresis", default=0.0)))
+            env = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, att, rel)
+            if hold_ms > 0.5:
+                hold_n = max(1, int(round(hold_ms * 0.001 * sr)))
+                env = maximum_filter1d(env, size=hold_n, origin=(hold_n - 1) // 2, mode="constant", cval=0.0)
+            env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+            eff_thresh = thresh - hyst_db * 0.5
+            under = np.maximum(0.0, eff_thresh - env_db)
+            atten_db = np.maximum(rng, -under * (ratio - 1.0))
+            return (arr * (10.0 ** (atten_db / 20.0)).astype(np.float32)[None, :]).astype(np.float32), 0
+    
+        if effect_id == "transient":
+            att_amt = float(_p(p, "transient.attack", default=0.0))
+            sus_amt = float(_p(p, "transient.sustain", default=0.0))
+            sens = max(0.1, float(_p(p, "transient.sensitivity", default=50.0)) / 50.0)
+            fast = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, 1.0, 15.0)
+            slow = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, 25.0, 180.0)
+            diff = (fast - slow) * sens
+            gain = np.clip(1.0 + (att_amt / 100.0) * np.maximum(0.0, diff) * 6.0 + (sus_amt / 100.0) * np.maximum(0.0, -diff) * 4.0, 0.25, 2.5).astype(np.float32)
+            dw = float(_p(p, "transient.dryWet", default=100.0)) / 100.0
+            output = np.float32(10.0 ** (float(_p(p, "transient.outputGain", default=0.0)) / 20.0))
+            return (arr * ((1.0 - dw) + dw * gain[None, :]) * output).astype(np.float32), 0
+    
+        if effect_id == "sidechain":
+            if sidechain_pcm is None:
+                return arr.copy(), 0
+            low, high = p["sidechain.highPass"], min(p["sidechain.lowPass"], 0.49 * sr)
+            if low >= high:
+                return arr.copy(), 0
+            key = sosfilt(butter(2, [max(1, low), high], fs=sr, btype="bandpass", output="sos"),
+                          _aligned_key(sidechain_pcm, arr), axis=1)
+            thresh = float(_p(p, "sidechain.threshold", default=-22.0))
+            ratio = max(1.0, float(_p(p, "sidechain.ratio", default=3.0)))
+            att = float(_p(p, "sidechain.attack", default=5.0))
+            rel = float(_p(p, "sidechain.release", default=120.0))
+            return _compress_array(arr, sr, thresh, ratio, att, rel, key=key, max_gr_db=p["sidechain.range"],
+                                   lookahead_ms=p["sidechain.lookahead"]), 0
+    
+        if effect_id == "gain_rider":
+            max_rng = abs(float(_p(p, "gain_rider.range", default=4.0)))
+            smooth_ms = float(_p(p, "gain_rider.smoothing", default=250.0))
+            env = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, smooth_ms * 0.5, smooth_ms)
+            env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+            active = env_db > -50.0
+            target = float(np.median(env_db[active])) if np.any(active) else -20.0
+            delta = np.clip(target - env_db, -max_rng, max_rng)
+            delta[~active] = 0.0
+            return (arr * (10.0 ** (delta / 20.0)).astype(np.float32)[None, :]).astype(np.float32), 0
+    
+        if effect_id == "noise_reduction":
+            if arr.shape[1] < 4:
+                return arr.copy(), 0
+            if (("noise_reduction.reduction" not in controls and p["noise_reduction.reduction"] < 1e-3)
+                    or ("noise_reduction.strength" not in controls and p["noise_reduction.strength"] < 1e-3)):
+                return arr.copy(), 0
+            profile_start,profile_end=0,arr.shape[1]
+            if p["noise_reduction.profile"] == "selection":
+>               if raw_params.get("noise_reduction.region") is None:raise ValueError("effect.regionSelectionRequired")
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               ValueError: effect.regionSelectionRequired
+
+AudioEngine/dsp.py:750: ValueError
+_ test_r1_low_noise_strength_skips_profile_but_active_strength_validates[region1] _
+
+region = {'startFrame': 5}
+
+    @pytest.mark.parametrize("region", [None, {"startFrame": 5}, {"startFrame": 100, "endFrame": 110}])
+    def test_r1_low_noise_strength_skips_profile_but_active_strength_validates(region):
+        pcm = source("noise_reduction", seconds=.5)
+        params = {"noise_reduction.profile": "selection", "noise_reduction.region": region,
+                  "noise_reduction.strength": .05}
+>       np.testing.assert_array_equal(apply_effect("noise_reduction", pcm, 48000, params)[0], pcm)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+AudioEngine/tests/test_f1f4_regressions.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+AudioEngine/dsp.py:751: in apply_effect
+    profile_start,profile_end=processing_region(arr.shape[1],raw_params,perms,"noise_reduction")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+n = 24000
+raw = {'noise_reduction.profile': 'selection', 'noise_reduction.region': {'startFrame': 5}, 'noise_reduction.strength': 0.05}
+perms = {}, kind = 'noise_reduction'
+
+    def processing_region(n, raw, perms, kind):
+        start, end = perms.get("_trackBounds", (0, n))
+        for region in (perms.get(kind + "_region"), raw.get(kind + ".region")):
+            if region is None:
+                continue
+            if (not isinstance(region, dict) or set(region) != {"startFrame", "endFrame"}
+                    or any(type(region[k]) is not int for k in region)
+                    or region["startFrame"] < 0 or region["endFrame"] < region["startFrame"]):
+>               raise ValueError("effect.regionSelectionRequired")
+E               ValueError: effect.regionSelectionRequired
+
+AudioEngine/dsp.py:485: ValueError
+_ test_r1_low_noise_strength_skips_profile_but_active_strength_validates[region2] _
+
+region = {'startFrame': 100, 'endFrame': 110}
+
+    @pytest.mark.parametrize("region", [None, {"startFrame": 5}, {"startFrame": 100, "endFrame": 110}])
+    def test_r1_low_noise_strength_skips_profile_but_active_strength_validates(region):
+        pcm = source("noise_reduction", seconds=.5)
+        params = {"noise_reduction.profile": "selection", "noise_reduction.region": region,
+                  "noise_reduction.strength": .05}
+>       np.testing.assert_array_equal(apply_effect("noise_reduction", pcm, 48000, params)[0], pcm)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+AudioEngine/tests/test_f1f4_regressions.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+effect_id = 'noise_reduction'
+pcm = array([[ 0.01415359,  0.01937524, -0.01797548, ...,  0.03358938,
+         0.01774697,  0.02625378]], shape=(1, 24000), dtype=float32)
+sr = 48000
+params = {'noise_reduction.profile': 'selection', 'noise_reduction.region': {'startFrame': 100, 'endFrame': 110}, 'noise_reduction.strength': 0.05}
+mode = 'auto', sidechain_pcm = None, permissions = None, envelopes = None
+
+    def apply_effect(
+        effect_id: str,
+        pcm: np.ndarray,
+        sr: int,
+        params: dict[str, Any] | None = None,
+        mode: str = "auto",
+        sidechain_pcm: np.ndarray | None = None,
+        permissions: dict[str, bool] | None = None,
+        envelopes: dict[str, Any] | None = None,
+    ) -> tuple[np.ndarray, int]:
+        """Process `(channels, frames)` Float32 PCM through any of the 32 DSP groups.
+        Returns `(output_pcm, latency_samples)`. Mode `'off'`/`'bypass'` guarantees exact identity (`<= -100 dBFS`)."""
+        arr = pcm.astype(np.float32) if pcm.ndim == 2 else pcm[None, :].astype(np.float32)
+        if arr.shape[1] == 0:
+            return arr.copy(), 0
+        if mode in ("off", "bypass"):
+            return arr.copy(), 0
+    
+        raw_params = params or {}
+        p = clamp_params(effect_id, raw_params)
+        perms = permissions or {}
+        controls = envelopes or {}
+    
+        def control(key, positions=None):
+            return controls[key](positions) if key in controls else p[key]
+    
+        if effect_id == "gain":
+            if bool(_p(p, "gain.mute", "mute", default=False)):
+                return np.zeros_like(arr), 0
+            db = float(_p(p, "gain.db", "gain_db", "db", default=0.0))
+            pan = float(np.clip(_p(p, "gain.pan", "pan", default=0.0), -1.0, 1.0))
+            lin = np.float32(10.0 ** (db / 20.0))
+            out = arr * lin
+            if abs(pan) > 1e-5:
+                out = pan_and_gain(arr, db, pan)
+            return out.astype(np.float32), 0
+    
+        if effect_id == "parametric_eq":
+            if not bool(_p(p, "parametric_eq.bandEnabled", "bandEnabled", default=True)):
+                return arr.copy(), 0
+            ftype = str(_p(p, "parametric_eq.filterType", "type", "filterType", default="bell"))
+            f0 = float(_p(p, "parametric_eq.frequency", "freq_hz", "frequency", default=1000.0))
+            gdb = float(_p(p, "parametric_eq.gain", "gain_db", "gain", default=0.0))
+            q = float(_p(p, "parametric_eq.q", "q", default=1.0))
+            slope = int(_p(p, "parametric_eq.slope", default=12))
+            if ftype.lower() in ("bell", "peaking", "low_shelf", "high_shelf", "lowshelf", "highshelf") and abs(gdb) < 1e-4:
+                return arr.copy(), 0
+            if slope == 6 and ftype.lower() in ("high_pass", "highpass", "hpf", "low_pass", "lowpass", "lpf"):
+                b, a = butter(1, max(20.0, min(0.45 * sr, f0)), btype="highpass" if ftype.lower().startswith("h") else "lowpass", fs=sr)
+            else:
+                b, a = _rbj_biquad(sr, f0, gdb, q, ftype=ftype)
+            stages = max(1, min(4, slope // 12)) if ftype.lower() in ("high_pass", "highpass", "hpf", "low_pass", "lowpass", "lpf") else 1
+            out = arr
+            for _ in range(stages):
+                out = lfilter(b, a, out, axis=1)
+            return out.astype(np.float32), 0
+    
+        if effect_id in ("dynamic_eq", "spectral_masking"):
+            if effect_id == "dynamic_eq":
+                f0 = float(_p(p, "dynamic_eq.frequency", "freq_hz", default=1000.0))
+                q = float(_p(p, "dynamic_eq.q", "q", default=1.8))
+                thresh_db = float(_p(p, "dynamic_eq.threshold", "threshold_db", default=-18.0))
+                raw_range = float(_p(p, "dynamic_eq.range", "range_db", default=3.0))
+                direction = str(_p(p, "dynamic_eq.direction", default="cut")).lower()
+                max_range = -abs(raw_range) if direction == "cut" else abs(raw_range)
+                att = float(_p(p, "dynamic_eq.attack", "attack_ms", default=10.0))
+                rel = float(_p(p, "dynamic_eq.release", "release_ms", default=120.0))
+            else:
+                lo = float(_p(p, "spectral_masking.low", default=500.0))
+                hi = float(_p(p, "spectral_masking.high", default=4000.0))
+                f0 = math.sqrt(max(20.0, lo) * max(lo + 10.0, hi))
+                q = 1.4
+                thresh_db = -22.0
+                max_range = -abs(float(_p(p, "spectral_masking.range", default=3.0)))
+                att = float(_p(p, "spectral_masking.attack", default=10.0))
+                rel = float(_p(p, "spectral_masking.release", default=120.0))
+            if abs(max_range) < 1e-4:
+                return arr.copy(), 0
+            # Envelope-following dynamic bell: blend dry & full-cut band according to band envelope
+            detector = p.get("dynamic_eq.detector", "band_peak")
+            external = effect_id == "spectral_masking" or detector == "external"
+            if detector == "external" and sidechain_pcm is None:
+                return arr.copy(), 0
+            key_src = _aligned_key(sidechain_pcm, arr) if external and sidechain_pcm is not None else arr
+            lo_band = max(20.0, min(0.42 * sr, f0 / 1.4))
+            hi_band = min(0.45 * sr, max(lo_band + 20.0, f0 * 1.4))
+            if hi_band <= lo_band:
+                return arr.copy(), 0
+            sos_bp = butter(2, [lo_band / (0.5 * sr), hi_band / (0.5 * sr)], btype="bandpass", output="sos")
+            det_band = np.max(_detector(sosfilt(sos_bp, key_src, axis=1), sr, detector), axis=0)
+            env = _envelope_follower(det_band, sr, att, rel)
+            env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+            depth = np.clip((env_db - thresh_db) / 12.0, 0.0, 1.0).astype(np.float32)
+            if effect_id == "dynamic_eq":
+                slope = 1 - 1 / max(1, p["dynamic_eq.ratio"])
+                depth = np.clip((env_db - thresh_db) * slope / abs(max_range), 0, 1).astype(np.float32)
+            b, a = _rbj_biquad(sr, f0, max_range, q, ftype="bell")
+            cut_sig = lfilter(b, a, arr, axis=1).astype(np.float32)
+            return (arr * (1.0 - depth[None, :]) + cut_sig * depth[None, :]).astype(np.float32), 0
+    
+        if effect_id in ("compressor", "parallel_compression"):
+            pref = effect_id
+            thresh = float(_p(p, f"{pref}.threshold", "threshold_db", "threshold", default=-18.0))
+            ratio = max(1.0, float(_p(p, f"{pref}.ratio", "ratio", default=3.0)))
+            att = float(_p(p, f"{pref}.attack", "attack_ms", "attack", default=10.0))
+            rel = float(_p(p, f"{pref}.release", "release_ms", "release", default=100.0))
+            makeup = float(_p(p, f"{pref}.makeup", "makeup_db", "makeup", default=0.0))
+            knee = float(_p(p, f"{pref}.knee", default=0.0))
+            link = float(_p(p, f"{pref}.stereoLink", default=100.0))
+            dw_raw = float(_p(p, f"{pref}.dryWet", "mix", "dryWet", default=100.0 if effect_id == "compressor" else 35.0))
+            dw = dw_raw / 100.0
+            return _compress_array(arr, sr, thresh, ratio, att, rel, makeup_db=makeup, dry_wet=dw,
+                                   knee_db=knee, stereo_link=link, detector=p[f"{pref}.detector"],
+                                   lookahead_ms=p[f"{pref}.lookahead"],
+                                   key=sidechain_pcm if effect_id == "parallel_compression" and p.get("parallel_compression.source") is not None else None), 0
+    
+        if effect_id == "multiband":
+            dw = float(_p(p, "multiband.dryWet", default=100.0)) / 100.0
+            if not bool(_p(p, "multiband.bandEnabled", default=True)) or dw <= 0:
+                return arr.copy(), 0
+            thresh = float(_p(p, "multiband.threshold", default=-20.0))
+            ratio = max(1.0, float(_p(p, "multiband.ratio", default=2.5)))
+            att = float(_p(p, "multiband.attack", default=10.0))
+            rel = float(_p(p, "multiband.release", default=120.0))
+            makeup = float(_p(p, "multiband.makeup", default=0.0))
+            knee = float(_p(p, "multiband.knee", default=0.0))
+            link = float(_p(p, "multiband.stereoLink", default=100.0))
+            count = int(p["multiband.bands"])
+            cuts = [p[f"multiband.crossover{i}"] for i in range(1, count)]
+            if any(a >= b for a, b in zip(cuts, cuts[1:])):
+                raise ValueError("multiband.invalidCrossover")
+            cuts = [f for f in cuts if f < sr / 2]
+            # Complementary zero-phase LR4 bands sum to the original, including at partial wet.
+            from scipy.signal import sosfiltfilt
+            previous = np.zeros_like(arr)
+            wet = np.zeros_like(arr)
+            for i, cutoff in enumerate([*cuts, None]):
+                if cutoff is None:
+                    low = arr
+                else:
+                    sos = butter(2, cutoff, fs=sr, output="sos")
+                    low = sosfiltfilt(sos, arr, axis=1, padlen=min(9, arr.shape[1] - 1)).astype(np.float32)
+                band = low - previous
+                previous = low
+                attack = att * 1.5 if i == 0 else max(2, att * 0.5) if cutoff is None else att
+                release = rel * 1.5 if i == 0 else max(30, rel * 0.7) if cutoff is None else rel
+                wet += _compress_array(band, sr, thresh, ratio, attack, release, makeup_db=makeup,
+                                       knee_db=knee, stereo_link=link, detector=p["multiband.detector"],
+                                       lookahead_ms=p["multiband.lookahead"])
+            return ((1 - dw) * arr + dw * wet).astype(np.float32), 0
+    
+        if effect_id == "deesser":
+            center_f = _p(p, "deesser.frequency", default=None)
+            if center_f is not None and "deesser.low" not in raw_params and "deesser.high" not in raw_params:
+                cf = max(2000.0, min(0.4 * sr, float(center_f)))
+                lo = max(1000.0, cf * 0.75)
+                hi = min(0.45 * sr, cf * 1.35)
+            else:
+                lo = max(1000.0, min(0.42 * sr, float(_p(p, "deesser.low", default=5000.0))))
+                hi = min(0.45 * sr, float(_p(p, "deesser.high", default=9500.0)))
+            if hi <= lo:
+                hi = min(0.45 * sr, lo + 500.0)
+            if hi <= lo:
+                return arr.copy(), 0
+            thresh_db = float(_p(p, "deesser.threshold", default=-24.0))
+            max_red = abs(float(_p(p, "deesser.range", "reduction_db", default=4.0)))
+            d_att = float(_p(p, "deesser.attack", default=2.0))
+            d_rel = float(_p(p, "deesser.release", default=40.0))
+            d_mode = str(_p(p, "deesser.mode", default="split")).lower()
+            sos_bp = butter(2, [lo / (0.5 * sr), hi / (0.5 * sr)], btype="bandpass", output="sos")
+            sib = sosfilt(sos_bp, arr, axis=1).astype(np.float32)
+            env = _envelope_follower(np.mean(np.abs(sib), axis=0), sr, d_att, d_rel)
+            env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+            red_db = -np.clip(env_db - thresh_db, 0.0, max_red)
+            gain = (10.0 ** (red_db / 20.0)).astype(np.float32)
+            if d_mode in ("wide", "wideband", "broad"):
+                return (arr * gain[None, :]).astype(np.float32), 0
+            return ((arr - sib) + sib * gain[None, :]).astype(np.float32), 0
+    
+        if effect_id in ("gate", "expander"):
+            thresh = float(_p(p, f"{effect_id}.threshold", "threshold_db", default=-45.0))
+            rng = -abs(float(_p(p, f"{effect_id}.range", default=24.0 if effect_id == "gate" else 12.0)))
+            ratio = max(1.0, float(_p(p, "expander.ratio", default=2.0))) if effect_id == "expander" else 10.0
+            att = float(_p(p, f"{effect_id}.attack", default=3.0))
+            rel = float(_p(p, f"{effect_id}.release", default=120.0))
+            hold_ms = max(0.0, float(_p(p, f"{effect_id}.hold", default=0.0)))
+            hyst_db = max(0.0, float(_p(p, f"{effect_id}.hysteresis", default=0.0)))
+            env = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, att, rel)
+            if hold_ms > 0.5:
+                hold_n = max(1, int(round(hold_ms * 0.001 * sr)))
+                env = maximum_filter1d(env, size=hold_n, origin=(hold_n - 1) // 2, mode="constant", cval=0.0)
+            env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+            eff_thresh = thresh - hyst_db * 0.5
+            under = np.maximum(0.0, eff_thresh - env_db)
+            atten_db = np.maximum(rng, -under * (ratio - 1.0))
+            return (arr * (10.0 ** (atten_db / 20.0)).astype(np.float32)[None, :]).astype(np.float32), 0
+    
+        if effect_id == "transient":
+            att_amt = float(_p(p, "transient.attack", default=0.0))
+            sus_amt = float(_p(p, "transient.sustain", default=0.0))
+            sens = max(0.1, float(_p(p, "transient.sensitivity", default=50.0)) / 50.0)
+            fast = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, 1.0, 15.0)
+            slow = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, 25.0, 180.0)
+            diff = (fast - slow) * sens
+            gain = np.clip(1.0 + (att_amt / 100.0) * np.maximum(0.0, diff) * 6.0 + (sus_amt / 100.0) * np.maximum(0.0, -diff) * 4.0, 0.25, 2.5).astype(np.float32)
+            dw = float(_p(p, "transient.dryWet", default=100.0)) / 100.0
+            output = np.float32(10.0 ** (float(_p(p, "transient.outputGain", default=0.0)) / 20.0))
+            return (arr * ((1.0 - dw) + dw * gain[None, :]) * output).astype(np.float32), 0
+    
+        if effect_id == "sidechain":
+            if sidechain_pcm is None:
+                return arr.copy(), 0
+            low, high = p["sidechain.highPass"], min(p["sidechain.lowPass"], 0.49 * sr)
+            if low >= high:
+                return arr.copy(), 0
+            key = sosfilt(butter(2, [max(1, low), high], fs=sr, btype="bandpass", output="sos"),
+                          _aligned_key(sidechain_pcm, arr), axis=1)
+            thresh = float(_p(p, "sidechain.threshold", default=-22.0))
+            ratio = max(1.0, float(_p(p, "sidechain.ratio", default=3.0)))
+            att = float(_p(p, "sidechain.attack", default=5.0))
+            rel = float(_p(p, "sidechain.release", default=120.0))
+            return _compress_array(arr, sr, thresh, ratio, att, rel, key=key, max_gr_db=p["sidechain.range"],
+                                   lookahead_ms=p["sidechain.lookahead"]), 0
+    
+        if effect_id == "gain_rider":
+            max_rng = abs(float(_p(p, "gain_rider.range", default=4.0)))
+            smooth_ms = float(_p(p, "gain_rider.smoothing", default=250.0))
+            env = _envelope_follower(np.mean(np.abs(arr), axis=0), sr, smooth_ms * 0.5, smooth_ms)
+            env_db = 20.0 * np.log10(np.maximum(env, 1e-12))
+            active = env_db > -50.0
+            target = float(np.median(env_db[active])) if np.any(active) else -20.0
+            delta = np.clip(target - env_db, -max_rng, max_rng)
+            delta[~active] = 0.0
+            return (arr * (10.0 ** (delta / 20.0)).astype(np.float32)[None, :]).astype(np.float32), 0
+    
+        if effect_id == "noise_reduction":
+            if arr.shape[1] < 4:
+                return arr.copy(), 0
+            if (("noise_reduction.reduction" not in controls and p["noise_reduction.reduction"] < 1e-3)
+                    or ("noise_reduction.strength" not in controls and p["noise_reduction.strength"] < 1e-3)):
+                return arr.copy(), 0
+            profile_start,profile_end=0,arr.shape[1]
+            if p["noise_reduction.profile"] == "selection":
+                if raw_params.get("noise_reduction.region") is None:raise ValueError("effect.regionSelectionRequired")
+                profile_start,profile_end=processing_region(arr.shape[1],raw_params,perms,"noise_reduction")
+>               if profile_end-profile_start<64:raise ValueError("effect.regionSelectionRequired")
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               ValueError: effect.regionSelectionRequired
+
+AudioEngine/dsp.py:752: ValueError
+_ test_r1_sibling_lane_cannot_override_scalar_bypass[noise_reduction-noise_reduction.strength-noise_reduction.smoothing-100] _
+
+kind = 'noise_reduction', param = 'noise_reduction.strength'
+sibling = 'noise_reduction.smoothing', high = 100
+
+    @pytest.mark.parametrize("kind,param,sibling,high", [
+        ("noise_reduction", "noise_reduction.strength", "noise_reduction.smoothing", 100),
+        ("breath", "breath.amount", "breath.range", 12),
+    ])
+    def test_r1_sibling_lane_cannot_override_scalar_bypass(kind, param, sibling, high):
+        pcm = source(kind, seconds=.5)
+        effect = node(kind, {param: .05})
+>       np.testing.assert_array_equal(render(pcm, 48000, effect,
+            [lane(kind, sibling, [0, high], pcm.shape[1])]), pcm)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 23999 / 24000 (100%)
+E       First 5 mismatches are at indices:
+E        [0, 0]: 0.014148524031043053 (ACTUAL), 0.014153586700558662 (DESIRED)
+E        [0, 1]: 0.01936936005949974 (ACTUAL), 0.019375242292881012 (DESIRED)
+E        [0, 2]: -0.01796610839664936 (ACTUAL), -0.017975477501749992 (DESIRED)
+E        [0, 3]: 0.012529576197266579 (ACTUAL), 0.012534117326140404 (DESIRED)
+E        [0, 4]: 0.03075764700770378 (ACTUAL), 0.030763475224375725 (DESIRED)
+E       Max absolute difference among violations: 3.118068e-05
+E       Max relative difference among violations: 4.1188326
+E        ACTUAL: array([[ 0.014149,  0.019369, -0.017966, ...,  0.033575,  0.017739,
+E                0.026246]], shape=(1, 24000), dtype=float32)
+E        DESIRED: array([[ 0.014154,  0.019375, -0.017975, ...,  0.033589,  0.017747,
+E                0.026254]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:247: AssertionError
+_ test_r1_sibling_lane_cannot_override_scalar_bypass[breath-breath.amount-breath.range-12] _
+
+kind = 'breath', param = 'breath.amount', sibling = 'breath.range', high = 12
+
+    @pytest.mark.parametrize("kind,param,sibling,high", [
+        ("noise_reduction", "noise_reduction.strength", "noise_reduction.smoothing", 100),
+        ("breath", "breath.amount", "breath.range", 12),
+    ])
+    def test_r1_sibling_lane_cannot_override_scalar_bypass(kind, param, sibling, high):
+        pcm = source(kind, seconds=.5)
+        effect = node(kind, {param: .05})
+>       np.testing.assert_array_equal(render(pcm, 48000, effect,
+            [lane(kind, sibling, [0, high], pcm.shape[1])]), pcm)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 23761 / 24000 (99%)
+E       First 5 mismatches are at indices:
+E        [0, 238]: 0.005449235439300537 (ACTUAL), 0.005449235904961824 (DESIRED)
+E        [0, 239]: 0.004361123777925968 (ACTUAL), 0.0043611242435872555 (DESIRED)
+E        [0, 240]: -0.020783472806215286 (ACTUAL), -0.020783474668860435 (DESIRED)
+E        [0, 241]: -0.003980323672294617 (ACTUAL), -0.003980324137955904 (DESIRED)
+E        [0, 242]: 0.015030824579298496 (ACTUAL), 0.01503082551062107 (DESIRED)
+E       Max absolute difference among violations: 4.3421984e-05
+E       Max relative difference among violations: 0.00059436
+E        ACTUAL: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                0.001292]], shape=(1, 24000), dtype=float32)
+E        DESIRED: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                0.001292]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:247: AssertionError
+=========================== short test summary info ============================
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.001-noise_reduction-noise_reduction.strength]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.001-breath-breath.amount]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.05-noise_reduction-noise_reduction.strength]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.05-breath-breath.amount]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.099-noise_reduction-noise_reduction.strength]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.099-breath-breath.amount]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_low_noise_strength_skips_profile_but_active_strength_validates[None]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_low_noise_strength_skips_profile_but_active_strength_validates[region1]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_low_noise_strength_skips_profile_but_active_strength_validates[region2]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_sibling_lane_cannot_override_scalar_bypass[noise_reduction-noise_reduction.strength-noise_reduction.smoothing-100]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_sibling_lane_cannot_override_scalar_bypass[breath-breath.amount-breath.range-12]
+11 failed, 21 passed, 26 deselected in 1.04s

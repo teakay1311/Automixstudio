@@ -1,0 +1,76 @@
+Another instance of SwiftPM (PID: 70070) is already running using '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/.build', waiting until that process has finished execution...Building for debugging...
+[Computing dependencies]
+[2 / 6] StudioScreens
+[3 / 7] StudioScreens
+[7 / 10] StudioScreens
+[9 / 11] StudioScreens
+[10 / 12] AudioStudioApp-product
+[13 / 14] AudioStudioAppTests-product
+[15 / 15] AudioStudioAppTests-product
+[19 / 26] StudioBackendTests-product
+[26 / 33] StudioSnapshotTests-product
+[26 / 31] StudioBackendTests-product
+[29 / 32] StudioBackendTests-product
+[31 / 35] StudioBackendTests-product
+Build complete! (8,43 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:52:24.886.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:52:24.887.
+Test Suite 'FollowupUIBoundaryTests' started at 2026-12-18 12:52:24.887.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testBackdropAndEscapeShareIntentLockWithoutDiscardingDraft]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testBackdropAndEscapeShareIntentLockWithoutDiscardingDraft]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testInvalidAutomationNeverBecomesAValidZeroPoint]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testInvalidAutomationNeverBecomesAValidZeroPoint]' passed (0.002 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testTimelineProjectionUsesOffsetZoomAndSelectionBounds]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testTimelineProjectionUsesOffsetZoomAndSelectionBounds]' passed (0.000 seconds).
+Test Suite 'FollowupUIBoundaryTests' passed at 2026-12-18 12:52:24.891.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:52:24.891.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:52:24.891.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:52:24.991.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:52:24.992.
+Test Suite 'ArtboardSnapshotTests' started at 2026-12-18 12:52:24.992.
+Test Case '-[StudioSnapshotTests.ArtboardSnapshotTests testRenderAll150ArtboardsToPNG]' started.
+Test Case '-[StudioSnapshotTests.ArtboardSnapshotTests testRenderAll150ArtboardsToPNG]' passed (4.811 seconds).
+Test Suite 'ArtboardSnapshotTests' passed at 2026-12-18 12:52:29.804.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.811 (4.812) seconds
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:52:29.804.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.811 (4.812) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:52:29.804.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.811 (4.813) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:52:29.908.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:52:29.909.
+Test Suite 'EQBandPersistenceTests' started at 2026-12-18 12:52:29.909.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23MissingOrLockedBandCannotChangeGlobalEQ]' started.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23MissingOrLockedBandCannotChangeGlobalEQ]' passed (0.359 seconds).
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23SavingBandChangesOnlyItsStableIDAndReplays]' started.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23SavingBandChangesOnlyItsStableIDAndReplays]' passed (0.166 seconds).
+Test Suite 'EQBandPersistenceTests' passed at 2026-12-18 12:52:30.434.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.524 (0.525) seconds
+Test Suite 'FollowupStorageTests' started at 2026-12-18 12:52:30.434.
+Test Case '-[StudioBackendTests.FollowupStorageTests testAutomaticEvictionUsesNewestAccessAcrossSharedEntries]' started.
+Test Case '-[StudioBackendTests.FollowupStorageTests testAutomaticEvictionUsesNewestAccessAcrossSharedEntries]' passed (0.017 seconds).
+Test Case '-[StudioBackendTests.FollowupStorageTests testCommittedMoveRecoveryNeverUnlinksPublishedFiles]' started.
+Test Case '-[StudioBackendTests.FollowupStorageTests testCommittedMoveRecoveryNeverUnlinksPublishedFiles]' passed (0.125 seconds).
+Test Case '-[StudioBackendTests.FollowupStorageTests testPartialPublicationRecoveryKeepsPreexistingAndChangedFiles]' started.
+Test Case '-[StudioBackendTests.FollowupStorageTests testPartialPublicationRecoveryKeepsPreexistingAndChangedFiles]' passed (0.316 seconds).
+Test Suite 'FollowupStorageTests' passed at 2026-12-18 12:52:30.893.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.458 (0.459) seconds
+Test Suite 'PostReviewWorkflowTests' started at 2026-12-18 12:52:30.893.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' passed (1.564 seconds).
+Test Suite 'PostReviewWorkflowTests' passed at 2026-12-18 12:52:32.457.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.564 (1.564) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 12:52:32.457.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 2.547 (2.548) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:52:32.457.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 2.547 (2.549) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:52:32.558.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:52:32.559.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:52:32.559.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:52:32.559.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

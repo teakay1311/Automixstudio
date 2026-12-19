@@ -1,0 +1,85 @@
+{
+  "cases" : [
+    {
+      "after" : null,
+      "before" : "legacy-0-key",
+      "hydratedParams" : {
+
+      },
+      "kind" : "offset_phase",
+      "outgoingSource" : null,
+      "saveError" : "",
+      "saveOK" : true,
+      "sourceBusStillExists" : true,
+      "storage" : "legacy"
+    },
+    {
+      "after" : null,
+      "before" : "legacy-1-key",
+      "hydratedParams" : {
+
+      },
+      "kind" : "parallel_compression",
+      "outgoingSource" : null,
+      "saveError" : "",
+      "saveOK" : true,
+      "sourceBusStillExists" : true,
+      "storage" : "legacy"
+    },
+    {
+      "after" : null,
+      "before" : "mixed-0-key",
+      "hydratedParams" : {
+        "offset_phase.offsetFrames" : "1"
+      },
+      "kind" : "offset_phase",
+      "outgoingSource" : null,
+      "saveError" : "",
+      "saveOK" : true,
+      "sourceBusStillExists" : true,
+      "storage" : "mixed"
+    },
+    {
+      "after" : null,
+      "before" : "mixed-1-key",
+      "hydratedParams" : {
+        "parallel_compression.dryWet" : "1"
+      },
+      "kind" : "parallel_compression",
+      "outgoingSource" : null,
+      "saveError" : "",
+      "saveOK" : true,
+      "sourceBusStillExists" : true,
+      "storage" : "mixed"
+    },
+    {
+      "after" : "modern-0-key",
+      "before" : "modern-0-key",
+      "hydratedParams" : {
+        "offset_phase.source" : "modern-0-key"
+      },
+      "kind" : "offset_phase",
+      "outgoingSource" : "modern-0-key",
+      "saveError" : "",
+      "saveOK" : true,
+      "sourceBusStillExists" : true,
+      "storage" : "modern"
+    },
+    {
+      "after" : "modern-1-key",
+      "before" : "modern-1-key",
+      "hydratedParams" : {
+        "parallel_compression.source" : "modern-1-key"
+      },
+      "kind" : "parallel_compression",
+      "outgoingSource" : "modern-1-key",
+      "saveError" : "",
+      "saveOK" : true,
+      "sourceBusStillExists" : true,
+      "storage" : "modern"
+    }
+  ],
+  "foreignKeyCount" : 0,
+  "integrity" : "[[StudioBackend.SQLiteValue.text(\"ok\")]]",
+  "root" : "\/private\/tmp\/automix-residual-review-20261219\/legacy-source-matrix-qa-49FCF8BC-753F-4239-BA98-12A1EA737829"
+}

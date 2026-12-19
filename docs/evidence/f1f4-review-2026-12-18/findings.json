@@ -1,0 +1,21 @@
+[
+  {
+    "id": "R1",
+    "path": "AudioEngine/dsp.py",
+    "start_line": 745,
+    "end_line": 747,
+    "category": "bug",
+    "severity": "medium",
+    "content": "Preserve the existing percentage units in scalar bypass guards. Previously strength and amount were divided by 100 before comparison to 1e-3 (stored threshold 0.1%). The new guards compare percentage values directly, lowering the threshold to 0.001%. A valid persisted value of 0.05 now changes static PCM beyond the approved 1e-6 tolerance. With noise profile selection and region null, the previous no-op now raises effect.regionSelectionRequired. The breath guard at line 875 has the same cause. Keep absence-of-control conditions so dynamic lanes still run when the scalar is zero.",
+    "related_locations": [
+      {
+        "path": "AudioEngine/dsp.py",
+        "start_line": 875,
+        "end_line": 876
+      }
+    ],
+    "evidence": "docs/evidence/f1f4-review-2026-12-18/independent-results.json",
+    "reproduction_command": "PYTHONPATH=\"$PWD\" AudioEngine/.venv/bin/python docs/evidence/f1f4-review-2026-12-18/independent_probe.py",
+    "proposed_change_only": true
+  }
+]

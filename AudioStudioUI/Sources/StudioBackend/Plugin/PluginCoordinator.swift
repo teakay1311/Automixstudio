@@ -119,27 +119,33 @@ public actor PluginCoordinator {
                       let loc = item["locatorToken"] as? String else { continue }
                 let catDoc = self.jsonString(item)
                 stmts.append((
-                    "INSERT OR IGNORE INTO plugin_catalog(plugin_id, identity_key, format, native_id, document) VALUES (?, ?, ?, ?, ?)",
+                    "INSERT INTO plugin_catalog(plugin_id, identity_key, format, native_id, document) VALUES (?, ?, ?, ?, ?) ON CONFLICT(plugin_id) DO UPDATE SET document=excluded.document WHERE identity_key=excluded.identity_key AND format=excluded.format AND native_id=excluded.native_id",
                     [.text(pid), .text(ik), .text(fmt), .text(nid), .text(catDoc)]
                 ))
                 let instId = "inst-\(pid)"
-                let fp: String
+                let fp: String?
                 if let discoveredFP = item["fingerprint"] as? String, discoveredFP.count == 64 {
                     fp = discoveredFP
-                } else if let computedFP = try? PluginBundleFingerprint.hash(URL(fileURLWithPath: loc)), computedFP.count == 64 {
-                    fp = computedFP
-                } else {
-                    continue
-                }
-                let avail = (item["availability"] as? String) ?? "present"
+                } else { fp = try? PluginBundleFingerprint.hash(URL(fileURLWithPath:loc)) }
+                let avail = fp == nil ? "inaccessible" : ((item["availability"] as? String) ?? "present")
                 stmts.append((
-                    "INSERT OR IGNORE INTO plugin_installations(installation_id, plugin_id, locator_token, fingerprint, availability, support, policy, scan_state, quarantined, revision, document) VALUES (?, ?, ?, ?, ?, 'unverified', 'manual_only', 'unscanned', 0, 0, ?)",
-                    [.text(instId), .text(pid), .text(loc), .text(fp), .text(avail), .text(catDoc)]
+                    "INSERT INTO plugin_installations(installation_id, plugin_id, locator_token, fingerprint, availability, support, policy, scan_state, quarantined, revision, document) VALUES (?, ?, ?, ?, ?, 'unverified', 'manual_only', 'unscanned', 0, 0, ?) ON CONFLICT(installation_id) DO UPDATE SET locator_token=excluded.locator_token,fingerprint=COALESCE(excluded.fingerprint,plugin_installations.fingerprint),availability=excluded.availability,document=excluded.document,scan_state='stale',support=CASE WHEN plugin_installations.fingerprint IS NOT COALESCE(excluded.fingerprint,plugin_installations.fingerprint) THEN 'unverified' ELSE plugin_installations.support END,revision=plugin_installations.revision+1 WHERE plugin_installations.fingerprint IS NOT COALESCE(excluded.fingerprint,plugin_installations.fingerprint) OR plugin_installations.locator_token<>excluded.locator_token OR plugin_installations.availability<>excluded.availability",
+                    [.text(instId), .text(pid), .text(loc), fp.map(SQLiteValue.text) ?? .null, .text(avail), .text(catDoc)]
                 ))
             }
             let statements = stmts, discovered = String(items.count)
+            let seen = Set(items.compactMap { $0["pluginId"] as? String }.map { "inst-" + $0 })
+            let roots = resp["scannedRoots"] as? [String] ?? []
+            let settingsRevision = settings.revision
             return try await self.db.requestTransaction(req) { store in
+                guard try store.pluginSettings().revision == settingsRevision else { throw DatabaseError.invalidMutation("plugin.discoveryContextChanged") }
+                guard try store.query("SELECT 1 FROM plugin_scan_jobs WHERE state IN ('queued','running','pause_requested','paused','cancel_requested') LIMIT 1").isEmpty else { throw DatabaseError.invalidMutation("plugin.discoveryBusy") }
                 for (sql, parameters) in statements { try store.execute(sql, params: parameters) }
+                for row in try store.query("SELECT installation_id,locator_token FROM plugin_installations WHERE availability<>'missing'") {
+                    guard case .text(let id) = row[0], case .text(let path) = row[1], !seen.contains(id),
+                          roots.contains(where: { path.hasPrefix($0 + "/") }) else { continue }
+                    try store.execute("UPDATE plugin_installations SET availability='missing',scan_state='stale',revision=revision+1 WHERE installation_id=?",params:[.text(id)])
+                }
                 return ["discovered": discovered]
             }
         }
@@ -150,6 +156,7 @@ public actor PluginCoordinator {
             let filter = (req.jsonPayload?["filter"]?.string ?? req.payload["filter"] ?? "all").lowercased()
             let cursor = req.jsonPayload?["cursor"]?.string ?? (req.jsonPayload == nil ? req.payload["cursor"] : nil)
             let limit = max(1, min(200, Int(req.jsonPayload?["limit"]?.integer ?? 200)))
+            let position = try PluginInventoryCursor.decode(cursor)
             let rows = try await self.db.query("""
                 SELECT c.plugin_id, c.format, c.native_id, i.installation_id, i.availability, i.support, i.policy,
                        CASE aj.state
@@ -172,7 +179,7 @@ public actor PluginCoordinator {
                         GROUP BY installation_id
                     )
                 ) aj ON aj.installation_id = i.installation_id
-                ORDER BY c.plugin_id
+                ORDER BY c.plugin_id, i.installation_id
             """)
             var mapped: [[String: String]] = rows.compactMap { r in
                 guard r.count == 10,
@@ -195,7 +202,9 @@ public actor PluginCoordinator {
                 case "stale": guard scan == "stale" else { return nil }
                 default: break
                 }
-                if let cursor, !cursor.isEmpty, pid <= cursor { return nil }
+                if let position {
+                    if pid < position.pluginID || (pid == position.pluginID && (position.installationID == nil || iid <= position.installationID!)) { return nil }
+                }
                 return [
                     "pluginId": pid, "format": fmt, "nativeId": nid, "installationId": iid,
                     "availability": avail, "support": sup, "policy": pol, "scanState": scan,
@@ -203,7 +212,7 @@ public actor PluginCoordinator {
                     "revision": "\(rev)",
                 ]
             }
-            let nextCursor = mapped.count > limit ? mapped[limit - 1]["pluginId"] : nil
+            let nextCursor = mapped.count > limit ? PluginInventoryCursor.encode(pluginID: mapped[limit - 1]["pluginId"]!, installationID: mapped[limit - 1]["installationId"]!) : nil
             if mapped.count > limit { mapped = Array(mapped.prefix(limit)) }
             var result: [String: String] = ["count": String(mapped.count), "pluginsJson": self.jsonString(mapped)]
             if let nextCursor { result["nextCursor"] = nextCursor }
@@ -414,38 +423,7 @@ public actor PluginCoordinator {
                   let pid = req.projectId, let rev = req.expectedRevision else {
                 return .failure(requestId: req.requestId, code: "INVALID_ARGUMENT", messageKey: "plugin.relink.missingArgs")
             }
-            let instRows = try await self.db.query(
-                "SELECT i.plugin_id, i.locator_token, i.fingerprint, c.format, i.quarantined, i.availability FROM plugin_installations i JOIN plugin_catalog c ON c.plugin_id = i.plugin_id WHERE i.installation_id = ?",
-                params: [.text(iid)]
-            )
-            guard let irow = instRows.first, irow.count == 6,
-                  case .text(let pluginId) = irow[0],
-                  case .text(let loc) = irow[1],
-                  case .text(let fmt) = irow[3],
-                  case .int(let quar) = irow[4],
-                  case .text(let avail) = irow[5] else { throw DatabaseError.scopeMismatch }
-            guard quar == 0 else { throw DatabaseError.invalidMutation("plugin.quarantined") }
-            guard avail == "present" else { throw DatabaseError.invalidMutation("plugin.unavailable") }
-            let fp: String = {
-                if case .text(let f) = irow[2], f.count == 64 { return f }
-                return CanonicalJSON.sha256Hex(data: Data("\(pluginId)|\(loc)".utf8))
-            }()
-            return try await self.db.requestTransaction(req) { store in
-                let next = try store.mutateProject(
-                    projectID: pid,
-                    expectedRevision: rev,
-                    checks: [("SELECT 1 FROM effects WHERE id = ? AND project_id = ? AND json_extract(document,'$.type') = 'external_plugin'", [.text(effectId), .text(pid)])],
-                    statements: [
-                        ("UPDATE plugin_effect_pins SET installation_id = ?, profile_id = NULL, state_artifact_id = NULL, document = json_set(document, '$.installationId', ?, '$.pluginId', ?, '$.fingerprint', ?, '$.format', ?, '$.profileId', json('null'), '$.profileHash', json('null'), '$.capabilityId', json('null'), '$.stateArtifactId', json('null'), '$.stateHash', json('null'), '$.nativeParams', json('{}'), '$.nativeParamLocks', json('[]')) WHERE effect_id = ?", [
-                            .text(iid), .text(iid), .text(pluginId), .text(fp), .text(fmt), .text(effectId),
-                        ]),
-                        ("UPDATE effects SET document = json_set(document, '$.mode', CASE WHEN json_extract(document,'$.mode')='auto' THEN 'manual' ELSE json_extract(document,'$.mode') END, '$.pluginPin.installationId', ?, '$.pluginPin.pluginId', ?, '$.pluginPin.fingerprint', ?, '$.pluginPin.format', ?, '$.pluginPin.profileId', json('null'), '$.pluginPin.profileHash', json('null'), '$.pluginPin.capabilityId', json('null'), '$.pluginPin.stateArtifactId', json('null'), '$.pluginPin.stateHash', json('null'), '$.pluginPin.nativeParams', json('{}'), '$.pluginPin.nativeParamLocks', json('[]')) WHERE id = ? AND project_id = ?", [
-                            .text(iid), .text(pluginId), .text(fp), .text(fmt), .text(effectId), .text(pid),
-                        ]),
-                    ]
-                )
-                return ["effectId": effectId, "installationId": iid, "revision": "\(next)"]
-            }
+            return try await self.db.relinkPluginExactly(req, effectID: effectId, installationID: iid, projectID: pid, revision: rev)
         }
 
         // 15. Batch & Job lifecycle (persisted to plugin_scan_batches & plugin_scan_jobs + async runner)

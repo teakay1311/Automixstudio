@@ -1,0 +1,71 @@
+{
+  "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+  "mode": "delegation",
+  "executions": [
+    {
+      "command": "AudioEngine/.venv/bin/python -m pytest AudioEngine/tests/test_f1f4_regressions.py AudioEngine/tests/test_registered_dsp_controls.py AudioEngine/tests/test_preview_region.py AudioEngine/tests/test_snapshot_graph.py AudioEngine/tests/test_export_publication.py -q",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "exitCode": 0,
+      "log": "python-current.log"
+    },
+    {
+      "command": "swift test --disable-sandbox --filter testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs|testR21FailedAndCancelledCheckpointsCreateNewAttemptWhilePausedResumesInPlace|testF18QueuePersistsReorderEditAndResumeAcrossManagers|testF11RenderPublicationAndInjectedDatabaseFailurePreservePreviousVersion|testF01CoordinatorProtectsSourceOfAnotherProject|testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry|testF42PresetRoundTripAppliesNativeEffectsAndIntentAtomically|testAutomationScopeBoundsDuplicateAndLockedPoints|SnapshotDependencyTests|PlaybackLoudnessPairTests|PreviewPairTests|testR1Bypass",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/AudioStudioUI",
+      "env": {
+        "CLANG_MODULE_CACHE_PATH": "/private/tmp/automix-r1-bypass-20261218/clang-cache",
+        "SWIFT_MODULECACHE_PATH": "/private/tmp/automix-r1-bypass-20261218/clang-cache",
+        "AUTOMIX_QA_ROOT": "/private/tmp/automix-r1-review-20261218/swift-qa"
+      },
+      "toolSandbox": "escalated for CoreAudio/IPC",
+      "exitCode": 0,
+      "log": "swift-current.log"
+    },
+    {
+      "command": "PYTHONPATH=<repo> PYTHONDONTWRITEBYTECODE=1 AudioEngine/.venv/bin/python <evidence>/independent_review.py",
+      "exitCode": 0,
+      "result": "648 comparisons and4validation rejection cases passed",
+      "log": "independent-current.json"
+    },
+    {
+      "command": "<qa-app>/Contents/MacOS/R1RuntimeProbe check",
+      "exitCode": 0,
+      "log": "packaged-swift-current.log",
+      "mutation": "none"
+    },
+    {
+      "command": "<qa-runtime>/AudioEngine/.venv/bin/python docs/evidence/r1-bypass-fixes/20261218/probe_r1_runtime.py",
+      "env": {
+        "PYTHONPATH": "/private/tmp/automix-r1-bypass-20261218/AutoMixStudio R1 QA.app/Contents/Resources/Runtime",
+        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exitCode": 0,
+      "log": "packaged-python-current.json"
+    },
+    {
+      "command": "<negative-copy>/Contents/MacOS/R1RuntimeProbe check <expected-error>",
+      "cases": [
+        "revision3",
+        "hash",
+        "missing"
+      ],
+      "exitCode": 0,
+      "log": "packaged-swift-negative-current.json"
+    },
+    {
+      "command": "codesign --verify --deep --strict <qa-app>",
+      "exitCode": 0,
+      "log": "package-db-current.json"
+    },
+    {
+      "command": "Read-only SQLite integrity/FK and source/artifact/export SHA256 verification",
+      "exitCode": 0,
+      "log": "package-db-current.json"
+    }
+  ],
+  "notes": [
+    "Tests are OCR-excluded and executed without source review.",
+    "No additional GUI or full end-to-end smoke; previous one-flow smoke evidence verified by hashes.",
+    "Independent probe uses original DSP baseline with checked source digest, not another implementation of current guard."
+  ]
+}

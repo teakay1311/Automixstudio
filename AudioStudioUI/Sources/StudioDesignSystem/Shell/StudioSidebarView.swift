@@ -167,13 +167,16 @@ public struct StudioSidebarView: View {
                 .padding(.horizontal, 20)
                 .padding(.bottom, 8)
 
-            VStack(spacing: 3) {
+            let projectRows = VStack(spacing: 3) {
                 ForEach(StudioRenderEnvironment.isSnapshotMode ? ["Summer Night", "Acoustic Session", "Bản master 03"].map { StudioProjectItem(id: $0, name: $0) } : projects) { project in
                     projectRow(id: project.id, name: project.name, isSelected: StudioRenderEnvironment.isSnapshotMode ? selection == .project(project.id) : activeProject?.id == project.id)
                 }
             }
             .padding(.horizontal, 10)
             .padding(.bottom, 24)
+            if StudioRenderEnvironment.isSnapshotMode { projectRows }
+            else { ScrollView { projectRows }.frame(maxHeight:min(320,CGFloat(projects.count*42+24))) }
+
 
             if StudioRenderEnvironment.isSnapshotMode {
             Text(StudioStrings.t("7 ngày trước", language: lang))

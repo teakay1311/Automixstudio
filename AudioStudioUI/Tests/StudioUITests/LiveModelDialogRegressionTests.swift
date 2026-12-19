@@ -328,7 +328,7 @@ final class LiveModelDialogRegressionTests: XCTestCase {
         }
         for id in [ArtboardID.a45_model_remove, .a55_delete_project, .a56_rename_project] {
             let other = try XCTUnwrap(DialogFixtures.structuredByID[id])
-            XCTAssertEqual(StructuredDialogView(state: state, spec: other).displayText(other.secondary), other.secondary)
+            XCTAssertEqual(StructuredDialogView(state: state, spec: other).displayText(other.secondary), "Cancel")
         }
         XCTAssertEqual(StudioStrings.recommendedModelCount(0, language: .en), "0 recommended models")
         XCTAssertEqual(StudioStrings.recommendedModelCount(1, language: .en), "1 recommended model")

@@ -1,0 +1,103 @@
+{
+  "mode": "delegation",
+  "review_scope": "latest approved legacy-source Save fix, with related caller/runtime verification",
+  "total_files": 5,
+  "reviewed_files": 5,
+  "skipped_files": 0,
+  "coverage_rate": 100.0,
+  "workspace_candidates": 372,
+  "excluded_files": 367,
+  "excluded_reasons": {
+    "user_exclude": 172,
+    "default_path": 25,
+    "unsupported_ext": 157,
+    "binary": 13
+  },
+  "full_workspace_preview": {
+    "reviewable_files": 177,
+    "reviewed_files": 5,
+    "skipped_files": 172,
+    "coverage_rate": 2.82,
+    "note": "Every reviewable entry is accounted for in workspace-accounting.json; this is not a whole-workspace audit."
+  },
+  "default_excluded_scoped_tests": [
+    "AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift",
+    "AudioStudioUI/Tests/StudioBackendTests/ResidualBoundaryTests.swift",
+    "AudioStudioUI/Tests/StudioUITests/ResidualWorkflowTests.swift"
+  ],
+  "test_source_review": "Default-excluded test files are not counted as manually reviewed OCR files. They were executed for behavioral evidence; independent probes supplement them.",
+  "findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "test_results": {
+    "xctest": 36,
+    "swift_testing": 3,
+    "total": 39,
+    "failed": 0,
+    "warnings_in_final_log": 0,
+    "independent_source_cases": 24,
+    "independent_related_save_actions": 4,
+    "snapshot_canonical_hashes": 1
+  },
+  "review_baseline_files_unchanged": 1208,
+  "changed_existing_files": [],
+  "hashes": [
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift",
+      "sha256": "70149749e4f403755ff6a131b51ea6bba7b310e32823e63cb75680899ba1686a",
+      "matchesImplementationEvidence": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+      "sha256": "1ee0a6ae3ad2c065df24e56da502902503439a1455a6a43c2a0d2c90522f6c87",
+      "matchesImplementationEvidence": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+      "sha256": "58a7ac0fb5429d79b6fbeaebc60077f7139a886b8b0a872d10cc9d2d4f014401",
+      "matchesImplementationEvidence": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+      "sha256": "a349b9224706e43d559284b212a0e0421c315a3cca4cd82677972fc21484a0b6",
+      "matchesImplementationEvidence": true
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+      "sha256": "b406152ce402e2a8cc9142f5c128ca9de4a070901827656c2961474f05691280",
+      "matchesImplementationEvidence": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift",
+      "sha256": "d5c0872a54fcf37c71c25afdfa390eaed4436afaa5ca665db8c30c2ed2f7344b",
+      "matchesImplementationEvidence": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/ResidualBoundaryTests.swift",
+      "sha256": "22c0e2d53d1c8157bcad6a85d84c01ebe7b0bd18d27c7ea8af4ca4cd1d52f63a",
+      "matchesImplementationEvidence": true
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/ResidualWorkflowTests.swift",
+      "sha256": "d3a103cc98ab54d512917a67903c88509afaf661fc0d0cd0987f3be0c26b6adc",
+      "matchesImplementationEvidence": true
+    }
+  ],
+  "linked_debug_libraries": {
+    "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/.build/out/Products/Debug/libStudioScreens.a": "0b6e28c35fdc7853b097366d1507940a30df9234b2388a2889910a933691f71d",
+    "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/.build/out/Products/Debug/libStudioBackend.a": "affaa27c073b9e0f6d6dd62a982e9dda5cea6fcddb8bf2604fadb881aaf69126",
+    "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/.build/out/Products/Debug/libStudioDesignSystem.a": "48756986ad29afc172963c7dcb991e752f7b92389f832e01c87ceed324e752c3",
+    "/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/.build/out/Products/Debug/libStudioFixtures.a": "519983e3e4ce4117927ebf4fdb4559d57e0968bc809267fb8f36ca9d3944d554"
+  },
+  "gitHEAD": "df350f6455a731b41e4f4770eb135464eef04b0e",
+  "source_changes_made_during_review": false,
+  "limitations": [
+    "No complete manual mouse/keyboard app test; mounted editors use real control handlers and Save action.",
+    "No broad DSP/audio quality test because this patch changes parameter preservation, not DSP.",
+    "No claim that every feature in the entire application has been audited.",
+    "Already-lost source links cannot be inferred and were not repaired."
+  ]
+}

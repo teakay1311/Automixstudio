@@ -23,6 +23,20 @@ final class CacheCleanupRegressionTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath:file.path))
     }
 
+    func testOrphanArtifactCountsOneEntryAndRetryDoesNotRecount() async throws {
+        for missing in [false, true] {
+            let (db,_,file) = try await fixture()
+            try await db.execute("DELETE FROM cache_entries")
+            if missing { try FileManager.default.removeItem(at:file) }
+            let report = try await CacheManager(db:db).clearRecreateableCache()
+            XCTAssertEqual(report.removedEntries,1)
+            XCTAssertEqual(report.freedBytes,missing ? 0 : 64)
+            let again = try await CacheManager(db:db).clearRecreateableCache()
+            XCTAssertEqual(again.removedEntries,0); XCTAssertEqual(again.freedBytes,0)
+            XCTAssertFalse(FileManager.default.fileExists(atPath:file.path))
+        }
+    }
+
     func testSharedCacheArtifactIsCountedOnceAndAnyLiveReferenceProtectsIt() async throws {
         for refs in [0,1] {
             let (db,_,file) = try await fixture()

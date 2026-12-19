@@ -1,0 +1,114 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 14] StudioBackendTests-product
+Build complete! (0,59 giây)
+Test Suite 'Selected tests' started at 2026-12-18 15:20:00.248.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 15:20:00.250.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 15:20:00.250.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:20:00.250.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 15:20:00.358.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 15:20:00.359.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 15:20:00.359.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:20:00.359.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 15:20:00.438.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 15:20:00.439.
+Test Suite 'AntigravityRemediationTests' started at 2026-12-18 15:20:00.439.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs]' passed (1.604 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData]' passed (2.090 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' passed (2.081 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassMismatchedWorkerResultCannotPublish]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassMismatchedWorkerResultCannotPublish]' passed (1.659 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR21FailedAndCancelledCheckpointsCreateNewAttemptWhilePausedResumesInPlace]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR21FailedAndCancelledCheckpointsCreateNewAttemptWhilePausedResumesInPlace]' passed (1.158 seconds).
+Test Suite 'AntigravityRemediationTests' passed at 2026-12-18 15:20:09.032.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 8.592 (8.593) seconds
+Test Suite 'AuditRegressionTests' started at 2026-12-18 15:20:09.032.
+Test Case '-[StudioBackendTests.AuditRegressionTests testAutomationScopeBoundsDuplicateAndLockedPoints]' started.
+Test Case '-[StudioBackendTests.AuditRegressionTests testAutomationScopeBoundsDuplicateAndLockedPoints]' passed (0.757 seconds).
+Test Case '-[StudioBackendTests.AuditRegressionTests testF01CoordinatorProtectsSourceOfAnotherProject]' started.
+Test Case '-[StudioBackendTests.AuditRegressionTests testF01CoordinatorProtectsSourceOfAnotherProject]' passed (0.182 seconds).
+Test Case '-[StudioBackendTests.AuditRegressionTests testF11RenderPublicationAndInjectedDatabaseFailurePreservePreviousVersion]' started.
+Test Case '-[StudioBackendTests.AuditRegressionTests testF11RenderPublicationAndInjectedDatabaseFailurePreservePreviousVersion]' passed (2.331 seconds).
+Test Case '-[StudioBackendTests.AuditRegressionTests testF18QueuePersistsReorderEditAndResumeAcrossManagers]' started.
+Test Case '-[StudioBackendTests.AuditRegressionTests testF18QueuePersistsReorderEditAndResumeAcrossManagers]' passed (1.424 seconds).
+Test Case '-[StudioBackendTests.AuditRegressionTests testF42PresetRoundTripAppliesNativeEffectsAndIntentAtomically]' started.
+Test Case '-[StudioBackendTests.AuditRegressionTests testF42PresetRoundTripAppliesNativeEffectsAndIntentAtomically]' passed (1.407 seconds).
+Test Suite 'AuditRegressionTests' passed at 2026-12-18 15:20:15.134.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 6.102 (6.102) seconds
+Test Suite 'Followup612Tests' started at 2026-12-18 15:20:15.134.
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' started.
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' passed (0.020 seconds).
+Test Suite 'Followup612Tests' passed at 2026-12-18 15:20:15.154.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.020 (0.020) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 15:20:15.154.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 14.713 (14.715) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:20:15.154.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 14.713 (14.716) seconds
+R1_FRACTIONAL_LINKS_OK /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-ag-2726CDDA-5497-4102-A286-C53ABC278889
+R1_JOB_MATRIX_OK ["queued", "paused", "preflight", "running", "pausing", "cancelling", "failed", "cancelled", "partial", "completed"]
+R1_RESULT_MISMATCH_REJECTED C8DA7C87-42DE-4C85-822B-DB6630205409
+Test Suite 'Selected tests' started at 2026-12-18 15:20:15.281.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 15:20:15.282.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 15:20:15.282.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:20:15.282.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PreviewPairTests started.
+◇ Suite PlaybackLoudnessPairTests started.
+◇ Suite SnapshotDependencyTests started.
+◇ Test previewBaselineAndMixedSourceAlignment() started.
+◇ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() started.
+◇ Test rangeReasonStaysWithItsPairAcrossMonitorTransitions() started.
+◇ Test changedFileInvalidatesReadyMeasurement() started.
+◇ Test obsoleteResultsCannotReplaceRangeReason() started.
+◇ Test conservativeLinkClosure() started.
+◇ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() started.
+◇ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() started.
+◇ Test replacingReferenceAndRestoringHistoricalSuperset() started.
+◇ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() started.
+◇ Test policyIsPreservedOnV1AndRestoredOnV2() started.
+✔ Test conservativeLinkClosure() passed after 0.001 seconds.
+2026-12-18 15:20:15.537 swiftpm-testing-helper[24338:3795145] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 15:20:15.550 swiftpm-testing-helper[24338:3795145] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 15:20:15.730 swiftpm-testing-helper[24338:3795149] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+RANGE_PAIR_LIFECYCLE_OK toggle preview solo identity-change
+✔ Test changedFileInvalidatesReadyMeasurement() passed after 0.563 seconds.
+✔ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() passed after 0.563 seconds.
+RANGE_STALE_RESULTS_OK old-pair cancelled late-result
+✔ Test rangeReasonStaysWithItsPairAcrossMonitorTransitions() passed after 0.592 seconds.
+✔ Test obsoleteResultsCannotReplaceRangeReason() passed after 0.592 seconds.
+2026-12-18 15:20:16.109 swiftpm-testing-helper[24338:3795145] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 15:20:16.121 swiftpm-testing-helper[24338:3795145] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test policyIsPreservedOnV1AndRestoredOnV2() passed after 1.088 seconds.
+✔ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() passed after 1.109 seconds.
+RANGE_REASON_OK worker range player range status unavailable gains (a: 0.0, b: 0.0) DB /private/tmp/automix-r1-review-20261218/swift-qa/range-653C928B-5380-476C-9E04-E9202AA95E09/studio.sqlite
+✔ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() passed after 1.314 seconds.
+PreviewImpulse fixture-48000-2-false [12000, 12000] [64, 64, 64] -6.0000004906757844
+2026-12-18 15:20:16.936 swiftpm-testing-helper[24338:3795154] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 15:20:16.938 swiftpm-testing-helper[24338:3795154] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test replacingReferenceAndRestoringHistoricalSuperset() passed after 2.145 seconds.
+✔ Suite SnapshotDependencyTests passed after 2.146 seconds.
+PreviewImpulse fixture-48000-2-true [12000, 12000] [64, 64, 64] -6.0000004906757844
+PreviewImpulse fixture-44100-1-false [12000, 12000] [64, 64, 64] -6.00000072564887
+2026-12-18 15:20:18.707 swiftpm-testing-helper[24338:3795155] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PreviewImpulse fixture-44100-2-false [12000, 12000] [64, 64, 64] -6.0000009513734165
+PAIR_BRIDGE_OK legacy-version preview read-only 0.0 -6.020599913279625 DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/BDF5B407-631F-4505-9ADE-6765DA63064A/test.sqlite
+✔ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() passed after 4.143 seconds.
+✔ Suite PlaybackLoudnessPairTests passed after 4.143 seconds.
+PreviewImpulse fixture-48000-1-false [12000, 12000] [64, 64, 64] -6.000000713642365
+PreviewImpulse fixture-96000-1-false [12000, 12000] [64, 64, 64] -6.000000404354332
+2026-12-18 15:20:21.304 swiftpm-testing-helper[24338:3795155] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PreviewImpulse fixture-96000-2-false [12000, 12000] [64, 64, 64] -6.000000807965281
+✔ Test previewBaselineAndMixedSourceAlignment() passed after 6.646 seconds.
+✔ Suite PreviewPairTests passed after 6.646 seconds.
+✔ Test run with 11 tests in 3 suites passed after 6.647 seconds.

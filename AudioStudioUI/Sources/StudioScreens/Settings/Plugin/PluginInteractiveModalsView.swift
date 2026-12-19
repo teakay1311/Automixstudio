@@ -12,7 +12,7 @@ public struct PluginBatchScopeModal: View {
         }
         return ["Chưa quét", "Cần quét lại", "Tất cả"].map { title in
             let count = eligibleCount(scope: title)
-            return (title, "\(count) sẽ quét · \(state.pluginItems.count - count) bỏ qua")
+            return (title, String(format: state.t("%@ sẽ quét · %@ bỏ qua"), String(count), String(state.pluginItems.count-count)))
         }
     }
 
@@ -36,7 +36,7 @@ public struct PluginBatchScopeModal: View {
             StudioColors.pluginScrim.ignoresSafeArea().onTapGesture { state.activePluginModal = nil }
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text("Quét hàng loạt")
+                    Text(state.t("Quét hàng loạt"))
                         .studioFont(18, weight: .semibold)
                         .foregroundStyle(StudioColors.pluginInk)
                     Spacer()
@@ -44,7 +44,7 @@ public struct PluginBatchScopeModal: View {
                         StudioIcon(.close, size: 18, color: StudioColors.muted)
                     }.buttonStyle(.plain)
                 }
-                Text("Chọn phạm vi plugin để kiểm tra tuần tự (1 worker tại một thời điểm).")
+                Text(state.t("Chọn phạm vi plugin để kiểm tra tuần tự (1 worker tại một thời điểm)."))
                     .studioFont(13)
                     .foregroundStyle(StudioColors.muted)
 
@@ -54,7 +54,7 @@ public struct PluginBatchScopeModal: View {
                             Circle()
                                 .stroke(scope == name ? StudioColors.pluginInk : StudioColors.pluginCheckboxStroke, lineWidth: scope == name ? 5 : 1.5)
                                 .frame(width: 16, height: 16)
-                            Text(name)
+                            Text(state.t(name))
                                 .studioFont(14, weight: .medium)
                                 .foregroundStyle(StudioColors.pluginInk)
                             Spacer()
@@ -111,10 +111,10 @@ public struct PluginLogModal: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Nhật ký chẩn đoán · \(pluginName)")
+                        Text(String(format: state.t("Nhật ký chẩn đoán · %@"), pluginName))
                             .studioFont(18, weight: .semibold)
                             .foregroundStyle(StudioColors.pluginInk)
-                        Text("Đường dẫn cá nhân đã được ẩn (redacted)")
+                        Text(state.t("Đường dẫn cá nhân đã được ẩn (redacted)"))
                             .studioFont(12)
                             .foregroundStyle(StudioColors.muted)
                     }
@@ -124,7 +124,7 @@ public struct PluginLogModal: View {
                     }.buttonStyle(.plain)
                 }
 
-                VStack(alignment: .leading, spacing: 6) {
+                let logContent = VStack(alignment: .leading, spacing: 6) {
                     Text(StudioRenderEnvironment.isSnapshotMode ? PluginFixtures.sampleSanitizedLog.joined(separator: "\n") : state.livePluginLogText)
                         .font(.system(size: 12, design: .monospaced))
                         .foregroundStyle(StudioColors.pluginInk)
@@ -133,6 +133,8 @@ public struct PluginLogModal: View {
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(RoundedRectangle(cornerRadius: 8).fill(StudioColors.pluginSide))
+                if StudioRenderEnvironment.isSnapshotMode { logContent }
+                else { ScrollView { logContent }.frame(maxHeight:320) }
 
                 HStack(spacing: 10) {
                     StudioButton("Sao chép nhật ký", kind: .secondary, height: 32, pluginStyle: true) {
@@ -197,10 +199,10 @@ public struct PluginPickerSheet: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Thêm bộ xử lý · \(targetName)")
+                        Text(String(format: state.t("Thêm bộ xử lý · %@"), targetName))
                             .studioFont(18, weight: .semibold)
                             .foregroundStyle(StudioColors.pluginInk)
-                        Text("Native DSP luôn sẵn sàng; plugin ngoài lọc theo mức tương thích.")
+                        Text(state.t("Native DSP luôn sẵn sàng; plugin ngoài lọc theo mức tương thích."))
                             .studioFont(12)
                             .foregroundStyle(StudioColors.muted)
                     }
@@ -213,7 +215,7 @@ public struct PluginPickerSheet: View {
                     }.buttonStyle(.plain)
                 }
 
-                VStack(spacing: 0) {
+                let pluginRows = VStack(spacing: 0) {
                     ForEach(availablePlugins) { item in
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
@@ -262,6 +264,8 @@ public struct PluginPickerSheet: View {
                         Rectangle().fill(StudioColors.pluginRowDivider).frame(height: 1)
                     }
                 }
+                if StudioRenderEnvironment.isSnapshotMode { pluginRows }
+                else { ScrollView { pluginRows }.frame(maxHeight: min(360,CGFloat(availablePlugins.count*54))) }
 
                 HStack {
                     Spacer()
@@ -297,10 +301,10 @@ public struct PluginDiscoveryConsentModal: View {
         ZStack {
             StudioColors.pluginScrim.ignoresSafeArea().onTapGesture { state.activePluginModal = nil }
             VStack(alignment: .leading, spacing: 14) {
-                Text("Cho phép tìm plugin bên thứ ba?")
+                Text(state.t("Cho phép tìm plugin bên thứ ba?"))
                     .studioFont(18, weight: .semibold)
                     .foregroundStyle(StudioColors.pluginInk)
-                Text("Quá trình kiểm tra chạy trên worker tách biệt cho plugin VST3 / AUv2. Bạn vẫn có thể bỏ qua và dùng toàn bộ Native DSP.")
+                Text(state.t("Quá trình kiểm tra chạy trên worker tách biệt cho plugin VST3 / AUv2. Bạn vẫn có thể bỏ qua và dùng toàn bộ Native DSP."))
                     .studioFont(13)
                     .foregroundStyle(StudioColors.muted)
                 HStack {

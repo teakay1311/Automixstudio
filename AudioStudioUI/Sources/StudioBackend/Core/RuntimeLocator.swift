@@ -30,3 +30,27 @@ public enum RuntimeLocator {
         } catch { await worker.stop(); return false }
     }
 }
+
+extension RuntimeLocator {
+    public static func processingBackend(repoRoot:URL) throws -> JSONValue {
+        let candidates=[Bundle.main.resourceURL?.appendingPathComponent("Runtime/PitchTime/bin"),repoRoot.appendingPathComponent("NativeWorkers/build_pitch_time/bin")].compactMap { $0 }
+        return try processingBackend(candidates: candidates)
+    }
+
+    static func processingBackend(candidates:[URL]) throws -> JSONValue {
+        for root in candidates where FileManager.default.fileExists(atPath:root.appendingPathComponent("backend.json").path) {
+            do {
+                let value=try JSONValue.decode(Data(contentsOf:root.appendingPathComponent("backend.json")))
+                guard let id=value["id"]?.string,!id.isEmpty,
+                  value["version"] == .string("4.0.0+automix.1"),value["dspRevision"] == .integer(4),
+                  value["binarySHA256"]?.string == (try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("rubberband"))),
+                  value["librarySHA256"]?.string == (try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("libsndfile.1.dylib"))) else { throw DatabaseError.invalidMutation("processing.pitchBackendMismatch") }
+                return .object((value.object ?? [:]).filter { ["id","version","dspRevision","binarySHA256","librarySHA256"].contains($0.key) })
+            } catch {
+                // File/JSON failures at this pinned-backend boundary are all mismatches.
+                throw DatabaseError.invalidMutation("processing.pitchBackendMismatch")
+            }
+        }
+        throw DatabaseError.invalidMutation("processing.pitchBackendUnavailable")
+    }
+}

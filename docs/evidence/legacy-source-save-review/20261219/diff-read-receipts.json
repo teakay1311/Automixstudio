@@ -1,0 +1,27 @@
+[
+  {
+    "file": "NativeEffectState.swift.HEAD.diff",
+    "sha256": "ec2000b049ae033c0fc16b04398e5ae204d1cf3e36b31b3dccb04192bf6f06bc",
+    "linesRead": 41
+  },
+  {
+    "file": "EffectEditorView.swift.HEAD.diff",
+    "sha256": "abc54bd53b3cee092841b8db22ff881746387e8e43d4184f82547eef2e778491",
+    "linesRead": 463
+  },
+  {
+    "file": "StudioUIState.swift.HEAD.diff",
+    "sha256": "c158a94a5cbf98778ae9eea5a242086caf4165957d6ce6303f99d1eb656fcd5a",
+    "linesRead": 119
+  },
+  {
+    "file": "AudioEngineBridge.swift.HEAD.diff",
+    "sha256": "e921d02a9dff8afcd5df7ca4fdb63c75b8c4fa4036638d3f9e72f95834efa92e",
+    "linesRead": 52
+  },
+  {
+    "file": "StudioLocalization.swift.HEAD.diff",
+    "sha256": "f3da5e4646a5e12bb4f5b449faf3b76cdebf35cdb0f3d0a6b7f371afadc880e7",
+    "linesRead": 325
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "codesign",
+    "--verify",
+    "--deep",
+    "--strict",
+    "/private/tmp/automix-f1f4-20261218/AutoMixStudio QA.app"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "binarySHA256": "dc1ab8446cd54584a70dad44cf1bcdc7dee796709ebf2589da4c004ba4b6dcdb",
+  "launchEnvironment": {
+    "AUTOMIX_QA_ROOT": "/private/tmp/automix-f1f4-20261218/main-app"
+  },
+  "launcher": "/private/tmp/automix-f1f4-20261218/Launch AutoMixStudio QA.command"
+}

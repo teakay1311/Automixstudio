@@ -1,0 +1,79 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_constant_lane_matches_continuous_static_effect[pitch-pitch.strength-100] _
+AudioEngine/tests/test_f1f4_regressions.py:62: in test_constant_lane_matches_continuous_static_effect
+    np.testing.assert_allclose(automated, static, rtol=0, atol=1e-6)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 95997 / 96000 (100%)
+E   First 5 mismatches are at indices:
+E    [0, 1]: 0.0029381830245256424 (ACTUAL), 0.0029310276731848717 (DESIRED)
+E    [0, 2]: 0.005873829126358032 (ACTUAL), 0.005856721196323633 (DESIRED)
+E    [0, 3]: 0.008804403245449066 (ACTUAL), 0.008773376233875751 (DESIRED)
+E    [0, 4]: 0.011727374978363514 (ACTUAL), 0.011679018847644329 (DESIRED)
+E    [0, 5]: 0.014640220440924168 (ACTUAL), 0.014569676481187344 (DESIRED)
+E   Max absolute difference among violations: 0.20056683
+E   Max relative difference among violations: 38597.156
+E    ACTUAL: array([[ 0.      ,  0.002938,  0.005874, ..., -0.017573, -0.014673,
+E           -0.011761]], shape=(1, 96000), dtype=float32)
+E    DESIRED: array([[ 0.      ,  0.002931,  0.005857, ..., -0.017699, -0.01474 ,
+E           -0.011761]], shape=(1, 96000), dtype=float32)
+_ test_constant_lane_matches_continuous_static_effect[noise_reduction-noise_reduction.strength-80] _
+AudioEngine/tests/test_f1f4_regressions.py:60: in test_constant_lane_matches_continuous_static_effect
+    automated = render(pcm, sr, effect, [lane(kind, param, [value, value], pcm.shape[1])], permissions)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_f1f4_regressions.py:40: in render
+    return apply_persisted_chain(pcm, sr, [effect], list(curves), permissions=permissions)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/graph.py:488: in apply_persisted_chain
+    current, node_delay = _process_blocks(kind, current, sr, parameters, active_lanes,
+AudioEngine/graph.py:278: in _process_blocks
+    wet, delay = apply_effect(kind, pcm[:, start:end], sr, block, mode=mode,
+AudioEngine/dsp.py:749: in apply_effect
+    if profile_end-profile_start<64:raise ValueError("effect.regionSelectionRequired")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: effect.regionSelectionRequired
+_ test_constant_lane_matches_continuous_static_effect[breath-breath.amount-100] _
+AudioEngine/tests/test_f1f4_regressions.py:62: in test_constant_lane_matches_continuous_static_effect
+    np.testing.assert_allclose(automated, static, rtol=0, atol=1e-6)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 23992 / 96000 (25%)
+E   First 5 mismatches are at indices:
+E    [0, 24003]: -0.03262867033481598 (ACTUAL), -0.03262697160243988 (DESIRED)
+E    [0, 24005]: 0.018152505159378052 (ACTUAL), 0.01815064251422882 (DESIRED)
+E    [0, 24006]: 0.033033933490514755 (ACTUAL), 0.033029552549123764 (DESIRED)
+E    [0, 24007]: -0.05419101193547249 (ACTUAL), -0.0541820302605629 (DESIRED)
+E    [0, 24008]: 0.010118902660906315 (ACTUAL), 0.010116858407855034 (DESIRED)
+E   Max absolute difference among violations: 0.03819028
+E   Max relative difference among violations: 0.58489335
+E    ACTUAL: array([[ 0.005907, -0.001941, -0.021925, ..., -0.010634,  0.021358,
+E           -0.005383]], shape=(1, 96000), dtype=float32)
+E    DESIRED: array([[ 0.005907, -0.001941, -0.021925, ..., -0.010634,  0.021358,
+E           -0.005383]], shape=(1, 96000), dtype=float32)
+_________ test_multichannel_lossless_containers_keep_the_same_downmix __________
+AudioEngine/tests/test_f1f4_regressions.py:75: in test_multichannel_lossless_containers_keep_the_same_downmix
+    np.testing.assert_array_equal(b[0],b[1])
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 47999 / 48000 (100%)
+E   First 5 mismatches are at indices:
+E    [1]: 0.005756402853876352 (ACTUAL), 0.0 (DESIRED)
+E    [2]: 0.011493715457618237 (ACTUAL), 0.0 (DESIRED)
+E    [3]: 0.017192909494042397 (ACTUAL), 0.0 (DESIRED)
+E    [4]: 0.022835087031126022 (ACTUAL), 0.0 (DESIRED)
+E    [5]: 0.028401535004377365 (ACTUAL), 0.0 (DESIRED)
+E   Max absolute difference among violations: 0.1
+E   Max relative difference among violations: inf
+E    ACTUAL: array([ 0.      ,  0.005756,  0.011494, ..., -0.017193, -0.011494,
+E          -0.005756], shape=(48000,), dtype=float32)
+E    DESIRED: array([0., 0., 0., ..., 0., 0., 0.], shape=(48000,), dtype=float32)
+=========================== short test summary info ============================
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_constant_lane_matches_continuous_static_effect[pitch-pitch.strength-100]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_constant_lane_matches_continuous_static_effect[noise_reduction-noise_reduction.strength-80]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_constant_lane_matches_continuous_static_effect[breath-breath.amount-100]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_multichannel_lossless_containers_keep_the_same_downmix
+4 failed in 0.95s

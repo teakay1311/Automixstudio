@@ -30,10 +30,10 @@ public struct RefineWorkspaceView: View {
         ) {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Tinh chỉnh bản nhạc")
+                    Text(state.t("Tinh chỉnh bản nhạc"))
                         .studioFont(17, weight: .semibold)
                         .foregroundStyle(StudioColors.ink)
-                    Text("Thay đổi theo cảm nhận hoặc mô tả yêu cầu. Nghe thử trước khi lưu phiên bản.")
+                    Text(state.t("Thay đổi theo cảm nhận hoặc mô tả yêu cầu. Nghe thử trước khi lưu phiên bản."))
                         .studioFont(13)
                         .foregroundStyle(StudioColors.muted)
                 }
@@ -54,7 +54,7 @@ public struct RefineWorkspaceView: View {
                         }
 
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Bạn muốn điều chỉnh bài nhạc như thế nào?")
+                            Text(state.t("Bạn muốn điều chỉnh bài nhạc như thế nào?"))
                                 .studioFont(13)
                                 .foregroundStyle(StudioColors.muted)
                             if StudioRenderEnvironment.isSnapshotMode {
@@ -62,7 +62,7 @@ public struct RefineWorkspaceView: View {
                                     .studioFont(15)
                                     .foregroundStyle(StudioColors.ink)
                             } else {
-                                TextField("Mô tả yêu cầu…", text: $promptText)
+                                TextField(state.t("Mô tả yêu cầu…"), text: $promptText)
                                     .textFieldStyle(.plain)
                                     .studioFont(15)
                                     .foregroundStyle(StudioColors.ink)
@@ -99,15 +99,15 @@ public struct RefineWorkspaceView: View {
                     Rectangle().fill(StudioColors.line).frame(width: 1, height: 540)
 
                     VStack(alignment: .leading, spacing: 16) {
-                        Text("Kế hoạch tinh chỉnh")
+                        Text(state.t("Kế hoạch tinh chỉnh"))
                             .studioFont(17, weight: .semibold)
                             .foregroundStyle(StudioColors.ink)
 
                         let steps=StudioRenderEnvironment.isSnapshotMode ? ["Gain vocal: tăng nhẹ","Masking: giảm có kiểm soát","EQ: ưu tiên độ rõ","Pitch / timing: giữ nguyên"] : [
                             "Vocal: \(state.liveIntentGoals["vocal"] ?? 50)% · Bass: \(state.liveIntentGoals["bass"] ?? 50)%",
-                            "Không gian: \(state.liveIntentGoals["space"] ?? 50)% · Lực: \(state.liveIntentGoals["punch"] ?? 50)%",
-                            state.liveIntentStatus ?? "Chưa phân tích yêu cầu",
-                            "Pitch / timing: giữ quyền đã xác nhận"
+                            state.t("Không gian") + ": \(state.liveIntentGoals["space"] ?? 50)% · " + state.t("Lực") + ": \(state.liveIntentGoals["punch"] ?? 50)%",
+                            state.liveIntentStatus ?? state.t("Chưa phân tích yêu cầu"),
+                            state.t("Pitch / timing: giữ quyền đã xác nhận")
                         ]
                         ForEach(steps,id:\.self) { step in
                             HStack(spacing:10) {
@@ -116,7 +116,7 @@ public struct RefineWorkspaceView: View {
                             }
                         }
 
-                        Text("Cả thanh chỉnh cảm nhận và yêu cầu tiếng Việt đều cập nhật cùng một kế hoạch. Không cộng dồn hiệu ứng trùng lặp.")
+                        Text(state.t("Cả thanh chỉnh cảm nhận và yêu cầu tiếng Việt đều cập nhật cùng một kế hoạch. Không cộng dồn hiệu ứng trùng lặp."))
                             .studioFont(13)
                             .foregroundStyle(StudioColors.muted)
                             .padding(.top, 12)

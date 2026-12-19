@@ -1,0 +1,38 @@
+[
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/baseline-manifest.json",
+    "valid_json": true,
+    "top_level_keys": 1137,
+    "rule": "JSON keys inspected; no key typo found"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/execution.json",
+    "valid_json": true,
+    "top_level_keys": 2,
+    "rule": "JSON keys inspected; no key typo found"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/render-smoke-final/ocr.json",
+    "valid_json": true,
+    "top_level_keys": 3,
+    "rule": "JSON keys inspected; no key typo found"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/render-smoke-red/ocr.json",
+    "valid_json": true,
+    "top_level_keys": 3,
+    "rule": "JSON keys inspected; no key typo found"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/scope-verification.json",
+    "valid_json": true,
+    "top_level_keys": 8,
+    "rule": "JSON keys inspected; no key typo found"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/summary.json",
+    "valid_json": true,
+    "top_level_keys": 16,
+    "rule": "JSON keys inspected; no key typo found"
+  }
+]

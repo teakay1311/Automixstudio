@@ -1,0 +1,44 @@
+{
+  "verdict": "changes_requested",
+  "confirmed_findings": 4,
+  "high": 2,
+  "medium": 2,
+  "swift": {
+    "xctest_passed": 326,
+    "swift_testing_passed": 47,
+    "failures": 0,
+    "build_exit": 0,
+    "qa_root": "/private/tmp/automix-612-review/swift-qa-native"
+  },
+  "python": {
+    "initial_collection_failed": "System Python lacks soundfile; rerun with project virtualenv.",
+    "venv_full": {
+      "passed": 1168,
+      "failed_due_to_sandbox_shm": 4,
+      "skipped_native_qa_plugin_path_required": 23
+    },
+    "restricted_cases_rerun_outside_sandbox": {
+      "passed": 4,
+      "failed": 0
+    },
+    "effective_distinct_passed": 1172,
+    "not_run": 23
+  },
+  "independent_reproductions": {
+    "pitch": true,
+    "noise_selected_region": true,
+    "breath_selected_region": true,
+    "automation_time": true,
+    "multichannel_downmix_before_after": true
+  },
+  "plan_items_incomplete": [
+    "H5",
+    "M10",
+    "M11",
+    "M15"
+  ],
+  "plan_items_with_os_validation_limit": [
+    "M7"
+  ],
+  "no_application_code_changes": true
+}

@@ -7,6 +7,14 @@ struct ManagedStorageFile: Codable, Sendable, Equatable {
     let bytes: Int64
 }
 
+struct OwnedStorageFile: Codable, Sendable {
+    let path: String
+    let device: UInt64
+    let inode: UInt64
+    let bytes: Int64
+    let sha256: String
+}
+
 enum ManagedStorageTransfer {
     static func manifest(_ root: URL) throws -> [ManagedStorageFile] {
         guard FileManager.default.fileExists(atPath: root.path) else { return [] }
@@ -35,39 +43,54 @@ enum ManagedStorageTransfer {
         return url
     }
 
-    static func copy(_ files: [ManagedStorageFile], from source: URL, to destination: URL, operationID: String) throws {
-        guard source != destination else { return }
-        guard !destination.path.hasPrefix(source.path + "/"), !source.path.hasPrefix(destination.path + "/") else { throw DatabaseError.invalidMutation("storage.nestedDestination") }
-        try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
+    static func stage(_ files: [ManagedStorageFile], from source: URL, to destination: URL, operationID: String) throws -> [OwnedStorageFile] {
+        guard source.path != destination.path, !destination.path.hasPrefix(source.path + "/"), !source.path.hasPrefix(destination.path + "/") else { throw DatabaseError.invalidMutation("storage.nestedDestination") }
         let stage = destination.appendingPathComponent(".automix-storage-\(operationID)")
-        try FileManager.default.createDirectory(at: stage, withIntermediateDirectories: false)
-        defer { try? FileManager.default.removeItem(at: stage) }
-        // Validate every collision before publishing any new entry. Existing user files are never replaced.
-        for item in files {
-            let target = try scoped(destination, item.path)
-            if FileManager.default.fileExists(atPath: target.path) {
-                guard try CanonicalJSON.sha256Hex(fileAt: target) == item.sha256,
-                      (try target.resourceValues(forKeys: [.fileSizeKey])).fileSize.map(Int64.init) == item.bytes else {
-                    throw DatabaseError.invalidMutation("storage.destinationConflict")
-                }
-            } else {
-                let staged = try scoped(stage, item.path)
-                try FileManager.default.createDirectory(at: staged.deletingLastPathComponent(), withIntermediateDirectories: true)
-                try FileManager.default.copyItem(at: scoped(source, item.path), to: staged)
-                guard try CanonicalJSON.sha256Hex(fileAt: staged) == item.sha256 else { throw DatabaseError.integrityCheckFailed("storage.copyHashMismatch") }
-            }
-        }
-        guard try manifest(source) == files else { throw DatabaseError.invalidMutation("storage.sourceChanged") }
+        var owned:[OwnedStorageFile]=[]
         for item in files {
             try Task.checkCancellation()
-            let staged = try scoped(stage, item.path), target = try scoped(destination, item.path)
-            if FileManager.default.fileExists(atPath: staged.path) {
-                try FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
-                try FileManager.default.moveItem(at: staged, to: target)
+            let target=try scoped(destination,item.path)
+            if FileManager.default.fileExists(atPath:target.path) {
+                guard try CanonicalJSON.sha256Hex(fileAt:target)==item.sha256,
+                      (try target.resourceValues(forKeys:[.fileSizeKey])).fileSize.map(Int64.init)==item.bytes else { throw DatabaseError.invalidMutation("storage.destinationConflict") }
+            } else {
+                let staged=try scoped(stage,item.path)
+                try FileManager.default.createDirectory(at:staged.deletingLastPathComponent(),withIntermediateDirectories:true)
+                try FileManager.default.copyItem(at:scoped(source,item.path),to:staged)
+                guard try CanonicalJSON.sha256Hex(fileAt:staged)==item.sha256 else { throw DatabaseError.integrityCheckFailed("storage.copyHashMismatch") }
+                let attrs=try FileManager.default.attributesOfItem(atPath:staged.path)
+                guard let device=attrs[.systemNumber] as? NSNumber,let inode=attrs[.systemFileNumber] as? NSNumber else { throw DatabaseError.invalidMutation("storage.invalidFile") }
+                owned.append(OwnedStorageFile(path:item.path,device:device.uint64Value,inode:inode.uint64Value,bytes:item.bytes,sha256:item.sha256))
+                let fd=Darwin.open(staged.path,O_RDONLY|O_NOFOLLOW)
+                guard fd>=0 else { throw DatabaseError.invalidMutation("storage.invalidFile") }
+                let synced=fsync(fd);close(fd)
+                guard synced==0 else { throw DatabaseError.invalidMutation("storage.copySyncFailed") }
             }
-            guard try CanonicalJSON.sha256Hex(fileAt: target) == item.sha256 else { throw DatabaseError.integrityCheckFailed("storage.copyHashMismatch") }
+        }
+        guard try manifest(source)==files else { throw DatabaseError.invalidMutation("storage.sourceChanged") }
+        return owned
+    }
+
+    static func publish(_ files:[OwnedStorageFile], destination:URL,operationID:String) throws {
+        let stage=destination.appendingPathComponent(".automix-storage-\(operationID)")
+        for item in files {
+            try Task.checkCancellation()
+            let staged=try scoped(stage,item.path),target=try scoped(destination,item.path)
+            try FileManager.default.createDirectory(at:target.deletingLastPathComponent(),withIntermediateDirectories:true)
+            guard renamex_np(staged.path,target.path,UInt32(RENAME_EXCL))==0 else { throw DatabaseError.invalidMutation("storage.destinationConflict") }
+            guard try CanonicalJSON.sha256Hex(fileAt:target)==item.sha256 else { throw DatabaseError.integrityCheckFailed("storage.copyHashMismatch") }
+            var directory=target.deletingLastPathComponent()
+            while directory.path.hasPrefix(destination.path) {
+                let fd=Darwin.open(directory.path,O_RDONLY|O_NOFOLLOW)
+                guard fd>=0 else { throw DatabaseError.invalidMutation("storage.copySyncFailed") }
+                let synced=fsync(fd);close(fd)
+                guard synced==0 else { throw DatabaseError.invalidMutation("storage.copySyncFailed") }
+                if directory.path==destination.path { break }
+                directory.deleteLastPathComponent()
+            }
         }
     }
+
 }
 
 extension DatabaseStore {
@@ -98,11 +121,74 @@ extension DatabaseStore {
             let canonical = kind == "project" ? "projects" : kind == "model" ? "models" : kind == "export" ? "exports" : kind
             guard ["projects", "models", "exports", "cache"].contains(canonical) else { throw DatabaseError.invalidMutation("storage.invalidKind") }
             let source = managedStorageRoot(canonical)
-            let value: JSONValue = .object(["version": .integer(1), "operationId": .string(operationID), "requestHash": .string(try request.semanticHash()),
+            let value: JSONValue = .object(["version": .integer(2), "operationId": .string(operationID), "requestHash": .string(try request.semanticHash()),
                 "source": .string(source.path), "destination": .string(destination.path), "kind": .string(canonical), "phase": .string("copying"),
                 "settingsBefore": current.document, "revisionBefore": .integer(Int64(current.revision))])
             try execute("INSERT INTO settings(key,document) VALUES('storage.move.pending',?) ON CONFLICT(key) DO UPDATE SET document=excluded.document", params: [.text(try CanonicalJSON.serialize(value.foundation))])
             return source
+        }
+    }
+}
+
+extension DatabaseStore {
+    public func recoverStorageMove() throws { try reconcileStorageMove() }
+
+    func stageStorageMove(destination:URL,operationID:String) throws {
+        try FileManager.default.createDirectory(at:destination,withIntermediateDirectories:true)
+        let stage=destination.appendingPathComponent(".automix-storage-\(operationID)")
+        try FileManager.default.createDirectory(at:stage,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
+        let attrs=try FileManager.default.attributesOfItem(atPath:stage.path)
+        guard let device=attrs[.systemNumber] as? NSNumber,let inode=attrs[.systemFileNumber] as? NSNumber else { throw DatabaseError.invalidMutation("storage.invalidFile") }
+        try execute("UPDATE settings SET document=json_set(document,'$.stageDevice',?,'$.stageInode',?) WHERE key='storage.move.pending' AND json_extract(document,'$.operationId')=?",params:[.int(device.int64Value),.int(inode.int64Value),.text(operationID)])
+    }
+
+    func recordStorageOwnership(_ files:[OwnedStorageFile],operationID:String) throws {
+        try execute("UPDATE settings SET document=json_set(document,'$.owned',json(?),'$.phase','publishing') WHERE key='storage.move.pending' AND json_extract(document,'$.operationId')=?",params:[.text(try CanonicalJSON.serializeEncodable(files)),.text(operationID)])
+        guard changesCount()==1 else { throw DatabaseError.invalidMutation("storage.operationChanged") }
+    }
+
+    func reconcileStorageMove(leaseHeld:Bool=false) throws {
+        let lease = leaseHeld ? nil : try acquireStorageLease(exclusive:true)
+        defer { lease?.closeOnce() }
+        guard case .text(let raw)=try query("SELECT document FROM settings WHERE key='storage.move.pending'").first?.first else { return }
+        let doc=try JSONValue.decode(Data(raw.utf8))
+        guard let operation=doc["operationId"]?.string,UUID(uuidString:operation) != nil,
+              let path=doc["destination"]?.string,path.hasPrefix("/"),let kind=doc["kind"]?.string else { throw DatabaseError.invalidMutation("storage.invalidRecovery") }
+        let destination=URL(fileURLWithPath:path).standardizedFileURL
+        guard destination==destination.resolvingSymlinksInPath() else { throw DatabaseError.invalidMutation("storage.unsafeEntry") }
+        let committed=doc["phase"] == .string("committed") || managedStorageRoot(kind).path==destination.path
+        var retained:[String]=[]
+        if !committed,let array=doc["owned"] {
+            let owned=try JSONDecoder().decode([OwnedStorageFile].self,from:JSONEncoder().encode(array))
+            for item in owned {
+                let file=destination.appendingPathComponent(item.path).standardizedFileURL
+                guard !item.path.hasPrefix("/"),!item.path.split(separator:"/").contains(".."),file.path.hasPrefix(destination.path+"/"),file==file.resolvingSymlinksInPath() else { throw DatabaseError.invalidMutation("storage.unsafeEntry") }
+                guard FileManager.default.fileExists(atPath:file.path) else { continue }
+                let attrs=try FileManager.default.attributesOfItem(atPath:file.path)
+                if (attrs[.systemNumber] as? NSNumber)?.uint64Value==item.device,
+                   (attrs[.systemFileNumber] as? NSNumber)?.uint64Value==item.inode,
+                   (attrs[.size] as? NSNumber)?.int64Value==item.bytes,
+                   try CanonicalJSON.sha256Hex(fileAt:file)==item.sha256 {
+                    try FileManager.default.removeItem(at:file)
+                } else { retained.append(item.path) }
+            }
+        }
+        let stage=destination.appendingPathComponent(".automix-storage-\(operation)")
+        if FileManager.default.fileExists(atPath:stage.path) {
+            let attrs=try FileManager.default.attributesOfItem(atPath:stage.path)
+            if let device=doc["stageDevice"]?.integer,let inode=doc["stageInode"]?.integer,
+               (attrs[.systemNumber] as? NSNumber)?.int64Value==device,
+               (attrs[.systemFileNumber] as? NSNumber)?.int64Value==inode,
+               stage==stage.resolvingSymlinksInPath() { try FileManager.default.removeItem(at:stage) }
+            else { retained.append(stage.lastPathComponent) }
+        }
+        if doc["version"]?.integer != 2 && !committed { retained.append("legacyOwnershipUnavailable") }
+        try inTransaction {
+            if !retained.isEmpty {
+                let note:JSONValue = .object(["operationId":.string(operation),"preserved":.array(retained.map(JSONValue.string))])
+                try execute("INSERT INTO settings(key,document) VALUES('storage.move.lastRecovery',?) ON CONFLICT(key) DO UPDATE SET document=excluded.document",params:[.text(try CanonicalJSON.serialize(note.foundation))])
+            }
+            try execute("DELETE FROM settings WHERE key='storage.move.pending' AND json_extract(document,'$.operationId')=?",params:[.text(operation)])
         }
     }
 }

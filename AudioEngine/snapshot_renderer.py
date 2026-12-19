@@ -75,10 +75,10 @@ def _needs_preview_context(snapshot: dict, effects: dict, assets: dict) -> bool:
             if node["mode"] == "off":
                 continue
             params = node["params"]
+            if node["type"] in ("pitch","noise_reduction","breath","offset_phase","parallel_compression"):
+                return True
             if node["type"] in ("delay", "reverb") and (
                     params.get(node["type"] + ".dryWet", 20) or effect_id in automated):
-                return True
-            if node["type"] == "offset_phase" and params.get("offset_phase.offsetFrames", 0):
                 return True
             if node["type"] == "timing" and "assetId" in target:
                 permissions = _track_permissions_from_intent(
@@ -120,6 +120,8 @@ def render_snapshot(
     force_fast: bool = False,
     include_preview_baseline: bool = False,
 ) -> dict:
+    from .pitch_time import backend_stamp
+    processing_backend=backend_stamp()
     unhashed = dict(snapshot)
     expected = unhashed.pop("snapshotHash")
     if canonical_sha256(unhashed) != expected:
@@ -305,7 +307,7 @@ def render_snapshot(
             st = stem_pcm if stem_pcm.ndim == 2 else np.vstack([stem_pcm, stem_pcm])
             stems.append((f"stem_{stem_name}", st.astype(np.float32, copy=False)))
         qc = run_qc(src_pcm, sr, target_lufs=-14.0, tp_max_db=intent["loudness"]["maxTruePeakDBTP"])
-        return {**publish(stems, src_pcm.shape[1]), "ok":True,"snapshotHash":expected,"task":task,"outputs":outputs,"qc":qc,
+        return {**publish(stems, src_pcm.shape[1]), "ok":True,"processingBackend":processing_backend,"snapshotHash":expected,"task":task,"outputs":outputs,"qc":qc,
                 "achievedLUFS":qc.get("integratedLUFS"),"truePeakDBTP":qc.get("truePeakDBTP"),
                 "mix":{"candidatesEvaluated":0,"separationMode":sep_res.get("mode")},"master":{}}
     effective_plugin_auto = bool(snapshot.get("effectivePluginAutoEnabled", True)) if ("effectivePluginAutoEnabled" in snapshot) else True
@@ -363,7 +365,7 @@ def render_snapshot(
     qc = run_qc(result_pcm, sr, target_lufs=target if target is not None else -14, tp_max_db=ceiling)
     if master is not None and preview_region is None:
         require_publishable_target(master, qc)
-    return {**publish(pending, result_pcm.shape[1]), "ok":True,"snapshotHash":expected,"task":task,"outputs":outputs,"qc":qc,
+    return {**publish(pending, result_pcm.shape[1]), "ok":True,"processingBackend":processing_backend,"snapshotHash":expected,"task":task,"outputs":outputs,"qc":qc,
             "achievedLUFS":qc.get("integratedLUFS"),"truePeakDBTP":qc.get("truePeakDBTP"),
             "mix":{k:v for k,v in mix_result.items() if k != "pcm"},
             "master":{k:v for k,v in (master or {}).items() if k != "pcm"}}

@@ -1,0 +1,110 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[2 / 6] StudioDesignSystem
+[3 / 7] StudioDesignSystem
+[8 / 12] StudioFixtures
+[9 / 13] StudioFixtures
+[12 / 16] StudioScreens
+[13 / 17] StudioScreens
+[17 / 21] StudioBackend
+[18 / 22] StudioBackend
+[21 / 25] AudioStudioApp
+[22 / 26] AudioStudioApp
+[26 / 29] AudioStudioApp-product
+[27 / 30] AudioStudioApp-product
+[31 / 34] StudioDesignSystem
+[36 / 39] StudioDesignSystem
+[39 / 42] StudioDesignSystem
+[43 / 46] StudioFixtures
+[54 / 57] StudioScreens
+[57 / 59] StudioBackend
+[60 / 63] AudioStudioApp
+[65 / 68] AudioStudioApp-product
+[67 / 71] AudioStudioApp-product
+[70 / 73] AudioStudioAppTests-product
+[75 / 78] AudioStudioAppTests-product
+[77 / 78] AudioStudioAppTests-product
+[81 / 81] AudioStudioAppTests-product
+[88 / 100] StudioSnapshotTests-product
+[98 / 111] StudioUITests-product
+[101 / 111] StudioSnapshotTests-product
+[110 / 124] StudioUITests-product
+[111 / 124] StudioUITests-product
+[114 / 126] StudioBackendTests-product
+[116 / 126] StudioUITests-product
+[123 / 128] StudioBackendTests-product
+[125 / 130] StudioUITests-product
+[125 / 128] StudioBackendTests-product
+[127 / 131] StudioBackendTests-product
+Build complete! (82,22 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:40:26.533.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:40:26.536.
+Test Suite 'RenderAndLocaleTests' started at 2026-12-18 12:40:26.536.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' passed (0.003 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' passed (0.011 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' passed (0.001 seconds).
+Test Suite 'RenderAndLocaleTests' passed at 2026-12-18 12:40:26.554.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.018 (0.019) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:40:26.555.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.018 (0.019) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:40:26.555.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.018 (0.022) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:40:26.654.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:40:26.655.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:40:26.655.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:40:26.655.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:40:26.755.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:40:26.756.
+Test Suite 'Followup612Tests' started at 2026-12-18 12:40:26.756.
+Test Case '-[StudioBackendTests.Followup612Tests testInventoryCursorRoundTripAndMalformedInput]' started.
+Test Case '-[StudioBackendTests.Followup612Tests testInventoryCursorRoundTripAndMalformedInput]' passed (0.001 seconds).
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' started.
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' passed (0.022 seconds).
+Test Suite 'Followup612Tests' passed at 2026-12-18 12:40:26.779.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.023 (0.024) seconds
+Test Suite 'Subsystem2Tests' started at 2026-12-18 12:40:26.779.
+Test Case '-[StudioBackendTests.Subsystem2Tests testAudioPlayerLoadSeekABAndUnderrunAdaptation]' started.
+2026-12-18 12:40:26.818 xctest[63144:3469840] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 12:40:26.832 xctest[63144:3469840] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[StudioBackendTests.Subsystem2Tests testAudioPlayerLoadSeekABAndUnderrunAdaptation]' passed (0.210 seconds).
+Test Case '-[StudioBackendTests.Subsystem2Tests testB15InvalidOutputDeviceCannotReportSuccessOrChangeSettings]' started.
+Test Case '-[StudioBackendTests.Subsystem2Tests testB15InvalidOutputDeviceCannotReportSuccessOrChangeSettings]' passed (0.209 seconds).
+Test Case '-[StudioBackendTests.Subsystem2Tests testResourceAndQueueManagers]' started.
+2026-12-18 12:40:27.309 xctest[63144:3469843] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[StudioBackendTests.Subsystem2Tests testResourceAndQueueManagers]' passed (1.365 seconds).
+Test Case '-[StudioBackendTests.Subsystem2Tests testWorkerSupervisorLengthPrefixedPipeRoundtrip]' started.
+Test Case '-[StudioBackendTests.Subsystem2Tests testWorkerSupervisorLengthPrefixedPipeRoundtrip]' passed (0.142 seconds).
+Test Suite 'Subsystem2Tests' passed at 2026-12-18 12:40:28.707.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 1.927 (1.928) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 12:40:28.707.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.950 (1.951) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:40:28.707.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.950 (1.952) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:40:28.811.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:40:28.812.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:40:28.812.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:40:28.812.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

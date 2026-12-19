@@ -606,3 +606,246 @@ extension AntigravityRemediationTests {
         XCTAssertEqual(cancelled,[[.int(1001)]])
     }
 }
+
+extension AntigravityRemediationTests {
+    func testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs() async throws {
+        let (db,router,root)=try fixture()
+        try await create(router)
+        let revision=try await importTrack(db,router,root:root)
+        for state in ["paused","failed"] {
+          for legacyStamp in ["missing","revision2","revision3"] {
+            let admitted=try await db.enqueueRender(IPCRequestEnvelope(command:"processing.start",projectId:"A",expectedRevision:revision,jsonPayload:[:]),intentJSON:nil)
+            let id=try XCTUnwrap(admitted.result?["jobId"])
+            try await db.execute("UPDATE jobs SET state=?,document=json_remove(document,'$.processingBackend') WHERE id=?",params:[.text(state),.text(id)])
+            if legacyStamp != "missing" {
+                var stamp=try RuntimeLocator.processingBackend(repoRoot:await db.repoRoot).object!
+                stamp["dspRevision"] = .integer(legacyStamp == "revision2" ? 2 : 3)
+                try await db.execute("UPDATE jobs SET document=json_set(document,'$.processingBackend',json(?)) WHERE id=?",params:[.text(try CanonicalJSON.serialize(JSONValue.object(stamp).foundation)),.text(id)])
+            }
+            let old=try await db.renderJob(id)
+            _=try await db.reconcileRenderRecords()
+            if state == "paused" {
+                let held=try await db.renderJob(id);XCTAssertEqual(held.document["recoveryHold"],.bool(true));XCTAssertEqual(held.document["resumeRequested"],.bool(false))
+                _=try await db.requestRenderResume(IPCRequestEnvelope(command:"processing.resume",projectId:"A",idempotencyKey:UUID().uuidString,jsonPayload:["jobId":.string(id)]))
+                let next=try await db.renderJob(id)
+                XCTAssertEqual(next.snapshotHash,old.snapshotHash);XCTAssertEqual(next.document["sources"],old.document["sources"])
+                XCTAssertEqual(next.document["processingBackend"]?["dspRevision"],.integer(4));XCTAssertEqual(next.document["resumeRequested"],.bool(true))
+            } else {
+                let response=try await db.retryRender(IPCRequestEnvelope(command:"processing.retry",projectId:"A",idempotencyKey:UUID().uuidString,jsonPayload:["jobId":.string(id)]))
+                let next=try await db.renderJob(try XCTUnwrap(response.result?["jobId"]))
+                XCTAssertNotEqual(next.id,id);XCTAssertEqual(next.snapshotHash,old.snapshotHash);XCTAssertEqual(next.document["sources"],old.document["sources"])
+                XCTAssertEqual(next.document["processingBackend"]?["dspRevision"],.integer(4));XCTAssertNil(next.document["result"])
+            }
+          }
+        }
+    }
+}
+
+extension AntigravityRemediationTests {
+    func testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction() async throws {
+        let (db, router, root) = try fixture()
+        try await create(router)
+        let revision = try await importTrack(db, router, root: root)
+        let sourceHash = try CanonicalJSON.sha256Hex(fileAt: root.appendingPathComponent("source.wav"))
+        let states = ["queued","paused","preflight","running","pausing","cancelling","failed","cancelled","partial","completed"]
+        var records: [String: RenderJobRecord] = [:]
+        for state in states {
+            let admitted = try await db.enqueueRender(.init(command:"processing.start",projectId:"A",expectedRevision:revision,jsonPayload:[:]),intentJSON:nil)
+            let id = try XCTUnwrap(admitted.result?["jobId"])
+            try await db.execute("UPDATE jobs SET state=?,document=json_set(document,'$.processingBackend.dspRevision',3) WHERE id=?",params:[.text(state),.text(id)])
+            records[state] = try await db.renderJob(id)
+        }
+        _ = try await db.reconcileRenderRecords()
+        let claim = try await db.claimNextRenderJob()
+        XCTAssertNil(claim)
+        for state in states {
+            let before = try XCTUnwrap(records[state]), after = try await db.renderJob(before.id)
+            let expected = ["preflight":"failed","running":"failed","pausing":"paused","cancelling":"cancelled"][state] ?? state
+            XCTAssertEqual(after.state, expected, state)
+            XCTAssertEqual(after.snapshotHash, before.snapshotHash)
+            XCTAssertEqual(after.document["sources"], before.document["sources"])
+            XCTAssertEqual(after.document["processingBackend"]?["dspRevision"], .integer(3))
+            if ["queued","paused","preflight","running","pausing","cancelling"].contains(state) {
+                XCTAssertEqual(after.document["recoveryHold"], .bool(true))
+                XCTAssertEqual(after.document["resumeRequested"], .bool(false))
+            } else { XCTAssertEqual(after.document, before.document) }
+            if ["preflight","running"].contains(state) { XCTAssertEqual(after.document["lastMessage"], .string("processing.interrupted")) }
+            if state == "pausing" { XCTAssertEqual(after.document["lastMessage"], .string("processing.interruptedRestartPhase")) }
+        }
+        let queued = try XCTUnwrap(records["queued"])
+        do {
+            _ = try await db.requestRenderResume(.init(command:"processing.resume",projectId:"A",jsonPayload:["jobId":.string(queued.id)]))
+            XCTFail("Queued jobs use queue.resume")
+        } catch { XCTAssertTrue(error.localizedDescription.contains("processing.notPaused")) }
+        let paused = try XCTUnwrap(records["paused"])
+        _ = try await db.requestRenderResume(.init(command:"processing.resume",projectId:"A",idempotencyKey:UUID().uuidString,jsonPayload:["jobId":.string(paused.id)]))
+        let resumed = try await db.renderJob(paused.id)
+        XCTAssertEqual(resumed.document["processingBackend"]?["dspRevision"], .integer(4))
+        XCTAssertEqual(resumed.snapshotHash, paused.snapshotHash)
+        for state in ["preflight","running","cancelling","failed","cancelled","partial"] {
+            let before = try XCTUnwrap(records[state])
+            let request = IPCRequestEnvelope(command:"processing.retry",projectId:"A",idempotencyKey:UUID().uuidString,jsonPayload:["jobId":.string(before.id)])
+            let response = try await db.retryRender(request), replay = try await db.retryRender(request)
+            XCTAssertEqual(response.result, replay.result)
+            let next = try await db.renderJob(try XCTUnwrap(response.result?["jobId"]))
+            XCTAssertNotEqual(next.id, before.id)
+            XCTAssertEqual(next.document["spec"]?["parentJobId"], .string(before.id))
+            XCTAssertEqual(next.snapshotHash, before.snapshotHash)
+            for key in ["sources","pluginSources","modelSources","outputRequirements"] { XCTAssertEqual(next.document[key],before.document[key]) }
+            XCTAssertEqual(next.document["processingBackend"]?["dspRevision"], .integer(4))
+            XCTAssertNil(next.document["result"]); XCTAssertNil(next.document["versionId"])
+        }
+        let completed = try XCTUnwrap(records["completed"])
+        do {
+            _ = try await db.retryRender(.init(command:"processing.retry",projectId:"A",jsonPayload:["jobId":.string(completed.id)]))
+            XCTFail("Completed jobs are not retryable")
+        } catch { XCTAssertTrue(error.localizedDescription.contains("processing.notRetryable")) }
+        _ = try await db.updateRenderQueue(.init(command:"queue.resume",idempotencyKey:UUID().uuidString,jsonPayload:[:]))
+        for state in ["queued","paused","pausing"] {
+            let old = try XCTUnwrap(records[state]), current = try await db.renderJob(old.id)
+            XCTAssertEqual(current.document["processingBackend"]?["dspRevision"], .integer(4))
+            XCTAssertEqual(current.document["recoveryHold"], .bool(false))
+            XCTAssertEqual(current.document["resumeRequested"], .bool(true))
+            XCTAssertEqual(current.snapshotHash,old.snapshotHash)
+        }
+        for state in ["preflight","running","cancelling","failed","cancelled","partial"] {
+            let old = try XCTUnwrap(records[state]), current = try await db.renderJob(old.id)
+            XCTAssertEqual(current.document["processingBackend"]?["dspRevision"],.integer(3),state)
+        }
+        let finalCompleted = try await db.renderJob(completed.id)
+        XCTAssertEqual(finalCompleted.document,completed.document)
+        XCTAssertEqual(try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("source.wav")),sourceHash)
+        let fk = try await db.query("PRAGMA foreign_key_check"); XCTAssertTrue(fk.isEmpty)
+        print("R1_JOB_MATRIX_OK", states)
+    }
+
+    func testR1BypassFractionalRoundTripPreservesLinkedData() async throws {
+        let (db, router, root) = try fixture()
+        try await create(router)
+        var revision = try await importTrack(db, router, root:root)
+        let trackRows = try await db.query("SELECT id FROM tracks WHERE project_id='A'")
+        guard case .text(let track) = trackRows[0][0] else { return XCTFail("Track missing") }
+        let sourceHash = try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("source.wav"))
+        for (kind,param) in [("noise_reduction","noise_reduction.strength"),("breath","breath.amount")] {
+            let id = track+"::"+kind
+            for (command,payload) in [
+                ("effect.setParams",["effectId":JSONValue.string(id),"params":.object([param:.number(0.05),kind+".region":.null])]),
+                ("effect.setMode",["effectId":JSONValue.string(id),"mode":.string("manual")])
+            ] {
+                let response = await router.dispatch(.init(command:command,projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,jsonPayload:payload))
+                XCTAssertTrue(response.ok,response.error?.messageKey ?? "")
+                revision = Int(response.result?["revision"] ?? "") ?? revision
+            }
+        }
+        let point: JSONValue = .object(["frame":.integer(480),"value":.number(0.05),"locked":.bool(true)])
+        let edited = await router.dispatchAutomationFromNative(.init(command:"automation.edit",projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,jsonPayload:["laneId":.string("r1-lane"),"operation":.string("add"),"point":point]),context:.init(projectID:"A",expectedRevision:revision,effectID:track+"::breath",targetParam:"breath.amount"))
+        XCTAssertTrue(edited.ok,edited.error?.messageKey ?? "")
+        revision = Int(edited.result?["revision"] ?? "") ?? revision
+        for (kind,param) in [("noise_reduction","noise_reduction.strength"),("breath","breath.amount")] {
+            let locked = await router.dispatch(.init(command:"effect.lock",projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,jsonPayload:["effectId":.string(track+"::"+kind),"parameterPath":.string(param),"locked":.bool(true)]))
+            XCTAssertTrue(locked.ok,locked.error?.messageKey ?? "")
+            revision = Int(locked.result?["revision"] ?? "") ?? revision
+        }
+        let intent = try await db.projectIntent(projectID:"A")
+        let saved = await router.dispatch(.init(command:"preset.save",projectId:"A",expectedRevision:revision,idempotencyKey:"r1-preset",jsonPayload:["name":.string("R1 fractional"),"intent":intent.intent]))
+        XCTAssertTrue(saved.ok,saved.error?.messageKey ?? "")
+        let presetID = try XCTUnwrap(saved.result?["id"])
+        let snapshot = try ProjectSnapshot.build(archive:await db.projectArchive(projectID:"A"),intentJSON:nil)
+        let before = try JSONValue.decode(Data(snapshot.json.utf8))
+        let presetRows = try await db.query("SELECT document FROM presets WHERE id=?",params:[.text(presetID)])
+        guard case .text(let presetRaw) = presetRows[0][0] else { return XCTFail("Preset missing") }
+        XCTAssertTrue(presetRaw.contains("0.05"))
+        let applied = await router.dispatch(.init(command:"preset.apply",projectId:"A",expectedRevision:revision,idempotencyKey:"r1-apply",jsonPayload:["presetId":.string(presetID)]))
+        XCTAssertTrue(applied.ok,applied.error?.messageKey ?? "")
+        let reopened = try DatabaseStore(dbURL:root.appendingPathComponent("studio.sqlite"))
+        let restored = try ProjectSnapshot.build(archive:await reopened.projectArchive(projectID:"A"),intentJSON:nil)
+        let after = try JSONValue.decode(Data(restored.json.utf8))
+        for key in ["assets","tracks","automation"] { XCTAssertEqual(before[key],after[key],key) }
+        for (kind,param) in [("noise_reduction","noise_reduction.strength"),("breath","breath.amount")] {
+            let effect = try XCTUnwrap(after["effects"]?.array?.first { $0["id"] == .string(track+"::"+kind) })
+            XCTAssertEqual(effect["params"]?[param],.number(0.05))
+            XCTAssertEqual(effect["params"]?[kind+".region"],.null)
+            XCTAssertTrue(effect["paramLocks"]?.array?.contains(.string(param)) == true)
+        }
+        XCTAssertEqual(try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("source.wav")),sourceHash)
+        let fk = try await reopened.query("PRAGMA foreign_key_check"), integrity = try await reopened.query("PRAGMA integrity_check")
+        XCTAssertTrue(fk.isEmpty); XCTAssertEqual(integrity,[[.text("ok")]])
+        print("R1_FRACTIONAL_LINKS_OK",root.path)
+    }
+
+    func testR1BypassMismatchedWorkerResultCannotPublish() async throws {
+        let (db,router,root) = try fixture()
+        try await create(router)
+        let revision = try await importTrack(db,router,root:root)
+        let fakeRoot = root.appendingPathComponent("negative-worker"), package = fakeRoot.appendingPathComponent("AudioEngine")
+        let binary = package.appendingPathComponent(".venv/bin/python")
+        try FileManager.default.createDirectory(at:binary.deletingLastPathComponent(),withIntermediateDirectories:true)
+        let real = try XCTUnwrap(RuntimeLocator.python(repoRoot:RegistryLoader.locateRepoRoot()))
+        try FileManager.default.createSymbolicLink(at:binary,withDestinationURL:real.executable)
+        try Data().write(to:package.appendingPathComponent("__init__.py"))
+        let script = #"""
+        import json,sys,struct,pathlib
+        while True:
+            header=sys.stdin.buffer.read(4)
+            if not header: break
+            message=json.loads(sys.stdin.buffer.read(struct.unpack('<I',header)[0]))
+            response={'ok':True,'version':'6.0','seq':message['seq'],'launchToken':message['launchToken']}
+            if message['op']=='processing.render':
+                pathlib.Path('received.json').write_text(json.dumps(message['processingBackend']))
+                if pathlib.Path('slow').exists():
+                    import time
+                    time.sleep(30)
+                wrong=dict(message['processingBackend']);wrong['dspRevision']=3
+                response.update(snapshotHash=message['snapshot']['snapshotHash'],processingBackend=wrong,outputs=[{}],qc={'overall':'PASS'})
+            payload=json.dumps(response).encode();sys.stdout.buffer.write(struct.pack('<I',len(payload))+payload);sys.stdout.buffer.flush()
+        """#
+        try Data(script.utf8).write(to:package.appendingPathComponent("worker_main.py"))
+        let coordinator = try ProcessingExportCoordinator(db:db,bridge:AudioEngineBridge(db:db,repoRoot:fakeRoot))
+        await coordinator.registerHandlers(on:router)
+        let admitted = await router.dispatch(.init(command:"processing.start",projectId:"A",expectedRevision:revision,idempotencyKey:"mismatch",jsonPayload:["intent":try BackendTestFixtures.renderIntent(profile:"balanced")]))
+        XCTAssertTrue(admitted.ok,admitted.error?.messageKey ?? "")
+        let id = try XCTUnwrap(admitted.result?["jobId"])
+        let result = try await coordinator.waitForJob(id,projectID:"A",timeout:10)
+        XCTAssertFalse(result.ok)
+        let job = try await db.renderJob(id)
+        XCTAssertEqual(job.state,"failed")
+        XCTAssertEqual(job.document["lastMessage"],.string("processing.invalidWorkerResult"))
+        let received = try JSONValue.decode(Data(contentsOf:fakeRoot.appendingPathComponent("received.json")))
+        XCTAssertEqual(received["dspRevision"],.integer(4))
+        for table in ["render_versions","artifacts","qc_reports"] {
+            let rows = try await db.query("SELECT count(*) FROM \(table)"); XCTAssertEqual(rows,[[.int(0)]])
+        }
+        let oldMarker = try Data(contentsOf:fakeRoot.appendingPathComponent("received.json"))
+        let legacy = try await db.enqueueRender(.init(command:"processing.start",projectId:"A",expectedRevision:revision,jsonPayload:[:]),intentJSON:nil)
+        let legacyID = try XCTUnwrap(legacy.result?["jobId"])
+        try await db.execute("UPDATE jobs SET document=json_set(document,'$.processingBackend.dspRevision',3) WHERE id=?",params:[.text(legacyID)])
+        await coordinator.scheduleNextRender()
+        _ = try await coordinator.waitForJob(legacyID,projectID:"A",timeout:10)
+        let rejected = try await db.renderJob(legacyID)
+        XCTAssertEqual(rejected.state,"failed")
+        XCTAssertEqual(rejected.document["lastMessage"],.string("processing.backendReviewRequired"))
+        XCTAssertEqual(try Data(contentsOf:fakeRoot.appendingPathComponent("received.json")),oldMarker)
+        try FileManager.default.removeItem(at:fakeRoot.appendingPathComponent("received.json"))
+        try Data().write(to:fakeRoot.appendingPathComponent("slow"))
+        let active = try await db.enqueueRender(.init(command:"processing.start",projectId:"A",expectedRevision:revision,jsonPayload:[:]),intentJSON:nil)
+        let activeID = try XCTUnwrap(active.result?["jobId"]), frozen = try await db.renderJob(activeID)
+        await coordinator.scheduleNextRender()
+        let deadline = Date().addingTimeInterval(5)
+        while !FileManager.default.fileExists(atPath:fakeRoot.appendingPathComponent("received.json").path), Date() < deadline {
+            try await Task.sleep(for:.milliseconds(10))
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath:fakeRoot.appendingPathComponent("received.json").path))
+        try await coordinator.shutdown()
+        let paused = try await db.renderJob(activeID)
+        XCTAssertEqual(paused.state,"paused")
+        XCTAssertEqual(paused.document["lastMessage"],.string("processing.pausedRestartPhase"))
+        XCTAssertEqual(paused.snapshotHash,frozen.snapshotHash)
+        XCTAssertEqual(paused.document["sources"],frozen.document["sources"])
+        let restart = try ProcessingExportCoordinator(db:db,bridge:AudioEngineBridge(db:db,repoRoot:fakeRoot))
+        await restart.registerHandlers(on:router)
+        let held = try await db.renderJob(activeID)
+        XCTAssertEqual(held.state,"paused");XCTAssertEqual(held.document["recoveryHold"],.bool(true))
+        try await restart.shutdown()
+        print("R1_RESULT_MISMATCH_REJECTED", id)
+    }
+}

@@ -1,0 +1,38 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 1]
+[2 / 8] StudioBackendTests-product
+[4 / 10] StudioBackendTests-product
+[7 / 11] StudioBackendTests-product
+[9 / 11] StudioBackendTests-product
+Build complete! (3,35 giây)
+Test Suite 'Selected tests' started at 2026-12-19 00:07:56.775.
+Test Suite 'StudioUITests.xctest' started at 2026-12-19 00:07:56.776.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-19 00:07:56.776.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:07:56.776.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:07:56.873.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-19 00:07:56.874.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-19 00:07:56.874.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:07:56.874.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:07:56.948.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-19 00:07:56.949.
+Test Suite 'PostReviewWorkflowTests' started at 2026-12-19 00:07:56.949.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift:270: warning: -[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks] : Accessing State<<private>>'s value without being installed on a View. This will create a new <private> instance each time.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks]' passed (2.023 seconds).
+Test Suite 'PostReviewWorkflowTests' passed at 2026-12-19 00:07:58.972.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.023 (2.023) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-19 00:07:58.972.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.023 (2.023) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:07:58.972.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.023 (2.024) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:07:59.070.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 00:07:59.072.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-19 00:07:59.072.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:07:59.072.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

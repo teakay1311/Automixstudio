@@ -61,7 +61,7 @@ public struct StudioControlRow: View {
         case .read:
             HStack {
                 if !label.isEmpty {
-                    Text(label)
+                    Text(StudioStrings.t(label, language: lang))
                         .studioFont(13, weight: .medium)
                         .foregroundStyle(fg)
                     Spacer()
@@ -75,7 +75,7 @@ public struct StudioControlRow: View {
         case .toggle:
             HStack {
                 if !label.isEmpty {
-                    Text(label)
+                    Text(StudioStrings.t(label, language: lang))
                         .studioFont(13, weight: .medium)
                         .foregroundStyle(fg)
                     Spacer()
@@ -95,7 +95,7 @@ public struct StudioControlRow: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     if !label.isEmpty {
-                        Text(label)
+                        Text(StudioStrings.t(label, language: lang))
                             .studioFont(13, weight: .medium)
                             .foregroundStyle(fg)
                         Spacer()
@@ -144,7 +144,7 @@ public struct StudioControlRow: View {
         case .input:
             HStack {
                 if !label.isEmpty {
-                    Text(label)
+                    Text(StudioStrings.t(label, language: lang))
                         .studioFont(13, weight: .medium)
                         .foregroundStyle(fg)
                     Spacer()
@@ -187,7 +187,7 @@ public struct StudioControlRow: View {
         case .select:
             HStack {
                 if !label.isEmpty {
-                    Text(label)
+                    Text(StudioStrings.t(label, language: lang))
                         .studioFont(13, weight: .medium)
                         .foregroundStyle(fg)
                     Spacer()

@@ -1,0 +1,111 @@
+ M AudioEngine/ai_adapters.py
+ M AudioEngine/decision.py
+ M AudioEngine/dsp.py
+ M AudioEngine/exporter.py
+ M AudioEngine/graph.py
+ M AudioEngine/io_engine.py
+ M AudioEngine/mixer.py
+ M AudioEngine/plugin_probe.py
+ M AudioEngine/snapshot_renderer.py
+ M AudioEngine/tests/test_audit_regressions.py
+ M AudioEngine/tests/test_native_plugin_guards.py
+ M AudioEngine/tests/test_snapshot_graph.py
+ M AudioEngine/worker_main.py
+ M AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift
+ M AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
+ M AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ModelManager.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/RoutingGraph.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/SecurityBookmarkStore.swift
+ M AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift
+ M AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift
+ M AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift
+ M AudioStudioUI/Sources/StudioBackend/Plugin/PluginvalAdapter.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/AssetMutations.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioButton.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioControlRow.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioSidebarView.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
+ M AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
+ M AudioStudioUI/Sources/StudioScreens/ArtboardRendererView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift
+ M AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift
+ M AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift
+ M AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift
+ M AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift
+ M AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginExtraViews.swift
+ M AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginInteractiveModalsView.swift
+ M AudioStudioUI/Sources/StudioScreens/Settings/SettingsWorkspaceView.swift
+ M AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/CacheCleanupRegressionTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/PluginScanPersistenceTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/PluginvalExecutionTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/Subsystem2Tests.swift
+ M AudioStudioUI/Tests/StudioUITests/LiveModelDialogRegressionTests.swift
+ M NativeWorkers/CMakeLists.txt
+ M NativeWorkers/PluginWorker/src/main.cpp
+ M Plugin_Engine/contracts/plugin_commands.json
+ M Plugin_Engine/contracts/plugin_domain.schema.json
+ M Plugin_Engine/contracts/plugin_ipc_request.schema.json
+ M Plugin_Engine/contracts/plugin_ipc_response.schema.json
+ M Plugin_Engine/contracts/plugin_worker_response.schema.json
+ M THIRD_PARTY_NOTICES.md
+ M contracts/domain.schema.json
+ M contracts/ipc_commands.json
+ M contracts/ipc_request.schema.json
+ M contracts/ipc_response.schema.json
+ M docs/BUILD.md
+ M registries/dsp_parameters.json
+?? AudioEngine/pitch_time.py
+?? AudioEngine/tests/test_f1f4_regressions.py
+?? AudioEngine/tests/test_followup_612.py
+?? AudioEngine/tests/test_pitch_time_quality.py
+?? AudioEngine/tests/test_residual_boundaries.py
+?? AudioStudioUI/Sources/StudioBackend/Plugin/PluginInventoryCursor.swift
+?? AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift
+?? AudioStudioUI/Sources/StudioFixtures/TimelineProjection.swift
+?? AudioStudioUI/Tests/AudioStudioAppTests/QueueAddCompletionTests.swift
+?? AudioStudioUI/Tests/AudioStudioAppTests/TimelineSelectionTests.swift
+?? AudioStudioUI/Tests/StudioBackendTests/Followup612Tests.swift
+?? AudioStudioUI/Tests/StudioBackendTests/FollowupRelinkTests.swift
+?? AudioStudioUI/Tests/StudioBackendTests/FollowupStorageTests.swift
+?? AudioStudioUI/Tests/StudioBackendTests/ResidualBoundaryTests.swift
+?? AudioStudioUI/Tests/StudioUITests/FollowupUIBoundaryTests.swift
+?? AudioStudioUI/Tests/StudioUITests/ResidualRenderSmokeTests.swift
+?? AudioStudioUI/Tests/StudioUITests/ResidualWorkflowTests.swift
+?? NativeWorkers/build_pitch_time.py
+?? NativeWorkers/tests/QAPlugin.cpp
+?? docs/ANTIGRAVITY_612_FOLLOWUP_2026-12-18.md
+?? docs/ANTIGRAVITY_RESIDUAL_FIXES_2026-12-19.md
+?? docs/ANTIGRAVITY_RESIDUAL_SUMMARY_2026-12-18.md
+?? docs/F1F4_FIXES_2026-12-18.md
+?? docs/R1_BYPASS_FIX_2026-12-18.md
+?? docs/REVIEW_ANTIGRAVITY_612_2026-12-18.md
+?? docs/REVIEW_ANTIGRAVITY_RESIDUAL_2026-12-19.md
+?? docs/REVIEW_F1F4_2026-12-18.md
+?? docs/REVIEW_R1_BYPASS_2026-12-18.md
+?? docs/evidence/antigravity-612-followup/
+?? docs/evidence/antigravity-612-review-round2/
+?? docs/evidence/antigravity-612-review/
+?? docs/evidence/antigravity-residual-fixes/
+?? docs/evidence/antigravity-residual-review/
+?? docs/evidence/f1f4-fixes-2026-12-18/
+?? docs/evidence/f1f4-review-2026-12-18/
+?? docs/evidence/r1-bypass-fixes/
+?? docs/evidence/r1-bypass-review/
+?? licenses/rubberband/

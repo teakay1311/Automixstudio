@@ -1,0 +1,50 @@
+[
+  {
+    "effect": "pitch",
+    "runs": [
+      {
+        "mode": "static",
+        "seconds": 12.555905791989062,
+        "peakRSS": 497975296
+      },
+      {
+        "mode": "automated",
+        "seconds": 12.68577016700874,
+        "peakRSS": 503283712
+      }
+    ],
+    "additionalRSSBudgetBytes": 113188864
+  },
+  {
+    "effect": "noise_reduction",
+    "runs": [
+      {
+        "mode": "static",
+        "seconds": 0.42449012500583194,
+        "peakRSS": 883818496
+      },
+      {
+        "mode": "automated",
+        "seconds": 0.48721554098301567,
+        "peakRSS": 887111680
+      }
+    ],
+    "additionalRSSBudgetBytes": 113188864
+  },
+  {
+    "effect": "breath",
+    "runs": [
+      {
+        "mode": "static",
+        "seconds": 0.42641866600024514,
+        "peakRSS": 662192128
+      },
+      {
+        "mode": "automated",
+        "seconds": 0.4769194169784896,
+        "peakRSS": 661454848
+      }
+    ],
+    "additionalRSSBudgetBytes": 113188864
+  }
+]

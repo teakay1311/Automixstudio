@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "finding": "R1-noise-breath-percentage-bypass",
+  "python": {
+    "passed": 144,
+    "newR1Cases": 34,
+    "failed": 0,
+    "skipped": 0
+  },
+  "swift": {
+    "uniquePassed": 22,
+    "xctest": 11,
+    "swiftTesting": 11,
+    "newR1Tests": 3,
+    "failed": 0,
+    "matrixFinalRerunPassed": 1
+  },
+  "dspRevision": 4,
+  "nativeBytesUnchanged": true,
+  "matchedRuntimeFiles": 216,
+  "smoke": {
+    "count": 1,
+    "actualPackagedWorker": true,
+    "qc": "PASS",
+    "qcGates": 10,
+    "integratedLUFS": -14.000000306159835,
+    "previewFullMaxAbs": 0.0,
+    "dryControlMaxAbs": 0.0,
+    "dbIntegrity": "ok",
+    "foreignKeys": 0
+  },
+  "scope": {
+    "productionFiles": 5,
+    "existingTestFiles": 2,
+    "preservedBaselineFiles": 1077,
+    "unexpectedChanges": []
+  },
+  "committed": false,
+  "released": false,
+  "limitations": [
+    "QA harness hosts actual product modules and runtime; no full GUI navigation smoke",
+    "macOS27.3 arm64/ad-hoc QA, no DMG/notarization",
+    "23native/M7 not repeated because native/security code unchanged"
+  ]
+}

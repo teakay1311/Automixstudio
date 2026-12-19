@@ -1,0 +1,28 @@
+{
+  "sparseEnvelopeCases": 36,
+  "decoderCases": 12,
+  "compatibilityFailures": [
+    {
+      "effect": "noise_reduction",
+      "params": {
+        "noise_reduction.strength": 0.05,
+        "noise_reduction.reduction": 18
+      },
+      "beforeIdentity": true,
+      "maxAbsDelta": 0.0003371238708496094,
+      "planTolerance": 1e-06,
+      "withinTolerance": false
+    },
+    {
+      "effect": "breath",
+      "params": {
+        "breath.amount": 0.05,
+        "breath.range": 12
+      },
+      "beforeIdentity": true,
+      "maxAbsDelta": 3.452599048614502e-05,
+      "planTolerance": 1e-06,
+      "withinTolerance": false
+    }
+  ]
+}

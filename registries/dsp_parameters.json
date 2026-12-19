@@ -2767,6 +2767,7 @@
             "en": "Noise region"
           },
           "type": [
+            "object",
             "string",
             "null"
           ],
@@ -2775,7 +2776,22 @@
           "control": "picker",
           "automatable": false,
           "lockable": true,
-          "invalidates": "target_dsp"
+          "invalidates": "target_dsp",
+          "properties": {
+            "startFrame": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "endFrame": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "startFrame",
+            "endFrame"
+          ],
+          "additionalProperties": false
         },
         {
           "id": "noise_reduction.reduction",
@@ -3553,6 +3569,7 @@
             "en": "Region"
           },
           "type": [
+            "object",
             "string",
             "null"
           ],
@@ -3561,7 +3578,22 @@
           "control": "picker",
           "automatable": false,
           "lockable": true,
-          "invalidates": "target_dsp"
+          "invalidates": "target_dsp",
+          "properties": {
+            "startFrame": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "endFrame": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "startFrame",
+            "endFrame"
+          ],
+          "additionalProperties": false
         }
       ],
       "modes": [

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "sandboxPowerbox": true,
+  "deduplicated": true,
+  "databaseChangeScopes": 0,
+  "cancelledReferenceCleared": true,
+  "actorReleased": true,
+  "staleBefore": true,
+  "staleAfterRefresh": false,
+  "sourceHash": "cb6e338ff995def07d7154b9896d285344a21680280f06fe94d6c30b8069db09",
+  "runtime": "Actual StudioBackend.o, sandboxed ad-hoc QA app; production SecurityBookmarkStore source unchanged.",
+  "limitations": "Scope count observed through actor reflection; no direct OS retain-count API. First harness DB lifetime issue corrected before final run.",
+  "exportDestination": {
+    "picker": "NSSavePanel",
+    "initialTrackedScopes": 0,
+    "restoredScopes": 1,
+    "staleBefore": true,
+    "staleAfterRefresh": false,
+    "fileHashPreserved": true
+  }
+}

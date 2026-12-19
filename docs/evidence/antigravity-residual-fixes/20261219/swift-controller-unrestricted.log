@@ -1,0 +1,70 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 1]
+[2 / 28] StudioScreens
+[4 / 30] StudioScreens
+[9 / 35] AudioStudioApp
+[11 / 36] StudioScreens
+[12 / 37] StudioScreens
+[17 / 39] StudioScreens
+[21 / 37] AudioStudioApp-product
+[24 / 38] StudioSnapshotTests-product
+[28 / 40] StudioBackendTests-product
+[30 / 40] AudioStudioApp-product
+[31 / 46] StudioSnapshotTests-product
+[36 / 48] StudioSnapshotTests-product
+[40 / 48] StudioBackendTests-product
+[41 / 55] StudioUITests-product
+[47 / 59] AudioStudioAppTests-product
+[50 / 60] StudioBackendTests-product
+[56 / 60] StudioBackendTests-product
+[56 / 60] AudioStudioAppTests-product
+Build complete! (15,62 giây)
+Test Suite 'Selected tests' started at 2026-12-19 00:05:38.493.
+Test Suite 'StudioUITests.xctest' started at 2026-12-19 00:05:38.494.
+Test Suite 'ResidualWorkflowTests' started at 2026-12-19 00:05:38.494.
+Test Case '-[StudioUITests.ResidualWorkflowTests testBatchAddPreflightKeepsDialogAndValidConfirmDispatchesOnce]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testBatchAddPreflightKeepsDialogAndValidConfirmDispatchesOnce]' passed (0.002 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testScopedStaticDialogLabelsTranslateAndDynamicValuesArePreserved]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testScopedStaticDialogLabelsTranslateAndDynamicValuesArePreserved]' passed (0.001 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift:270: warning: -[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext] : Accessing State<<private>>'s value without being installed on a View. This will create a new <private> instance each time.
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext]' passed (0.277 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceTransitionsAndLanguageChangeKeepIdentity]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceTransitionsAndLanguageChangeKeepIdentity]' passed (0.000 seconds).
+Test Suite 'ResidualWorkflowTests' passed at 2026-12-19 00:05:38.775.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.280 (0.281) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-19 00:05:38.775.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.280 (0.281) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:05:38.775.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.280 (0.282) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:05:38.872.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-19 00:05:38.873.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-19 00:05:38.873.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:05:38.873.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:05:38.971.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-19 00:05:38.972.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-19 00:05:38.972.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:05:38.972.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:05:39.074.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 00:05:39.075.
+Test Suite 'QueueAddCompletionTests' started at 2026-12-19 00:05:39.075.
+Test Case '-[AudioStudioAppTests.QueueAddCompletionTests testQueueAddRevisionRaceDoesNotCreateJobOrRetryAndPreservesNotice]' started.
+Test Case '-[AudioStudioAppTests.QueueAddCompletionTests testQueueAddRevisionRaceDoesNotCreateJobOrRetryAndPreservesNotice]' passed (0.347 seconds).
+Test Suite 'QueueAddCompletionTests' passed at 2026-12-19 00:05:39.422.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.347 (0.347) seconds
+Test Suite 'TimelineSelectionTests' started at 2026-12-19 00:05:39.422.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testNilPlayerDoesNotCreateSelectionAndClearIsIdempotent]' started.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testNilPlayerDoesNotCreateSelectionAndClearIsIdempotent]' passed (0.000 seconds).
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testSetClearUpdatesPlayerAndUIFromSameFrames]' started.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testSetClearUpdatesPlayerAndUIFromSameFrames]' passed (0.263 seconds).
+Test Suite 'TimelineSelectionTests' passed at 2026-12-19 00:05:39.686.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.264 (0.264) seconds
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-19 00:05:39.686.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.611 (0.611) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:05:39.686.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.611 (0.612) seconds

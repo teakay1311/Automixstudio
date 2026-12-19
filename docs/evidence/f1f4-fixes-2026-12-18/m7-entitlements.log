@@ -1,0 +1,11 @@
+Executable=/private/tmp/automix-f1f4-20261218/M7 QA.app/Contents/MacOS/M7Probe
+[Dict]
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.files.bookmarks.app-scope
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.files.user-selected.read-write
+	[Value]
+		[Bool] true

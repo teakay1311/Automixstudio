@@ -365,8 +365,11 @@ public actor AudioEngineBridge {
         else { throw DatabaseError.scopeMismatch }
         let kind = document["type"]?.string ?? document["effectType"]?.string ?? document["effectId"]?.string ?? inferredEffectType
         let definitions = try parameterDefinitions(kind)
+        let preservesSourceParameters = req.command == "effect.setParams" && ["offset_phase", "parallel_compression"].contains(kind)
         var parameters = document["params"]?.object ?? [:]
-        if parameters.isEmpty, let raw = document["paramsJson"]?.string {
+        if preservesSourceParameters {
+            parameters = try NativeEffectState.mergedParameters(.object(document), strictContainers: true)
+        } else if parameters.isEmpty, let raw = document["paramsJson"]?.string {
             guard let legacy = try JSONValue.decode(Data(raw.utf8)).object else { throw DatabaseError.integrityCheckFailed("Invalid effect parameters") }
             parameters = legacy
         }
@@ -410,6 +413,7 @@ public actor AudioEngineBridge {
                     guard !(globallyLocked || locks[key]?.bool == true) || parameters[key] == value else { throw DatabaseError.invalidMutation("effect.parameterLocked") }
                     parameters[key] = value
                 }
+                if preservesSourceParameters { try validateParameters(parameters, definitions: definitions) }
                 document["params"] = .object(parameters); document.removeValue(forKey: "paramsJson")
             }
         case "effect.reset":
@@ -445,7 +449,7 @@ public actor AudioEngineBridge {
             ])]
         }
         return try await db.requestTransaction(req) { [checks, statements, rowID, parameters, targetTrack] store in
-            for key in ["pitch.region", "timing.region"] where parameters[key] != nil && parameters[key] != .null {
+            for key in ["pitch.region", "timing.region", "noise_reduction.region", "breath.region"] where parameters[key]?.object != nil {
                 let bounds = try store.query("SELECT t.document,a.document,p.sample_rate FROM tracks t JOIN assets a ON a.id=t.asset_id JOIN projects p ON p.id=t.project_id WHERE t.project_id=? AND t.id=COALESCE(?,(SELECT target_track_id FROM effects WHERE id=? AND project_id=?))", params: [.text(pid), targetTrack.map(SQLiteValue.text) ?? .null, .text(rowID), .text(pid)])
                 guard let row = bounds.first, case .text(let tr) = row[0], case .text(let ar) = row[1], case .int(let projectRate) = row[2], projectRate > 0 else { throw DatabaseError.invalidMutation("effect.regionRequiresTrack") }
                 let track = try JSONValue.decode(Data(tr.utf8)), asset = try JSONValue.decode(Data(ar.utf8))
@@ -455,6 +459,9 @@ public actor AudioEngineBridge {
                 guard let start = parameters[key]?["startFrame"]?.integer, let end = parameters[key]?["endFrame"]?.integer, start >= offset, end <= offset + length else { throw DatabaseError.invalidMutation("effect.regionOutsideTrack") }
             }
             let next = try store.mutateProject(projectID: pid, expectedRevision: revision, checks: checks, statements: statements)
+            if ["offset_phase","parallel_compression"].contains(kind) {
+                try RoutingGraph.validateDSPBindings(archive:store.projectArchive(projectID:pid),repoRoot:store.repoRoot,strictEffects:[rowID])
+            }
             return ["effectId": rowID, "effectType": kind, "revision": String(next), "persisted": "true"]
         }
     }
@@ -789,6 +796,7 @@ public actor AudioEngineBridge {
             }
             return try await self.db.requestTransaction(req) { store in
                 let next = try store.mutateProject(projectID: pid, expectedRevision: revision, statements: statements)
+                try RoutingGraph.validateDSPBindings(archive:store.projectArchive(projectID:pid),repoRoot:store.repoRoot,strictEffects:[])
                 return ["edgeId": id, "revision": String(next), "accepted": "true"]
             }
         }

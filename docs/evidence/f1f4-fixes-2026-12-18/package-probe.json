@@ -1,0 +1,13 @@
+{
+  "backend": {
+    "id": "rubberband",
+    "version": "4.0.0+automix.1",
+    "dspRevision": 3,
+    "binarySHA256": "8b25ab52ac3c6e021d2f9dfe1440848e57a80b5d09419acd700fdfe934cb6fe1",
+    "librarySHA256": "839adb10cc2008529962681460844bbbc46d699481d1f10cdd1aa7be2f16c32f"
+  },
+  "staticConstantDelta": 0.0,
+  "fixedPitchDelta": 0.200566828250885,
+  "path": "/usr/bin:/bin:/usr/sbin:/sbin",
+  "python": "/private/tmp/automix-f1f4-20261218/AutoMixStudio QA.app/Contents/Resources/Runtime/AudioEngine/.venv/bin/python"
+}

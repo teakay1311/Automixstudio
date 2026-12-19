@@ -52,6 +52,7 @@ public struct ArtboardRendererView: View {
              .a144_plosive_breath, .a145_dereverb:
             if let spec = EffectFixtures.byID[artboard] {
                 EffectEditorView(state: state, spec: spec, sidebarWidth: sidebarWidth)
+                    .id("\(state.liveProjectId ?? "none")|\(state.liveSelectedTrackID ?? "none")|\(state.liveSelectedEffectID ?? "none")|\(String(describing:state.currentRoute))")
             }
 
         // MARK: - Full-Workspace Settings (6 Core Tabs + Subviews)

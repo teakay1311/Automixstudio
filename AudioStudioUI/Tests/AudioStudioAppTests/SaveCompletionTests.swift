@@ -305,3 +305,23 @@ final class SaveCompletionTests: XCTestCase {
     }
 }
 #endif
+
+#if DEBUG
+extension SaveCompletionTests {
+    func testUndoRedoRenameRefreshesSidebarHeaderAndSelectedNameFromDatabase() async throws {
+        let (db,router,controller,state)=try await fixture()
+        let rename=await router.dispatch(IPCRequestEnvelope(command:"project.rename",projectId:"A",expectedRevision:0,idempotencyKey:UUID().uuidString,jsonPayload:["name":.string("B")]))
+        XCTAssertTrue(rename.ok)
+        controller.configureForTesting(router:router,db:db,projectID:"A",revision:1)
+        state.liveProjectId="A";state.liveProjectRevision=1;state.selectedProjectName="B"
+        state.liveProjects=[.init(id:"A",name:"B")]
+        for (command,expected) in [("edit.undo","A"),("edit.redo","B")] {
+            await controller.handleUICommand(command,state:state)
+            XCTAssertEqual(state.selectedProjectName,expected)
+            XCTAssertEqual(state.liveProjects.first { $0.id=="A" }?.name,expected)
+            let names=try await db.query("SELECT name FROM projects WHERE id='A'")
+            XCTAssertEqual(names,[[.text(expected)]])
+        }
+    }
+}
+#endif

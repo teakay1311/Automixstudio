@@ -69,11 +69,11 @@ public struct QueueWorkspaceView: View {
                         .padding(.leading, 12)
                     }
                     Spacer()
-                    let pauseLabel = (!StudioRenderEnvironment.isSnapshotMode && state.liveQueuePaused)
+                    let pauseLabel = (!StudioRenderEnvironment.isSnapshotMode && (state.liveQueuePaused || state.liveQueueNeedsReview))
                         ? StudioStrings.t("Tiếp tục tất cả", language: lang)
                         : StudioStrings.t("Tạm dừng tất cả", language: lang)
                     StudioButton(pauseLabel, kind: .secondary, width: 178, height: 36) {
-                        if !StudioRenderEnvironment.isSnapshotMode && state.liveQueuePaused {
+                        if !StudioRenderEnvironment.isSnapshotMode && (state.liveQueuePaused || state.liveQueueNeedsReview) {
                             state.liveQueuePaused = false
                             state.dispatchAction("queue.resume")
                             if case .paused = state.pluginBatchStatus {
@@ -92,6 +92,12 @@ public struct QueueWorkspaceView: View {
                     }
                 }
 
+                if !StudioRenderEnvironment.isSnapshotMode && displayedJobs.isEmpty {
+                    Text(state.t("Chưa có tác vụ trong hàng đợi.")).foregroundStyle(StudioColors.muted)
+                }
+                if !StudioRenderEnvironment.isSnapshotMode && state.liveQueueNeedsReview {
+                    Text(state.t("Tác vụ đang được giữ an toàn. Tiếp tục sẽ chạy lại từ đầu bằng DSP hiện tại.")).foregroundStyle(StudioColors.muted)
+                }
                 VStack(spacing: 0) {
                     ForEach(displayedJobs) { job in
                         let labels = rowLabels(job)
@@ -142,8 +148,9 @@ public struct QueueWorkspaceView: View {
                             }
                             if (StudioRenderEnvironment.isSnapshotMode && job.id == "job-summer-night")
                                 || (!StudioRenderEnvironment.isSnapshotMode && ["running", "preflight"].contains(job.runtimeState)) {
-                                let prog = StudioRenderEnvironment.isSnapshotMode ? 0.62 : (state.liveJobProgress > 0 ? state.liveJobProgress : 0.15)
-                                StudioProgressBar(progress: prog, height: 6)
+                                if StudioRenderEnvironment.isSnapshotMode { StudioProgressBar(progress:0.62,height:6) }
+                                else if let progress=state.liveJobProgressByID[job.id] { StudioProgressBar(progress:progress,height:6) }
+                                else { ProgressView().controlSize(.small) }
                             }
                         }
                         .padding(.vertical, 16)

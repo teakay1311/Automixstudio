@@ -1,0 +1,265 @@
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+....................................................ssssssssssssssssssss [ 84%]
+sss..................................................................... [ 90%]
+.............................................................F.FF....... [ 96%]
+...............................F...........                              [100%]
+=================================== FAILURES ===================================
+____________ test_plugin_probe_output_matches_plugin_domain_schema _____________
+
+tmp_path = PosixPath('/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-44/test_plugin_probe_output_match0')
+
+    def test_plugin_probe_output_matches_plugin_domain_schema(tmp_path):
+        fake_worker = tmp_path / "fake_worker.py"
+        fake_worker.write_text(
+            """#!/usr/bin/env python3
+    import json, os, struct, sys, mmap
+    from multiprocessing import shared_memory
+    
+    tok = os.environ.get("AUDIOSTUDIO_LAUNCH_TOKEN", "")
+    gain_norm = 0.5
+    
+    def read_f():
+        h = sys.stdin.buffer.read(4)
+        if not h or len(h) < 4: return None
+        (n,) = struct.unpack("<I", h)
+        return json.loads(sys.stdin.buffer.read(n).decode("utf-8"))
+    
+    def write_f(obj):
+        raw = json.dumps(obj).encode("utf-8")
+        sys.stdout.buffer.write(struct.pack("<I", len(raw)) + raw)
+        sys.stdout.buffer.flush()
+    
+    while True:
+        m = read_f()
+        if m is None: break
+        op = m.get("op")
+        r = {"ok": True, "seq": m.get("seq"), "launchToken": tok}
+        if op == "hello": r["version"] = "6.1"
+        elif op == "load": r.update({"name": "TestGain", "manufacturer": "Test", "format": "VST3", "numParameters": 1})
+        elif op == "prepare": r["latencySamples"] = 0
+        elif op == "readParams":
+            r["parameters"] = [{"index": 0, "nativeParamId": "0", "name": "Output Gain", "unit": "dB", "value": gain_norm, "normalized": gain_norm, "defaultValue": 0.5, "defaultNormalized": 0.5, "stepCount": 0, "automatable": True, "readOnly": False, "hidden": False, "meter": False}]
+        elif op == "setParams":
+            for it in m.get("params", []):
+                gain_norm = float(it.get("normalized", it.get("value", gain_norm)))
+        elif op == "getState": r["stateBase64"] = "AAAA"
+        elif op == "process":
+            shm = shared_memory.SharedMemory(name=m["shmName"].lstrip("/"))
+            ch = int(m["channels"]); fr = int(m["frames"]); kch = int(m.get("keyChannels", 0))
+            mb = ch * fr * 4; kb = kch * fr * 4
+            shm.buf[mb+kb:mb+kb+mb] = shm.buf[:mb]
+            shm.close()
+            r.update({"frames": fr, "channels": ch, "nonFiniteSamples": 0})
+        write_f(r)
+        if op == "shutdown": break
+    """,
+            encoding="utf-8",
+        )
+        fake_worker.chmod(0o755)
+        dummy_bundle = tmp_path / "TestGain.vst3"
+        dummy_bundle.write_bytes(b"fake-vst3-binary")
+    
+        res = probe_plugin_with_worker(
+            fake_worker,
+            str(dummy_bundle),
+            fmt="VST3",
+            installation_id="inst-plg-0001",
+            pluginval_hash="a" * 64,
+            pluginval_exit=0,
+        )
+>       assert res["ok"] is True
+E       assert False is True
+
+AudioEngine/tests/test_remediation_regressions.py:206: AssertionError
+_________ test_passthrough_plugin_rejected_for_compressor_and_limiter __________
+
+tmp_path = PosixPath('/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-44/test_passthrough_plugin_reject0')
+
+    def test_passthrough_plugin_rejected_for_compressor_and_limiter(tmp_path):
+        """H8: A pure passthrough plugin must NOT pass compressor or limiter capability recipes."""
+        fake_worker = tmp_path / "pass_worker.py"
+        fake_worker.write_text(
+            """#!/usr/bin/env python3
+    import json, os, struct, sys
+    from multiprocessing import shared_memory
+    tok = os.environ.get("AUDIOSTUDIO_LAUNCH_TOKEN", "")
+    params = {
+        "0": ("Threshold", 0.5), "1": ("Ratio", 0.5), "2": ("Attack", 0.5), "3": ("Release", 0.5),
+        "4": ("Ceiling", 0.5), "5": ("Input Gain", 0.5),
+    }
+    def read_f():
+        h = sys.stdin.buffer.read(4)
+        if not h or len(h) < 4: return None
+        (n,) = struct.unpack("<I", h)
+        return json.loads(sys.stdin.buffer.read(n).decode("utf-8"))
+    def write_f(obj):
+        raw = json.dumps(obj).encode("utf-8")
+        sys.stdout.buffer.write(struct.pack("<I", len(raw)) + raw)
+        sys.stdout.buffer.flush()
+    while True:
+        m = read_f()
+        if m is None: break
+        op = m.get("op")
+        r = {"ok": True, "seq": m.get("seq"), "launchToken": tok}
+        if op == "hello": r["version"] = "6.1"
+        elif op == "load": r.update({"name": "Passthrough", "manufacturer": "Test", "format": "VST3", "numParameters": len(params)})
+        elif op == "prepare": r["latencySamples"] = 0
+        elif op == "readParams":
+            r["parameters"] = [{"index": int(k), "nativeParamId": k, "name": v[0], "unit": "", "value": v[1], "normalized": v[1], "defaultValue": 0.5, "defaultNormalized": 0.5, "stepCount": 0, "automatable": True, "readOnly": False, "hidden": False, "meter": False} for k, v in params.items()]
+        elif op == "setParams":
+            for it in m.get("params", []):
+                k = str(it.get("nativeParamId"))
+                if k in params: params[k] = (params[k][0], float(it.get("normalized", 0.5)))
+        elif op == "getState": r["stateBase64"] = "AAAA"
+        elif op == "process":
+            shm = shared_memory.SharedMemory(name=m["shmName"].lstrip("/"))
+            ch = int(m["channels"]); fr = int(m["frames"]); kch = int(m.get("keyChannels", 0))
+            mb = ch * fr * 4; kb = kch * fr * 4
+            shm.buf[mb+kb:mb+kb+mb] = shm.buf[:mb]
+            shm.close()
+            r.update({"frames": fr, "channels": ch, "nonFiniteSamples": 0})
+        write_f(r)
+        if op == "shutdown": break
+    """,
+            encoding="utf-8",
+        )
+        fake_worker.chmod(0o755)
+        dummy_bundle = tmp_path / "Pass.vst3"
+        dummy_bundle.write_bytes(b"pass-bytes")
+        res = probe_plugin_with_worker(fake_worker, str(dummy_bundle), fmt="VST3", installation_id="inst-pass-1", pluginval_hash="b" * 64, pluginval_exit=0)
+>       caps = {c["effectType"]: c["state"] for c in res["profile"]["capabilities"]}
+                                                     ^^^^^^^^^^^^^^
+E       KeyError: 'profile'
+
+AudioEngine/tests/test_remediation_regressions.py:345: KeyError
+__________ test_process_plugin_node_sends_key_channels_for_sidechain ___________
+
+tmp_path = PosixPath('/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-44/test_process_plugin_node_sends0')
+
+    def test_process_plugin_node_sends_key_channels_for_sidechain(tmp_path):
+        """H6: process_plugin_node must pass keyChannels > 0 in prepare when key_pcm is provided."""
+        from AudioEngine.plugin_probe import process_plugin_node
+        record_file = tmp_path / "prepare.json"
+        fake_worker = tmp_path / "sc_worker.py"
+        fake_worker.write_text(
+            f"""#!/usr/bin/env python3
+    import json, os, struct, sys
+    from multiprocessing import shared_memory
+    tok = os.environ.get("AUDIOSTUDIO_LAUNCH_TOKEN", "")
+    def read_f():
+        h = sys.stdin.buffer.read(4)
+        if not h or len(h) < 4: return None
+        (n,) = struct.unpack("<I", h)
+        return json.loads(sys.stdin.buffer.read(n).decode("utf-8"))
+    def write_f(obj):
+        raw = json.dumps(obj).encode("utf-8")
+        sys.stdout.buffer.write(struct.pack("<I", len(raw)) + raw)
+        sys.stdout.buffer.flush()
+    while True:
+        m = read_f()
+        if m is None: break
+        op = m.get("op")
+        r = {{"ok": True, "seq": m.get("seq"), "launchToken": tok}}
+        if op == "hello": r["version"] = "6.1"
+        elif op == "load": r.update({{"name": "SC", "manufacturer": "Test", "format": "VST3", "numParameters": 0}})
+        elif op == "prepare":
+            open({str(record_file)!r}, "w").write(json.dumps(m))
+            r["latencySamples"] = 0
+        elif op == "process":
+            shm = shared_memory.SharedMemory(name=m["shmName"].lstrip("/"))
+            ch = int(m["channels"]); fr = int(m["frames"]); kch = int(m.get("keyChannels", 0))
+            mb = ch * fr * 4; kb = kch * fr * 4
+            shm.buf[mb+kb:mb+kb+mb] = shm.buf[:mb]
+            shm.close()
+            r.update({{"frames": fr, "channels": ch, "nonFiniteSamples": 0}})
+        write_f(r)
+        if op == "shutdown": break
+    """,
+            encoding="utf-8",
+        )
+        fake_worker.chmod(0o755)
+        sr = 48000
+        pcm = _sine(sr, 440.0, 0.05, 0.3)
+        key = _sine(sr, 100.0, 0.05, 0.5)
+>       out, lat = process_plugin_node(pcm, sr, fake_worker, str(tmp_path / "SC.vst3"), key_pcm=key)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+AudioEngine/tests/test_remediation_regressions.py:395: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+AudioEngine/plugin_probe.py:772: in process_plugin_node
+    proc_chunk, resp = client.process_shm(chunk, key_pcm=key_chunk)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/plugin_probe.py:318: in process_shm
+    self._audio_shm = shared_memory.SharedMemory(create=True, size=98304)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'NoneType' object has no attribute 'startswith'") raised in repr()] SharedMemory object at 0x10e45d950>
+name = '/psm_9191ecc3', create = True, size = 98304, track = True
+
+    def __init__(self, name=None, create=False, size=0, *, track=True):
+        if not size >= 0:
+            raise ValueError("'size' must be a positive integer")
+        if create:
+            self._flags = _O_CREX | os.O_RDWR
+            if size == 0:
+                raise ValueError("'size' must be a positive number different from zero")
+        if name is None and not self._flags & os.O_EXCL:
+            raise ValueError("'name' can only be None if create=True")
+    
+        self._track = track
+        if _USE_POSIX:
+    
+            # POSIX Shared Memory
+    
+            if name is None:
+                while True:
+                    name = _make_filename()
+                    try:
+>                       self._fd = _posixshmem.shm_open(
+                            name,
+                            self._flags,
+                            mode=self._mode
+                        )
+E                       PermissionError: [Errno 1] Operation not permitted: '/psm_9191ecc3'
+
+../../../.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/multiprocessing/shared_memory.py:95: PermissionError
+_________________ test_live_plugin_worker_posix_shm_roundtrip __________________
+
+    def test_live_plugin_worker_posix_shm_roundtrip() -> None:
+        worker = _find_plugin_worker()
+        if worker is None:
+            pytest.skip("PluginWorker binary not built yet")
+    
+        plugins = discover_plugins()
+        if not plugins:
+            pytest.skip("No VST3/AUv2 plugins installed on host")
+    
+        # Prefer a real effect plugin (e.g., Ozone 12 Equalizer VST3) rather than system codec AUs
+        preferred = [p for p in plugins if "Ozone 12 Equalizer" in p["name"]]
+        vst3 = [p for p in plugins if p["format"] == "VST3"]
+        target = preferred[0] if preferred else (vst3[0] if vst3 else plugins[0])
+        res = probe_plugin_with_worker(worker, target["locatorToken"], fmt=target["format"])
+>       assert res["ok"] is True, f"Probe failed: {res}"
+E       AssertionError: Probe failed: {'ok': False, 'quarantined': True, 'support': 'incompatible', 'error': "[Errno 1] Operation not permitted: '/psm_92466132'", 'scanEvents': [{'stage': 'hello', 'ok': True, 'elapsedMs': 27.9}, {'stage': 'load', 'ok': True, 'name': 'Ozone 12 Equalizer'}, {'stage': 'prepare', 'ok': True, 'latencySamples': 0}, {'stage': 'error', 'error': "[Errno 1] Operation not permitted: '/psm_92466132'"}]}
+E       assert False is True
+
+AudioEngine/tests/test_subsystem5.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED AudioEngine/tests/test_remediation_regressions.py::test_plugin_probe_output_matches_plugin_domain_schema
+FAILED AudioEngine/tests/test_remediation_regressions.py::test_passthrough_plugin_rejected_for_compressor_and_limiter
+FAILED AudioEngine/tests/test_remediation_regressions.py::test_process_plugin_node_sends_key_channels_for_sidechain
+FAILED AudioEngine/tests/test_subsystem5.py::test_live_plugin_worker_posix_shm_roundtrip
+4 failed, 1168 passed, 23 skipped in 88.96s (0:01:28)

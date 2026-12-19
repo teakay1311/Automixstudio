@@ -1,0 +1,876 @@
+--- before/AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift
++++ after/AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift
+@@ -2,6 +2,23 @@
+ 
+ /// The same native parameter/lock representation is used by snapshots and presets.
+ enum NativeEffectState {
++    /// Merge only parameters: callers that persist raw documents must keep their other fields intact.
++    static func mergedParameters(_ document: JSONValue, strictContainers: Bool = false) throws -> [String: JSONValue] {
++        if strictContainers, let modern = document["params"], modern.object == nil {
++            throw DatabaseError.invalidMutation("effect.invalidParameters")
++        }
++        var params = document["params"]?.object ?? [:]
++        if strictContainers, let legacy = document["paramsJson"], legacy != .null {
++            guard let raw = legacy.string, let decoded = try? JSONValue.decode(Data(raw.utf8)),
++                  let values = decoded.object else { throw DatabaseError.invalidMutation("effect.invalidParameters") }
++            params.merge(values) { current, _ in current }
++        } else if let raw = document["paramsJson"]?.string {
++            guard let legacy = try JSONValue.decode(Data(raw.utf8)).object else { throw DatabaseError.invalidMutation("effect.invalidParameters") }
++            params.merge(legacy) { current, _ in current }
++        }
++        return params
++    }
++
+     static func read(_ document: JSONValue, repoRoot: URL) throws -> [String: JSONValue] {
+         guard let kind = document["type"]?.string ?? document["effectType"]?.string ?? document["effectId"]?.string,
+               kind != "external_plugin" else { throw DatabaseError.invalidMutation("snapshot.pluginPinRequired") }
+@@ -12,11 +29,7 @@
+         let definitions = Dictionary(uniqueKeysWithValues: (definition["parameters"]?.array ?? []).compactMap { parameter in
+             parameter["id"]?.string.map { ($0, parameter) }
+         })
+-        var params = document["params"]?.object ?? [:]
+-        if let raw = document["paramsJson"]?.string {
+-            guard let legacy = try JSONValue.decode(Data(raw.utf8)).object else { throw DatabaseError.invalidMutation("effect.invalidParameters") }
+-            params.merge(legacy) { current, _ in current }
+-        }
++        var params = try mergedParameters(document, strictContainers: ["offset_phase", "parallel_compression"].contains(kind))
+         if let bands = document["bands"] { params["bands"] = bands }
+         func validate(_ patch: [String: JSONValue]) throws {
+             for (key, value) in patch {
+--- before/AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift
++++ after/AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift
+@@ -365,8 +365,11 @@
+         else { throw DatabaseError.scopeMismatch }
+         let kind = document["type"]?.string ?? document["effectType"]?.string ?? document["effectId"]?.string ?? inferredEffectType
+         let definitions = try parameterDefinitions(kind)
++        let preservesSourceParameters = req.command == "effect.setParams" && ["offset_phase", "parallel_compression"].contains(kind)
+         var parameters = document["params"]?.object ?? [:]
+-        if parameters.isEmpty, let raw = document["paramsJson"]?.string {
++        if preservesSourceParameters {
++            parameters = try NativeEffectState.mergedParameters(.object(document), strictContainers: true)
++        } else if parameters.isEmpty, let raw = document["paramsJson"]?.string {
+             guard let legacy = try JSONValue.decode(Data(raw.utf8)).object else { throw DatabaseError.integrityCheckFailed("Invalid effect parameters") }
+             parameters = legacy
+         }
+@@ -410,6 +413,7 @@
+                     guard !(globallyLocked || locks[key]?.bool == true) || parameters[key] == value else { throw DatabaseError.invalidMutation("effect.parameterLocked") }
+                     parameters[key] = value
+                 }
++                if preservesSourceParameters { try validateParameters(parameters, definitions: definitions) }
+                 document["params"] = .object(parameters); document.removeValue(forKey: "paramsJson")
+             }
+         case "effect.reset":
+--- before/AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
++++ after/AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
+@@ -44,6 +44,7 @@
+ public enum StudioStrings {
+     private static let enMap: [String: String] = [
+         "Không có": "None",
++        "Chưa xác minh nguồn": "Source not verified",
+         "Tác vụ đang được giữ an toàn. Tiếp tục sẽ chạy lại từ đầu bằng DSP hiện tại.": "This job is safely held. Resume will restart it with the current DSP.",
+         "Chưa có thông tin giấy phép.": "No license information yet.",
+         "Sắp xếp": "Reorder",
+@@ -793,6 +794,7 @@
+         "export.idConflict": "ID xuất đã được sử dụng.",
+         "export.failed": "Không xuất được file.",
+         "export.idempotencyConflict": "Yêu cầu xuất trùng ID nhưng khác nội dung.",
++        "effect.invalidParameters": "Không thể đọc đầy đủ thông số hiệu ứng. Chưa lưu thay đổi; dữ liệu gốc được giữ lại.",
+         "effect.invalidRegion": "Vùng âm thanh phải có điểm bắt đầu trước điểm kết thúc.",
+         "effect.regionOutsideTrack": "Vùng âm thanh nằm ngoài track.",
+         "effect.regionSelectionRequired": "Hãy chọn lại vùng âm thanh trước khi xử lý.",
+@@ -912,6 +914,7 @@
+         "export.idConflict": "This export ID is already used.",
+         "export.failed": "Could not export the file.",
+         "export.idempotencyConflict": "The export request ID was reused with different content.",
++        "effect.invalidParameters": "Could not read all effect parameters. Changes were not saved; original data was retained.",
+         "effect.invalidRegion": "The audio region must start before it ends.",
+         "effect.regionOutsideTrack": "The audio region is outside the track.",
+         "effect.regionSelectionRequired": "Select the audio region again before processing.",
+--- before/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
++++ after/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
+@@ -90,6 +90,7 @@
+     public var mode: String
+     public var params: [String: String]
+     public var nullParameterKeys: Set<String>
++    public var parameterReadError: String?
+     public var bands: [LiveEQBandItem]
+     public var nativeParameterNames: [String: String]
+     public var nativeReadOnlyParameters: Set<String>
+@@ -98,9 +99,10 @@
+     public var pluginRequired: Bool
+ 
+     public init(id: String, targetId: String, type: String, mode: String, params: [String: String] = [:], bands: [LiveEQBandItem] = [],
+-                nativeParameterNames: [String: String] = [:], nativeReadOnlyParameters: Set<String> = [], nativeParamLocks: Set<String> = [], pluginLocked: Bool = false, pluginRequired: Bool = false, nullParameterKeys: Set<String> = []) {
++                nativeParameterNames: [String: String] = [:], nativeReadOnlyParameters: Set<String> = [], nativeParamLocks: Set<String> = [], pluginLocked: Bool = false, pluginRequired: Bool = false, nullParameterKeys: Set<String> = [], parameterReadError: String? = nil) {
+         self.id = id; self.targetId = targetId; self.type = type; self.mode = mode; self.params = params; self.bands = bands
+         self.nullParameterKeys = nullParameterKeys
++        self.parameterReadError = parameterReadError
+         self.nativeParameterNames = nativeParameterNames; self.nativeReadOnlyParameters = nativeReadOnlyParameters
+         self.nativeParamLocks = nativeParamLocks; self.pluginLocked = pluginLocked; self.pluginRequired = pluginRequired
+     }
+@@ -976,7 +978,19 @@
+             let mode = (doc["mode"] as? String) ?? "manual"
+             var flatParams: [String: String] = [:]
+             var nullParameterKeys = Set<String>()
+-            if let pObj = doc["params"] as? [String: Any] {
++            var parameterReadError: String?
++            var parameters = doc["params"] as? [String: Any]
++            if ["offset_phase", "parallel_compression"].contains(effType) {
++                if doc["params"] != nil, parameters == nil { parameterReadError = "effect.invalidParameters" }
++                if let legacy = doc["paramsJson"], !(legacy is NSNull) {
++                    if let raw = legacy as? String,
++                       let decoded = try? JSONSerialization.jsonObject(with: Data(raw.utf8), options: .fragmentsAllowed),
++                       let values = decoded as? [String: Any] {
++                        parameters = (parameters ?? [:]).merging(values) { current, _ in current }
++                    } else { parameterReadError = "effect.invalidParameters" }
++                }
++            }
++            if let pObj = parameters {
+                 for (k, v) in pObj where k != "bands" {
+                     if let num = v as? NSNumber, CFGetTypeID(num) == CFBooleanGetTypeID() {
+                         flatParams[k] = num.boolValue ? "true" : "false"
+@@ -1026,7 +1040,7 @@
+             let mergedLocks = Set((pin["nativeParamLocks"] as? [String] ?? []) + (doc["paramLocks"] as? [String] ?? []) + (doc["locks"] as? [String:Bool] ?? [:]).filter { $0.value }.map(\.key))
+             return LiveEffectItem(id: eid, targetId: target, type: effType, mode: mode, params: flatParams, bands: parsedBands,
+                 nativeParameterNames: nativeNames, nativeReadOnlyParameters: nativeReadOnly,
+-                nativeParamLocks: mergedLocks, pluginLocked: pin["locked"] as? Bool == true || doc["locked"] as? Bool == true, pluginRequired: pin["required"] as? Bool == true, nullParameterKeys: nullParameterKeys)
++                nativeParamLocks: mergedLocks, pluginLocked: pin["locked"] as? Bool == true || doc["locked"] as? Bool == true, pluginRequired: pin["required"] as? Bool == true, nullParameterKeys: nullParameterKeys, parameterReadError: parameterReadError)
+         }
+         trackMuteStates = Dictionary(uniqueKeysWithValues: tracks.map { ($0.id, $0.muted) })
+         let trackIDs = Set(tracks.map(\.id))
+--- before/AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift
++++ after/AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift
+@@ -10,6 +10,13 @@
+     @State private var activeMode: String
+     @State private var activeBand = StudioRenderEnvironment.isSnapshotMode ? "Dải 2" : "Dải 1"
+     @State private var selectedBandID: String?
++    @State private var touchedSourceControls = Set<String>()
++    #if DEBUG
++    var onHydrateForTesting: ((EffectEditorView) -> Void)?
++    #endif
++
++    private var isSourceEditor: Bool { spec.id == .a87_phase || spec.id == .a90_parallel }
++
+     @State private var editedRegions = Set<String>()
+     @State private var liveSelectValues: [String: String] = [:]
+     @State private var sourceSelections: [String: EffectSourceSelection] = [:]
+@@ -110,6 +117,7 @@
+     private func hydrateFromPersistedEffect() {
+         guard !StudioRenderEnvironment.isSnapshotMode else { return }
+         editedRegions = []
++        touchedSourceControls = []
+         sourceSelections = [:]
+         if !variantPairs.isEmpty,
+            let kindCtrl = spec.controls.first(where: { EffectParamCodec.foldVietnamese($0.label) == "kieu" }) {
+@@ -225,6 +233,9 @@
+             if !(persistedEffect?.bands.contains { $0.id == selectedBandID } ?? false) { selectedBandID=persistedEffect?.bands.first?.id }
+             hydrateSelectedEQBandControls()
+         }
++        #if DEBUG
++        onHydrateForTesting?(self)
++        #endif
+     }
+ 
+     private func hydrateSelectedEQBandControls() {
+@@ -260,7 +271,36 @@
+         }
+     }
+ 
++    private func markTouched(_ control: EffectParamSpec) {
++        if isSourceEditor { touchedSourceControls.insert(scopedKey(for: control)) }
++    }
++
++    func setControlToggle(_ on: Bool, for control: EffectParamSpec) {
++        state.effectCheckboxValues[scopedKey(for: control)] = on
++        markTouched(control)
++    }
++
++    func setControlProgress(_ progress: CGFloat, for control: EffectParamSpec) {
++        state.effectSliderValues[scopedKey(for: control)] = progress
++        markTouched(control)
++    }
++
++    func selectSource(_ chosen: String, for control: EffectParamSpec) {
++        guard let selection = EffectSourceSelection.chosen(chosen, nodes: sourceNodes, none: state.t("Không có")) else { return }
++        sourceSelections[scopedKey(for: control)] = selection
++        markTouched(control)
++    }
++
++    func selectControlOption(_ chosen: String, for control: EffectParamSpec) {
++        liveSelectValues[scopedKey(for: control)] = chosen
++        markTouched(control)
++    }
++
+     func buildGroupedParamsJSON() -> [(groupID: String, effectID: String, json: String)] {
++        if isSourceEditor, let error = persistedEffect?.parameterReadError {
++            state.showError(error)
++            return []
++        }
+         var grouped = EffectParamCodec.buildGroupedParams(
+             spec: spec,
+             store: .shared,
+@@ -300,6 +340,17 @@
+                 grouped[group]?[key]=selection.foundation
+             }
+         }
++        // Existing source effects send only edits; the backend preserves the typed merged baseline.
++        if isSourceEditor {
++            for group in ["offset_phase", "parallel_compression"] where grouped[group] != nil && persistedEffect(forGroup: group) != nil {
++                let touchedParameters = Set(spec.controls.compactMap { control -> String? in
++                    guard touchedSourceControls.contains(scopedKey(for: control)),
++                          let resolved = resolveParameter(forLabel: control.label), resolved.groupID == group else { return nil }
++                    return resolved.entry.id
++                })
++                grouped[group] = grouped[group]?.filter { touchedParameters.contains($0.key) }
++            }
++        }
+         var results: [(groupID: String, effectID: String, json: String)] = []
+         let orderedKeys = grouped.keys.sorted { lhs, rhs in
+             if lhs == canonicalEffectType { return true }
+@@ -307,13 +358,77 @@
+             return lhs < rhs
+         }
+         for groupID in orderedKeys {
+-            guard let bag = grouped[groupID], !bag.isEmpty,
++            let allowsEmptyPatch = isSourceEditor && persistedEffect(forGroup: groupID) != nil && ["offset_phase", "parallel_compression"].contains(groupID)
++            guard let bag = grouped[groupID], !bag.isEmpty || allowsEmptyPatch,
+                   let data = try? JSONSerialization.data(withJSONObject: bag, options: [.sortedKeys]),
+                   let str = String(data: data, encoding: .utf8) else { continue }
+             let effId = persistedEffect(forGroup: groupID)?.id ?? groupID
+             results.append((groupID: groupID, effectID: effId, json: str))
+         }
+         return results
++    }
++
++    func saveParameters(pitchUnlocked: Bool = false, timingUnlocked: Bool = false) {
++        if !StudioRenderEnvironment.isSnapshotMode {
++            let preparedSourcePayloads = isSourceEditor ? buildGroupedParamsJSON() : nil
++            if let preparedSourcePayloads, preparedSourcePayloads.isEmpty { return }
++            // Disable any persisted active sibling variant BEFORE saving the active variant
++            // so liveSelectedEffectID stays anchored on the active variant.
++            if !variantPairs.isEmpty {
++                for pair in variantPairs where pair.groupID != activeCanonicalGroupID {
++                    if let oldEff = persistedEffect(forGroup: pair.groupID), oldEff.mode != "off" {
++                        state.dispatchAction("effect.setMode", payload: [
++                            "effectId": oldEff.id,
++                            "trackId": resolvedTargetID,
++                            "effectType": pair.groupID,
++                            "mode": "off",
++                        ])
++                    }
++                }
++            }
++            let groupedPayloads = preparedSourcePayloads ?? buildGroupedParamsJSON()
++            guard !groupedPayloads.isEmpty else { return }
++            for item in groupedPayloads {
++                var payload = [
++                    "effectId": item.effectID,
++                    "trackId": resolvedTargetID,
++                    "effectType": item.groupID,
++                    "paramsJson": item.json,
++                ]
++                if item.groupID == "parametric_eq", let bands = persistedEffect(forGroup: item.groupID)?.bands, !bands.isEmpty {
++                    let index = selectedBandIndex
++                    guard bands.indices.contains(index) else { state.toastMessage = state.t("Chọn dải EQ cần lưu."); return }
++                    payload["bandId"] = bands[index].id
++                }
++                state.dispatchAction("effect.setParams", payload: payload)
++            }
++            if spec.id == .a12_restoration,
++               let dcCtrl = spec.controls.first(where: { $0.kind == .toggle && StudioRegistryStore.shared.dspParameter(forArtboardID: spec.id, label: $0.label)?.entry.id == "dc_offset.cutoff" }) {
++                let dcOn = state.effectCheckboxValues[scopedKey(for: dcCtrl)] ?? EffectParamCodec.mapBoolean(dcCtrl.value)
++                state.dispatchAction("effect.setMode", payload: [
++                    "effectId": persistedEffect(forGroup: "dc_offset")?.id ?? "dc_offset",
++                    "trackId": resolvedTargetID,
++                    "effectType": "dc_offset",
++                    "mode": dcOn ? "manual" : "off",
++                ])
++            } else if spec.id == .a13_pitch_timing {
++                state.dispatchAction("effect.setMode", payload: [
++                    "effectId": persistedEffect(forGroup: "pitch")?.id ?? "pitch",
++                    "trackId": resolvedTargetID,
++                    "effectType": "pitch",
++                    "mode": pitchUnlocked ? "manual" : "off",
++                ])
++            } else if spec.id == .a88_timing {
++                state.dispatchAction("effect.setMode", payload: [
++                    "effectId": persistedEffect(forGroup: "timing")?.id ?? "timing",
++                    "trackId": resolvedTargetID,
++                    "effectType": "timing",
++                    "mode": timingUnlocked ? "manual" : "off",
++                ])
++            }
++        } else {
++            state.dispatchMockAction("effect.setParams", message: "Đã lưu thông số nháp cho \(spec.title)")
++        }
+     }
+ 
+     public var body: some View {
+@@ -430,7 +545,11 @@
+                                     let on = state.effectCheckboxValues[sliderKey] ?? EffectParamCodec.mapBoolean(param.value)
+                                     return on ? "Bật" : "Tắt"
+                                 case .select:
+-                                    if let selection=sourceSelections[sliderKey] { return selection.label(nodes:sourceNodes,none:state.t("Không có")) }
++                                    if let entry, ["offset_phase.source", "parallel_compression.source"].contains(entry.id) {
++                                        if persistedEffect?.parameterReadError != nil { return state.t("Chưa xác minh nguồn") }
++                                        let selection = sourceSelections[sliderKey] ?? EffectSourceSelection(effect: persistedEffect, parameter: entry.id)
++                                        return selection.label(nodes: sourceNodes, none: state.t("Không có"))
++                                    }
+                                     return liveSelectValues[sliderKey] ?? param.value
+                                 case .slider:
+                                     if let entry, let lo = entry.min, let hi = entry.max, let p = state.effectSliderValues[sliderKey] {
+@@ -457,7 +576,7 @@
+                                 sliderProgress: resolvedProgress,
+                                 options: StudioRenderEnvironment.isSnapshotMode ? [] : (isBandSelector ? bandChoices : ((entry?.id == "offset_phase.source" || entry?.id == "parallel_compression.source") ? [state.t("Không có")] + sourceNodes.map { "\($0.1) [\($0.0)]" } : EffectParamCodec.selectOptions(for:param,entry:entry,artboardID:spec.id,trackNames:state.liveTracks.map(\.name)))),
+                                 onToggle: { on in
+-                                    state.effectCheckboxValues[sliderKey] = on
++                                    setControlToggle(on, for: param)
+                                     if !StudioRenderEnvironment.isSnapshotMode && isPitchPermissionToggle && on {
+                                         let tr = state.liveTracks.first(where: { $0.id == resolvedTargetID }) ?? state.liveTracks.first
+                                         let startFrame = tr?.offsetFrames ?? 0
+@@ -484,17 +603,17 @@
+                                     }
+                                 },
+                                 onChangeProgress: { p in
+-                                    state.effectSliderValues[sliderKey] = p
++                                    setControlProgress(p, for: param)
+                                 },
+                                 onSelectOption: { chosen in
+                                     if let entry,["offset_phase.source","parallel_compression.source"].contains(entry.id) {
+-                                        if let selection=EffectSourceSelection.chosen(chosen,nodes:sourceNodes,none:state.t("Không có")) { sourceSelections[sliderKey]=selection }
++                                        selectSource(chosen, for: param)
+                                         return
+                                     }
+                                     if isBandSelector,let index=bandChoices.firstIndex(of:chosen),let bands=persistedEffect?.bands,bands.indices.contains(index) {
+                                         selectedBandID=bands[index].id;hydrateSelectedEQBandControls();return
+                                     }
+-                                    liveSelectValues[sliderKey] = chosen
++                                    selectControlOption(chosen, for: param)
+                                     if let entry,entry.reference == "routing_node" { editedRegions.insert((resolvedParam?.groupID ?? activeCanonicalGroupID)+".source") }
+                                     if let resolved = resolveParameter(forLabel:param.label), resolved.entry.reference == "region", resolved.entry.type == "object" { editedRegions.insert(resolved.groupID) }
+                                     if !StudioRenderEnvironment.isSnapshotMode && EffectParamCodec.foldVietnamese(param.label) == "kieu" {
+@@ -510,64 +629,7 @@
+                         HStack {
+                             Spacer()
+                             StudioButton("Lưu thông số", kind: .secondary, width: 182, height: 36) {
+-                                if !StudioRenderEnvironment.isSnapshotMode {
+-                                    // Disable any persisted active sibling variant BEFORE saving the active variant
+-                                    // so liveSelectedEffectID stays anchored on the active variant.
+-                                    if !variantPairs.isEmpty {
+-                                        for pair in variantPairs where pair.groupID != activeCanonicalGroupID {
+-                                            if let oldEff = persistedEffect(forGroup: pair.groupID), oldEff.mode != "off" {
+-                                                state.dispatchAction("effect.setMode", payload: [
+-                                                    "effectId": oldEff.id,
+-                                                    "trackId": resolvedTargetID,
+-                                                    "effectType": pair.groupID,
+-                                                    "mode": "off",
+-                                                ])
+-                                            }
+-                                        }
+-                                    }
+-                                    let groupedPayloads = buildGroupedParamsJSON()
+-                                    guard !groupedPayloads.isEmpty else { return }
+-                                    for item in groupedPayloads {
+-                                        var payload = [
+-                                            "effectId": item.effectID,
+-                                            "trackId": resolvedTargetID,
+-                                            "effectType": item.groupID,
+-                                            "paramsJson": item.json,
+-                                        ]
+-                                        if item.groupID == "parametric_eq", let bands = persistedEffect(forGroup: item.groupID)?.bands, !bands.isEmpty {
+-                                            let index = selectedBandIndex
+-                                            guard bands.indices.contains(index) else { state.toastMessage = state.t("Chọn dải EQ cần lưu."); return }
+-                                            payload["bandId"] = bands[index].id
+-                                        }
+-                                        state.dispatchAction("effect.setParams", payload: payload)
+-                                    }
+-                                    if spec.id == .a12_restoration,
+-                                       let dcCtrl = spec.controls.first(where: { $0.kind == .toggle && StudioRegistryStore.shared.dspParameter(forArtboardID: spec.id, label: $0.label)?.entry.id == "dc_offset.cutoff" }) {
+-                                        let dcOn = state.effectCheckboxValues[scopedKey(for: dcCtrl)] ?? EffectParamCodec.mapBoolean(dcCtrl.value)
+-                                        state.dispatchAction("effect.setMode", payload: [
+-                                            "effectId": persistedEffect(forGroup: "dc_offset")?.id ?? "dc_offset",
+-                                            "trackId": resolvedTargetID,
+-                                            "effectType": "dc_offset",
+-                                            "mode": dcOn ? "manual" : "off",
+-                                        ])
+-                                    } else if spec.id == .a13_pitch_timing {
+-                                        state.dispatchAction("effect.setMode", payload: [
+-                                            "effectId": persistedEffect(forGroup: "pitch")?.id ?? "pitch",
+-                                            "trackId": resolvedTargetID,
+-                                            "effectType": "pitch",
+-                                            "mode": pitchUnlocked ? "manual" : "off",
+-                                        ])
+-                                    } else if spec.id == .a88_timing {
+-                                        state.dispatchAction("effect.setMode", payload: [
+-                                            "effectId": persistedEffect(forGroup: "timing")?.id ?? "timing",
+-                                            "trackId": resolvedTargetID,
+-                                            "effectType": "timing",
+-                                            "mode": timingUnlocked ? "manual" : "off",
+-                                        ])
+-                                    }
+-                                } else {
+-                                    state.dispatchMockAction("effect.setParams", message: "Đã lưu thông số nháp cho \(spec.title)")
+-                                }
++                                saveParameters(pitchUnlocked: pitchUnlocked, timingUnlocked: timingUnlocked)
+                             }
+                         }
+                     }
+@@ -597,6 +659,8 @@
+         .onChange(of: contextEffects) { _, _ in hydrateFromPersistedEffect() }
+         .onChange(of: state.liveSelectedTrackID) { _, _ in hydrateFromPersistedEffect() }
+         .onChange(of: state.liveProjectId) { _, _ in hydrateFromPersistedEffect() }
++        .onChange(of: state.liveSelectedEffectID) { _, _ in if isSourceEditor { hydrateFromPersistedEffect() } }
++        .onChange(of: resolvedTargetID) { _, _ in if isSourceEditor { hydrateFromPersistedEffect() } }
+     }
+ 
+     @ViewBuilder
+--- before/AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift
++++ after/AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift
+@@ -1,4 +1,6 @@
+ import Foundation
++import AppKit
++import SwiftUI
+ import XCTest
+ import StudioFixtures
+ import StudioDesignSystem
+@@ -27,6 +29,37 @@
+         let track = try await db.query("SELECT id FROM tracks WHERE project_id='A'")
+         guard case .text(let id) = track.first?.first else { throw DatabaseError.integrityCheckFailed("test.trackMissing") }
+         return (db, router, root, id, try XCTUnwrap(imported.result?["revision"].flatMap(Int.init)))
++    }
++
++    func testMixedSourceSavePreservesUntouchedLegacyParameters() async throws {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent("automix-legacy-save-\(UUID().uuidString)")
++        let db = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
++        let router = try IPCCommandRouter(db: db, backupDirectory: root.appendingPathComponent("backups"))
++        let bridge = AudioEngineBridge(db: db)
++        await bridge.registerHandlers(on: router)
++        for kind in ["offset_phase", "parallel_compression"] {
++            let created = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: kind, idempotencyKey: UUID().uuidString, jsonPayload: ["name": .string(kind), "type": .string("multitrack")]))
++            XCTAssertTrue(created.ok)
++            let master = kind + "-master", target = kind + "-target", source = kind + "-key"
++            try await db.execute("INSERT INTO buses VALUES(?,?,NULL,?)", params: [.text(master), .text(kind), .text("{\"kind\":\"master\"}")])
++            for id in [target, source] { try await db.execute("INSERT INTO buses VALUES(?,?,?,?)", params: [.text(id), .text(kind), .text(master), .text("{\"kind\":\"group\"}")]) }
++            let legacy: [String: Any] = kind == "offset_phase"
++                ? [kind + ".source": source, kind + ".autoAlign": true]
++                : [kind + ".source": source, kind + ".knee": 4.123456789, kind + ".makeup": 2.3456789]
++            let changedKey = kind + (kind == "offset_phase" ? ".offsetFrames" : ".dryWet")
++            let baseline: JSONValue = .object(["type": .string(kind), "mode": .string("manual"), "params": .object([changedKey: .number(23.456789)]), "paramsJson": .string(try CanonicalJSON.serialize(legacy))])
++            try await db.execute("INSERT INTO effects VALUES(?,?,NULL,?,?)", params: [.text(kind), .text(kind), .text(target), .text(try CanonicalJSON.serialize(baseline.foundation))])
++            let response = await router.dispatch(IPCRequestEnvelope(command: "effect.setParams", projectId: kind, expectedRevision: 0, idempotencyKey: UUID().uuidString, jsonPayload: ["effectId": .string(kind), "params": .object([changedKey: .number(35)])]))
++            XCTAssertTrue(response.ok, response.error?.messageKey ?? "")
++            let rows = try await db.query("SELECT document FROM effects WHERE id=?", params: [.text(kind)])
++            guard case .text(let raw) = rows[0][0] else { return XCTFail("Missing effect") }
++            let saved = try JSONValue.decode(Data(raw.utf8))
++            XCTAssertEqual(saved["params"]?[kind + ".source"], .string(source))
++            for (key, value) in try JSONValue.decode(Data(CanonicalJSON.serialize(legacy).utf8)).object! {
++                XCTAssertEqual(saved["params"]?[key], value)
++            }
++            XCTAssertNil(saved["paramsJson"])
++        }
+     }
+ 
+     func testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks() async throws {
+@@ -47,9 +80,9 @@
+             let state=StudioUIState()
+             try state.hydrateLiveProject(id:"A",name:"QA",graphJSON:archive.json())
+             state.liveSelectedTrackID=track;state.liveSelectedEffectID=track+"::"+kind;state.currentRoute = .effectEditor(artboard)
+-            let editor=EffectEditorView(state:state,spec:try XCTUnwrap(EffectFixtures.byID[artboard]))
+-            let payload=try XCTUnwrap(editor.buildGroupedParamsJSON().first(where:{$0.groupID==kind}))
+-            XCTAssertEqual(try JSONValue.decode(Data(payload.json.utf8))[kind+".source"],.null)
++            let calls = try mountedSourceSave(state: state, artboard: artboard, edit: false)
++            let payload = (effectID: try XCTUnwrap(calls.first?.1["effectId"]), json: try XCTUnwrap(calls.first?.1["paramsJson"]))
++            XCTAssertEqual(try JSONValue.decode(Data(payload.json.utf8)), .object([:]))
+             let save=await router.dispatch(IPCRequestEnvelope(command:"effect.setParams",projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,
+                 jsonPayload:["effectId":.string(payload.effectID),"params":try JSONValue.decode(Data(payload.json.utf8))]))
+             XCTAssertTrue(save.ok,"\(String(describing:save.error))")
+@@ -448,3 +481,192 @@
+         let after=try await db.projectArchive(projectID:"A").json();XCTAssertEqual(after,before);XCTAssertNotEqual(current,before)
+     }
+ }
++
++extension PostReviewWorkflowTests {
++    private func mountedSourceSave(state: StudioUIState, artboard: ArtboardID, edit: Bool) throws -> [(String, [String: String])] {
++        let spec = try XCTUnwrap(EffectFixtures.byID[artboard])
++        var captured: EffectEditorView?
++        var editor = EffectEditorView(state: state, spec: spec)
++        editor.onHydrateForTesting = { captured = $0 }
++        let hosting = NSHostingView(rootView: editor.frame(width: 1440, height: 900))
++        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1440, height: 900), styleMask: [.borderless], backing: .buffered, defer: false)
++        window.isReleasedWhenClosed = false; window.contentView = hosting; window.orderBack(nil)
++        defer { window.close() }
++        hosting.layoutSubtreeIfNeeded(); RunLoop.current.run(until: Date().addingTimeInterval(0.08))
++        let mounted = try XCTUnwrap(captured)
++        if edit {
++            if artboard == .a87_phase {
++                mounted.setControlToggle(true, for: try XCTUnwrap(spec.controls.first { $0.label == "Tự căn phase" }))
++            } else {
++                mounted.setControlProgress(0.54, for: try XCTUnwrap(spec.controls.first { $0.label == "Threshold" }))
++            }
++        }
++        var calls: [(String, [String: String])] = []
++        state.liveCommandHandler = { calls.append(($0, $1)) }
++        mounted.saveParameters()
++        if edit, let qaRoot = ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"] {
++            let directory = URL(fileURLWithPath: qaRoot).appendingPathComponent("source-editor-smoke")
++            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++            hosting.layoutSubtreeIfNeeded()
++            let bitmap = try XCTUnwrap(hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds))
++            hosting.cacheDisplay(in: hosting.bounds, to: bitmap)
++            try XCTUnwrap(bitmap.representation(using: .png, properties: [:])).write(to: directory.appendingPathComponent(artboard.rawValue + ".png"))
++        }
++        return calls
++    }
++
++    func testMountedLegacyMixedModernSaveReopenSnapshotAndHistory() async throws {
++        let old = StudioRenderEnvironment.isSnapshotMode; StudioRenderEnvironment.isSnapshotMode = false
++        defer { StudioRenderEnvironment.isSnapshotMode = old }
++        let (db, router, root, track, initial) = try await fixture()
++        let sourceHash = try CanonicalJSON.sha256Hex(fileAt: root.appendingPathComponent("source.wav"))
++        let parent = try await db.query("SELECT bus_id,asset_id FROM tracks WHERE id=?", params: [.text(track)])
++        guard case .text(let bus) = parent[0][0], case .text(let asset) = parent[0][1] else { return XCTFail("Fixture missing") }
++        try await db.execute("INSERT INTO tracks VALUES('legacy-detector','A',?,?,'{\"role\":\"backing_vocal\",\"name\":\"Detector\"}')", params: [.text(asset), .text(bus)])
++        _ = try await db.enqueueRender(IPCRequestEnvelope(command: "processing.start", projectId: "A", expectedRevision: initial), intentJSON: nil)
++        let frozen = try await db.query("SELECT hash,document FROM snapshots ORDER BY hash")
++        let otherProject = try await db.projectArchive(projectID: "B")
++        var revision = initial
++        var observations: [[String: Any]] = []
++        for (kind, artboard) in [("offset_phase", ArtboardID.a87_phase), ("parallel_compression", .a90_parallel)] {
++            let id = "legacy-" + kind, key = kind + ".source"
++            let baseline: [String: JSONValue] = kind == "offset_phase"
++                ? [key: .string("legacy-detector"), kind + ".offsetFrames": .number(23.456789), kind + ".polarity": .string("invert_left")]
++                : [key: .string("legacy-detector"), kind + ".threshold": .number(-23.456789), kind + ".attack": .number(13.23456789), kind + ".knee": .number(4.123456789), kind + ".makeup": .number(2.3456789)]
++            for storage in ["legacy", "mixed", "modern"] {
++                var document: [String: JSONValue] = ["id": .string(id), "type": .string(kind), "mode": .string("manual"), "locked": .string("false"), "locks": .object([key: .bool(true)]), "paramLocks": .array([.string(key)])]
++                if storage == "modern" { document["params"] = .object(baseline) }
++                else {
++                    document["paramsJson"] = .string(try CanonicalJSON.serialize(JSONValue.object(baseline).foundation))
++                    if storage == "mixed" {
++                        let modernKey = kind == "offset_phase" ? kind + ".offsetFrames" : kind + ".attack"
++                        document["params"] = .object([modernKey: baseline[modernKey]!])
++                    }
++                }
++                try await db.execute("DELETE FROM effects WHERE id=?", params: [.text(id)])
++                let raw = try CanonicalJSON.serialize(JSONValue.object(document).foundation)
++                try await db.execute("INSERT INTO effects VALUES(?,'A',?,NULL,?)", params: [.text(id), .text(track), .text(raw)])
++                let before = try await db.projectArchive(projectID: "A")
++                try RoutingGraph.validateDSPBindings(archive: before)
++                let state = StudioUIState()
++                try state.hydrateLiveProject(id: "A", name: "QA", graphJSON: before.json())
++                state.liveSelectedTrackID = track; state.liveSelectedEffectID = id; state.currentRoute = .effectEditor(artboard)
++                XCTAssertEqual(state.liveEffects.first(where: { $0.id == id })?.params[key], "legacy-detector")
++                let calls = try mountedSourceSave(state: state, artboard: artboard, edit: true)
++                XCTAssertEqual(calls.count, 1); XCTAssertEqual(calls.first?.0, "effect.setParams")
++                let patch = try JSONValue.decode(Data(XCTUnwrap(calls.first?.1["paramsJson"]).utf8))
++                XCTAssertNil(patch[key], "Untouched source must stay out of the PATCH")
++                XCTAssertEqual(patch.object?.count, 1)
++                let save = await router.dispatch(IPCRequestEnvelope(command: "effect.setParams", projectId: "A", expectedRevision: revision, idempotencyKey: UUID().uuidString, jsonPayload: ["effectId": .string(id), "params": patch]))
++                XCTAssertTrue(save.ok, save.error?.messageKey ?? "")
++                revision = try XCTUnwrap(save.result?["revision"].flatMap(Int.init))
++                let reopened = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
++                let rows = try await reopened.query("SELECT document FROM effects WHERE id=?", params: [.text(id)])
++                guard case .text(let savedRaw) = rows[0][0] else { return XCTFail("Effect missing") }
++                let saved = try JSONValue.decode(Data(savedRaw.utf8))
++                var expected = baseline; expected.merge(patch.object!) { _, patch in patch }
++                XCTAssertEqual(saved["params"], .object(expected)); XCTAssertNil(saved["paramsJson"])
++                for field in ["id", "type", "mode", "locked", "locks", "paramLocks"] { XCTAssertEqual(saved[field], document[field]) }
++                let archive = try await reopened.projectArchive(projectID: "A")
++                let snapshot = try ProjectSnapshot.build(archive: archive, intentJSON: nil)
++                let effect = try JSONValue.decode(Data(snapshot.json.utf8))["effects"]?.array?.first { $0["id"] == .string(id) }
++                XCTAssertEqual(effect?["params"], .object(expected))
++                let presetIntent = try await db.projectIntent(projectID: "A").intent
++                let preset = await router.dispatch(IPCRequestEnvelope(command: "preset.save", projectId: "A", expectedRevision: revision, idempotencyKey: UUID().uuidString, jsonPayload: ["name": .string("legacy-" + kind + "-" + storage), "intent": presetIntent]))
++                XCTAssertTrue(preset.ok, preset.error?.messageKey ?? "")
++                let presetRows = try await db.query("SELECT document FROM presets WHERE id=?", params: [.text(try XCTUnwrap(preset.result?["id"]))])
++                guard case .text(let presetRaw) = presetRows[0][0] else { return XCTFail("Preset missing") }
++                let presetEffect = try JSONValue.decode(Data(presetRaw.utf8))["roleParams"]?["targets"]?.array?.flatMap { $0["effects"]?.array ?? [] }.first { $0["id"] == .string(id) }
++                XCTAssertEqual(presetEffect?["params"], .object(expected))
++                try state.hydrateLiveProject(id: "A", name: "QA", graphJSON: archive.json())
++                XCTAssertEqual(state.liveEffects.first(where: { $0.id == id })?.params[key], "legacy-detector")
++                let noOp = try mountedSourceSave(state: state, artboard: artboard, edit: false)
++                XCTAssertEqual(noOp.first?.1["paramsJson"], "{}")
++                // Undo restores the exact legacy/mixed raw document; redo restores all merged values.
++                _ = try await db.moveDraftHistory(projectID: "A", expectedRevision: revision, redo: false); revision += 1
++                let undo = try await db.query("SELECT document FROM effects WHERE id=?", params: [.text(id)])
++                XCTAssertEqual(undo.first?.first, .text(raw))
++                _ = try await db.moveDraftHistory(projectID: "A", expectedRevision: revision, redo: true); revision += 1
++                let redo = try await db.query("SELECT document FROM effects WHERE id=?", params: [.text(id)])
++                XCTAssertEqual(redo, rows)
++                observations.append(["storage": storage, "kind": kind, "source": "legacy-detector", "patch": patch.foundation, "preservedKeys": expected.keys.sorted(), "saveReopenSnapshotPresetUndoRedo": true])
++            }
++        }
++        let frozenAfter = try await db.query("SELECT hash,document FROM snapshots ORDER BY hash")
++        XCTAssertEqual(frozenAfter, frozen)
++        let otherAfter = try await db.projectArchive(projectID: "B"); XCTAssertEqual(otherAfter.tables, otherProject.tables)
++        XCTAssertEqual(try CanonicalJSON.sha256Hex(fileAt: root.appendingPathComponent("source.wav")), sourceHash)
++        let integrity = try await db.query("PRAGMA integrity_check"), foreignKeys = try await db.query("PRAGMA foreign_key_check")
++        XCTAssertEqual(integrity, [[.text("ok")]]); XCTAssertTrue(foreignKeys.isEmpty)
++        let evidence = URL(fileURLWithPath: ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"] ?? root.path).appendingPathComponent("legacy-save-matrix.json")
++        try FileManager.default.createDirectory(at: evidence.deletingLastPathComponent(), withIntermediateDirectories: true)
++        try JSONSerialization.data(withJSONObject: ["cases": observations, "sourceHash": sourceHash, "qaDatabase": root.appendingPathComponent("studio.sqlite").path, "integrity": "ok", "foreignKeyCount": foreignKeys.count], options: [.sortedKeys, .prettyPrinted]).write(to: evidence)
++        print("LEGACY_SAVE_MATRIX 6/6 Save/reopen/snapshot/preset/undo/redo sourceHash=unchanged integrity=ok foreignKeys=0")
++    }
++
++    func testSourceSaveRejectsMalformedLegacyLocksConflictsAndCyclesAtomically() async throws {
++        let (db, router, _, track, initial) = try await fixture()
++        let busRows = try await db.query("SELECT bus_id FROM tracks WHERE id=?", params: [.text(track)])
++        guard case .text(let bus) = busRows[0][0] else { return XCTFail("Bus missing") }
++        try await db.execute("INSERT INTO buses VALUES('null','A',?,'{\"kind\":\"group\"}')", params: [.text(bus)])
++        var revision = initial
++        for kind in ["offset_phase", "parallel_compression"] {
++            let id = "guard-" + kind, key = kind + ".source"
++            let valid: [String: JSONValue] = ["type": .string(kind), "mode": .string("manual"), "paramsJson": .string(try CanonicalJSON.serialize([key: NSNull()])), "locks": .object([key: .bool(true)]), "paramLocks": .array([.string(key)])]
++            func seed(_ fields: [String: JSONValue]) async throws {
++                try await db.execute("DELETE FROM effects WHERE id=?", params: [.text(id)])
++                try await db.execute("INSERT INTO effects VALUES(?,'A',?,NULL,?)", params: [.text(id), .text(track), .text(try CanonicalJSON.serialize(JSONValue.object(fields).foundation))])
++            }
++            func request(_ patch: [String: JSONValue], expected: Int? = nil) -> IPCRequestEnvelope {
++                IPCRequestEnvelope(command: "effect.setParams", projectId: "A", expectedRevision: expected ?? revision, idempotencyKey: UUID().uuidString, jsonPayload: ["effectId": .string(id), "params": .object(patch)])
++            }
++            for modernSource in [JSONValue.null, .string("null")] {
++                var mixed = valid
++                mixed["paramsJson"] = .string(try CanonicalJSON.serialize([key: (modernSource == .null ? JSONValue.string("null") : .null).foundation]))
++                mixed["params"] = .object([key: modernSource])
++                try await seed(mixed)
++                let save = await router.dispatch(request([:]))
++                XCTAssertTrue(save.ok, save.error?.messageKey ?? "")
++                revision = try XCTUnwrap(save.result?["revision"].flatMap(Int.init))
++                let rows = try await db.query("SELECT document FROM effects WHERE id=?", params: [.text(id)])
++                guard case .text(let raw) = rows[0][0] else { return XCTFail("Effect missing") }
++                XCTAssertEqual(try JSONValue.decode(Data(raw.utf8))["params"]?[key], modernSource)
++            }
++            var badDocuments: [[String: JSONValue]] = []
++            for legacy in [JSONValue.string("null"), .string("[]"), .string("3"), .string("true"), .string(""), .string(" "), .string("{"), .object([:]), .bool(false)] {
++                var fields = valid; fields["paramsJson"] = legacy; fields["params"] = .object([key: .null]); badDocuments.append(fields)
++            }
++            for modern in [JSONValue.null, .array([]), .string("{}"), .bool(false)] {
++                var fields = valid; fields["params"] = modern; badDocuments.append(fields)
++            }
++            for fields in badDocuments {
++                try await seed(fields)
++                let before = try await db.projectArchive(projectID: "A").json(), history = await db.draftHistory(projectID: "A")
++                let result = await router.dispatch(request([:]))
++                XCTAssertFalse(result.ok); XCTAssertEqual(result.error?.messageKey, "effect.invalidParameters")
++                let after = try await db.projectArchive(projectID: "A").json(), afterHistory = await db.draftHistory(projectID: "A")
++                XCTAssertEqual(after, before); XCTAssertEqual(afterHistory.undo, history.undo); XCTAssertEqual(afterHistory.redo, history.redo)
++            }
++            try await seed(valid)
++            let same = await router.dispatch(request([key: .null]))
++            XCTAssertTrue(same.ok, same.error?.messageKey ?? ""); revision = try XCTUnwrap(same.result?["revision"].flatMap(Int.init))
++            let before = try await db.projectArchive(projectID: "A").json(), history = await db.draftHistory(projectID: "A")
++            let locked = await router.dispatch(request([key: .string("missing")]))
++            XCTAssertFalse(locked.ok); XCTAssertEqual(locked.error?.messageKey, "effect.parameterLocked")
++            let conflict = await router.dispatch(request([:], expected: revision - 1))
++            XCTAssertFalse(conflict.ok)
++            let after = try await db.projectArchive(projectID: "A").json(), afterHistory = await db.draftHistory(projectID: "A")
++            XCTAssertEqual(after, before); XCTAssertEqual(afterHistory.undo, history.undo); XCTAssertEqual(afterHistory.redo, history.redo)
++            var unlocked = valid; unlocked.removeValue(forKey: "locks"); unlocked.removeValue(forKey: "paramLocks")
++            try await seed(unlocked)
++            for source in ["missing", track, bus] {
++                let before = try await db.projectArchive(projectID: "A").json(), history = await db.draftHistory(projectID: "A")
++                let result = await router.dispatch(request([key: .string(source)]))
++                XCTAssertFalse(result.ok, "Deleted, self, downstream source must be rejected")
++                let after = try await db.projectArchive(projectID: "A").json(), afterHistory = await db.draftHistory(projectID: "A")
++                XCTAssertEqual(after, before); XCTAssertEqual(afterHistory.undo, history.undo); XCTAssertEqual(afterHistory.redo, history.redo)
++            }
++        }
++        print("LEGACY_SAVE_GUARDS malformed=26 locked=2 conflict=2 sourceOrCycle=6 allAtomic=true")
++    }
++}
+--- before/AudioStudioUI/Tests/StudioBackendTests/ResidualBoundaryTests.swift
++++ after/AudioStudioUI/Tests/StudioBackendTests/ResidualBoundaryTests.swift
+@@ -4,6 +4,41 @@
+ @testable import StudioBackend
+ 
+ final class ResidualBoundaryTests: XCTestCase {
++    func testSourceParameterMergeContractAndRawLayout() throws {
++        let root = RegistryLoader.locateRepoRoot()
++        for kind in ["offset_phase", "parallel_compression"] {
++            let key = kind + ".source"
++            func document(_ legacy: JSONValue?, modern: JSONValue? = nil) -> JSONValue {
++                var fields: [String: JSONValue] = ["type": .string(kind)]
++                fields["paramsJson"] = legacy; fields["params"] = modern
++                return .object(fields)
++            }
++            for legacy in [nil, JSONValue.null, .string("{}")] {
++                XCTAssertEqual(try NativeEffectState.mergedParameters(document(legacy), strictContainers: true), [:])
++                XCTAssertNoThrow(try NativeEffectState.read(document(legacy), repoRoot: root))
++            }
++            for source in [JSONValue.null, .string("null"), .string("key")] {
++                let legacy = JSONValue.string(try CanonicalJSON.serialize([key: source.foundation]))
++                XCTAssertEqual(try NativeEffectState.mergedParameters(document(legacy), strictContainers: true)[key], source)
++                for modern in [JSONValue.null, .string("modern")] {
++                    XCTAssertEqual(try NativeEffectState.mergedParameters(document(legacy, modern: .object([key: modern])), strictContainers: true)[key], modern)
++                }
++            }
++            for legacy in [JSONValue.string("null"), .string("[]"), .string("1"), .string("true"), .string(""), .string("  "), .string("{"), .array([]), .object([:]), .bool(false), .integer(3)] {
++                XCTAssertThrowsError(try NativeEffectState.read(document(legacy, modern: .object([key: .null])), repoRoot: root)) {
++                    XCTAssertEqual($0.localizedDescription, "effect.invalidParameters")
++                }
++            }
++            for modern in [JSONValue.null, .string("{}"), .array([]), .bool(false)] {
++                XCTAssertThrowsError(try NativeEffectState.mergedParameters(document(.null, modern: modern), strictContainers: true))
++            }
++        }
++        // Merge-only must never inject EQ bands or normalize root state into raw params.
++        let eq: JSONValue = .object(["type": .string("parametric_eq"), "params": .object([:]), "bands": .array([])])
++        XCTAssertNil(try NativeEffectState.mergedParameters(eq)["bands"])
++        XCTAssertEqual(try NativeEffectState.read(eq, repoRoot: root)["params"]?["bands"], .array([]))
++    }
++
+     func testLegacyDSPSourceUsesCanonicalParamsAndStrictness() throws {
+         for kind in ["offset_phase", "parallel_compression"] {
+             func archive(_ source: String?, mode: String = "manual", modern: JSONValue? = nil) throws -> ProjectArchive {
+--- before/AudioStudioUI/Tests/StudioUITests/ResidualWorkflowTests.swift
++++ after/AudioStudioUI/Tests/StudioUITests/ResidualWorkflowTests.swift
+@@ -1,10 +1,131 @@
+ import Foundation
++import AppKit
++import SwiftUI
+ import XCTest
+ import StudioDesignSystem
+ import StudioFixtures
+ @testable import StudioScreens
+ 
+ @MainActor final class ResidualWorkflowTests: XCTestCase {
++    func testLegacyAndMixedSourceHydrateWithoutLosingNullIdentity() throws {
++        let state = StudioUIState()
++        for kind in ["offset_phase", "parallel_compression"] {
++            for source in [NSNull(), "null", "key"] as [Any] {
++                for mixed in [false, true] {
++                    let key = kind + ".source"
++                    let legacy = String(decoding: try JSONSerialization.data(withJSONObject: [key: source]), as: UTF8.self)
++                    var document: [String: Any] = ["type": kind, "paramsJson": legacy]
++                    if mixed { document["params"] = [kind + ".dryWet": 23.456789] }
++                    let graph: [String: Any] = ["projects": [["id": "A", "sample_rate": 48000, "revision": 0, "document": "{}"]], "effects": [["id": "fx", "target_track_id": "track", "document": String(decoding: try JSONSerialization.data(withJSONObject: document), as: UTF8.self)]]]
++                    try state.hydrateLiveProject(id: "A", name: "QA", graphJSON: String(decoding: try JSONSerialization.data(withJSONObject: graph), as: UTF8.self))
++                    let effect = try XCTUnwrap(state.liveEffects.first)
++                    XCTAssertEqual(effect.nullParameterKeys.contains(key), source is NSNull)
++                    if let source = source as? String { XCTAssertEqual(effect.params[key], source) }
++                }
++            }
++        }
++    }
++
++    func testMalformedSourceDocumentsBlockSaveAndReplaceReadMetadata() throws {
++        let old = StudioRenderEnvironment.isSnapshotMode; StudioRenderEnvironment.isSnapshotMode = false
++        defer { StudioRenderEnvironment.isSnapshotMode = old }
++        let state = StudioUIState()
++        for (kind, artboard) in [("offset_phase", ArtboardID.a87_phase), ("parallel_compression", .a90_parallel)] {
++            for legacy in ["null", "[]", "3", "true", "", "  ", "{", [String: String](), false] as [Any] {
++                var calls = 0; state.liveCommandHandler = { _, _ in calls += 1 }
++                let document: [String: Any] = ["type": kind, "params": [kind + ".source": "key"], "paramsJson": legacy]
++                let graph: [String: Any] = ["projects": [["id": "A", "sample_rate": 48000, "revision": 0, "document": "{}"]], "effects": [["id": "fx", "target_track_id": "track", "document": String(decoding: try JSONSerialization.data(withJSONObject: document), as: UTF8.self)]]]
++                try state.hydrateLiveProject(id: "A", name: "QA", graphJSON: String(decoding: try JSONSerialization.data(withJSONObject: graph), as: UTF8.self))
++                state.liveSelectedTrackID = "track"; state.liveSelectedEffectID = "fx"; state.currentRoute = .effectEditor(artboard)
++                XCTAssertEqual(state.liveEffects.first?.parameterReadError, "effect.invalidParameters")
++                EffectEditorView(state: state, spec: try XCTUnwrap(EffectFixtures.byID[artboard])).saveParameters()
++                XCTAssertEqual(calls, 0)
++                XCTAssertNotNil(state.toastMessage)
++                XCTAssertEqual(state.liveEffects.first?.params[kind + ".source"], "key")
++            }
++            for legacy in [NSNull(), "{}"] as [Any] {
++                let document: [String: Any] = ["type": kind, "paramsJson": legacy]
++                let graph: [String: Any] = ["projects": [["id": "B", "sample_rate": 48000, "revision": 0, "document": "{}"]], "effects": [["id": "fx", "target_track_id": "track", "document": String(decoding: try JSONSerialization.data(withJSONObject: document), as: UTF8.self)]]]
++                try state.hydrateLiveProject(id: "B", name: "QA", graphJSON: String(decoding: try JSONSerialization.data(withJSONObject: graph), as: UTF8.self))
++                XCTAssertNil(state.liveEffects.first?.parameterReadError)
++            }
++        }
++        // Modern values win by presence, including JSON null and the literal ID "null".
++        for modern in [NSNull(), "null"] as [Any] {
++            let document: [String: Any] = ["type": "offset_phase", "paramsJson": "{\"offset_phase.source\":\"key\"}", "params": ["offset_phase.source": modern]]
++            let graph: [String: Any] = ["projects": [["id": "A", "document": "{}"]], "effects": [["id": "fx", "target_track_id": "track", "document": String(decoding: try JSONSerialization.data(withJSONObject: document), as: UTF8.self)]]]
++            try state.hydrateLiveProject(id: "A", name: "QA", graphJSON: String(decoding: try JSONSerialization.data(withJSONObject: graph), as: UTF8.self))
++            let effect = try XCTUnwrap(state.liveEffects.first)
++            XCTAssertEqual(EffectSourceSelection(effect: effect, parameter: "offset_phase.source"), modern is NSNull ? .none : .node("null"))
++        }
++        for language in [StudioLanguage.vi, .en] {
++            XCTAssertNotEqual(StudioStrings.localizeError("effect.invalidParameters", language: language), "effect.invalidParameters")
++        }
++        XCTAssertEqual(StudioStrings.t("Chưa xác minh nguồn", language: .en), "Source not verified")
++    }
++
++    func testMountedSourceEditorTracksOnlyUserChangesAndResetsContext() throws {
++        let old = StudioRenderEnvironment.isSnapshotMode; StudioRenderEnvironment.isSnapshotMode = false
++        defer { StudioRenderEnvironment.isSnapshotMode = old }
++        for (kind, artboard) in [("offset_phase", ArtboardID.a87_phase), ("parallel_compression", .a90_parallel)] {
++            let state = StudioUIState(); state.liveProjectId = "A"
++            state.liveSelectedTrackID = "track"; state.liveSelectedEffectID = "fx"; state.currentRoute = .effectEditor(artboard)
++            state.liveTracks = ["track", "key", "null"].map { LiveTrackItem(id: $0, assetId: "asset", name: $0, path: "", role: "other", durationSec: 1) }
++            state.liveEffects = [LiveEffectItem(id: "fx", targetId: "track", type: kind, mode: "manual", params: [kind + ".source": "key"])]
++            let spec = try XCTUnwrap(EffectFixtures.byID[artboard])
++            var captured: EffectEditorView?
++            var editor = EffectEditorView(state: state, spec: spec)
++            editor.onHydrateForTesting = { captured = $0 }
++            let hosting = NSHostingView(rootView: editor.frame(width: 1440, height: 900))
++            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1440, height: 900), styleMask: [.borderless], backing: .buffered, defer: false)
++            window.isReleasedWhenClosed = false; window.contentView = hosting; window.orderBack(nil)
++            defer { window.close() }
++            func pump() { hosting.layoutSubtreeIfNeeded(); RunLoop.current.run(until: Date().addingTimeInterval(0.08)) }
++            func patch() throws -> [String: Any] {
++                let payload = try XCTUnwrap(captured).buildGroupedParamsJSON()
++                return try XCTUnwrap(JSONSerialization.jsonObject(with: Data(XCTUnwrap(payload.first).json.utf8)) as? [String: Any])
++            }
++            pump()
++            XCTAssertTrue(try patch().isEmpty, "Hydrate must not mark controls touched")
++            var calls: [(String, [String: String])] = []
++            state.liveCommandHandler = { calls.append(($0, $1)) }
++            try XCTUnwrap(captured).saveParameters()
++            XCTAssertEqual(calls.count, 1); XCTAssertEqual(calls[0].0, "effect.setParams"); XCTAssertEqual(calls[0].1["paramsJson"], "{}")
++            let slider = try XCTUnwrap(spec.controls.first { $0.kind == .slider })
++            try XCTUnwrap(captured).setControlProgress(0.54, for: slider)
++            let sliderKey = try XCTUnwrap(StudioRegistryStore.shared.dspParameter(forArtboardID: artboard, label: slider.label)?.entry.id)
++            XCTAssertEqual(Set(try patch().keys), [sliderKey])
++            if kind == "offset_phase" {
++                let toggle = try XCTUnwrap(spec.controls.first { $0.label == "Tự căn phase" })
++                try XCTUnwrap(captured).setControlToggle(true, for: toggle)
++                let select = try XCTUnwrap(spec.controls.first { $0.label == "Polarity" })
++                try XCTUnwrap(captured).selectControlOption("invert_all", for: select)
++                XCTAssertEqual(try patch()[kind + ".autoAlign"] as? Bool, true)
++                XCTAssertEqual(try patch()[kind + ".polarity"] as? String, "invert_all")
++            }
++            let source = try XCTUnwrap(spec.controls.first { StudioRegistryStore.shared.dspParameter(forArtboardID: artboard, label: $0.label)?.entry.id == kind + ".source" })
++            try XCTUnwrap(captured).selectSource("not an option", for: source)
++            XCTAssertNil(try patch()[kind + ".source"])
++            try XCTUnwrap(captured).selectSource("Không có", for: source)
++            XCTAssertTrue(try patch()[kind + ".source"] is NSNull)
++            try XCTUnwrap(captured).selectSource("null [null]", for: source)
++            XCTAssertEqual(try patch()[kind + ".source"] as? String, "null")
++            let beforeLanguage = try JSONSerialization.data(withJSONObject: patch(), options: .sortedKeys)
++            state.language = .en; pump(); state.language = .vi; pump()
++            XCTAssertEqual(try JSONSerialization.data(withJSONObject: patch(), options: .sortedKeys), beforeLanguage)
++            calls = []; try XCTUnwrap(captured).saveParameters()
++            XCTAssertEqual(calls.count, 1)
++            XCTAssertEqual(try JSONSerialization.data(withJSONObject: JSONSerialization.jsonObject(with: Data(XCTUnwrap(calls.first?.1["paramsJson"]).utf8)), options: .sortedKeys), beforeLanguage)
++            // A same-type effect selection, then target/project reload, must discard old touched keys.
++            state.liveEffects.append(LiveEffectItem(id: "fx2", targetId: "track", type: kind, mode: "manual", params: [kind + ".source": "null"]))
++            state.liveSelectedEffectID = "fx2"; pump()
++            XCTAssertTrue(try patch().isEmpty)
++            state.liveSelectedTrackID = "other"; state.liveProjectId = "B"; state.liveEffects = []; pump()
++            XCTAssertFalse(try patch().isEmpty, "New effects keep the existing full default payload")
++            XCTAssertEqual(try patch()[kind + ".source"] is NSNull, true)
++        }
++    }
++
+     func testSourceSelectionPreservesNullAndLiteralNullIDAndContext() throws {
+         let state=StudioUIState()
+         for kind in ["offset_phase","parallel_compression"] {
+@@ -20,17 +141,7 @@
+                 if raw is NSNull { XCTAssertTrue(result[key] is NSNull) }
+                 else { XCTAssertEqual(result[key] as? String,raw as? String) }
+                 XCTAssertEqual(effect.params[kind+".mix"],"25")
+-                state.liveSelectedTrackID="track";state.liveSelectedEffectID="fx"
+-                let artboard:ArtboardID = kind == "offset_phase" ? .a87_phase : .a90_parallel
+-                state.currentRoute = .effectEditor(artboard)
+-                let spec=try XCTUnwrap(EffectFixtures.byID[artboard])
+-                let previous=StudioRenderEnvironment.isSnapshotMode;StudioRenderEnvironment.isSnapshotMode=false
+-                defer { StudioRenderEnvironment.isSnapshotMode=previous }
+-                let payloads=EffectEditorView(state:state,spec:spec).buildGroupedParamsJSON()
+-                let payload=try XCTUnwrap(payloads.first(where:{$0.groupID==kind}))
+-                let serialized=try JSONSerialization.jsonObject(with:Data(payload.json.utf8)) as! [String:Any]
+-                if raw is NSNull { XCTAssertTrue(serialized[key] is NSNull) }
+-                else { XCTAssertEqual(serialized[key] as? String,raw as? String) }
++
+             }
+         }
+     }

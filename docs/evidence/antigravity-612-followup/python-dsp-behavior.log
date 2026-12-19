@@ -1,0 +1,38 @@
+.............................................F...                        [100%]
+=================================== FAILURES ===================================
+____________ test_pitch_backend_preserves_float_headroom_and_length ____________
+
+    def test_pitch_backend_preserves_float_headroom_and_length():
+        from AudioEngine.pitch_time import stretch,backend_stamp
+        rng=np.random.default_rng(9)
+        source=rng.normal(0,.4,(2,12000)).astype(np.float32)
+        small=stretch(source*.1,48000,1.1)
+        large=stretch(source,48000,1.1)
+        assert backend_stamp()['version']=='4.0.0+automix.1'
+        assert large.shape==(2,13200)
+>       np.testing.assert_allclose(small*10,large,atol=2e-5)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=2e-05
+E       
+E       Mismatched elements: 264 / 26400 (1%)
+E       First 5 mismatches are at indices:
+E        [0, 13054]: 0.45684561133384705 (ACTUAL), 0.45686960220336914 (DESIRED)
+E        [0, 13055]: 0.5054895877838135 (ACTUAL), 0.5055184364318848 (DESIRED)
+E        [0, 13056]: -0.6198103427886963 (ACTUAL), -0.6197766065597534 (DESIRED)
+E        [0, 13057]: 0.16912242770195007 (ACTUAL), 0.16916146874427795 (DESIRED)
+E        [0, 13058]: -0.3937179148197174 (ACTUAL), -0.3936731219291687 (DESIRED)
+E       Max absolute difference among violations: 0.0004769
+E       Max relative difference among violations: 1.2547584
+E        ACTUAL: array([[ 0.596149,  0.076662, -0.273227, ..., -0.159386, -0.003353,
+E               -0.376605],
+E              [ 0.219459, -0.138826, -0.216965, ..., -0.557938, -0.152199,
+E               -0.116779]], shape=(2, 13200), dtype=float32)
+E        DESIRED: array([[ 0.596149,  0.076662, -0.273227, ..., -0.159629, -0.003564,
+E               -0.376784],
+E              [ 0.219458, -0.138826, -0.216965, ..., -0.55818 , -0.15241 ,
+E               -0.116958]], shape=(2, 13200), dtype=float32)
+
+AudioEngine/tests/test_followup_612.py:86: AssertionError
+=========================== short test summary info ============================
+FAILED AudioEngine/tests/test_followup_612.py::test_pitch_backend_preserves_float_headroom_and_length
+1 failed, 48 passed in 1.07s

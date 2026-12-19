@@ -85,7 +85,10 @@ extension ProcessingExportCoordinator {
             try JSONEncoder().encode(journal).write(to:stage.appendingPathComponent("publication.json"),options:.atomic)
             _ = try await db.transitionRenderJob(job.id,to:"running",stage:"render",progress:0.1)
             try Task.checkCancellation()
+            let backend=try RuntimeLocator.processingBackend(repoRoot:db.repoRoot)
+            guard job.document["processingBackend"] == backend else { throw DatabaseError.invalidMutation("processing.backendReviewRequired") }
             let payload: [String:JSONValue] = [
+                "processingBackend":backend,
                 "op": .string("processing.render"),
                 "snapshot": snapshot,
                 "sources": job.document["sources"] ?? .object([:]),
@@ -96,7 +99,7 @@ extension ProcessingExportCoordinator {
             let data = try await renderBridge.callWorkerData(jsonData:try JSONEncoder().encode(JSONValue.object(payload)),timeoutSeconds:600)
             try Task.checkCancellation()
             let result = try JSONValue.decode(data)
-            guard result["ok"] == .bool(true),result["snapshotHash"]?.string==job.snapshotHash,
+            guard result["ok"] == .bool(true),result["snapshotHash"]?.string==job.snapshotHash, result["processingBackend"] == backend,
                   let outputs=result["outputs"]?.array,!outputs.isEmpty,let qc=result["qc"],let overall=qc["overall"]?.string,["PASS","WARN","FAIL"].contains(overall) else { throw DatabaseError.invalidMutation(result["error"]?.string ?? "processing.invalidWorkerResult") }
             var artifacts: [[String:JSONValue]] = []
             var publishedOutputs: [JSONValue] = []
@@ -320,8 +323,10 @@ extension ProcessingExportCoordinator {
         let previewDir = artifactsRoot.appendingPathComponent("previews/\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: previewDir, withIntermediateDirectories: true)
         let previewLease = try DatabaseStore.acquirePreviewLease(directory: previewDir)
+        let backend=try RuntimeLocator.processingBackend(repoRoot:db.repoRoot)
         var renderReq: [String: Any] = [
             "op": "processing.render",
+            "processingBackend": backend.foundation,
             "snapshot": try JSONSerialization.jsonObject(with: Data(snapshot.json.utf8)),
             "sources": snapshot.sources,
             "directory": previewDir.path,
@@ -348,7 +353,7 @@ extension ProcessingExportCoordinator {
         await previewBridge.stopWorker()
         try Task.checkCancellation()
         let parsed = try JSONValue.decode(rawResp)
-        guard parsed["ok"] == .bool(true), parsed["snapshotHash"]?.string == snapshot.hash,
+        guard parsed["ok"] == .bool(true), parsed["snapshotHash"]?.string == snapshot.hash, parsed["processingBackend"] == backend,
               parsed["task"]?.string == resolvedTask, let outputs = parsed["outputs"]?.array,
               let baseline = parsed["previewBaseline"],
               let chosen = outputs.first(where: { $0["type"] == .string("master") })
@@ -400,7 +405,16 @@ extension ProcessingExportCoordinator {
 
 extension ProcessingExportCoordinator {
     func initializeScheduler() async throws {
-        guard schedulerLockFD==nil else { return }
+        if schedulerReady { return }
+        if let task = schedulerInitializationTask { try await task.value; return }
+        let task = Task { try await self.initializeOwnedScheduler() }
+        schedulerInitializationTask = task
+        defer { schedulerInitializationTask = nil }
+        try await task.value
+    }
+
+    private func initializeOwnedScheduler() async throws {
+        guard schedulerLockFD==nil else { throw DatabaseError.invalidMutation("processing.schedulerUnavailable") }
         let path=db.dbURL.appendingPathExtension("scheduler.lock").path
         let descriptor=open(path,O_CREAT|O_RDWR|O_CLOEXEC,0o600)
         guard descriptor>=0 else { throw DatabaseError.invalidMutation("processing.schedulerLockUnavailable") }
@@ -424,8 +438,9 @@ extension ProcessingExportCoordinator {
                     if job.document["publication"]?.string != "committed" { try await removeUnpublishedDirectory(directory) }
                 }
             }
+            try await db.recoverInterruptedExports()
             schedulerReady=true
-        } catch { close(descriptor);schedulerLockFD=nil;throw error }
+        } catch { schedulerReady=false;close(descriptor);schedulerLockFD=nil;throw error }
     }
 
     func removeUnpublishedDirectory(_ directory:URL) async throws {
@@ -442,7 +457,11 @@ extension ProcessingExportCoordinator {
     func wakeScheduler() async { wakeTask=nil;await scheduleNextRender() }
 
     public func shutdown() async throws {
-        guard schedulerReady else { return }
+        if let task = schedulerInitializationTask { _ = try? await task.value }
+        guard schedulerReady else {
+            if let descriptor = schedulerLockFD { close(descriptor); schedulerLockFD=nil }
+            return
+        }
         _=try await db.updateRenderQueue(IPCRequestEnvelope(command:"queue.pauseAll",idempotencyKey:UUID().uuidString,jsonPayload:[:]))
         wakeTask?.cancel();wakeTask=nil
         if let id=activeJobID {

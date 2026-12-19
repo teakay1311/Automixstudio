@@ -553,6 +553,8 @@ def _mix_headroom(pcm: np.ndarray, peak: float) -> np.ndarray:
 
 def _preview_fader_mix(tracks, sr, buses, effects, edges, lanes, start, length):
     """Scan the unscaled dry graph in project time, retaining just the requested PCM."""
+    if not tracks:
+        raise ValueError("mix.noAudioInRegion")
     frames = max(tr["pcm"].shape[1] + int(tr.get("offsetFrames", 0)) for tr in tracks)
     output = np.zeros((2, length), dtype=np.float32)
     peak = 0.0
@@ -748,7 +750,7 @@ def mix_tracks(
 ) -> dict[str, Any]:
     """Mix multitrack stems with canonical DSP keys, restorative decision plan, masking cuts, PDC & bounded optimizer."""
     if not tracks:
-        raise ValueError("No tracks to mix")
+        raise ValueError("mix.noAudioInRegion")
 
     expected_frames = max(int(np.asarray(tr["pcm"]).shape[-1]) + int(tr.get("offsetFrames", 0)) for tr in tracks)
     if expected_frames <= 0:

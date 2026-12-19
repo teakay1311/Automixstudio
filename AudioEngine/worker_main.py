@@ -17,7 +17,7 @@ from .ai_adapters import verify_local_model_sha256
 from .analyzer import extract_features, measure_loudness_bs1770
 from .decision import detect_issues_and_plan
 from .dsp import apply_effect
-from .exporter import _protect_sources, _temporary_output, export_audio
+from .exporter import _protect_sources, _temporary_output, export_audio, write_processed_wav
 from .intent_parser import parse_intent
 from .io_engine import compute_waveform_pyramid, decode_float32_pcm, sha256_file
 from .mastering import MASTERING_PROFILES, master_audio, require_publishable_target
@@ -169,6 +169,9 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any]:
         out, lat = apply_effect(msg["effectId"], pcm, sr, params=msg.get("params"), mode=msg.get("mode", "auto"))
         return {"ok": True, "latencySamples": lat, "peakDBFS": float(20.0 * np.log10(max(float(np.max(np.abs(out))), 1e-12)))}
     if op == "processing.render":
+        from .pitch_time import backend_stamp
+        if msg.get("processingBackend") is not None and msg["processingBackend"] != backend_stamp():
+            raise ValueError("processing.pitchBackendMismatch")
         from .snapshot_renderer import render_snapshot
         return render_snapshot(
             msg["snapshot"],
@@ -209,19 +212,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any]:
                 "offsetFrames": int(tr.get("offsetFrames", round(float(tr.get("offsetMs", 0.0)) * sr_ref / 1000.0))),
             })
         res = mix_tracks(loaded, sr_ref, quality_mode=msg.get("qualityMode", "Smart"), goals=msg.get("goals"))
-        parent = os.path.dirname(os.path.abspath(out_path))
-        os.makedirs(parent, exist_ok=True)
-        with _temporary_output(parent, ".wav") as temp:
-            sf.write(temp, res["pcm"].T, sr_ref, format="WAV", subtype="FLOAT")
-            if not np.isfinite(res["pcm"]).all():
-                raise ValueError("processing.nonfiniteOutput")
-            written = sf.info(temp)
-            if written.frames != res["pcm"].shape[1] or written.samplerate != sr_ref:
-                raise ValueError("processing.invalidOutput")
-            with open(temp, "rb") as stream:
-                os.fsync(stream.fileno())
-            _protect_sources(out_path, source_paths)
-            os.replace(temp, out_path)
+        write_processed_wav(res["pcm"], sr_ref, out_path, source_paths)
         return {
             "ok": True,
             "outputPath": out_path,
@@ -248,11 +239,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any]:
         require_publishable_target(res, qc_res)
         out_path = msg["outputPath"]
         _protect_sources(out_path, [msg["inputPath"]] + ([msg["referencePath"]] if msg.get("referencePath") else []))
-        parent = os.path.dirname(os.path.abspath(out_path))
-        os.makedirs(parent, exist_ok=True)
-        with _temporary_output(parent, ".wav") as temp:
-            sf.write(temp, res["pcm"].T, sr, format="WAV", subtype="FLOAT")
-            os.replace(temp, out_path)
+        write_processed_wav(res["pcm"], sr, out_path, [msg["inputPath"]] + ([msg["referencePath"]] if msg.get("referencePath") else []))
         return {
             "ok": True,
             "outputPath": out_path,
@@ -293,7 +280,9 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any]:
     if op == "model.verify":
         return verify_local_model_sha256(msg["path"], msg["expectedSha256"])
     if op == "plugin.discover":
-        return {"ok": True, "plugins": discover_plugins(msg.get("customRoots"))}
+        roots = []
+        plugins = discover_plugins(msg.get("customRoots"), scanned_roots=roots)
+        return {"ok": True, "plugins": plugins, "scannedRoots": sorted(set(roots))}
     if op == "plugin.rebindProfile":
         return {"ok": True, "profile": rebind_profile_state(msg["profile"], msg["stateArtifactId"], msg["stateHash"])}
     if op == "plugin.probe":
@@ -314,7 +303,10 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> int:
     if hasattr(os, "setpgid") and os.getpgrp() != os.getpid():
-        os.setpgid(0, 0)
+        try:
+            os.setpgid(0, 0)
+        except OSError:
+            pass
     while True:
         try:
             msg = _read_frame()

@@ -1,0 +1,93 @@
+{
+  "previewFullMaxAbs": 0.0,
+  "sameGraphEffectsOffMaxAbs": 0.0,
+  "sourceHashes": {
+    "/tmp/automix-r1-bypass-20261218/program.wav": "a858e0b42a4823bb74830963a9d43687df502b38a63c0c4c5f90137f61e2dafb"
+  },
+  "dspRevision": 4,
+  "qc": {
+    "gateCount": 10,
+    "gates": [
+      {
+        "detail": "True peak measured at -2.46 dBTP",
+        "id": "true_peak",
+        "status": "PASS",
+        "threshold": "<= -1.0 dBTP",
+        "value": -2.463
+      },
+      {
+        "detail": "Integrated loudness -14.00 LUFS (target -14.0)",
+        "id": "integrated_lufs",
+        "status": "PASS",
+        "threshold": "-14.0 +/- 0.5 LUFS",
+        "value": -14
+      },
+      {
+        "detail": "Loudness range 12.06 LU",
+        "id": "lra",
+        "status": "PASS",
+        "threshold": "2.0 .. 18.0 LU",
+        "value": 12.065
+      },
+      {
+        "detail": "Crest factor 17.08 dB",
+        "id": "crest_factor",
+        "status": "PASS",
+        "threshold": ">= 6.0 dB",
+        "value": 17.082
+      },
+      {
+        "detail": "DC offset 0.00016",
+        "id": "dc_offset",
+        "status": "PASS",
+        "threshold": "<= 0.005",
+        "value": 0
+      },
+      {
+        "detail": "Mono fold-down loss 0.00 dB",
+        "id": "mono_compatibility",
+        "status": "PASS",
+        "threshold": "<= 3.0 dB loss",
+        "value": 0
+      },
+      {
+        "detail": "Phase correlation 1.00",
+        "id": "stereo_correlation",
+        "status": "PASS",
+        "threshold": ">= +0.20",
+        "value": 1
+      },
+      {
+        "detail": "Head silence 0.00s, tail silence 0.00s",
+        "id": "silence_head_tail",
+        "status": "PASS",
+        "threshold": "<= 5.0 s",
+        "value": 0
+      },
+      {
+        "detail": "Detected 0 digital clipping plateaus",
+        "id": "clipping_plateaus",
+        "status": "PASS",
+        "threshold": "0 plateaus",
+        "value": 0
+      },
+      {
+        "detail": "High/low spectral tilt -1.56 dB",
+        "id": "spectral_tilt",
+        "status": "PASS",
+        "threshold": "-18 .. +18 dB",
+        "value": -1.557
+      }
+    ],
+    "integratedLUFS": -14.000000306159835,
+    "overall": "PASS",
+    "truePeakDBTP": -2.462805000854499
+  },
+  "integrity": [
+    [
+      "ok"
+    ]
+  ],
+  "foreignKeys": [],
+  "singleSmokePostconditions": "passed"
+}

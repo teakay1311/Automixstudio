@@ -9,9 +9,21 @@ public struct EffectEditorView: View {
 
     @State private var activeMode: String
     @State private var activeBand = StudioRenderEnvironment.isSnapshotMode ? "Dải 2" : "Dải 1"
-    @State private var abLoudnessMatch = true
+    @State private var selectedBandID: String?
+    @State private var touchedSourceControls = Set<String>()
+    #if DEBUG
+    var onHydrateForTesting: ((EffectEditorView) -> Void)?
+    #endif
+
+    private var isSourceEditor: Bool { spec.id == .a87_phase || spec.id == .a90_parallel }
+
     @State private var editedRegions = Set<String>()
     @State private var liveSelectValues: [String: String] = [:]
+    @State private var sourceSelections: [String: EffectSourceSelection] = [:]
+
+    private var sourceNodes: [(String, String)] {
+        (state.liveTracks.map { ($0.id, $0.name) } + state.liveRoutingNodes.map { ($0.id, $0.name) }).filter { $0.0 != resolvedTargetID }
+    }
 
     public init(state: StudioUIState, spec: EffectSpec, sidebarWidth: CGFloat = StudioMetrics.sidebarWidth) {
         self.state = state
@@ -93,12 +105,20 @@ public struct EffectEditorView: View {
     }
 
     private func scopedKey(for ctrl: EffectParamSpec) -> String {
-        "\(state.liveProjectId ?? "none")::\(resolvedTargetID)::\(spec.id.rawValue).\(ctrl.id)"
+        "\(state.liveProjectId ?? "none")::\(resolvedTargetID)::\(resolvedEffectID)::\(spec.id.rawValue).\(ctrl.id)"
+    }
+
+    private var contextEffects:[LiveEffectItem] { state.liveEffects.filter { $0.targetId == resolvedTargetID && allArtboardGroupIDs.contains($0.type) } }
+    private var selectedBandIndex:Int {
+        if StudioRenderEnvironment.isSnapshotMode { return max(0,(Int(activeBand.replacingOccurrences(of:"Dải ",with:"")) ?? 2)-1) }
+        return persistedEffect?.bands.firstIndex(where:{ $0.id == selectedBandID }) ?? 0
     }
 
     private func hydrateFromPersistedEffect() {
         guard !StudioRenderEnvironment.isSnapshotMode else { return }
         editedRegions = []
+        touchedSourceControls = []
+        sourceSelections = [:]
         if !variantPairs.isEmpty,
            let kindCtrl = spec.controls.first(where: { EffectParamCodec.foldVietnamese($0.label) == "kieu" }) {
             let kindKey = scopedKey(for: kindCtrl)
@@ -168,9 +188,13 @@ public struct EffectEditorView: View {
                     }
                 }
             }
+            if ["offset_phase.source", "parallel_compression.source"].contains(entry.id) {
+                sourceSelections[key] = EffectSourceSelection(effect: persistedEffect(forGroup: resolved.groupID), parameter: entry.id)
+                continue
+            }
             if let eff = persistedEffect(forGroup: resolved.groupID), let rawVal = eff.params[entry.id] {
                 if entry.type == "object", entry.reference == "region" {
-                    liveSelectValues[key] = rawVal == "null" ? "Toàn bộ track" : "Vùng đã chọn"
+                    liveSelectValues[key] = rawVal == "null" ? "Toàn bộ track" : (rawVal.hasPrefix("{") ? "Vùng đã chọn":"Vùng chưa xác định")
                     continue
                 }
                 switch ctrl.kind {
@@ -206,14 +230,18 @@ public struct EffectEditorView: View {
             }
         }
         if spec.id == .a10_eq {
+            if !(persistedEffect?.bands.contains { $0.id == selectedBandID } ?? false) { selectedBandID=persistedEffect?.bands.first?.id }
             hydrateSelectedEQBandControls()
         }
+        #if DEBUG
+        onHydrateForTesting?(self)
+        #endif
     }
 
     private func hydrateSelectedEQBandControls() {
         guard !StudioRenderEnvironment.isSnapshotMode,
               let bands = persistedEffect?.bands, !bands.isEmpty else { return }
-        let idx = max(0, (Int(activeBand.replacingOccurrences(of: "Dải ", with: "")) ?? 1) - 1)
+        let idx = selectedBandIndex
         guard idx < bands.count else { return }
         let b = bands[idx]
         for ctrl in spec.controls {
@@ -235,13 +263,44 @@ public struct EffectEditorView: View {
                 }
             case "parametric_eq.filterType":
                 liveSelectValues[key] = b.filterType
+            case "parametric_eq.bandEnabled":
+                state.effectCheckboxValues[key] = b.isEnabled
             default:
                 break
             }
         }
     }
 
-    private func buildGroupedParamsJSON() -> [(groupID: String, effectID: String, json: String)] {
+    private func markTouched(_ control: EffectParamSpec) {
+        if isSourceEditor { touchedSourceControls.insert(scopedKey(for: control)) }
+    }
+
+    func setControlToggle(_ on: Bool, for control: EffectParamSpec) {
+        state.effectCheckboxValues[scopedKey(for: control)] = on
+        markTouched(control)
+    }
+
+    func setControlProgress(_ progress: CGFloat, for control: EffectParamSpec) {
+        state.effectSliderValues[scopedKey(for: control)] = progress
+        markTouched(control)
+    }
+
+    func selectSource(_ chosen: String, for control: EffectParamSpec) {
+        guard let selection = EffectSourceSelection.chosen(chosen, nodes: sourceNodes, none: state.t("Không có")) else { return }
+        sourceSelections[scopedKey(for: control)] = selection
+        markTouched(control)
+    }
+
+    func selectControlOption(_ chosen: String, for control: EffectParamSpec) {
+        liveSelectValues[scopedKey(for: control)] = chosen
+        markTouched(control)
+    }
+
+    func buildGroupedParamsJSON() -> [(groupID: String, effectID: String, json: String)] {
+        if isSourceEditor, let error = persistedEffect?.parameterReadError {
+            state.showError(error)
+            return []
+        }
         var grouped = EffectParamCodec.buildGroupedParams(
             spec: spec,
             store: .shared,
@@ -251,9 +310,13 @@ public struct EffectEditorView: View {
             selects: liveSelectValues,
             sampleRate: state.liveProjectSampleRate
         )
-        for group in ["pitch", "timing"] where grouped[group] != nil {
+        for group in ["pitch", "timing", "noise_reduction", "breath"] where grouped[group] != nil {
             let control = spec.controls.first { resolveParameter(forLabel: $0.label)?.entry.id == group + ".region" }
             let selected = control.map { liveSelectValues[scopedKey(for: $0)] ?? $0.value } ?? "Toàn bộ track"
+            if selected == "Vùng chưa xác định",let raw=persistedEffect(forGroup:group)?.params[group+".region"] {
+                grouped[group]?[group+".region"]=raw
+                continue
+            }
             if EffectParamCodec.foldVietnamese(selected).contains("vung da chon") {
                 if !editedRegions.contains(group), let raw = persistedEffect(forGroup:group)?.params[group + ".region"],
                    let region = try? JSONSerialization.jsonObject(with:Data(raw.utf8)) as? [String:Int],
@@ -270,6 +333,24 @@ public struct EffectEditorView: View {
                 grouped[group]?[group + ".region"] = NSNull()
             }
         }
+        for group in ["offset_phase","parallel_compression"] where grouped[group] != nil {
+            let key=group+".source"
+            if let control=spec.controls.first(where: { resolveParameter(forLabel:$0.label)?.entry.id == key }) {
+                let selection=sourceSelections[scopedKey(for:control)] ?? EffectSourceSelection(effect:persistedEffect(forGroup:group),parameter:key)
+                grouped[group]?[key]=selection.foundation
+            }
+        }
+        // Existing source effects send only edits; the backend preserves the typed merged baseline.
+        if isSourceEditor {
+            for group in ["offset_phase", "parallel_compression"] where grouped[group] != nil && persistedEffect(forGroup: group) != nil {
+                let touchedParameters = Set(spec.controls.compactMap { control -> String? in
+                    guard touchedSourceControls.contains(scopedKey(for: control)),
+                          let resolved = resolveParameter(forLabel: control.label), resolved.groupID == group else { return nil }
+                    return resolved.entry.id
+                })
+                grouped[group] = grouped[group]?.filter { touchedParameters.contains($0.key) }
+            }
+        }
         var results: [(groupID: String, effectID: String, json: String)] = []
         let orderedKeys = grouped.keys.sorted { lhs, rhs in
             if lhs == canonicalEffectType { return true }
@@ -277,13 +358,77 @@ public struct EffectEditorView: View {
             return lhs < rhs
         }
         for groupID in orderedKeys {
-            guard let bag = grouped[groupID], !bag.isEmpty,
+            let allowsEmptyPatch = isSourceEditor && persistedEffect(forGroup: groupID) != nil && ["offset_phase", "parallel_compression"].contains(groupID)
+            guard let bag = grouped[groupID], !bag.isEmpty || allowsEmptyPatch,
                   let data = try? JSONSerialization.data(withJSONObject: bag, options: [.sortedKeys]),
                   let str = String(data: data, encoding: .utf8) else { continue }
             let effId = persistedEffect(forGroup: groupID)?.id ?? groupID
             results.append((groupID: groupID, effectID: effId, json: str))
         }
         return results
+    }
+
+    func saveParameters(pitchUnlocked: Bool = false, timingUnlocked: Bool = false) {
+        if !StudioRenderEnvironment.isSnapshotMode {
+            let preparedSourcePayloads = isSourceEditor ? buildGroupedParamsJSON() : nil
+            if let preparedSourcePayloads, preparedSourcePayloads.isEmpty { return }
+            // Disable any persisted active sibling variant BEFORE saving the active variant
+            // so liveSelectedEffectID stays anchored on the active variant.
+            if !variantPairs.isEmpty {
+                for pair in variantPairs where pair.groupID != activeCanonicalGroupID {
+                    if let oldEff = persistedEffect(forGroup: pair.groupID), oldEff.mode != "off" {
+                        state.dispatchAction("effect.setMode", payload: [
+                            "effectId": oldEff.id,
+                            "trackId": resolvedTargetID,
+                            "effectType": pair.groupID,
+                            "mode": "off",
+                        ])
+                    }
+                }
+            }
+            let groupedPayloads = preparedSourcePayloads ?? buildGroupedParamsJSON()
+            guard !groupedPayloads.isEmpty else { return }
+            for item in groupedPayloads {
+                var payload = [
+                    "effectId": item.effectID,
+                    "trackId": resolvedTargetID,
+                    "effectType": item.groupID,
+                    "paramsJson": item.json,
+                ]
+                if item.groupID == "parametric_eq", let bands = persistedEffect(forGroup: item.groupID)?.bands, !bands.isEmpty {
+                    let index = selectedBandIndex
+                    guard bands.indices.contains(index) else { state.toastMessage = state.t("Chọn dải EQ cần lưu."); return }
+                    payload["bandId"] = bands[index].id
+                }
+                state.dispatchAction("effect.setParams", payload: payload)
+            }
+            if spec.id == .a12_restoration,
+               let dcCtrl = spec.controls.first(where: { $0.kind == .toggle && StudioRegistryStore.shared.dspParameter(forArtboardID: spec.id, label: $0.label)?.entry.id == "dc_offset.cutoff" }) {
+                let dcOn = state.effectCheckboxValues[scopedKey(for: dcCtrl)] ?? EffectParamCodec.mapBoolean(dcCtrl.value)
+                state.dispatchAction("effect.setMode", payload: [
+                    "effectId": persistedEffect(forGroup: "dc_offset")?.id ?? "dc_offset",
+                    "trackId": resolvedTargetID,
+                    "effectType": "dc_offset",
+                    "mode": dcOn ? "manual" : "off",
+                ])
+            } else if spec.id == .a13_pitch_timing {
+                state.dispatchAction("effect.setMode", payload: [
+                    "effectId": persistedEffect(forGroup: "pitch")?.id ?? "pitch",
+                    "trackId": resolvedTargetID,
+                    "effectType": "pitch",
+                    "mode": pitchUnlocked ? "manual" : "off",
+                ])
+            } else if spec.id == .a88_timing {
+                state.dispatchAction("effect.setMode", payload: [
+                    "effectId": persistedEffect(forGroup: "timing")?.id ?? "timing",
+                    "trackId": resolvedTargetID,
+                    "effectType": "timing",
+                    "mode": timingUnlocked ? "manual" : "off",
+                ])
+            }
+        } else {
+            state.dispatchMockAction("effect.setParams", message: "Đã lưu thông số nháp cho \(spec.title)")
+        }
     }
 
     public var body: some View {
@@ -390,13 +535,21 @@ public struct EffectEditorView: View {
                                 if StudioRenderEnvironment.isSnapshotMode { return state.effectSliderValues[sliderKey] ?? 0.44 }
                                 return state.effectSliderValues[sliderKey] ?? EffectParamCodec.defaultProgress(for: param, entry: entry, sampleRate: state.liveProjectSampleRate)
                             }()
+                            let isBandSelector = !StudioRenderEnvironment.isSnapshotMode && spec.id == .a10_eq && EffectParamCodec.foldVietnamese(param.label) == "dai dang chon"
+                            let bandChoices = (persistedEffect?.bands ?? []).indices.map { "\($0+1) / \(persistedEffect?.bands.count ?? 0)" }
                             let displayValue: String = {
                                 if StudioRenderEnvironment.isSnapshotMode { return param.value }
+                                if isBandSelector { return bandChoices.indices.contains(selectedBandIndex) ? bandChoices[selectedBandIndex] : state.t("Chưa chọn dải EQ hợp lệ") }
                                 switch param.kind {
                                 case .toggle:
                                     let on = state.effectCheckboxValues[sliderKey] ?? EffectParamCodec.mapBoolean(param.value)
                                     return on ? "Bật" : "Tắt"
                                 case .select:
+                                    if let entry, ["offset_phase.source", "parallel_compression.source"].contains(entry.id) {
+                                        if persistedEffect?.parameterReadError != nil { return state.t("Chưa xác minh nguồn") }
+                                        let selection = sourceSelections[sliderKey] ?? EffectSourceSelection(effect: persistedEffect, parameter: entry.id)
+                                        return selection.label(nodes: sourceNodes, none: state.t("Không có"))
+                                    }
                                     return liveSelectValues[sliderKey] ?? param.value
                                 case .slider:
                                     if let entry, let lo = entry.min, let hi = entry.max, let p = state.effectSliderValues[sliderKey] {
@@ -421,9 +574,9 @@ public struct EffectEditorView: View {
                                 kind: param.kind,
                                 isDisabled: (param.isDisabled && !dynamicUnlock) || (activeMode == "Tắt" && !isPitchPermissionToggle && !isTimingPermissionToggle),
                                 sliderProgress: resolvedProgress,
-                                options: StudioRenderEnvironment.isSnapshotMode ? [] : EffectParamCodec.selectOptions(for: param, entry: entry, artboardID: spec.id, trackNames: state.liveTracks.map(\.name)),
+                                options: StudioRenderEnvironment.isSnapshotMode ? [] : (isBandSelector ? bandChoices : ((entry?.id == "offset_phase.source" || entry?.id == "parallel_compression.source") ? [state.t("Không có")] + sourceNodes.map { "\($0.1) [\($0.0)]" } : EffectParamCodec.selectOptions(for:param,entry:entry,artboardID:spec.id,trackNames:state.liveTracks.map(\.name)))),
                                 onToggle: { on in
-                                    state.effectCheckboxValues[sliderKey] = on
+                                    setControlToggle(on, for: param)
                                     if !StudioRenderEnvironment.isSnapshotMode && isPitchPermissionToggle && on {
                                         let tr = state.liveTracks.first(where: { $0.id == resolvedTargetID }) ?? state.liveTracks.first
                                         let startFrame = tr?.offsetFrames ?? 0
@@ -450,10 +603,18 @@ public struct EffectEditorView: View {
                                     }
                                 },
                                 onChangeProgress: { p in
-                                    state.effectSliderValues[sliderKey] = p
+                                    setControlProgress(p, for: param)
                                 },
                                 onSelectOption: { chosen in
-                                    liveSelectValues[sliderKey] = chosen
+                                    if let entry,["offset_phase.source","parallel_compression.source"].contains(entry.id) {
+                                        selectSource(chosen, for: param)
+                                        return
+                                    }
+                                    if isBandSelector,let index=bandChoices.firstIndex(of:chosen),let bands=persistedEffect?.bands,bands.indices.contains(index) {
+                                        selectedBandID=bands[index].id;hydrateSelectedEQBandControls();return
+                                    }
+                                    selectControlOption(chosen, for: param)
+                                    if let entry,entry.reference == "routing_node" { editedRegions.insert((resolvedParam?.groupID ?? activeCanonicalGroupID)+".source") }
                                     if let resolved = resolveParameter(forLabel:param.label), resolved.entry.reference == "region", resolved.entry.type == "object" { editedRegions.insert(resolved.groupID) }
                                     if !StudioRenderEnvironment.isSnapshotMode && EffectParamCodec.foldVietnamese(param.label) == "kieu" {
                                         hydrateFromPersistedEffect()
@@ -468,64 +629,7 @@ public struct EffectEditorView: View {
                         HStack {
                             Spacer()
                             StudioButton("Lưu thông số", kind: .secondary, width: 182, height: 36) {
-                                if !StudioRenderEnvironment.isSnapshotMode {
-                                    // Disable any persisted active sibling variant BEFORE saving the active variant
-                                    // so liveSelectedEffectID stays anchored on the active variant.
-                                    if !variantPairs.isEmpty {
-                                        for pair in variantPairs where pair.groupID != activeCanonicalGroupID {
-                                            if let oldEff = persistedEffect(forGroup: pair.groupID), oldEff.mode != "off" {
-                                                state.dispatchAction("effect.setMode", payload: [
-                                                    "effectId": oldEff.id,
-                                                    "trackId": resolvedTargetID,
-                                                    "effectType": pair.groupID,
-                                                    "mode": "off",
-                                                ])
-                                            }
-                                        }
-                                    }
-                                    let groupedPayloads = buildGroupedParamsJSON()
-                                    guard !groupedPayloads.isEmpty else { return }
-                                    for item in groupedPayloads {
-                                        var payload = [
-                                            "effectId": item.effectID,
-                                            "trackId": resolvedTargetID,
-                                            "effectType": item.groupID,
-                                            "paramsJson": item.json,
-                                        ]
-                                        if item.groupID == "parametric_eq", let bands = persistedEffect(forGroup: item.groupID)?.bands, !bands.isEmpty {
-                                            let index = (Int(activeBand.replacingOccurrences(of: "Dải ", with: "")) ?? 1) - 1
-                                            guard bands.indices.contains(index) else { state.toastMessage = state.t("Chọn dải EQ cần lưu."); return }
-                                            payload["bandId"] = bands[index].id
-                                        }
-                                        state.dispatchAction("effect.setParams", payload: payload)
-                                    }
-                                    if spec.id == .a12_restoration,
-                                       let dcCtrl = spec.controls.first(where: { $0.kind == .toggle && StudioRegistryStore.shared.dspParameter(forArtboardID: spec.id, label: $0.label)?.entry.id == "dc_offset.cutoff" }) {
-                                        let dcOn = state.effectCheckboxValues[scopedKey(for: dcCtrl)] ?? EffectParamCodec.mapBoolean(dcCtrl.value)
-                                        state.dispatchAction("effect.setMode", payload: [
-                                            "effectId": persistedEffect(forGroup: "dc_offset")?.id ?? "dc_offset",
-                                            "trackId": resolvedTargetID,
-                                            "effectType": "dc_offset",
-                                            "mode": dcOn ? "manual" : "off",
-                                        ])
-                                    } else if spec.id == .a13_pitch_timing {
-                                        state.dispatchAction("effect.setMode", payload: [
-                                            "effectId": persistedEffect(forGroup: "pitch")?.id ?? "pitch",
-                                            "trackId": resolvedTargetID,
-                                            "effectType": "pitch",
-                                            "mode": pitchUnlocked ? "manual" : "off",
-                                        ])
-                                    } else if spec.id == .a88_timing {
-                                        state.dispatchAction("effect.setMode", payload: [
-                                            "effectId": persistedEffect(forGroup: "timing")?.id ?? "timing",
-                                            "trackId": resolvedTargetID,
-                                            "effectType": "timing",
-                                            "mode": timingUnlocked ? "manual" : "off",
-                                        ])
-                                    }
-                                } else {
-                                    state.dispatchMockAction("effect.setParams", message: "Đã lưu thông số nháp cho \(spec.title)")
-                                }
+                                saveParameters(pitchUnlocked: pitchUnlocked, timingUnlocked: timingUnlocked)
                             }
                         }
                     }
@@ -552,9 +656,11 @@ public struct EffectEditorView: View {
             )
         }
         .onAppear { hydrateFromPersistedEffect() }
-        .onChange(of: state.liveEffects) { _, _ in hydrateFromPersistedEffect() }
+        .onChange(of: contextEffects) { _, _ in hydrateFromPersistedEffect() }
         .onChange(of: state.liveSelectedTrackID) { _, _ in hydrateFromPersistedEffect() }
         .onChange(of: state.liveProjectId) { _, _ in hydrateFromPersistedEffect() }
+        .onChange(of: state.liveSelectedEffectID) { _, _ in if isSourceEditor { hydrateFromPersistedEffect() } }
+        .onChange(of: resolvedTargetID) { _, _ in if isSourceEditor { hydrateFromPersistedEffect() } }
     }
 
     @ViewBuilder
@@ -565,14 +671,13 @@ public struct EffectEditorView: View {
                     .studioFont(13)
                     .foregroundStyle(StudioColors.muted)
                     .frame(maxWidth: 680, alignment: .leading)
-                StudioCheckbox("Kiểm tra an toàn đầu ra luôn bật", isChecked: Binding(
-                    get: { state.effectCheckboxValues["limiter.safety", default: true] },
-                    set: { state.effectCheckboxValues["limiter.safety"] = $0 }
-                ))
+                StudioCheckbox(state.t("Kiểm tra an toàn đầu ra luôn bật"), isChecked: Binding(
+                    get: { true }, set: { _ in }
+                )).disabled(true)
             }
         } else if spec.id == .a10_eq {
             let liveBands = StudioRenderEnvironment.isSnapshotMode ? [] : (persistedEffect?.bands ?? [])
-            let selectedBandIdx = max(0, (Int(activeBand.replacingOccurrences(of: "Dải ", with: "")) ?? 2) - 1)
+            let selectedBandIdx = selectedBandIndex
             let selectedLiveBand = liveBands.indices.contains(selectedBandIdx) ? liveBands[selectedBandIdx] : nil
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 10) {
@@ -602,7 +707,7 @@ public struct EffectEditorView: View {
                     }
                     StudioButton("Xóa dải", kind: .secondary, icon: .trash, width: 116, height: 36, isDisabled: !StudioRenderEnvironment.isSnapshotMode && selectedLiveBand == nil) {
                         guard let bandId = selectedLiveBand?.id else {
-                            state.toastMessage = "Chưa có dải EQ nào được lưu để xóa."
+                            state.toastMessage = state.t("Chưa có dải EQ nào được lưu để xóa.")
                             return
                         }
                         state.dispatchAction("eq.removeBand", payload: [
@@ -612,18 +717,19 @@ public struct EffectEditorView: View {
                         ])
                     }
                 }
-                StudioPillTabs(labels: ["Dải 1", "Dải 2", "Dải 3", "Dải 4"], active: activeBand) { chosen in
-                    activeBand = chosen
-                    if !StudioRenderEnvironment.isSnapshotMode {
-                        hydrateSelectedEQBandControls()
+                let labels = StudioRenderEnvironment.isSnapshotMode ? ["Dải 1","Dải 2","Dải 3","Dải 4"] : liveBands.indices.map { state.t("Dải") + " \($0+1)" }
+                ScrollView(.horizontal) {
+                    StudioPillTabs(labels:labels,active:StudioRenderEnvironment.isSnapshotMode ? activeBand : (labels.indices.contains(selectedBandIdx) ? labels[selectedBandIdx]:"")) { chosen in
+                        if StudioRenderEnvironment.isSnapshotMode { activeBand=chosen }
+                        else if let index=labels.firstIndex(of:chosen) { selectedBandID=liveBands[index].id;hydrateSelectedEQBandControls() }
                     }
-                }
+                }.frame(height:32)
                 let bandSummary: String = {
                     if StudioRenderEnvironment.isSnapshotMode { return "Dải 2 · Bell · 320 Hz · −2 dB" }
                     if let b = selectedLiveBand {
-                        return "\(activeBand) · \(b.filterType) · \(Int(b.frequency.rounded())) Hz · \(String(format: "%+.1f", b.gain)) dB"
+                        return "\(state.t("Dải")) \(selectedBandIdx+1) · \(b.filterType) · \(Int(b.frequency.rounded())) Hz · \(String(format: "%+.1f", b.gain)) dB"
                     }
-                    return "Chưa chọn dải EQ hợp lệ"
+                    return state.t("Chưa chọn dải EQ hợp lệ")
                 }()
                 Text(bandSummary)
                     .studioFont(13)
@@ -639,7 +745,10 @@ public struct EffectEditorView: View {
                 Text("−3,2 dB · minh họa")
                     .studioFont(13, weight: .medium)
                     .foregroundStyle(StudioColors.ink)
-                StudioCheckbox("Bù loudness khi nghe A/B", isChecked: $abLoudnessMatch)
+                StudioCheckbox(state.t("Bù loudness khi nghe A/B"), isChecked: Binding(get:{ state.isLoudnessMatched },set:{ value in
+                    state.isLoudnessMatched=value
+                    if !StudioRenderEnvironment.isSnapshotMode { state.dispatchAction("playback.selectAB",payload:["side":state.abSelection,"timeSync":state.isTimeSynced ? "true":"false"]) }
+                }))
             }
         } else if spec.graphKind == .automation {
             VStack(alignment: .leading, spacing: 12) {
@@ -677,7 +786,10 @@ public struct EffectEditorView: View {
             }
         } else {
             VStack(alignment: .leading, spacing: 10) {
-                StudioCheckbox("So sánh A/B tại cùng loudness", isChecked: $abLoudnessMatch)
+                StudioCheckbox(state.t("So sánh A/B tại cùng loudness"), isChecked: Binding(get:{ state.isLoudnessMatched },set:{ value in
+                    state.isLoudnessMatched=value
+                    if !StudioRenderEnvironment.isSnapshotMode { state.dispatchAction("playback.selectAB",payload:["side":state.abSelection,"timeSync":state.isTimeSynced ? "true":"false"]) }
+                }))
                 Text("Đồ thị và số liệu minh họa, không phải kết quả đo.")
                     .studioFont(12)
                     .foregroundStyle(StudioColors.muted)

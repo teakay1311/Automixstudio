@@ -665,13 +665,27 @@ public actor IPCCommandRouter {
             let lease = try await db.acquireStorageLease(exclusive: true)
             defer { lease.closeOnce() }
             let target = resolved.standardizedFileURL.resolvingSymlinksInPath(), operationID = UUID().uuidString
+            try await db.reconcileStorageMove(leaseHeld:true)
             let source = try await db.prepareStorageMove(req, destination: target, operationID: operationID)
-            let files = try await Task.detached(priority: .utility) { try ManagedStorageTransfer.manifest(source) }.value
-            let manifest = try CanonicalJSON.serializeEncodable(files)
-            try await db.execute("UPDATE settings SET document=json_set(document,'$.manifest',json(?)) WHERE key='storage.move.pending'", params: [.text(manifest)])
-            try await Task.detached(priority: .utility) { try ManagedStorageTransfer.copy(files, from: source, to: target, operationID: operationID) }.value
-            try Task.checkCancellation()
-            return try await db.moveStorageLocation(req, destinationToken: token, resolvedRoot: target)
+            do {
+                try await db.stageStorageMove(destination:target,operationID:operationID)
+                let manifestTask=Task.detached(priority:.utility) { try ManagedStorageTransfer.manifest(source) }
+                let files=try await withTaskCancellationHandler { try await manifestTask.value } onCancel: { manifestTask.cancel() }
+                let copyTask=Task.detached(priority:.utility) { try ManagedStorageTransfer.stage(files,from:source,to:target,operationID:operationID) }
+                let owned=try await withTaskCancellationHandler { try await copyTask.value } onCancel: { copyTask.cancel() }
+                try await db.recordStorageOwnership(owned,operationID:operationID)
+                try Task.checkCancellation()
+                let publishTask=Task.detached(priority:.utility) { try ManagedStorageTransfer.publish(owned,destination:target,operationID:operationID) }
+                try await withTaskCancellationHandler { try await publishTask.value } onCancel: { publishTask.cancel() }
+                try Task.checkCancellation()
+                let response=try await db.moveStorageLocation(req,destinationToken:token,resolvedRoot:target)
+                _ = try? await db.reconcileStorageMove(leaseHeld:true)
+                return response
+            } catch {
+                // A committed root wins over a cleanup error; reconciliation never deletes its files.
+                try await db.reconcileStorageMove(leaseHeld:true)
+                throw error
+            }
 
         case "app.quitSafely":
             guard let token = req.jsonPayload?["confirmationToken"]?.string ?? req.payload["confirmationToken"], !token.isEmpty else {

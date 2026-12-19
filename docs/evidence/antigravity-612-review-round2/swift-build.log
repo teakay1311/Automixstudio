@@ -1,0 +1,20 @@
+Another instance of SwiftPM (PID: 89014) is already running using '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/.build', waiting until that process has finished execution...warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/Caches/org.swift.swiftpm is not accessible or not writable, disabling user-level cache features.
+warning: 'audiostudioui': failed storing manifest for 'audiostudioui' in cache: attempt to write a readonly database
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 327]
+[Planning deferred tasks]
+[4 / 24] SVGRenderer-product
+[8 / 26] SVGRenderer-product
+[9 / 24] StudioDesignSystem
+[12 / 25] StudioFixtures
+[14 / 26] StudioFixtures
+[18 / 30] StudioScreens
+[20 / 31] StudioBackend
+[22 / 32] StudioScreens
+[24 / 30] StudioBackend
+[27 / 30] AudioStudioApp-product
+[29 / 31] AudioStudioApp-product
+Build complete! (5,85 giây)

@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import subprocess
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -62,7 +63,7 @@ def probe_audio(path: str | Path) -> dict[str, Any]:
     # Fallback to ffprobe for MP3 / M4A / AAC
     cmd = [
         "ffprobe", "-v", "error", "-select_streams", "a:0",
-        "-show_entries", "stream=codec_name,sample_rate,channels,duration,nb_frames",
+        "-show_entries", "stream=codec_name,sample_rate,channels,duration:format=duration",
         "-of", "json", str(p),
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=60)
@@ -75,8 +76,17 @@ def probe_audio(path: str | Path) -> dict[str, Any]:
     s = streams[0]
     sr = int(s["sample_rate"])
     ch = int(s["channels"])
-    dur = float(s.get("duration") or 0.0)
-    frames = int(s.get("nb_frames") or round(dur * sr))
+    def duration(value):
+        try:
+            result = float(value)
+            return result if math.isfinite(result) and result >= 0 else None
+        except (TypeError, ValueError):
+            return None
+    dur = duration(s.get("duration"))
+    if dur is None:
+        dur = duration(data.get("format", {}).get("duration"))
+    dur = dur or 0.0
+    frames = round(dur * sr)  # Codec packet counts are not PCM sample frames.
     return {
         "format": str(s.get("codec_name", "unknown")).upper(),
         "subtype": "",
@@ -93,6 +103,8 @@ def decode_float32_pcm(
     allow_multichannel_downmix: bool = False,
 ) -> tuple[np.ndarray, int, AudioAssetInfo]:
     """Decode audio into Float32 PCM shaped `(channels, frames)`. Never mutates source."""
+    if target_sr is not None and (type(target_sr) is not int or target_sr not in SUPPORTED_RATES):
+        raise ValueError("audio.unsupportedTargetRate")
     p = Path(path).resolve()
     meta = probe_audio(p)
     sr = int(meta["sample_rate"])
@@ -109,24 +121,33 @@ def decode_float32_pcm(
         raise ValueError(f"Multichannel ({ch}ch) requires explicit downmix confirmation")
 
     try:
-        audio, file_sr = sf.read(str(p), dtype="float32", always_2d=True)
+        audio, file_sr = sf.read(str(p), frames=int(MAX_TRACK_SECONDS * sr) + 1,
+                                 dtype="float32", always_2d=True)
         pcm = audio.T  # (channels, frames)
         sr = int(file_sr)
     except Exception:
-        # Decode via ffmpeg stdout pipe (argv list only, zero shell)
-        cmd = [
-            "ffmpeg", "-v", "error", "-i", str(p),
-            "-f", "f32le", "-acodec", "pcm_f32le", "pipe:1",
-        ]
-        proc = subprocess.run(cmd, capture_output=True, check=False, timeout=60)
-        if proc.returncode != 0 or not proc.stdout:
-            raise ValueError(f"FFmpeg decode failed for {p.name}")
-        raw = np.frombuffer(proc.stdout, dtype=np.float32)
-        frames = len(raw) // max(1, ch)
-        pcm = raw[: frames * ch].reshape(frames, ch).T.copy()
+        # Bound disk output and channels, rather than collecting unbounded stdout.
+        with tempfile.TemporaryDirectory(prefix="automix-decode-") as directory:
+            decoded = str(Path(directory) / "decoded.wav")
+            cmd = ["ffmpeg", "-nostdin", "-v", "error", "-i", str(p),
+                   "-map", "0:a:0", "-vn", "-t", str(MAX_TRACK_SECONDS + 1)]
+            if ch > 2:
+                mean = "+".join(f"{1/ch:.17g}*c{i}" for i in range(ch))
+                cmd += ["-af", f"pan=stereo|c0={mean}|c1={mean}"]
+            cmd += ["-ac", str(min(ch, 2)), "-ar", str(sr), "-c:a", "pcm_f32le", decoded]
+            proc = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                  check=False, timeout=60)
+            if proc.returncode != 0:
+                raise ValueError(f"FFmpeg decode failed for {p.name}")
+            audio, file_sr = sf.read(decoded, frames=int(MAX_TRACK_SECONDS * sr) + 1,
+                                     dtype="float32", always_2d=True)
+            pcm = audio.T.copy()
+            sr = int(file_sr)
 
     if pcm.ndim != 2 or pcm.shape[0] <= 0 or pcm.shape[1] <= 0:
         raise ValueError("audio.emptyAudio")
+    if pcm.shape[1] > MAX_TRACK_SECONDS * sr:
+        raise ValueError("audio.trackTooLong")
     if not np.all(np.isfinite(pcm)):
         raise ValueError("Decoded PCM contains non-finite values (NaN/Inf)")
 

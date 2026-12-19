@@ -289,7 +289,11 @@ public struct SettingsWorkspaceView: View {
                                 state.openModelDialog(m, remove: statusLabel == "Sẵn sàng")
                             }
                             Spacer()
-                            StudioIcon(.more, size: 17, color: StudioColors.muted)
+                            Menu {
+                                Button(state.t("Kiểm tra")) { state.dispatchAction("model.verify",payload:["modelId":mid,"version":mver]) }
+                                Button(state.t("Giấy phép code & weights")) { state.openModelLicense(m) }
+                                Button(state.t(btnLabel)) { state.openModelDialog(m,remove:statusLabel == "Sẵn sàng") }
+                            } label: { StudioIcon(.more,size:17,color:StudioColors.muted) }
                         }
                         .frame(height: 60)
                     }
@@ -559,7 +563,7 @@ public struct SettingsWorkspaceView: View {
             state.dispatchAction("runtime.check")
             state.currentRoute = .settingsSubpage(.a111_runtime_setup)
         case "Giấy phép code & weights":
-            state.activeDialog = .a63_license
+            state.openModelLicense()
         case "Nhật ký xử lý":
             state.dispatchAction("diagnostics.inspect")
             if !StudioRenderEnvironment.isSnapshotMode {

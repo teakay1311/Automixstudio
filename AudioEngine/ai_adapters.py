@@ -15,6 +15,8 @@ from .dsp import apply_effect
 def verify_local_model_sha256(file_path: str, expected_sha256: str) -> dict[str, Any]:
     """Verify a local model artifact's SHA-256 without ever fabricating URLs or hashes."""
     path = Path(file_path)
+    if path.is_symlink():
+        return {"ok": False, "state": "CORRUPTED", "error": "model.invalidBundle"}
     if not path.exists():
         return {"ok": False, "state": "MISSING", "error": "model.fileNotFound"}
     h = hashlib.sha256()

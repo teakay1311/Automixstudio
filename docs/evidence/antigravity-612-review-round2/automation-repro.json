@@ -1,0 +1,9 @@
+{
+  "clipDurationSec" : 10,
+  "currentDialogAccepted" : false,
+  "expectedFrame" : 1200000,
+  "offsetSec" : 20,
+  "projectTimeAccepted" : true,
+  "requestedSec" : 25,
+  "sampleRate" : 48000
+}

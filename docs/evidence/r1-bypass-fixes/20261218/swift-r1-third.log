@@ -1,0 +1,44 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 1]
+[2 / 8] StudioBackendTests-product
+[4 / 10] StudioBackendTests-product
+[7 / 11] StudioBackendTests-product
+[9 / 11] StudioBackendTests-product
+Build complete! (3,60 giây)
+Test Suite 'Selected tests' started at 2026-12-18 15:10:14.510.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 15:10:14.511.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 15:10:14.511.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:10:14.511.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 15:10:14.600.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 15:10:14.601.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 15:10:14.601.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:10:14.601.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 15:10:14.671.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 15:10:14.672.
+Test Suite 'AntigravityRemediationTests' started at 2026-12-18 15:10:14.672.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData]' passed (2.296 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' passed (1.900 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassMismatchedWorkerResultCannotPublish]' started.
+R1_FRACTIONAL_LINKS_OK /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-ag-A4429488-D50F-4A0E-AB3B-709717E5673E
+R1_JOB_MATRIX_OK ["queued", "paused", "preflight", "running", "pausing", "cancelling", "failed", "cancelled", "partial", "completed"]
+R1_RESULT_MISMATCH_REJECTED B95C8CC5-20E2-4DF6-9BB6-C035B3175BBB
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassMismatchedWorkerResultCannotPublish]' passed (1.216 seconds).
+Test Suite 'AntigravityRemediationTests' passed at 2026-12-18 15:10:20.085.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 5.412 (5.413) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 15:10:20.085.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 5.412 (5.413) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:10:20.085.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 5.412 (5.414) seconds
+Test Suite 'Selected tests' started at 2026-12-18 15:10:20.180.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 15:10:20.181.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 15:10:20.181.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:10:20.181.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

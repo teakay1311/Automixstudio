@@ -1,0 +1,69 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 1]
+[3 / 13] StudioBackendTests-product
+[8 / 15] AudioStudioAppTests-product
+[10 / 17] AudioStudioAppTests-product
+[10 / 16] StudioBackendTests-product
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift:496:9: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+494 |         XCTAssertEqual(after.state,"completed");XCTAssertEqual(after.document["outputExport"]?["state"],.string("failed"))
+495 |         XCTAssertEqual(version,before);XCTAssertFalse(FileManager.default.fileExists(atPath:destination.path))
+496 |         try try await coordinator.shutdown()
+    |         `- warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+497 |     }
+498 | }
+
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift:513:9: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+511 |         let child = try await db.query("SELECT json_extract(document,'$._operation.session'),json_extract(document,'$.parentExportId') FROM exports WHERE id<>'parent-export'")
+512 |         XCTAssertEqual(child,[[.text("custom-session"),.text("parent-export")]])
+513 |         try try await coordinator.shutdown()
+    |         `- warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+514 |     }
+515 | }
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[14 / 18] StudioBackendTests-product
+[16 / 18] StudioBackendTests-product
+Build complete! (12,80 giây)
+Test Suite 'Selected tests' started at 2026-12-18 15:09:31.319.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 15:09:31.322.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 15:09:31.322.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:09:31.322.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' started at 2026-12-18 15:09:31.412.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 15:09:31.413.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 15:09:31.413.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:09:31.414.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 15:09:31.486.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 15:09:31.487.
+Test Suite 'AntigravityRemediationTests' started at 2026-12-18 15:09:31.487.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs]' passed (1.753 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift:739: error: -[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData] : XCTAssertTrue failed - automation.parameterLocked
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift:742: error: -[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData] : XCTAssertTrue failed - ipc.schemaMismatch
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift:743: error: -[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData] : XCTUnwrap failed: expected non-nil value of type "String"
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData]' failed (1.563 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' passed (1.879 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassMismatchedWorkerResultCannotPublish]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift:794: error: -[StudioBackendTests.AntigravityRemediationTests testR1BypassMismatchedWorkerResultCannotPublish] : XCTUnwrap failed: expected non-nil value of type "String"
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassMismatchedWorkerResultCannotPublish]' failed (0.780 seconds).
+Test Suite 'AntigravityRemediationTests' failed at 2026-12-18 15:09:37.461.
+	 Executed 4 tests, with 4 failures (0 unexpected) in 5.974 (5.974) seconds
+Test Suite 'StudioBackendTests.xctest' failed at 2026-12-18 15:09:37.461.
+	 Executed 4 tests, with 4 failures (0 unexpected) in 5.974 (5.975) seconds
+Test Suite 'Selected tests' failed at 2026-12-18 15:09:37.461.
+	 Executed 4 tests, with 4 failures (0 unexpected) in 5.974 (5.976) seconds
+R1_JOB_MATRIX_OK ["queued", "paused", "preflight", "running", "pausing", "cancelling", "failed", "cancelled", "partial", "completed"]
+Test Suite 'Selected tests' started at 2026-12-18 15:09:37.562.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 15:09:37.563.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 15:09:37.563.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:09:37.563.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Note: Some test targets reported failures:
+  - StudioBackendTests (XCTest)

@@ -1,6 +1,9 @@
 import Foundation
+import AppKit
+import SwiftUI
 import XCTest
 import StudioFixtures
+import StudioDesignSystem
 @testable import StudioBackend
 @testable import StudioScreens
 
@@ -26,6 +29,75 @@ final class PostReviewWorkflowTests: XCTestCase {
         let track = try await db.query("SELECT id FROM tracks WHERE project_id='A'")
         guard case .text(let id) = track.first?.first else { throw DatabaseError.integrityCheckFailed("test.trackMissing") }
         return (db, router, root, id, try XCTUnwrap(imported.result?["revision"].flatMap(Int.init)))
+    }
+
+    func testMixedSourceSavePreservesUntouchedLegacyParameters() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("automix-legacy-save-\(UUID().uuidString)")
+        let db = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
+        let router = try IPCCommandRouter(db: db, backupDirectory: root.appendingPathComponent("backups"))
+        let bridge = AudioEngineBridge(db: db)
+        await bridge.registerHandlers(on: router)
+        for kind in ["offset_phase", "parallel_compression"] {
+            let created = await router.dispatch(IPCRequestEnvelope(command: "project.create", projectId: kind, idempotencyKey: UUID().uuidString, jsonPayload: ["name": .string(kind), "type": .string("multitrack")]))
+            XCTAssertTrue(created.ok)
+            let master = kind + "-master", target = kind + "-target", source = kind + "-key"
+            try await db.execute("INSERT INTO buses VALUES(?,?,NULL,?)", params: [.text(master), .text(kind), .text("{\"kind\":\"master\"}")])
+            for id in [target, source] { try await db.execute("INSERT INTO buses VALUES(?,?,?,?)", params: [.text(id), .text(kind), .text(master), .text("{\"kind\":\"group\"}")]) }
+            let legacy: [String: Any] = kind == "offset_phase"
+                ? [kind + ".source": source, kind + ".autoAlign": true]
+                : [kind + ".source": source, kind + ".knee": 4.123456789, kind + ".makeup": 2.3456789]
+            let changedKey = kind + (kind == "offset_phase" ? ".offsetFrames" : ".dryWet")
+            let baseline: JSONValue = .object(["type": .string(kind), "mode": .string("manual"), "params": .object([changedKey: .number(23.456789)]), "paramsJson": .string(try CanonicalJSON.serialize(legacy))])
+            try await db.execute("INSERT INTO effects VALUES(?,?,NULL,?,?)", params: [.text(kind), .text(kind), .text(target), .text(try CanonicalJSON.serialize(baseline.foundation))])
+            let response = await router.dispatch(IPCRequestEnvelope(command: "effect.setParams", projectId: kind, expectedRevision: 0, idempotencyKey: UUID().uuidString, jsonPayload: ["effectId": .string(kind), "params": .object([changedKey: .number(35)])]))
+            XCTAssertTrue(response.ok, response.error?.messageKey ?? "")
+            let rows = try await db.query("SELECT document FROM effects WHERE id=?", params: [.text(kind)])
+            guard case .text(let raw) = rows[0][0] else { return XCTFail("Missing effect") }
+            let saved = try JSONValue.decode(Data(raw.utf8))
+            XCTAssertEqual(saved["params"]?[kind + ".source"], .string(source))
+            for (key, value) in try JSONValue.decode(Data(CanonicalJSON.serialize(legacy).utf8)).object! {
+                XCTAssertEqual(saved["params"]?[key], value)
+            }
+            XCTAssertNil(saved["paramsJson"])
+        }
+    }
+
+    func testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks() async throws {
+        let old=StudioRenderEnvironment.isSnapshotMode;StudioRenderEnvironment.isSnapshotMode=false
+        defer { StudioRenderEnvironment.isSnapshotMode=old }
+        let (db,router,root,track,initial)=try await fixture()
+        let source=root.appendingPathComponent("source.wav"),checksum=try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("source.wav"))
+        _ = try await db.enqueueRender(IPCRequestEnvelope(command:"processing.start",projectId:"A",expectedRevision:initial),intentJSON:nil)
+        let frozen=try await db.query("SELECT hash,document FROM snapshots ORDER BY hash")
+        let untouched=try await db.projectArchive(projectID:"B")
+        var revision=initial
+        for (kind,artboard) in [("offset_phase",ArtboardID.a87_phase),("parallel_compression",.a90_parallel)] {
+            let set=await router.dispatch(IPCRequestEnvelope(command:"effect.setParams",projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,
+                jsonPayload:["effectId":.string(track+"::"+kind),"params":.object([kind+".source":.null])]))
+            XCTAssertTrue(set.ok,"\(String(describing:set.error))")
+            revision=try XCTUnwrap(set.result?["revision"].flatMap(Int.init))
+            let archive=try await db.projectArchive(projectID:"A")
+            let state=StudioUIState()
+            try state.hydrateLiveProject(id:"A",name:"QA",graphJSON:archive.json())
+            state.liveSelectedTrackID=track;state.liveSelectedEffectID=track+"::"+kind;state.currentRoute = .effectEditor(artboard)
+            let calls = try mountedSourceSave(state: state, artboard: artboard, edit: false)
+            let payload = (effectID: try XCTUnwrap(calls.first?.1["effectId"]), json: try XCTUnwrap(calls.first?.1["paramsJson"]))
+            XCTAssertEqual(try JSONValue.decode(Data(payload.json.utf8)), .object([:]))
+            let save=await router.dispatch(IPCRequestEnvelope(command:"effect.setParams",projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,
+                jsonPayload:["effectId":.string(payload.effectID),"params":try JSONValue.decode(Data(payload.json.utf8))]))
+            XCTAssertTrue(save.ok,"\(String(describing:save.error))")
+            revision=try XCTUnwrap(save.result?["revision"].flatMap(Int.init))
+            let reopened=try DatabaseStore(dbURL:root.appendingPathComponent("studio.sqlite"))
+            let snapshot=try ProjectSnapshot.build(archive:await reopened.projectArchive(projectID:"A"),intentJSON:nil)
+            let effect=try JSONValue.decode(Data(snapshot.json.utf8))["effects"]?.array?.first(where:{$0["type"] == .string(kind)})
+            XCTAssertEqual(effect?["params"]?[kind+".source"],.null)
+        }
+        let frozenAfter=try await db.query("SELECT hash,document FROM snapshots ORDER BY hash")
+        XCTAssertEqual(frozenAfter,frozen)
+        let other=try await db.projectArchive(projectID:"B");XCTAssertEqual(other.tables,untouched.tables)
+        XCTAssertEqual(try CanonicalJSON.sha256Hex(fileAt:source),checksum)
+        let integrity=try await db.query("PRAGMA integrity_check"),foreign=try await db.query("PRAGMA foreign_key_check")
+        XCTAssertEqual(integrity.first?.first,.text("ok"));XCTAssertTrue(foreign.isEmpty)
     }
 
     func testStringRegionsSaveSnapshotPresetAndLegacyReadWithoutChangingSources() async throws {
@@ -96,7 +168,11 @@ final class PostReviewWorkflowTests: XCTestCase {
                                           .object(["startFrame": .integer(-1), "endFrame": .integer(5)]), .object(["startFrame": .integer(1)])] {
                     XCTAssertThrowsError(try NativeParameterSchema.validate(invalid, definition: definition))
                 }
-            } else { XCTAssertThrowsError(try NativeParameterSchema.validate(region, definition: definition)) }
+            } else {
+                XCTAssertNoThrow(try NativeParameterSchema.validate(region, definition: definition))
+                XCTAssertNoThrow(try NativeParameterSchema.validate(.string("Verse"), definition: definition))
+                XCTAssertThrowsError(try NativeParameterSchema.validate(.object(["startFrame": .integer(5), "endFrame": .integer(1)]), definition: definition))
+            }
         }
     }
 
@@ -368,4 +444,229 @@ final class PostReviewWorkflowTests: XCTestCase {
         print("ROUTING_ZERO_COMMAND_ACK revision=\(empty.revision) database=unchanged history=empty")
     }
 
+}
+
+extension PostReviewWorkflowTests {
+    func testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically() async throws {
+        let (db,router,_,track,revision)=try await fixture()
+        let parent=try await db.query("SELECT bus_id,asset_id FROM tracks WHERE id=?",params:[.text(track)])
+        guard case .text(let bus)=parent[0][0],case .text(let asset)=parent[0][1] else { return XCTFail("Fixture missing") }
+        try await db.execute("INSERT INTO tracks VALUES('detector','A',?,?,'{\"role\":\"backing_vocal\",\"name\":\"Detector\"}')",params:[.text(asset),.text(bus)])
+        let effect:JSONValue = .object(["type":.string("parallel_compression"),"mode":.string("manual"),"params":.object(["parallel_compression.source":.string("detector")])])
+        try await db.execute("INSERT INTO effects VALUES('parallel','A',?,NULL,?)",params:[.text(track),.text(try CanonicalJSON.serialize(effect.foundation))])
+        let intent=try await db.projectIntent(projectID:"A").intent
+        let save=await router.dispatch(IPCRequestEnvelope(command:"preset.save",projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,jsonPayload:["name":.string("linked"),"intent":intent]))
+        XCTAssertTrue(save.ok,save.error?.messageKey ?? "")
+        let preset=try XCTUnwrap(save.result?["id"])
+        let old=try await db.query("SELECT document FROM presets WHERE id=?",params:[.text(preset)])
+        guard case .text(let raw)=old[0][0],var document=try JSONValue.decode(Data(raw.utf8)).object,var role=document["roleParams"]?.object else { return XCTFail("Preset missing") }
+        // Emulate applying to a different project layout: source IDs change but role mapping stays unique.
+        role["sourceProjectId"] = .string("other");document["roleParams"] = .object(role)
+        try await db.execute("UPDATE presets SET document=? WHERE id=?",params:[.text(try CanonicalJSON.serialize(JSONValue.object(document).foundation)),.text(preset)])
+        try await db.execute("UPDATE tracks SET id='detector-new' WHERE id='detector'")
+        let apply=await router.dispatch(IPCRequestEnvelope(command:"preset.apply",projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,jsonPayload:["presetId":.string(preset)]))
+        XCTAssertTrue(apply.ok,apply.error?.messageKey ?? "")
+        let effects=try await db.query("SELECT document FROM effects WHERE id='parallel'")
+        guard case .text(let changed)=effects[0][0] else { return XCTFail("Effect missing") }
+        XCTAssertEqual(try JSONValue.decode(Data(changed.utf8))["params"]?["parallel_compression.source"],.string("detector-new"))
+        let current=try await db.projectArchive(projectID:"A").json()
+        let remove=IPCRequestEnvelope(command:"asset.remove",projectId:"A",expectedRevision:revision+1,idempotencyKey:UUID().uuidString,jsonPayload:["trackId":.string("detector-new"),"confirmationToken":.string("qa")])
+        let confirmation=try await db.assetRemovalConfirmationHash(projectID:"A",trackID:"detector-new",expectedRevision:revision+1)
+        do { _=try await db.mutateAsset(remove,confirmedHash:confirmation);XCTFail("Active DSP source removed") } catch {}
+        let retained=try await db.projectArchive(projectID:"A").json();XCTAssertEqual(retained,current)
+        try await db.execute("UPDATE tracks SET document=json_set(document,'$.role','other') WHERE id='detector-new'")
+        let before=try await db.projectArchive(projectID:"A").json()
+        let rejected=await router.dispatch(IPCRequestEnvelope(command:"preset.apply",projectId:"A",expectedRevision:revision+1,idempotencyKey:UUID().uuidString,jsonPayload:["presetId":.string(preset)]))
+        XCTAssertFalse(rejected.ok)
+        let after=try await db.projectArchive(projectID:"A").json();XCTAssertEqual(after,before);XCTAssertNotEqual(current,before)
+    }
+}
+
+extension PostReviewWorkflowTests {
+    private func mountedSourceSave(state: StudioUIState, artboard: ArtboardID, edit: Bool) throws -> [(String, [String: String])] {
+        let spec = try XCTUnwrap(EffectFixtures.byID[artboard])
+        var captured: EffectEditorView?
+        var editor = EffectEditorView(state: state, spec: spec)
+        editor.onHydrateForTesting = { captured = $0 }
+        let hosting = NSHostingView(rootView: editor.frame(width: 1440, height: 900))
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1440, height: 900), styleMask: [.borderless], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false; window.contentView = hosting; window.orderBack(nil)
+        defer { window.close() }
+        hosting.layoutSubtreeIfNeeded(); RunLoop.current.run(until: Date().addingTimeInterval(0.08))
+        let mounted = try XCTUnwrap(captured)
+        if edit {
+            if artboard == .a87_phase {
+                mounted.setControlToggle(true, for: try XCTUnwrap(spec.controls.first { $0.label == "Tự căn phase" }))
+            } else {
+                mounted.setControlProgress(0.54, for: try XCTUnwrap(spec.controls.first { $0.label == "Threshold" }))
+            }
+        }
+        var calls: [(String, [String: String])] = []
+        state.liveCommandHandler = { calls.append(($0, $1)) }
+        mounted.saveParameters()
+        if edit, let qaRoot = ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"] {
+            let directory = URL(fileURLWithPath: qaRoot).appendingPathComponent("source-editor-smoke")
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            hosting.layoutSubtreeIfNeeded()
+            let bitmap = try XCTUnwrap(hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds))
+            hosting.cacheDisplay(in: hosting.bounds, to: bitmap)
+            try XCTUnwrap(bitmap.representation(using: .png, properties: [:])).write(to: directory.appendingPathComponent(artboard.rawValue + ".png"))
+        }
+        return calls
+    }
+
+    func testMountedLegacyMixedModernSaveReopenSnapshotAndHistory() async throws {
+        let old = StudioRenderEnvironment.isSnapshotMode; StudioRenderEnvironment.isSnapshotMode = false
+        defer { StudioRenderEnvironment.isSnapshotMode = old }
+        let (db, router, root, track, initial) = try await fixture()
+        let sourceHash = try CanonicalJSON.sha256Hex(fileAt: root.appendingPathComponent("source.wav"))
+        let parent = try await db.query("SELECT bus_id,asset_id FROM tracks WHERE id=?", params: [.text(track)])
+        guard case .text(let bus) = parent[0][0], case .text(let asset) = parent[0][1] else { return XCTFail("Fixture missing") }
+        try await db.execute("INSERT INTO tracks VALUES('legacy-detector','A',?,?,'{\"role\":\"backing_vocal\",\"name\":\"Detector\"}')", params: [.text(asset), .text(bus)])
+        _ = try await db.enqueueRender(IPCRequestEnvelope(command: "processing.start", projectId: "A", expectedRevision: initial), intentJSON: nil)
+        let frozen = try await db.query("SELECT hash,document FROM snapshots ORDER BY hash")
+        let otherProject = try await db.projectArchive(projectID: "B")
+        var revision = initial
+        var observations: [[String: Any]] = []
+        for (kind, artboard) in [("offset_phase", ArtboardID.a87_phase), ("parallel_compression", .a90_parallel)] {
+            let id = "legacy-" + kind, key = kind + ".source"
+            let baseline: [String: JSONValue] = kind == "offset_phase"
+                ? [key: .string("legacy-detector"), kind + ".offsetFrames": .number(23.456789), kind + ".polarity": .string("invert_left")]
+                : [key: .string("legacy-detector"), kind + ".threshold": .number(-23.456789), kind + ".attack": .number(13.23456789), kind + ".knee": .number(4.123456789), kind + ".makeup": .number(2.3456789)]
+            for storage in ["legacy", "mixed", "modern"] {
+                var document: [String: JSONValue] = ["id": .string(id), "type": .string(kind), "mode": .string("manual"), "locked": .string("false"), "locks": .object([key: .bool(true)]), "paramLocks": .array([.string(key)])]
+                if storage == "modern" { document["params"] = .object(baseline) }
+                else {
+                    document["paramsJson"] = .string(try CanonicalJSON.serialize(JSONValue.object(baseline).foundation))
+                    if storage == "mixed" {
+                        let modernKey = kind == "offset_phase" ? kind + ".offsetFrames" : kind + ".attack"
+                        document["params"] = .object([modernKey: baseline[modernKey]!])
+                    }
+                }
+                try await db.execute("DELETE FROM effects WHERE id=?", params: [.text(id)])
+                let raw = try CanonicalJSON.serialize(JSONValue.object(document).foundation)
+                try await db.execute("INSERT INTO effects VALUES(?,'A',?,NULL,?)", params: [.text(id), .text(track), .text(raw)])
+                let before = try await db.projectArchive(projectID: "A")
+                try RoutingGraph.validateDSPBindings(archive: before)
+                let state = StudioUIState()
+                try state.hydrateLiveProject(id: "A", name: "QA", graphJSON: before.json())
+                state.liveSelectedTrackID = track; state.liveSelectedEffectID = id; state.currentRoute = .effectEditor(artboard)
+                XCTAssertEqual(state.liveEffects.first(where: { $0.id == id })?.params[key], "legacy-detector")
+                let calls = try mountedSourceSave(state: state, artboard: artboard, edit: true)
+                XCTAssertEqual(calls.count, 1); XCTAssertEqual(calls.first?.0, "effect.setParams")
+                let patch = try JSONValue.decode(Data(XCTUnwrap(calls.first?.1["paramsJson"]).utf8))
+                XCTAssertNil(patch[key], "Untouched source must stay out of the PATCH")
+                XCTAssertEqual(patch.object?.count, 1)
+                let save = await router.dispatch(IPCRequestEnvelope(command: "effect.setParams", projectId: "A", expectedRevision: revision, idempotencyKey: UUID().uuidString, jsonPayload: ["effectId": .string(id), "params": patch]))
+                XCTAssertTrue(save.ok, save.error?.messageKey ?? "")
+                revision = try XCTUnwrap(save.result?["revision"].flatMap(Int.init))
+                let reopened = try DatabaseStore(dbURL: root.appendingPathComponent("studio.sqlite"))
+                let rows = try await reopened.query("SELECT document FROM effects WHERE id=?", params: [.text(id)])
+                guard case .text(let savedRaw) = rows[0][0] else { return XCTFail("Effect missing") }
+                let saved = try JSONValue.decode(Data(savedRaw.utf8))
+                var expected = baseline; expected.merge(patch.object!) { _, patch in patch }
+                XCTAssertEqual(saved["params"], .object(expected)); XCTAssertNil(saved["paramsJson"])
+                for field in ["id", "type", "mode", "locked", "locks", "paramLocks"] { XCTAssertEqual(saved[field], document[field]) }
+                let archive = try await reopened.projectArchive(projectID: "A")
+                let snapshot = try ProjectSnapshot.build(archive: archive, intentJSON: nil)
+                let effect = try JSONValue.decode(Data(snapshot.json.utf8))["effects"]?.array?.first { $0["id"] == .string(id) }
+                XCTAssertEqual(effect?["params"], .object(expected))
+                let presetIntent = try await db.projectIntent(projectID: "A").intent
+                let preset = await router.dispatch(IPCRequestEnvelope(command: "preset.save", projectId: "A", expectedRevision: revision, idempotencyKey: UUID().uuidString, jsonPayload: ["name": .string("legacy-" + kind + "-" + storage), "intent": presetIntent]))
+                XCTAssertTrue(preset.ok, preset.error?.messageKey ?? "")
+                let presetRows = try await db.query("SELECT document FROM presets WHERE id=?", params: [.text(try XCTUnwrap(preset.result?["id"]))])
+                guard case .text(let presetRaw) = presetRows[0][0] else { return XCTFail("Preset missing") }
+                let presetEffect = try JSONValue.decode(Data(presetRaw.utf8))["roleParams"]?["targets"]?.array?.flatMap { $0["effects"]?.array ?? [] }.first { $0["id"] == .string(id) }
+                XCTAssertEqual(presetEffect?["params"], .object(expected))
+                try state.hydrateLiveProject(id: "A", name: "QA", graphJSON: archive.json())
+                XCTAssertEqual(state.liveEffects.first(where: { $0.id == id })?.params[key], "legacy-detector")
+                let noOp = try mountedSourceSave(state: state, artboard: artboard, edit: false)
+                XCTAssertEqual(noOp.first?.1["paramsJson"], "{}")
+                // Undo restores the exact legacy/mixed raw document; redo restores all merged values.
+                _ = try await db.moveDraftHistory(projectID: "A", expectedRevision: revision, redo: false); revision += 1
+                let undo = try await db.query("SELECT document FROM effects WHERE id=?", params: [.text(id)])
+                XCTAssertEqual(undo.first?.first, .text(raw))
+                _ = try await db.moveDraftHistory(projectID: "A", expectedRevision: revision, redo: true); revision += 1
+                let redo = try await db.query("SELECT document FROM effects WHERE id=?", params: [.text(id)])
+                XCTAssertEqual(redo, rows)
+                observations.append(["storage": storage, "kind": kind, "source": "legacy-detector", "patch": patch.foundation, "preservedKeys": expected.keys.sorted(), "saveReopenSnapshotPresetUndoRedo": true])
+            }
+        }
+        let frozenAfter = try await db.query("SELECT hash,document FROM snapshots ORDER BY hash")
+        XCTAssertEqual(frozenAfter, frozen)
+        let otherAfter = try await db.projectArchive(projectID: "B"); XCTAssertEqual(otherAfter.tables, otherProject.tables)
+        XCTAssertEqual(try CanonicalJSON.sha256Hex(fileAt: root.appendingPathComponent("source.wav")), sourceHash)
+        let integrity = try await db.query("PRAGMA integrity_check"), foreignKeys = try await db.query("PRAGMA foreign_key_check")
+        XCTAssertEqual(integrity, [[.text("ok")]]); XCTAssertTrue(foreignKeys.isEmpty)
+        let evidence = URL(fileURLWithPath: ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"] ?? root.path).appendingPathComponent("legacy-save-matrix.json")
+        try FileManager.default.createDirectory(at: evidence.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONSerialization.data(withJSONObject: ["cases": observations, "sourceHash": sourceHash, "qaDatabase": root.appendingPathComponent("studio.sqlite").path, "integrity": "ok", "foreignKeyCount": foreignKeys.count], options: [.sortedKeys, .prettyPrinted]).write(to: evidence)
+        print("LEGACY_SAVE_MATRIX 6/6 Save/reopen/snapshot/preset/undo/redo sourceHash=unchanged integrity=ok foreignKeys=0")
+    }
+
+    func testSourceSaveRejectsMalformedLegacyLocksConflictsAndCyclesAtomically() async throws {
+        let (db, router, _, track, initial) = try await fixture()
+        let busRows = try await db.query("SELECT bus_id FROM tracks WHERE id=?", params: [.text(track)])
+        guard case .text(let bus) = busRows[0][0] else { return XCTFail("Bus missing") }
+        try await db.execute("INSERT INTO buses VALUES('null','A',?,'{\"kind\":\"group\"}')", params: [.text(bus)])
+        var revision = initial
+        for kind in ["offset_phase", "parallel_compression"] {
+            let id = "guard-" + kind, key = kind + ".source"
+            let valid: [String: JSONValue] = ["type": .string(kind), "mode": .string("manual"), "paramsJson": .string(try CanonicalJSON.serialize([key: NSNull()])), "locks": .object([key: .bool(true)]), "paramLocks": .array([.string(key)])]
+            func seed(_ fields: [String: JSONValue]) async throws {
+                try await db.execute("DELETE FROM effects WHERE id=?", params: [.text(id)])
+                try await db.execute("INSERT INTO effects VALUES(?,'A',?,NULL,?)", params: [.text(id), .text(track), .text(try CanonicalJSON.serialize(JSONValue.object(fields).foundation))])
+            }
+            func request(_ patch: [String: JSONValue], expected: Int? = nil) -> IPCRequestEnvelope {
+                IPCRequestEnvelope(command: "effect.setParams", projectId: "A", expectedRevision: expected ?? revision, idempotencyKey: UUID().uuidString, jsonPayload: ["effectId": .string(id), "params": .object(patch)])
+            }
+            for modernSource in [JSONValue.null, .string("null")] {
+                var mixed = valid
+                mixed["paramsJson"] = .string(try CanonicalJSON.serialize([key: (modernSource == .null ? JSONValue.string("null") : .null).foundation]))
+                mixed["params"] = .object([key: modernSource])
+                try await seed(mixed)
+                let save = await router.dispatch(request([:]))
+                XCTAssertTrue(save.ok, save.error?.messageKey ?? "")
+                revision = try XCTUnwrap(save.result?["revision"].flatMap(Int.init))
+                let rows = try await db.query("SELECT document FROM effects WHERE id=?", params: [.text(id)])
+                guard case .text(let raw) = rows[0][0] else { return XCTFail("Effect missing") }
+                XCTAssertEqual(try JSONValue.decode(Data(raw.utf8))["params"]?[key], modernSource)
+            }
+            var badDocuments: [[String: JSONValue]] = []
+            for legacy in [JSONValue.string("null"), .string("[]"), .string("3"), .string("true"), .string(""), .string(" "), .string("{"), .object([:]), .bool(false)] {
+                var fields = valid; fields["paramsJson"] = legacy; fields["params"] = .object([key: .null]); badDocuments.append(fields)
+            }
+            for modern in [JSONValue.null, .array([]), .string("{}"), .bool(false)] {
+                var fields = valid; fields["params"] = modern; badDocuments.append(fields)
+            }
+            for fields in badDocuments {
+                try await seed(fields)
+                let before = try await db.projectArchive(projectID: "A").json(), history = await db.draftHistory(projectID: "A")
+                let result = await router.dispatch(request([:]))
+                XCTAssertFalse(result.ok); XCTAssertEqual(result.error?.messageKey, "effect.invalidParameters")
+                let after = try await db.projectArchive(projectID: "A").json(), afterHistory = await db.draftHistory(projectID: "A")
+                XCTAssertEqual(after, before); XCTAssertEqual(afterHistory.undo, history.undo); XCTAssertEqual(afterHistory.redo, history.redo)
+            }
+            try await seed(valid)
+            let same = await router.dispatch(request([key: .null]))
+            XCTAssertTrue(same.ok, same.error?.messageKey ?? ""); revision = try XCTUnwrap(same.result?["revision"].flatMap(Int.init))
+            let before = try await db.projectArchive(projectID: "A").json(), history = await db.draftHistory(projectID: "A")
+            let locked = await router.dispatch(request([key: .string("missing")]))
+            XCTAssertFalse(locked.ok); XCTAssertEqual(locked.error?.messageKey, "effect.parameterLocked")
+            let conflict = await router.dispatch(request([:], expected: revision - 1))
+            XCTAssertFalse(conflict.ok)
+            let after = try await db.projectArchive(projectID: "A").json(), afterHistory = await db.draftHistory(projectID: "A")
+            XCTAssertEqual(after, before); XCTAssertEqual(afterHistory.undo, history.undo); XCTAssertEqual(afterHistory.redo, history.redo)
+            var unlocked = valid; unlocked.removeValue(forKey: "locks"); unlocked.removeValue(forKey: "paramLocks")
+            try await seed(unlocked)
+            for source in ["missing", track, bus] {
+                let before = try await db.projectArchive(projectID: "A").json(), history = await db.draftHistory(projectID: "A")
+                let result = await router.dispatch(request([key: .string(source)]))
+                XCTAssertFalse(result.ok, "Deleted, self, downstream source must be rejected")
+                let after = try await db.projectArchive(projectID: "A").json(), afterHistory = await db.draftHistory(projectID: "A")
+                XCTAssertEqual(after, before); XCTAssertEqual(afterHistory.undo, history.undo); XCTAssertEqual(afterHistory.redo, history.redo)
+            }
+        }
+        print("LEGACY_SAVE_GUARDS malformed=26 locked=2 conflict=2 sourceOrCycle=6 allAtomic=true")
+    }
 }

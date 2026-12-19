@@ -1,0 +1,38 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 36]
+[3 / 9] StudioBackendTests-product
+[5 / 11] StudioBackendTests-product
+[8 / 12] StudioBackendTests-product
+[10 / 12] StudioBackendTests-product
+Build complete! (13,14 giây)
+Test Suite 'Selected tests' started at 2026-12-18 15:16:44.317.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 15:16:44.318.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 15:16:44.318.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:16:44.318.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 15:16:44.416.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 15:16:44.417.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 15:16:44.417.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:16:44.417.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 15:16:44.490.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 15:16:44.491.
+Test Suite 'AntigravityRemediationTests' started at 2026-12-18 15:16:44.491.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' passed (2.140 seconds).
+Test Suite 'AntigravityRemediationTests' passed at 2026-12-18 15:16:46.632.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.140 (2.141) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 15:16:46.632.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.140 (2.141) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:16:46.632.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.140 (2.142) seconds
+R1_JOB_MATRIX_OK ["queued", "paused", "preflight", "running", "pausing", "cancelling", "failed", "cancelled", "partial", "completed"]
+Test Suite 'Selected tests' started at 2026-12-18 15:16:46.726.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 15:16:46.727.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 15:16:46.727.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 15:16:46.727.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

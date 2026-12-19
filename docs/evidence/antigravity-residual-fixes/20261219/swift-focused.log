@@ -1,0 +1,168 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 1]
+[3 / 12] StudioBackendTests-product
+[7 / 14] AudioStudioAppTests-product
+[7 / 13] StudioBackendTests-product
+[11 / 15] StudioBackendTests-product
+[13 / 15] StudioBackendTests-product
+Build complete! (3,41 giây)
+Test Suite 'Selected tests' started at 2026-12-19 00:07:12.945.
+Test Suite 'StudioUITests.xctest' started at 2026-12-19 00:07:12.946.
+Test Suite 'FollowupUIBoundaryTests' started at 2026-12-19 00:07:12.946.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' passed (0.001 seconds).
+Test Suite 'FollowupUIBoundaryTests' passed at 2026-12-19 00:07:12.948.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ResidualWorkflowTests' started at 2026-12-19 00:07:12.948.
+Test Case '-[StudioUITests.ResidualWorkflowTests testBatchAddPreflightKeepsDialogAndValidConfirmDispatchesOnce]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testBatchAddPreflightKeepsDialogAndValidConfirmDispatchesOnce]' passed (0.001 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testScopedStaticDialogLabelsTranslateAndDynamicValuesArePreserved]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testScopedStaticDialogLabelsTranslateAndDynamicValuesArePreserved]' passed (0.000 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift:270: warning: -[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext] : Accessing State<<private>>'s value without being installed on a View. This will create a new <private> instance each time.
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext]' passed (0.099 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceTransitionsAndLanguageChangeKeepIdentity]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceTransitionsAndLanguageChangeKeepIdentity]' passed (0.000 seconds).
+Test Suite 'ResidualWorkflowTests' passed at 2026-12-19 00:07:13.049.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.101 (0.101) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-19 00:07:13.049.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:07:13.049.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.102 (0.104) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:07:13.148.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-19 00:07:13.149.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-19 00:07:13.149.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:07:13.149.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:07:13.250.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-19 00:07:13.251.
+Test Suite 'CacheCleanupRegressionTests' started at 2026-12-19 00:07:13.251.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCachePromotedToLinkedSourceIsPreservedWithItsMetadata]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCachePromotedToLinkedSourceIsPreservedWithItsMetadata]' passed (0.147 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCleanupRemovesTheManagedRelativeFileAndReportsActualFreedBytes]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCleanupRemovesTheManagedRelativeFileAndReportsActualFreedBytes]' passed (0.012 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testInterruptedUnlinkLedgerRecoversWithoutDoubleCountingOrDeletingRecreatedArtifact]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testInterruptedUnlinkLedgerRecoversWithoutDoubleCountingOrDeletingRecreatedArtifact]' passed (0.040 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testOrphanArtifactCountsOneEntryAndRetryDoesNotRecount]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testOrphanArtifactCountsOneEntryAndRetryDoesNotRecount]' passed (0.025 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSharedCacheArtifactIsCountedOnceAndAnyLiveReferenceProtectsIt]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSharedCacheArtifactIsCountedOnceAndAnyLiveReferenceProtectsIt]' passed (0.023 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSQLFailurePreservesFileAndMetadataAndMissingFileDoesNotReportFreedSpace]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSQLFailurePreservesFileAndMetadataAndMissingFileDoesNotReportFreedSpace]' passed (0.012 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testUnsafeArtifactLocatorCannotUnlinkAFileOutsideManagedStorage]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testUnsafeArtifactLocatorCannotUnlinkAFileOutsideManagedStorage]' passed (0.012 seconds).
+Test Suite 'CacheCleanupRegressionTests' passed at 2026-12-19 00:07:13.523.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.271 (0.272) seconds
+Test Suite 'FollowupStorageTests' started at 2026-12-19 00:07:13.523.
+Test Case '-[StudioBackendTests.FollowupStorageTests testAutomaticEvictionUsesNewestAccessAcrossSharedEntries]' started.
+Test Case '-[StudioBackendTests.FollowupStorageTests testAutomaticEvictionUsesNewestAccessAcrossSharedEntries]' passed (0.014 seconds).
+Test Suite 'FollowupStorageTests' passed at 2026-12-19 00:07:13.537.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.014 (0.014) seconds
+Test Suite 'PostReviewWorkflowTests' started at 2026-12-19 00:07:13.537.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' passed (1.744 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRegionKindsKeepTheirSchemaNullAndFrameGuards]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRegionKindsKeepTheirSchemaNullAndFrameGuards]' passed (0.038 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift:270: warning: -[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks] : Accessing State<<private>>'s value without being installed on a View. This will create a new <private> instance each time.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift:55: error: -[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks] : XCTAssertTrue failed - Optional(StudioBackend.IPCErrorPayload(code: "INVALID_ARGUMENT", messageKey: "ipc.schemaMismatch", params: [:], retryable: false, diagnosticId: "CCD8C578-68A4-4D62-BD21-A4EE0972399E"))
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift:56: error: -[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks] : XCTUnwrap failed: expected non-nil value of type "Int"
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks]' failed (1.461 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testStringRegionsSaveSnapshotPresetAndLegacyReadWithoutChangingSources]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testStringRegionsSaveSnapshotPresetAndLegacyReadWithoutChangingSources]' passed (2.968 seconds).
+Test Suite 'PostReviewWorkflowTests' failed at 2026-12-19 00:07:19.749.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 6.212 (6.212) seconds
+Test Suite 'ResidualBoundaryTests' started at 2026-12-19 00:07:19.749.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testBackendStampFailuresAreDomainErrorsAndValidStampUnchanged]' started.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testBackendStampFailuresAreDomainErrorsAndValidStampUnchanged]' passed (0.007 seconds).
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testLegacyDSPSourceUsesCanonicalParamsAndStrictness]' started.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testLegacyDSPSourceUsesCanonicalParamsAndStrictness]' passed (0.749 seconds).
+Test Suite 'ResidualBoundaryTests' passed at 2026-12-19 00:07:20.505.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.756 (0.757) seconds
+Test Suite 'StudioBackendTests.xctest' failed at 2026-12-19 00:07:20.506.
+	 Executed 14 tests, with 2 failures (0 unexpected) in 7.252 (7.255) seconds
+Test Suite 'Selected tests' failed at 2026-12-19 00:07:20.506.
+	 Executed 14 tests, with 2 failures (0 unexpected) in 7.252 (7.256) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:07:20.614.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 00:07:20.615.
+Test Suite 'QueueAddCompletionTests' started at 2026-12-19 00:07:20.615.
+Test Case '-[AudioStudioAppTests.QueueAddCompletionTests testQueueAddRevisionRaceDoesNotCreateJobOrRetryAndPreservesNotice]' started.
+Test Case '-[AudioStudioAppTests.QueueAddCompletionTests testQueueAddRevisionRaceDoesNotCreateJobOrRetryAndPreservesNotice]' passed (0.345 seconds).
+Test Suite 'QueueAddCompletionTests' passed at 2026-12-19 00:07:20.960.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.345 (0.345) seconds
+Test Suite 'TimelineSelectionTests' started at 2026-12-19 00:07:20.960.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testNilPlayerDoesNotCreateSelectionAndClearIsIdempotent]' started.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testNilPlayerDoesNotCreateSelectionAndClearIsIdempotent]' passed (0.000 seconds).
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testOldPreviewCannotRestoreSelectionOrOverwriteNewNotice]' started.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testOldPreviewCannotRestoreSelectionOrOverwriteNewNotice]' passed (0.275 seconds).
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testSetClearUpdatesPlayerAndUIFromSameFrames]' started.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testSetClearUpdatesPlayerAndUIFromSameFrames]' passed (0.102 seconds).
+Test Suite 'TimelineSelectionTests' passed at 2026-12-19 00:07:21.338.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.377 (0.378) seconds
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-19 00:07:21.338.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.722 (0.723) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:07:21.338.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.722 (0.724) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PlaybackLoudnessPairTests started.
+◇ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() started.
+◇ Test obsoleteResultsCannotReplaceRangeReason() started.
+◇ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() started.
+◇ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() started.
+◇ Test changedFileInvalidatesReadyMeasurement() started.
+◇ Test rangeReasonStaysWithItsPairAcrossMonitorTransitions() started.
+◇ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() started.
+2026-12-19 00:07:21.769 swiftpm-testing-helper[89138:4160463] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-19 00:07:21.781 swiftpm-testing-helper[89138:4160463] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+RANGE_PAIR_LIFECYCLE_OK toggle preview solo identity-change
+RANGE_STALE_RESULTS_OK old-pair cancelled late-result
+✔ Test rangeReasonStaysWithItsPairAcrossMonitorTransitions() passed after 0.431 seconds.
+✔ Test changedFileInvalidatesReadyMeasurement() passed after 0.431 seconds.
+✔ Test obsoleteResultsCannotReplaceRangeReason() passed after 0.431 seconds.
+2026-12-19 00:07:21.999 swiftpm-testing-helper[89138:4160463] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-19 00:07:22.011 swiftpm-testing-helper[89138:4160463] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test nativeGainsStayWithPairAndDoNotMoveClockOrWriteAudio() passed after 0.455 seconds.
+✔ Test nativeMonitorAttenuatesActualPCMAndToggleDoesNotSeek() passed after 0.918 seconds.
+RANGE_REASON_OK worker range player range status unavailable gains (a: 0.0, b: 0.0) DB /private/tmp/automix-residuals-20261218/qa/range-9A30C8D1-8B11-4C84-8E16-D4710C7664B5/studio.sqlite
+✔ Test rangeReasonReachesLocalizedStatusWithoutChangingAudio() passed after 1.169 seconds.
+PAIR_BRIDGE_OK legacy-version preview read-only 0.0 -6.020599913279625 DB /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/161B884D-A2C2-4861-9C77-BB05735F4069/test.sqlite
+✔ Test verifiedLegacyVersionAndPreviewMeasureWithoutDatabaseMutation() passed after 4.103 seconds.
+✔ Suite PlaybackLoudnessPairTests passed after 4.103 seconds.
+✔ Test run with 7 tests in 1 suite passed after 4.103 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RoleConfirmationTests started.
+◇ Suite RoleConfirmationFIFOTests started.
+◇ Test testTaskProjectAndConfirmedDuetBypassGate() started.
+◇ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() started.
+◇ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() started.
+◇ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() started.
+◇ Test testCommittedRefreshFailureRetriesOnlyRead() started.
+◇ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() started.
+◇ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() started.
+◇ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() started.
+◇ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() started.
+◇ Test testConflictRefreshFailureRequiresReadOnlyReloadThenFreshConfirmation() started.
+2026-12-19 00:07:26.767 swiftpm-testing-helper[89155:4160528] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test testInvalidBatchIsAtomicAndDoesNotLaunchProcessing() passed after 1.415 seconds.
+✔ Test testChangedIntentDoesNotResumeAndProjectSwitchDropsOldAction() passed after 2.257 seconds.
+✔ Test testStaleDeletedTrackPreservesValidDraftAndRequiresNewConfirmation() passed after 2.288 seconds.
+ROLE_LINKS_OK /private/tmp/automix-residuals-20261218/qa/roles-7BAE5BEB-ABD2-4212-912E-C027A2CFC781/studio.sqlite resumeRevision 1
+✔ Test testConfirmPreservesGraphAndResumesOnceWithNewRevisionAndOriginalIntent() passed after 2.291 seconds.
+✔ Test testCancelAndNeutralRetainExplicitChoicesAndDoNotAskAgain() passed after 2.295 seconds.
+✔ Test testCommittedRefreshFailureRetriesOnlyRead() passed after 2.341 seconds.
+✔ Test testConflictRefreshFailureRequiresReadOnlyReloadThenFreshConfirmation() passed after 2.519 seconds.
+REVIEW_FIFO_CONFLICT actualRevision 1 expected 1 processingStart 0 roleLocks [[StudioBackend.SQLiteValue.int(0)]] dialog Optional(StudioFixtures.ArtboardID.a31_track_classify)
+✔ Test queuedDoubleConfirmationMustNotAutoRetryAfterConflict() passed after 2.722 seconds.
+✔ Suite RoleConfirmationFIFOTests passed after 2.722 seconds.
+✔ Test testReanalysisAndNewSnapshotKeepConfirmedRolesAndFrozenHistory() passed after 2.950 seconds.
+✔ Test testTaskProjectAndConfirmedDuetBypassGate() passed after 2.951 seconds.
+✔ Suite RoleConfirmationTests passed after 2.951 seconds.
+✔ Test run with 10 tests in 2 suites passed after 2.952 seconds.
+Note: Some test targets reported failures:
+  - StudioBackendTests (XCTest)

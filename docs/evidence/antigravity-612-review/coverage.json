@@ -1,0 +1,513 @@
+[
+  {
+    "path": "AudioEngine/ai_adapters.py",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/decision.py",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/dsp.py",
+    "status": "modified",
+    "insertions": 62,
+    "deletions": 91,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/exporter.py",
+    "status": "modified",
+    "insertions": 23,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/graph.py",
+    "status": "modified",
+    "insertions": 34,
+    "deletions": 7,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/io_engine.py",
+    "status": "modified",
+    "insertions": 33,
+    "deletions": 15,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/mixer.py",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/plugin_probe.py",
+    "status": "modified",
+    "insertions": 12,
+    "deletions": 6,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/snapshot_renderer.py",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/worker_main.py",
+    "status": "modified",
+    "insertions": 13,
+    "deletions": 21,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 3,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "status": "modified",
+    "insertions": 107,
+    "deletions": 66,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+    "status": "modified",
+    "insertions": 11,
+    "deletions": 7,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ModelManager.swift",
+    "status": "modified",
+    "insertions": 11,
+    "deletions": 3,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift",
+    "status": "modified",
+    "insertions": 4,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+    "status": "modified",
+    "insertions": 24,
+    "deletions": 5,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift",
+    "status": "modified",
+    "insertions": 0,
+    "deletions": 3,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/RoutingGraph.swift",
+    "status": "modified",
+    "insertions": 46,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift",
+    "status": "modified",
+    "insertions": 14,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/SecurityBookmarkStore.swift",
+    "status": "modified",
+    "insertions": 20,
+    "deletions": 6,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 1,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift",
+    "status": "modified",
+    "insertions": 20,
+    "deletions": 6,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift",
+    "status": "modified",
+    "insertions": 23,
+    "deletions": 45,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginvalAdapter.swift",
+    "status": "modified",
+    "insertions": 24,
+    "deletions": 4,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/AssetMutations.swift",
+    "status": "modified",
+    "insertions": 9,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift",
+    "status": "modified",
+    "insertions": 51,
+    "deletions": 66,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+    "status": "modified",
+    "insertions": 29,
+    "deletions": 4,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift",
+    "status": "modified",
+    "insertions": 110,
+    "deletions": 24,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioButton.swift",
+    "status": "modified",
+    "insertions": 3,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioControlRow.swift",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 5,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioSidebarView.swift",
+    "status": "modified",
+    "insertions": 4,
+    "deletions": 1,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "status": "modified",
+    "insertions": 159,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "status": "modified",
+    "insertions": 14,
+    "deletions": 4,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/ArtboardRendererView.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 6,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 11,
+    "deletions": 4,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 9,
+    "deletions": 9,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 28,
+    "deletions": 24,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 5,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 16,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+    "status": "modified",
+    "insertions": 17,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+    "status": "modified",
+    "insertions": 58,
+    "deletions": 22,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginExtraViews.swift",
+    "status": "modified",
+    "insertions": 10,
+    "deletions": 5,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginInteractiveModalsView.swift",
+    "status": "modified",
+    "insertions": 16,
+    "deletions": 12,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/SettingsWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "NativeWorkers/PluginWorker/src/main.cpp",
+    "status": "modified",
+    "insertions": 9,
+    "deletions": 3,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_commands.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_domain.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_ipc_request.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_ipc_response.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_worker_response.schema.json",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "contracts/domain.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "contracts/ipc_commands.json",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "contracts/ipc_request.schema.json",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "contracts/ipc_response.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "registries/dsp_parameters.json",
+    "status": "modified",
+    "insertions": 34,
+    "deletions": 2,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioEngine/pitch_time.py",
+    "status": "added",
+    "insertions": 132,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginInventoryCursor.swift",
+    "status": "added",
+    "insertions": 63,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift",
+    "status": "added",
+    "insertions": 24,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/TimelineProjection.swift",
+    "status": "added",
+    "insertions": 20,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "NativeWorkers/build_pitch_time.py",
+    "status": "added",
+    "insertions": 63,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/acceptance-summary.json",
+    "status": "added",
+    "insertions": 21,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/baseline.json",
+    "status": "added",
+    "insertions": 917,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/package-manifest.json",
+    "status": "added",
+    "insertions": 233,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/package-probe.json",
+    "status": "added",
+    "insertions": 88,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/package-startup.json",
+    "status": "added",
+    "insertions": 10,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/probe_package.py",
+    "status": "added",
+    "insertions": 54,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/scope-verification.json",
+    "status": "added",
+    "insertions": 82,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review/preview.json",
+    "status": "added",
+    "insertions": 0,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  },
+  {
+    "path": "licenses/rubberband/COPYING",
+    "status": "added",
+    "insertions": 561,
+    "deletions": 0,
+    "reviewStatus": "pending"
+  }
+]

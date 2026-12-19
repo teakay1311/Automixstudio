@@ -30,7 +30,7 @@ public struct MasteringWorkspaceView: View {
         ) {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
-                    Text("Hoàn thiện bản master")
+                    Text(state.t("Hoàn thiện bản master"))
                         .studioFont(17, weight: .semibold)
                         .foregroundStyle(StudioColors.ink)
                     Spacer()
@@ -62,13 +62,13 @@ public struct MasteringWorkspaceView: View {
                         StudioGraphView(kind: .eq)
                             .frame(width: 680, height: 300)
 
-                        Text(StudioRenderEnvironment.isSnapshotMode ? "Chỉ số master · minh họa" : "Chỉ số master thực tế")
+                        Text(state.t(StudioRenderEnvironment.isSnapshotMode ? "Chỉ số master · minh họa" : "Chỉ số master thực tế"))
                             .studioFont(17, weight: .semibold)
                             .foregroundStyle(StudioColors.ink)
 
-                        let lufsVal = StudioRenderEnvironment.isSnapshotMode ? "−14 LUFS" : (state.liveMixResult?.achievedLUFS.map { String(format: "%.1f LUFS", $0) } ?? "Chưa đo")
-                        let tpVal = StudioRenderEnvironment.isSnapshotMode ? "−1 dBTP" : (state.liveMixResult?.truePeakDBTP.map { String(format: "%.1f dBTP", $0) } ?? "Chưa đo")
-                        let lraVal = StudioRenderEnvironment.isSnapshotMode ? "7 LU" : (state.liveQCGates.first(where: { $0.id == "lra" })?.value ?? "Chưa đo")
+                        let lufsVal = StudioRenderEnvironment.isSnapshotMode ? "−14 LUFS" : (state.liveMixResult?.achievedLUFS.map { String(format: "%.1f LUFS", $0) } ?? state.t("Chưa đo"))
+                        let tpVal = StudioRenderEnvironment.isSnapshotMode ? "−1 dBTP" : (state.liveMixResult?.truePeakDBTP.map { String(format: "%.1f dBTP", $0) } ?? state.t("Chưa đo"))
+                        let lraVal = StudioRenderEnvironment.isSnapshotMode ? "7 LU" : (state.liveQCGates.first(where: { $0.id == "lra" })?.value ?? state.t("Chưa đo"))
                         HStack(spacing: 80) {
                             metricCol("Loudness", lufsVal)
                             metricCol("True Peak", tpVal)
@@ -77,7 +77,7 @@ public struct MasteringWorkspaceView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 16) {
-                        Text("Chuỗi xử lý")
+                        Text(state.t("Chuỗi xử lý"))
                             .studioFont(17, weight: .semibold)
                             .foregroundStyle(StudioColors.ink)
 

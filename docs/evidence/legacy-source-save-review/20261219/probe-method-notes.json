@@ -1,0 +1,5 @@
+{
+  "sourceProbe": "24 successful cases: two effects x legacy/mixed/modern x no-op/None/literal null ID/other valid node; typed baseline independently asserted, replay verified",
+  "relatedSaveProbe": "Four cases with actual permission toggle state and method arguments aligned. Locked Pitch has no editable payload and returns without dispatch, matching the pre-fix Save guard; unlocked Pitch and both Timing states retain the existing mode behavior. The initial probe omitted toggle state and assumed a mode command even with an empty Pitch form; this was an oracle/setup error, not a product defect.",
+  "snapshotHash": "Use canonical document excluding snapshotHash, matching ProjectSnapshot.build; hashing raw stored document bytes is not the snapshot identity."
+}

@@ -31,7 +31,7 @@ final class PluginvalExecutionTests: XCTestCase {
     func testB29LargeOutputDoesNotBlockValidation() async throws {
         let (adapter, root) = try stub(mode: "chatty")
         defer { try? FileManager.default.removeItem(at: root) }
-        let result = await adapter.validate(pluginPath: "qa.vst3", timeoutSeconds: 1)
+        let result = await adapter.validate(pluginPath: root.appendingPathComponent("qa.vst3").path, timeoutSeconds: 1)
         XCTAssertTrue(result.passed, result.outputSummary)
         XCTAssertTrue(result.outputSummary.contains("validation-complete"))
         XCTAssertLessThanOrEqual(result.outputSummary.utf8.count, 5000)
@@ -40,7 +40,7 @@ final class PluginvalExecutionTests: XCTestCase {
     func testB29CancelledValidationReapsItsProcess() async throws {
         let (adapter, root) = try stub(mode: "sleep")
         defer { try? FileManager.default.removeItem(at: root) }
-        let task = Task { await adapter.validate(pluginPath: "qa.vst3", timeoutSeconds: 30) }
+        let task = Task { await adapter.validate(pluginPath: root.appendingPathComponent("qa.vst3").path, timeoutSeconds: 30) }
         let file = root.appendingPathComponent("pid"), deadline = Date().addingTimeInterval(3)
         while !FileManager.default.fileExists(atPath: file.path), Date() < deadline { try await Task.sleep(for: .milliseconds(10)) }
         let pid = try XCTUnwrap(Int32(try String(contentsOf: file, encoding: .utf8)))

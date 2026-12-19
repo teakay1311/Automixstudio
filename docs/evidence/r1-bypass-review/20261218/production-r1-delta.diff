@@ -1,0 +1,67 @@
+--- pre-R1/AudioEngine/pitch_time.py
++++ AudioEngine/pitch_time.py
+@@ -23,7 +23,7 @@
+ def backend_stamp():
+     path=backend_path()
+     info=json.loads((path/'backend.json').read_text())
+-    if info.get('version')!=VERSION or info.get('dspRevision')!=3:
++    if info.get('version')!=VERSION or info.get('dspRevision')!=4:
+         raise ValueError('processing.pitchBackendMismatch')
+     for filename,key in [('rubberband','binarySHA256'),('libsndfile.1.dylib','librarySHA256')]:
+         if hashlib.sha256((path/filename).read_bytes()).hexdigest()!=info.get(key):
+--- pre-R1/NativeWorkers/build_pitch_time.py
++++ NativeWorkers/build_pitch_time.py
+@@ -56,7 +56,7 @@
+     for file in ['libsndfile.1.dylib','rubberband']:subprocess.run(['codesign','--force','--sign','-',str(out/file)],check=True)
+     version=subprocess.run([str(out/'rubberband'),'--version'],capture_output=True,text=True,check=True)
+     assert VERSION in version.stdout+version.stderr
+-    metadata={'id':'rubberband','version':VERSION,'dspRevision':3,'binarySHA256':hashlib.sha256((out/'rubberband').read_bytes()).hexdigest(),'librarySHA256':hashlib.sha256((out/'libsndfile.1.dylib').read_bytes()).hexdigest(),'sourceSHA256':SOURCE_SHA,'upstreamCommit':UPSTREAM_COMMIT,'floatOutputPreservesHeadroom':True}
++    metadata={'id':'rubberband','version':VERSION,'dspRevision':4,'binarySHA256':hashlib.sha256((out/'rubberband').read_bytes()).hexdigest(),'librarySHA256':hashlib.sha256((out/'libsndfile.1.dylib').read_bytes()).hexdigest(),'sourceSHA256':SOURCE_SHA,'upstreamCommit':UPSTREAM_COMMIT,'floatOutputPreservesHeadroom':True}
+     (out/'backend.json').write_text(json.dumps(metadata,indent=2)+'\n')
+     legal=ROOT/'licenses/rubberband';legal.mkdir(parents=True,exist_ok=True);shutil.copy2(source/'COPYING',legal/'COPYING')
+     print(json.dumps(metadata,indent=2))
+--- pre-R1/AudioEngine/dsp.py
++++ AudioEngine/dsp.py
+@@ -743,7 +743,7 @@
+         if arr.shape[1] < 4:
+             return arr.copy(), 0
+         if (("noise_reduction.reduction" not in controls and p["noise_reduction.reduction"] < 1e-3)
+-                or ("noise_reduction.strength" not in controls and p["noise_reduction.strength"] < 1e-3)):
++                or ("noise_reduction.strength" not in controls and p["noise_reduction.strength"]/100 < 1e-3)):
+             return arr.copy(), 0
+         profile_start,profile_end=0,arr.shape[1]
+         if p["noise_reduction.profile"] == "selection":
+@@ -872,7 +872,7 @@
+         return ((arr - lows) + lows * gain[None, :]).astype(np.float32), 0
+ 
+     if effect_id == "breath":
+-        if "breath.amount" not in controls and p["breath.amount"] < 1e-3:
++        if "breath.amount" not in controls and p["breath.amount"]/100 < 1e-3:
+             return arr.copy(), 0
+         # Attenuate quiet high-frequency breath passages (-45..-24 dBFS, high HF/LF ratio)
+         sos_hp = butter(2, 1800.0 / (0.5 * sr), btype="highpass", output="sos")
+--- pre-R1/AudioEngine/graph.py
++++ AudioEngine/graph.py
+@@ -501,7 +501,10 @@
+                 for lane in (active_lanes if current.shape[1] else []):
+                     key = lane["targetParam"]
+                     if all(point["value"] == lane["points"][0]["value"] for point in lane["points"]):
+-                        parameters[key] = float(automation_envelope(lane, current.shape[1], sr, np.array([0]))[0])
++                        value = automation_envelope(lane, current.shape[1], sr, np.array([0]))[0]
++                        # Validate the curve above, but keep scalar percentage precision at the bypass boundary.
++                        parameters[key] = float(lane["points"][0]["value"] if key in
++                            ("noise_reduction.strength", "breath.amount") else value)
+                     else:
+                         controls[key] = lambda positions=None, curve=lane: automation_envelope(
+                             curve, current.shape[1], sr, positions)
+--- pre-R1/AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift
++++ AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift
+@@ -36,7 +36,7 @@
+         let candidates=[Bundle.main.resourceURL?.appendingPathComponent("Runtime/PitchTime/bin"),repoRoot.appendingPathComponent("NativeWorkers/build_pitch_time/bin")].compactMap { $0 }
+         for root in candidates where FileManager.default.fileExists(atPath:root.appendingPathComponent("backend.json").path) {
+             let value=try JSONValue.decode(Data(contentsOf:root.appendingPathComponent("backend.json")))
+-            guard value["version"] == .string("4.0.0+automix.1"),value["dspRevision"] == .integer(3),
++            guard value["version"] == .string("4.0.0+automix.1"),value["dspRevision"] == .integer(4),
+                   value["binarySHA256"]?.string == (try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("rubberband"))),
+                   value["librarySHA256"]?.string == (try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("libsndfile.1.dylib"))) else { throw DatabaseError.invalidMutation("processing.pitchBackendMismatch") }
+             return .object((value.object ?? [:]).filter { ["id","version","dspRevision","binarySHA256","librarySHA256"].contains($0.key) })

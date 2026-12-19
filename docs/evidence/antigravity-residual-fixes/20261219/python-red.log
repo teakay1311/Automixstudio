@@ -1,0 +1,341 @@
+FFF....FFFFF...                                                          [100%]
+=================================== FAILURES ===================================
+______________________ test_empty_mixer_uses_domain_error ______________________
+
+    def test_empty_mixer_uses_domain_error():
+>       with pytest.raises(ValueError, match=r"^mix\.noAudioInRegion$"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 
+E       - No tracks to mix
+E       + mix.noAudioInRegion
+
+AudioEngine/tests/test_residual_boundaries.py:14: AssertionError
+__________ test_graph_source_invalid_type_uses_domain_error[source0] ___________
+
+source = {}
+
+    @pytest.mark.parametrize("source", [{}, [], 1, True, "", "missing"])
+    def test_graph_source_invalid_type_uses_domain_error(source):
+        tracks = [{"id": "track", "pcm": np.zeros((2, 32), np.float32),
+                   "groupBusId": "master", "effectIds": ["fx"]}]
+        buses = [{"id": "master", "type": "master", "parentBusId": None, "effectIds": []}]
+        effects = [{"id": "fx", "type": "offset_phase", "mode": "manual",
+                    "params": {"offset_phase.source": source}}]
+        with pytest.raises(ValueError, match=r"^effect\.sourceUnavailable$"):
+>           render_processing_graph(tracks, 48000, buses, effects, [], [])
+
+AudioEngine/tests/test_residual_boundaries.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tracks = [{'id': 'track', 'pcm': array([[0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+        0., 0., 0., 0...., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]],
+      dtype=float32), 'groupBusId': 'master', 'effectIds': ['fx']}]
+sr = 48000
+buses = [{'id': 'master', 'type': 'master', 'parentBusId': None, 'effectIds': []}]
+effects = [{'id': 'fx', 'type': 'offset_phase', 'mode': 'manual', 'params': {'offset_phase.source': {}}}]
+edges = [], lanes = [], actions = None, vocal_boost_db = 0
+plugin_sources = None, effective_plugin_auto_enabled = True
+
+    def render_processing_graph(tracks: list[dict[str, Any]], sr: int, buses: list[dict[str, Any]],
+                                effects: list[dict[str, Any]], edges: list[dict[str, Any]], lanes: list[dict[str, Any]],
+                                actions: dict[str, list[dict[str, Any]]] | None = None, vocal_boost_db: float = 0,
+                                plugin_sources: dict[str, dict[str, str]] | None = None,
+                                effective_plugin_auto_enabled: bool = True) -> tuple[np.ndarray, int, list[dict[str, Any]]]:
+        if not tracks:
+            raise ValueError("mix.noAudioInRegion")
+        nodes = {node["id"]: node for node in tracks + buses}
+        if len(nodes) != len(tracks) + len(buses):
+            raise ValueError("graph.duplicateNode")
+        track_ids = {track["id"] for track in tracks}
+        frames = max(track["pcm"].shape[-1] + int(track.get("offsetFrames", 0)) for track in tracks)
+        if frames <= 0:
+            raise ValueError("mix.noAudioInRegion")
+        by_effect = {node["id"]: node for node in effects}
+        connections = {}
+        for track in tracks:
+            connections[(track["id"], track["groupBusId"], "audio")] = {"sourceId": track["id"], "destId": track["groupBusId"], "type":"audio", "gainDb":0, "prePost":"post"}
+        for bus in buses:
+            if bus["parentBusId"] is not None:
+                connections[(bus["id"], bus["parentBusId"], "audio")] = {"sourceId":bus["id"], "destId":bus["parentBusId"], "type":"audio", "gainDb":0, "prePost":"post"}
+        for edge in edges:
+            if edge["enabled"]:
+                connections[(edge["sourceId"], edge["destId"], edge["type"])] = edge
+        dag = ProcessingDAG()
+        dag.nodes.update(nodes)
+        incoming = defaultdict(list)
+        outgoing_audio = set()
+        for edge in connections.values():
+            source, destination = edge["sourceId"], edge["destId"]
+            if source not in nodes or destination not in nodes:
+                raise ValueError("graph.foreignEndpoint")
+            if destination in track_ids and edge["type"] != "detector":
+                raise ValueError("graph.audioCannotEnterSourceTrack")
+            dag.add_edge(source, destination)
+            incoming[destination].append(edge)
+            if edge["type"] != "detector":
+                outgoing_audio.add(source)
+        for effect in effects:
+            if effect.get("mode")=="off" or effect["type"] not in ("parallel_compression","offset_phase"):continue
+            source=effect.get("params",{}).get(effect["type"]+".source")
+            if source is None:continue
+            target=next((n["id"] for n in tracks+buses if effect["id"] in n["effectIds"]),None)
+>           if source not in nodes or target is None or source==target:raise ValueError("effect.sourceUnavailable")
+               ^^^^^^^^^^^^^^^^^^^
+E           TypeError: unhashable type: 'dict'
+
+AudioEngine/graph.py:593: TypeError
+__________ test_graph_source_invalid_type_uses_domain_error[source1] ___________
+
+source = []
+
+    @pytest.mark.parametrize("source", [{}, [], 1, True, "", "missing"])
+    def test_graph_source_invalid_type_uses_domain_error(source):
+        tracks = [{"id": "track", "pcm": np.zeros((2, 32), np.float32),
+                   "groupBusId": "master", "effectIds": ["fx"]}]
+        buses = [{"id": "master", "type": "master", "parentBusId": None, "effectIds": []}]
+        effects = [{"id": "fx", "type": "offset_phase", "mode": "manual",
+                    "params": {"offset_phase.source": source}}]
+        with pytest.raises(ValueError, match=r"^effect\.sourceUnavailable$"):
+>           render_processing_graph(tracks, 48000, buses, effects, [], [])
+
+AudioEngine/tests/test_residual_boundaries.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tracks = [{'id': 'track', 'pcm': array([[0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+        0., 0., 0., 0...., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]],
+      dtype=float32), 'groupBusId': 'master', 'effectIds': ['fx']}]
+sr = 48000
+buses = [{'id': 'master', 'type': 'master', 'parentBusId': None, 'effectIds': []}]
+effects = [{'id': 'fx', 'type': 'offset_phase', 'mode': 'manual', 'params': {'offset_phase.source': []}}]
+edges = [], lanes = [], actions = None, vocal_boost_db = 0
+plugin_sources = None, effective_plugin_auto_enabled = True
+
+    def render_processing_graph(tracks: list[dict[str, Any]], sr: int, buses: list[dict[str, Any]],
+                                effects: list[dict[str, Any]], edges: list[dict[str, Any]], lanes: list[dict[str, Any]],
+                                actions: dict[str, list[dict[str, Any]]] | None = None, vocal_boost_db: float = 0,
+                                plugin_sources: dict[str, dict[str, str]] | None = None,
+                                effective_plugin_auto_enabled: bool = True) -> tuple[np.ndarray, int, list[dict[str, Any]]]:
+        if not tracks:
+            raise ValueError("mix.noAudioInRegion")
+        nodes = {node["id"]: node for node in tracks + buses}
+        if len(nodes) != len(tracks) + len(buses):
+            raise ValueError("graph.duplicateNode")
+        track_ids = {track["id"] for track in tracks}
+        frames = max(track["pcm"].shape[-1] + int(track.get("offsetFrames", 0)) for track in tracks)
+        if frames <= 0:
+            raise ValueError("mix.noAudioInRegion")
+        by_effect = {node["id"]: node for node in effects}
+        connections = {}
+        for track in tracks:
+            connections[(track["id"], track["groupBusId"], "audio")] = {"sourceId": track["id"], "destId": track["groupBusId"], "type":"audio", "gainDb":0, "prePost":"post"}
+        for bus in buses:
+            if bus["parentBusId"] is not None:
+                connections[(bus["id"], bus["parentBusId"], "audio")] = {"sourceId":bus["id"], "destId":bus["parentBusId"], "type":"audio", "gainDb":0, "prePost":"post"}
+        for edge in edges:
+            if edge["enabled"]:
+                connections[(edge["sourceId"], edge["destId"], edge["type"])] = edge
+        dag = ProcessingDAG()
+        dag.nodes.update(nodes)
+        incoming = defaultdict(list)
+        outgoing_audio = set()
+        for edge in connections.values():
+            source, destination = edge["sourceId"], edge["destId"]
+            if source not in nodes or destination not in nodes:
+                raise ValueError("graph.foreignEndpoint")
+            if destination in track_ids and edge["type"] != "detector":
+                raise ValueError("graph.audioCannotEnterSourceTrack")
+            dag.add_edge(source, destination)
+            incoming[destination].append(edge)
+            if edge["type"] != "detector":
+                outgoing_audio.add(source)
+        for effect in effects:
+            if effect.get("mode")=="off" or effect["type"] not in ("parallel_compression","offset_phase"):continue
+            source=effect.get("params",{}).get(effect["type"]+".source")
+            if source is None:continue
+            target=next((n["id"] for n in tracks+buses if effect["id"] in n["effectIds"]),None)
+>           if source not in nodes or target is None or source==target:raise ValueError("effect.sourceUnavailable")
+               ^^^^^^^^^^^^^^^^^^^
+E           TypeError: unhashable type: 'list'
+
+AudioEngine/graph.py:593: TypeError
+____________ test_backend_stamp_failures_are_domain_errors[library] ____________
+
+tmp_path = PosixPath('/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-57/test_backend_stamp_failures_ar0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d6aac40>
+damage = 'library'
+
+    @pytest.mark.parametrize("damage", ["library", "binary", "json", "type", "id", "hash", "revision"])
+    def test_backend_stamp_failures_are_domain_errors(tmp_path, monkeypatch, damage):
+        root, info = backend_fixture(tmp_path, monkeypatch)
+        if damage in ("library", "binary"):
+            (root / ("libsndfile.1.dylib" if damage == "library" else "rubberband")).unlink()
+        elif damage == "json":
+            (root / "backend.json").write_text("{")
+        else:
+            if damage == "type": info = []
+            elif damage == "id": del info["id"]
+            elif damage == "hash": info["librarySHA256"] = "0" * 64
+            elif damage == "revision": info["dspRevision"] = 3
+            (root / "backend.json").write_text(json.dumps(info))
+        with pytest.raises(ValueError, match=r"^processing\.pitchBackendMismatch$"):
+>           pitch_time.backend_stamp()
+
+AudioEngine/tests/test_residual_boundaries.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+AudioEngine/pitch_time.py:29: in backend_stamp
+    if hashlib.sha256((path/filename).read_bytes()).hexdigest()!=info.get(key):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-57/test_backend_stamp_failures_ar0/repo/NativeWorkers/build_pitch_time/bin/libsndfile.1.dylib')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-57/test_backend_stamp_failures_ar0/repo/NativeWorkers/build_pitch_time/bin/libsndfile.1.dylib'
+
+../../../.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+____________ test_backend_stamp_failures_are_domain_errors[binary] _____________
+
+tmp_path = PosixPath('/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-57/test_backend_stamp_failures_ar1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d6abbb0>
+damage = 'binary'
+
+    @pytest.mark.parametrize("damage", ["library", "binary", "json", "type", "id", "hash", "revision"])
+    def test_backend_stamp_failures_are_domain_errors(tmp_path, monkeypatch, damage):
+        root, info = backend_fixture(tmp_path, monkeypatch)
+        if damage in ("library", "binary"):
+            (root / ("libsndfile.1.dylib" if damage == "library" else "rubberband")).unlink()
+        elif damage == "json":
+            (root / "backend.json").write_text("{")
+        else:
+            if damage == "type": info = []
+            elif damage == "id": del info["id"]
+            elif damage == "hash": info["librarySHA256"] = "0" * 64
+            elif damage == "revision": info["dspRevision"] = 3
+            (root / "backend.json").write_text(json.dumps(info))
+>       with pytest.raises(ValueError, match=r"^processing\.pitchBackendMismatch$"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 
+E       - processing.pitchBackendUnavailable
+E       + processing.pitchBackendMismatch
+
+AudioEngine/tests/test_residual_boundaries.py:55: AssertionError
+_____________ test_backend_stamp_failures_are_domain_errors[json] ______________
+
+tmp_path = PosixPath('/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-57/test_backend_stamp_failures_ar2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d7e8290>
+damage = 'json'
+
+    @pytest.mark.parametrize("damage", ["library", "binary", "json", "type", "id", "hash", "revision"])
+    def test_backend_stamp_failures_are_domain_errors(tmp_path, monkeypatch, damage):
+        root, info = backend_fixture(tmp_path, monkeypatch)
+        if damage in ("library", "binary"):
+            (root / ("libsndfile.1.dylib" if damage == "library" else "rubberband")).unlink()
+        elif damage == "json":
+            (root / "backend.json").write_text("{")
+        else:
+            if damage == "type": info = []
+            elif damage == "id": del info["id"]
+            elif damage == "hash": info["librarySHA256"] = "0" * 64
+            elif damage == "revision": info["dspRevision"] = 3
+            (root / "backend.json").write_text(json.dumps(info))
+>       with pytest.raises(ValueError, match=r"^processing\.pitchBackendMismatch$"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 
+E       - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+E       + processing.pitchBackendMismatch
+
+AudioEngine/tests/test_residual_boundaries.py:55: AssertionError
+_____________ test_backend_stamp_failures_are_domain_errors[type] ______________
+
+tmp_path = PosixPath('/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-57/test_backend_stamp_failures_ar3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d6c2ad0>
+damage = 'type'
+
+    @pytest.mark.parametrize("damage", ["library", "binary", "json", "type", "id", "hash", "revision"])
+    def test_backend_stamp_failures_are_domain_errors(tmp_path, monkeypatch, damage):
+        root, info = backend_fixture(tmp_path, monkeypatch)
+        if damage in ("library", "binary"):
+            (root / ("libsndfile.1.dylib" if damage == "library" else "rubberband")).unlink()
+        elif damage == "json":
+            (root / "backend.json").write_text("{")
+        else:
+            if damage == "type": info = []
+            elif damage == "id": del info["id"]
+            elif damage == "hash": info["librarySHA256"] = "0" * 64
+            elif damage == "revision": info["dspRevision"] = 3
+            (root / "backend.json").write_text(json.dumps(info))
+        with pytest.raises(ValueError, match=r"^processing\.pitchBackendMismatch$"):
+>           pitch_time.backend_stamp()
+
+AudioEngine/tests/test_residual_boundaries.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def backend_stamp():
+        path=backend_path()
+        info=json.loads((path/'backend.json').read_text())
+>       if info.get('version')!=VERSION or info.get('dspRevision')!=4:
+           ^^^^^^^^
+E       AttributeError: 'list' object has no attribute 'get'
+
+AudioEngine/pitch_time.py:26: AttributeError
+______________ test_backend_stamp_failures_are_domain_errors[id] _______________
+
+tmp_path = PosixPath('/private/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/pytest-of-teakay/pytest-57/test_backend_stamp_failures_ar4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d6c2cf0>
+damage = 'id'
+
+    @pytest.mark.parametrize("damage", ["library", "binary", "json", "type", "id", "hash", "revision"])
+    def test_backend_stamp_failures_are_domain_errors(tmp_path, monkeypatch, damage):
+        root, info = backend_fixture(tmp_path, monkeypatch)
+        if damage in ("library", "binary"):
+            (root / ("libsndfile.1.dylib" if damage == "library" else "rubberband")).unlink()
+        elif damage == "json":
+            (root / "backend.json").write_text("{")
+        else:
+            if damage == "type": info = []
+            elif damage == "id": del info["id"]
+            elif damage == "hash": info["librarySHA256"] = "0" * 64
+            elif damage == "revision": info["dspRevision"] = 3
+            (root / "backend.json").write_text(json.dumps(info))
+        with pytest.raises(ValueError, match=r"^processing\.pitchBackendMismatch$"):
+>           pitch_time.backend_stamp()
+
+AudioEngine/tests/test_residual_boundaries.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def backend_stamp():
+        path=backend_path()
+        info=json.loads((path/'backend.json').read_text())
+        if info.get('version')!=VERSION or info.get('dspRevision')!=4:
+            raise ValueError('processing.pitchBackendMismatch')
+        for filename,key in [('rubberband','binarySHA256'),('libsndfile.1.dylib','librarySHA256')]:
+            if hashlib.sha256((path/filename).read_bytes()).hexdigest()!=info.get(key):
+                raise ValueError('processing.pitchBackendMismatch')
+>       return {key:info[key] for key in ['id','version','dspRevision','binarySHA256','librarySHA256']}
+                    ^^^^^^^^^
+E       KeyError: 'id'
+
+AudioEngine/pitch_time.py:31: KeyError
+=========================== short test summary info ============================
+FAILED AudioEngine/tests/test_residual_boundaries.py::test_empty_mixer_uses_domain_error
+FAILED AudioEngine/tests/test_residual_boundaries.py::test_graph_source_invalid_type_uses_domain_error[source0]
+FAILED AudioEngine/tests/test_residual_boundaries.py::test_graph_source_invalid_type_uses_domain_error[source1]
+FAILED AudioEngine/tests/test_residual_boundaries.py::test_backend_stamp_failures_are_domain_errors[library]
+FAILED AudioEngine/tests/test_residual_boundaries.py::test_backend_stamp_failures_are_domain_errors[binary]
+FAILED AudioEngine/tests/test_residual_boundaries.py::test_backend_stamp_failures_are_domain_errors[json]
+FAILED AudioEngine/tests/test_residual_boundaries.py::test_backend_stamp_failures_are_domain_errors[type]
+FAILED AudioEngine/tests/test_residual_boundaries.py::test_backend_stamp_failures_are_domain_errors[id]
+8 failed, 7 passed in 0.68s

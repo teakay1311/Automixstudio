@@ -1,0 +1,21 @@
+(lldb) target create "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest"
+Current executable set to '/Applications/Xcode.app/Contents/Developer/usr/bin/xctest' (arm64).
+(lldb) settings set -- target.run-args  "-XCTest" "AudioStudioAppTests.TimelineSelectionTests/testSetClearUpdatesPlayerAndUIFromSameFrames" ".build/out/Products/Debug/AudioStudioAppTests.xctest"
+(lldb) run
+2026-12-19 00:04:52.239056+0700 xctest[88183:4156658] [User Defaults] <invalid NS/CF object>: Value for key AppleLanguages was <invalid NS/CF object>. Expected <invalid NS/CF object> (UserAccountUpdater(986): 2026-05-21 21:30:19 (PDT))
+Test Suite 'Selected tests' started at 2026-12-19 00:04:52.714.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 00:04:52.715.
+Test Suite 'TimelineSelectionTests' started at 2026-12-19 00:04:52.715.
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testSetClearUpdatesPlayerAndUIFromSameFrames]' started.
+2026-12-19 00:04:54.123842+0700 xctest[88183:4156624] [plugin] AddInstanceForFactory: No factory registered for id <invalid NS/CF object>
+Test Case '-[AudioStudioAppTests.TimelineSelectionTests testSetClearUpdatesPlayerAndUIFromSameFrames]' passed (1.474 seconds).
+Test Suite 'TimelineSelectionTests' passed at 2026-12-19 00:04:54.189.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.474 (1.475) seconds
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-19 00:04:54.189.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.474 (1.475) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:04:54.190.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.474 (1.476) seconds
+Process 88183 launched: '/Applications/Xcode.app/Contents/Developer/usr/bin/xctest' (arm64)
+Process 88183 exited with status = 0 (0x00000000)
+(lldb) thread backtrace all
+error: Command requires a process which is currently stopped.

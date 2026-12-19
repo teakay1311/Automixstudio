@@ -13,19 +13,6 @@ public struct CustomDialogsPartB: View {
     @State private var batchStyleSelection: String? = nil
     @State private var batchAutoExport: Bool? = nil
 
-    private func parseAutomationFrame(_ raw: String, sampleRate: Int) -> Int64 {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: ",", with: ".")
-        let sr = Double(max(8000, sampleRate))
-        let parts = trimmed.split(separator: ":")
-        if parts.count == 2, let mins = Double(parts[0]), let secs = Double(parts[1]) {
-            return Int64(max(0.0, (mins * 60.0 + secs) * sr).rounded())
-        }
-        if let secs = Double(trimmed) {
-            return Int64(max(0.0, secs * sr).rounded())
-        }
-        return 0
-    }
-
     public init(state: StudioUIState, artboard: ArtboardID, sidebarWidth: CGFloat = StudioMetrics.sidebarWidth) {
         self.state = state
         self.artboard = artboard
@@ -171,12 +158,14 @@ public struct CustomDialogsPartB: View {
                         Spacer()
                         StudioButton("Hủy", kind: .secondary, width: 100, height: 36) { state.activeDialog = nil }
                         StudioButton("Lưu điểm", kind: .primary, width: 140, height: 36) {
-                            state.activeDialog = nil
                             if StudioRenderEnvironment.isSnapshotMode {
+                                state.activeDialog = nil
                                 state.dispatchMockAction("automation.savePoint", message: "Đã lưu điểm automation")
                             } else {
-                                let frame = parseAutomationFrame(autoTimeText, sampleRate: state.liveProjectSampleRate)
-                                let dbVal = EffectParamCodec.parsePhysicalNumber(autoValueText) ?? 0.8
+                                let duration=state.liveProjectDurationSec
+                                guard let point=StudioUIState.automationPoint(time:autoTimeText,value:autoValueText,sampleRate:state.liveProjectSampleRate,duration:duration),!state.liveTracks.isEmpty else { state.showError("Thời gian hoặc giá trị automation không hợp lệ.");return }
+                                let frame=point.frame,dbVal=point.value
+                                state.activeDialog=nil
                                 let locked = state.dialogCheckboxValues["automation.lockPoint", default: true]
                                 state.dispatchAction("automation.savePoint", payload: [
                                     "effectId": state.liveSelectedEffectID ?? "",

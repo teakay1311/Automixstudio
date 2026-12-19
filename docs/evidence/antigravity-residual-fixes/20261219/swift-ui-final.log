@@ -1,0 +1,153 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 1]
+[2 / 37] StudioDesignSystem
+[4 / 39] StudioDesignSystem
+[9 / 44] StudioFixtures
+[12 / 47] StudioDesignSystem
+[20 / 56] StudioDesignSystem
+[21 / 56] StudioDesignSystem
+[21 / 56] StudioFixtures
+[21 / 56] StudioDesignSystem
+[23 / 56] StudioDesignSystem
+[24 / 60] StudioFixtures
+[28 / 66] StudioScreens
+[37 / 77] StudioScreens
+[38 / 78] StudioBackend
+[40 / 78] StudioScreens
+[41 / 78] StudioBackend
+[41 / 78] StudioScreens
+[43 / 78] StudioScreens
+[47 / 81] StudioScreens
+[55 / 89] StudioScreens
+[56 / 89] StudioFixtures
+[61 / 88] StudioBackend-product
+[65 / 85] StudioSnapshotTests-product
+[67 / 87] StudioUITests-product
+[71 / 108] StudioBackendTests-product
+[73 / 108] StudioUITests-product
+[75 / 108] AudioStudioApp
+[81 / 108] StudioUITests-product
+[84 / 108] StudioSnapshotTests-product
+[86 / 108] StudioBackendTests-product
+[89 / 108] StudioBackendTests-product
+[91 / 108] StudioSnapshotTests-product
+[96 / 115] StudioUITests-product
+[101 / 116] AudioStudioApp-product
+[103 / 116] StudioSnapshotTests-product
+[104 / 118] StudioBackendTests-product
+[104 / 118] AudioStudioApp-product
+[108 / 118] AudioStudioApp
+[108 / 120] AudioStudioApp-product
+[111 / 119] AudioStudioAppTests-product
+[118 / 126] AudioStudioAppTests-product
+[122 / 128] AudioStudioAppTests-product
+[124 / 131] AudioStudioAppTests-product
+[126 / 130] StudioBackendTests-product
+[128 / 130] StudioBackendTests-product
+Build complete! (14,14 giây)
+Test Suite 'Selected tests' started at 2026-12-19 00:10:17.195.
+Test Suite 'StudioUITests.xctest' started at 2026-12-19 00:10:17.196.
+Test Suite 'FollowupUIBoundaryTests' started at 2026-12-19 00:10:17.196.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' passed (0.001 seconds).
+Test Suite 'FollowupUIBoundaryTests' passed at 2026-12-19 00:10:17.197.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'LiveModelDialogRegressionTests' started at 2026-12-19 00:10:17.197.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testBug28LocalizationAndErrorKeys]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testBug28LocalizationAndErrorKeys]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingListWarningDoesNotCancelPendingModelOrRepairList]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingListWarningDoesNotCancelPendingModelOrRepairList]' passed (0.001 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingPreviousToastPreservesPendingModelResponse]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingPreviousToastPreservesPendingModelResponse]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD25ConfirmationDisplaysSelectedModelAndNeverFixtureFallback]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD25ConfirmationDisplaysSelectedModelAndNeverFixtureFallback]' passed (0.009 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD28DeleteDialogDisplaysReviewedProjectInsteadOfFixture]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD28DeleteDialogDisplaysReviewedProjectInsteadOfFixture]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadLeavesModelDataUntranslated]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadLeavesModelDataUntranslated]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadPackFieldsFollowLanguage]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadPackFieldsFollowLanguage]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadTextIsScopedToLiveDownloadDialog]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadTextIsScopedToLiveDownloadDialog]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testEmptyLibraryDistinguishesFilterAndRefreshFailure]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testEmptyLibraryDistinguishesFilterAndRefreshFailure]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testExactVersionConfirmation]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testExactVersionConfirmation]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testInvalidSingleDownloadCannotBecomePackOrReplaceNewSelection]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testInvalidSingleDownloadCannotBecomePackOrReplaceNewSelection]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelActionMessagesSeparateRefreshFromMutation]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelActionMessagesSeparateRefreshFromMutation]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelDismissalNavigationAndRepeatedText]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelDismissalNavigationAndRepeatedText]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelErrorOwnershipAndRecovery]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelErrorOwnershipAndRecovery]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelOutcomesSurviveOverlappingRefreshAndRecovery]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelOutcomesSurviveOverlappingRefreshAndRecovery]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelTransferMessagesPreservePrimaryOutcome]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelTransferMessagesPreservePrimaryOutcome]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPackDoesNotInferEligibilityFromMetadataOrMissingRegistry]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPackDoesNotInferEligibilityFromMetadataOrMissingRegistry]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPauseAndPackWarningsAreIndependent]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPauseAndPackWarningsAreIndependent]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPluginQueuePreservesNamesFormatsAndRawStatus]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPluginQueuePreservesNamesFormatsAndRawStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRecommendedCheckNeverClaimsRuntimeReadiness]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRecommendedCheckNeverClaimsRuntimeReadiness]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRefreshFailureInvalidatesOnlySingleModelConfirmation]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRefreshFailureInvalidatesOnlySingleModelConfirmation]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testReg02RecommendedPackDownloadAndJsonDocumentMetadata]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testReg02RecommendedPackDownloadAndJsonDocumentMetadata]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRepeatedOrdinaryToastIgnoresStaleCloseAndExpiryWithoutCommands]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRepeatedOrdinaryToastIgnoresStaleCloseAndExpiryWithoutCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRuntimeRequiresExplicitWorkerStatus]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRuntimeRequiresExplicitWorkerStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testVersionedBackendAgreesWithSearchAndDialog]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testVersionedBackendAgreesWithSearchAndDialog]' passed (0.001 seconds).
+Test Suite 'LiveModelDialogRegressionTests' passed at 2026-12-19 00:10:17.215.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.016 (0.018) seconds
+Test Suite 'ResidualRenderSmokeTests' started at 2026-12-19 00:10:17.215.
+Test Case '-[StudioUITests.ResidualRenderSmokeTests testEnglishSourceAndQueueRenderSmoke]' started.
+Test Case '-[StudioUITests.ResidualRenderSmokeTests testEnglishSourceAndQueueRenderSmoke]' passed (1.959 seconds).
+Test Suite 'ResidualRenderSmokeTests' passed at 2026-12-19 00:10:19.174.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.959 (1.959) seconds
+Test Suite 'ResidualWorkflowTests' started at 2026-12-19 00:10:19.174.
+Test Case '-[StudioUITests.ResidualWorkflowTests testBatchAddPreflightKeepsDialogAndValidConfirmDispatchesOnce]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testBatchAddPreflightKeepsDialogAndValidConfirmDispatchesOnce]' passed (0.000 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testScopedStaticDialogLabelsTranslateAndDynamicValuesArePreserved]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testScopedStaticDialogLabelsTranslateAndDynamicValuesArePreserved]' passed (0.001 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift:270: warning: -[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext] : Accessing State<<private>>'s value without being installed on a View. This will create a new <private> instance each time.
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext]' passed (0.199 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceTransitionsAndLanguageChangeKeepIdentity]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceTransitionsAndLanguageChangeKeepIdentity]' passed (0.000 seconds).
+Test Suite 'ResidualWorkflowTests' passed at 2026-12-19 00:10:19.374.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.200 (0.200) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-19 00:10:19.374.
+	 Executed 31 tests, with 0 failures (0 unexpected) in 2.176 (2.178) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:10:19.374.
+	 Executed 31 tests, with 0 failures (0 unexpected) in 2.176 (2.179) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:10:19.480.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-19 00:10:19.481.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-19 00:10:19.481.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:10:19.481.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:10:19.581.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-19 00:10:19.582.
+Test Suite 'PostReviewWorkflowTests' started at 2026-12-19 00:10:19.582.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift:270: warning: -[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks] : Accessing State<<private>>'s value without being installed on a View. This will create a new <private> instance each time.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks]' passed (2.127 seconds).
+Test Suite 'PostReviewWorkflowTests' passed at 2026-12-19 00:10:21.709.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.127 (2.128) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-19 00:10:21.709.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.127 (2.128) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:10:21.709.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.127 (2.129) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:10:21.811.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 00:10:21.812.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-19 00:10:21.812.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:10:21.812.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

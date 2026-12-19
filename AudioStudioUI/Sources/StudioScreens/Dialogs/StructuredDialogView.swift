@@ -53,7 +53,7 @@ public struct StructuredDialogView: View {
     }
 
     func displayText(_ text: String) -> String {
-        guard spec.id == .a39_model_download else { return text }
+        guard spec.id == .a39_model_download else { return state.t(text) }
         if isRecommendedPackDownload && !StudioRenderEnvironment.isSnapshotMode {
             let vi = state.language == .vi
             switch text {
@@ -112,6 +112,15 @@ public struct StructuredDialogView: View {
                 }
             }
             if spec.id == .a63_license {
+                if reviewedModel == nil {
+                    if state.currentModelRows.isEmpty && field.label != "Mã nguồn" { return state.t("Không có model đã cài.") }
+                    if field.label == "Model" { return state.currentModelRows.map { $0["name"] ?? $0["modelId"] ?? "" }.joined(separator:", ") }
+                    if field.label == "Mã nguồn" { return state.liveCodeLicenseSummary.isEmpty ? state.t("Chưa xác minh"):"THIRD_PARTY_NOTICES" }
+                    return state.currentModelRows.map { row in
+                        let doc=row["document"].flatMap { try? JSONSerialization.jsonObject(with:Data($0.utf8)) as? [String:Any] }
+                        return (row["modelId"] ?? "") + ": " + ((doc?["weightsLicense"] as? String) ?? (doc?["license"] as? String) ?? state.t("Chưa xác minh"))
+                    }.joined(separator:"; ")
+                }
                 guard let model = reviewedModel, let raw = model["document"], let doc = try? JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any] else { return state.t("Chưa chọn model hoặc chưa có thông tin giấy phép") }
                 if field.label == "Model" { return model["name"] ?? model["modelId"] ?? state.t("Chưa chọn model") }
                 return (doc[field.label == "Mã nguồn" ? "codeLicense" : "weightsLicense"] as? String) ?? (doc["license"] as? String) ?? state.t("Chưa xác minh")
@@ -223,6 +232,10 @@ public struct StructuredDialogView: View {
                 }
                 .padding(.top, 4)
 
+                if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a63_license, reviewedModel == nil {
+                    ScrollView { Text(state.liveCodeLicenseSummary.isEmpty ? state.t("Chưa có thông tin giấy phép."):state.liveCodeLicenseSummary).textSelection(.enabled).studioFont(12) }.frame(maxHeight:180)
+                }
+
                 Rectangle().fill(StudioColors.line).frame(height: 1)
                     .padding(.top, 4)
 
@@ -232,20 +245,7 @@ public struct StructuredDialogView: View {
                         state.activeDialog = nil
                     }
                     StudioButton(displayText(spec.primary), kind: spec.kind == "danger" ? .danger : .primary, width: 185, height: 36, isDisabled: !StudioRenderEnvironment.isSnapshotMode && isModelConfirmation && !canConfirmModel) {
-                        if isModelConfirmation && !StudioRenderEnvironment.isSnapshotMode {
-                            confirmModel()
-                            return
-                        }
-                        if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a32_timeline_offset {
-                            dispatchLiveDialogConfirm()
-                            return
-                        }
-                        state.activeDialog = nil
-                        if StudioRenderEnvironment.isSnapshotMode {
-                            state.dispatchMockAction("dialog.confirm", message: spec.primary)
-                        } else {
-                            dispatchLiveDialogConfirm()
-                        }
+                        confirmPrimary()
                     }
                 }
             }
@@ -293,6 +293,33 @@ public struct StructuredDialogView: View {
         }
         state.dispatchAction(spec.id == .a45_model_remove ? "model.remove" : "model.install",
                              payload: ["modelId": mid, "version": version])
+    }
+
+    func confirmPrimary() {
+        if isModelConfirmation && !StudioRenderEnvironment.isSnapshotMode {
+            confirmModel()
+            return
+        }
+        if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a32_timeline_offset {
+            dispatchLiveDialogConfirm()
+            return
+        }
+        if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a56_rename_project {
+            guard reviewedProject.id == state.liveProjectId, reviewedProject.revision == state.liveProjectRevision else { state.showError("Dự án đã thay đổi; hãy xác nhận lại."); return }
+            guard !renameText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else { state.showError("Tên dự án không được để trống.");return }
+        }
+        if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a61_batch_add {
+            guard let pid = reviewedProject.id, !pid.isEmpty, pid == state.liveProjectId,
+                  reviewedProject.revision == state.liveProjectRevision else {
+                state.showError("Dự án đã thay đổi; hãy xác nhận lại."); return
+            }
+        }
+        state.activeDialog = nil
+        if StudioRenderEnvironment.isSnapshotMode {
+            state.dispatchMockAction("dialog.confirm", message: spec.primary)
+        } else {
+            dispatchLiveDialogConfirm()
+        }
     }
 
     private func dispatchLiveDialogConfirm() {

@@ -19,64 +19,57 @@ extension DatabaseStore {
         let storageLease = try acquireStorageLease()
         defer { storageLease.closeOnce() }
         let root = artifactsRootURL()
-        let cutoff = Date().addingTimeInterval(-Double(max(0, maxAgeDays)) * 86_400.0)
-        var removedCount = 0
-        var freedBytes: Int64 = 0
-        var toDelete: [(id: String, url: URL, bytes: Int64)] = []
-        try inTransaction {
-            let rows = try query("""
-                SELECT a.id, a.relative_path, a.bytes FROM artifacts a
-                LEFT JOIN cache_entries c ON c.artifact_id = a.id
-                WHERE a.state='ready' AND a.kind IN ('cache','decode','features','temp','preview')
-                AND NOT EXISTS(SELECT 1 FROM cache_entries live WHERE live.artifact_id=a.id AND live.refcount>0)
-                AND NOT EXISTS(SELECT 1 FROM plugin_saved_pins p WHERE p.state_artifact_id=a.id)
-                AND NOT EXISTS(SELECT 1 FROM plugin_effect_pins p WHERE p.state_artifact_id=a.id)
-                AND NOT EXISTS(SELECT 1 FROM plugin_snapshot_pins p WHERE p.state_artifact_id=a.id)
-                AND NOT EXISTS(SELECT 1 FROM plugin_evidence e WHERE e.log_artifact_id=a.id)
-                AND NOT EXISTS(SELECT 1 FROM version_artifacts v WHERE v.artifact_id=a.id)
-                GROUP BY a.id
-                ORDER BY a.rowid ASC
-                """)
-            var totalBytes: Int64 = 0
-            var entries: [(id: String, url: URL, bytes: Int64, modified: Date)] = []
-            for row in rows {
-                guard row.count == 3, case .text(let id) = row[0], case .text(let rel) = row[1], case .int(let sz) = row[2],
-                      !rel.hasPrefix("/"), !rel.split(separator: "/").contains("..") else { continue }
-                let url = root.appendingPathComponent(rel).standardizedFileURL
-                guard url.path.hasPrefix(root.path + "/"), url.resolvingSymlinksInPath() == url else { continue }
-                let mod = (try? FileManager.default.attributesOfItem(atPath: url.path)[.modificationDate] as? Date) ?? Date.distantPast
-                totalBytes += max(0, sz)
-                entries.append((id, url, max(0, sz), mod))
-            }
-            var remainingBytes = totalBytes
-            for entry in entries {
-                let expired = maxAgeDays >= 0 && entry.modified < cutoff
-                let overBudget = remainingBytes > maxBytes
-                if expired || overBudget {
-                    try execute("DELETE FROM cache_entries WHERE artifact_id=?", params: [.text(entry.id)])
-                    try execute("DELETE FROM artifacts WHERE id=?", params: [.text(entry.id)])
-                    removedCount += 1
-                    remainingBytes = max(0, remainingBytes - entry.bytes)
-                    toDelete.append((entry.id, entry.url, entry.bytes))
-                }
-            }
+        let cutoff = Date().addingTimeInterval(-Double(max(0, maxAgeDays)) * 86400)
+        let sources = try managedSourcePaths()
+        let rows = try query("""
+            SELECT a.id,a.relative_path,a.bytes,MAX(julianday(c.last_access)) FROM artifacts a
+            LEFT JOIN cache_entries c ON c.artifact_id=a.id
+            WHERE a.state='ready' AND a.kind IN ('cache','decode','features','temp','preview')
+            GROUP BY a.id ORDER BY MAX(julianday(c.last_access)),a.id
+            """)
+        var entries: [(id:String,bytes:Int64,access:Date)] = []
+        for row in rows {
+            guard case .text(let id)=row[0],case .text(let relative)=row[1],case .int(let bytes)=row[2],
+                  !relative.hasPrefix("/"),!relative.split(separator:"/").contains("..") else { continue }
+            let url=root.appendingPathComponent(relative).standardizedFileURL
+            guard url.path.hasPrefix(root.path+"/"),url==url.resolvingSymlinksInPath(),!sources.contains(url.path) else { continue }
+            let accessed:Date
+            if case .double(let julian)=row[3] { accessed=Date(timeIntervalSince1970:(julian-2440587.5)*86400) }
+            else { accessed=(try? FileManager.default.attributesOfItem(atPath:url.path)[.modificationDate] as? Date) ?? .distantPast }
+            entries.append((id,max(0,bytes),accessed))
         }
-        for item in toDelete {
-            if (try? FileManager.default.removeItem(at: item.url)) != nil {
-                freedBytes += item.bytes
-            }
+        entries.sort { $0.access == $1.access ? $0.id < $1.id : $0.access < $1.access }
+        var remaining=entries.reduce(Int64(0)) { $0+$1.bytes },selected=Set<String>()
+        for entry in entries where (maxAgeDays>=0 && entry.access<cutoff) || remaining>maxBytes {
+            // Eligibility and every pin/source are checked again inside cleanup's transaction.
+            let protected=try query("""
+                SELECT 1 WHERE EXISTS(SELECT 1 FROM cache_entries WHERE artifact_id=? AND refcount>0)
+                OR EXISTS(SELECT 1 FROM version_artifacts WHERE artifact_id=?)
+                OR EXISTS(SELECT 1 FROM plugin_saved_pins WHERE state_artifact_id=?)
+                OR EXISTS(SELECT 1 FROM plugin_effect_pins WHERE state_artifact_id=?)
+                OR EXISTS(SELECT 1 FROM plugin_snapshot_pins WHERE state_artifact_id=?)
+                OR EXISTS(SELECT 1 FROM plugin_evidence WHERE log_artifact_id=?)
+                """,params:Array(repeating:.text(entry.id),count:6))
+            guard protected.isEmpty else { continue }
+            selected.insert(entry.id);remaining=max(0,remaining-entry.bytes)
         }
-        let retained = try query("SELECT COALESCE(SUM(bytes),0) FROM artifacts WHERE kind IN ('cache','decode','features','temp','preview')")
-        let retainedBytes: Int64 = { if case .int(let n) = retained.first?.first { return max(0, n) }; return 0 }()
-        let previews = try evictManagedPreviews(maxBytes: max(0, maxBytes - retainedBytes), maxAgeDays: maxAgeDays)
-        removedCount += previews.removedEntries
-        freedBytes += previews.freedBytes
-        return CacheCleanupReport(removedEntries: removedCount, freedBytes: freedBytes)
+        let report=try clearManagedCache(onlyArtifactIDs:selected,includePreviews:false)
+        let previews=try evictManagedPreviews(maxBytes:max(0,maxBytes-remaining),maxAgeDays:maxAgeDays)
+        return CacheCleanupReport(removedEntries:report.removedEntries+previews.removedEntries,freedBytes:report.freedBytes+previews.freedBytes)
+    }
+
+    private func managedSourcePaths() throws -> Set<String> {
+        Set(try query("SELECT locator_token,document FROM assets").map { row in
+            guard case .text(let token)=row[0],case .text(let raw)=row[1] else { throw DatabaseError.integrityCheckFailed("cache.invalidSource") }
+            let document=try JSONValue.decode(Data(raw.utf8))
+            guard let path=document["path"]?.string ?? (token.hasPrefix("/") ? token:nil) else { throw DatabaseError.invalidMutation("cache.sourcePermissionRequired") }
+            return URL(fileURLWithPath:path).resolvingSymlinksInPath().path
+        })
     }
 
     /// Cache metadata and the pending-unlink manifest commit together. File removal
     /// follows the commit, so an interrupted cleanup is safe to retry.
-    func clearManagedCache() throws -> CacheCleanupReport {
+    func clearManagedCache(onlyArtifactIDs: Set<String>? = nil, includePreviews: Bool = true) throws -> CacheCleanupReport {
         let storageLease = try acquireStorageLease()
         defer { storageLease.closeOnce() }
         let root = artifactsRootURL()
@@ -97,14 +90,6 @@ extension DatabaseStore {
                 return PendingCacheFile(relativePath:relative,identity:[device.uint64Value,inode.uint64Value],bytes:bytes.int64Value,modified:modified.timeIntervalSince1970)
             } catch let error as CocoaError where error.code == .fileReadNoSuchFile { return nil }
         }
-        func sourcePaths() throws -> Set<String> {
-            Set(try query("SELECT locator_token,document FROM assets").map { row in
-                guard case .text(let token) = row[0], case .text(let raw) = row[1] else { throw DatabaseError.integrityCheckFailed("cache.invalidSource") }
-                let document = try JSONValue.decode(Data(raw.utf8))
-                guard let path = document["path"]?.string ?? (token.hasPrefix("/") ? token : nil) else { throw DatabaseError.invalidMutation("cache.sourcePermissionRequired") }
-                return URL(fileURLWithPath:path).resolvingSymlinksInPath().path
-            })
-        }
         func save(_ pending: [PendingCacheFile]) throws {
             if pending.isEmpty { try execute("DELETE FROM settings WHERE key=?",params:[.text(key)]) }
             else { try execute("INSERT INTO settings(key,document) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET document=excluded.document",params:[.text(key),.text(String(decoding:try JSONEncoder().encode(pending),as:UTF8.self))]) }
@@ -114,10 +99,10 @@ extension DatabaseStore {
             pending = try JSONDecoder().decode([PendingCacheFile].self,from:Data(raw.utf8))
         }
         let removed = try inTransaction {
-            let sources = try sourcePaths()
+            let sources = try managedSourcePaths()
             let rows = try query("""
-                SELECT a.id,a.relative_path,COUNT(c.key) FROM artifacts a JOIN cache_entries c ON c.artifact_id=a.id
-                WHERE a.state='ready' AND a.kind IN ('cache','decode','features','temp')
+                SELECT a.id,a.relative_path,COUNT(c.key) FROM artifacts a LEFT JOIN cache_entries c ON c.artifact_id=a.id
+                WHERE a.state='ready' AND a.kind IN ('cache','decode','features','temp','preview')
                 AND NOT EXISTS(SELECT 1 FROM cache_entries live WHERE live.artifact_id=a.id AND live.refcount>0)
                 AND NOT EXISTS(SELECT 1 FROM plugin_saved_pins p WHERE p.state_artifact_id=a.id)
                 AND NOT EXISTS(SELECT 1 FROM plugin_effect_pins p WHERE p.state_artifact_id=a.id)
@@ -127,11 +112,12 @@ extension DatabaseStore {
                 """)
             var count = 0
             for row in rows {
-                guard case .text(let id) = row[0], case .text(let relative) = row[1], let url = scoped(relative), !sources.contains(url.path) else { continue }
+                guard case .text(let id) = row[0], onlyArtifactIDs == nil || onlyArtifactIDs!.contains(id), case .text(let relative) = row[1], let url = scoped(relative), !sources.contains(url.path) else { continue }
                 let owned = try file(relative)
                 try execute("DELETE FROM cache_entries WHERE artifact_id=?",params:[.text(id)])
-                count += changesCount()
+                let cacheRows = changesCount()
                 try execute("DELETE FROM artifacts WHERE id=?",params:[.text(id)])
+                if changesCount() > 0 { count += max(1, cacheRows) }
                 // A newly selected artifact supersedes an older pending generation at this path.
                 pending.removeAll { $0.relativePath == relative }
                 if let owned { pending.append(owned) }
@@ -139,7 +125,7 @@ extension DatabaseStore {
             try save(pending)
             return count
         }
-        let sources = try sourcePaths()
+        let sources = try managedSourcePaths()
         var remaining: [PendingCacheFile] = [], freed: Int64 = 0
         var failure: Error?
         for owned in pending {
@@ -156,7 +142,7 @@ extension DatabaseStore {
         }
         try save(remaining)
         if let failure { throw failure }
-        let previews = try evictManagedPreviews(maxBytes: 0, maxAgeDays: 0)
+        let previews = includePreviews ? try evictManagedPreviews(maxBytes: 0, maxAgeDays: 0) : CacheCleanupReport(removedEntries:0,freedBytes:0)
         return CacheCleanupReport(removedEntries:removed + previews.removedEntries,freedBytes:freed + previews.freedBytes)
     }
 }

@@ -39,8 +39,7 @@ public struct ModalBackdropContainer<DialogContent: View>: View {
             StudioColors.scrim
                 .ignoresSafeArea()
                 .onTapGesture {
-                    if state.activeDialog == .a31_track_classify && !StudioRenderEnvironment.isSnapshotMode { state.cancelRoleDraft() }
-                    else { state.activeDialog = nil }
+                    state.dismissActiveDialog()
                 }
 
             dialogContent()

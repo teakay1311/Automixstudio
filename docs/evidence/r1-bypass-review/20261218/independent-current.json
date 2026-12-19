@@ -1,0 +1,6491 @@
+{
+  "caseCount": 648,
+  "referenceSHA256": "596999430a583fe406f4a2e4353ae09b006f6256dfdec8001e2c67652d749372",
+  "reference": "Pre-F1/F4 DSP with original percentage guards",
+  "maxStaticReferenceDelta": 3.725290298461914e-09,
+  "maxScalarConstantDelta": 0.0,
+  "validationRejections": 4,
+  "recipeInputUnchanged": true,
+  "cases": [
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 44100,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 44100,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 48000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 48000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 1,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "noise_reduction",
+      "rate": 96000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.0005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.001,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.05,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.099,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.1,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999999,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999998,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999996,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.09999999999999995,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000002,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000003,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000005,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.10000000000000006,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 0.101,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 1.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 50.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 3.725290298461914e-09,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "hold",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "manual",
+      "method": "linear",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    },
+    {
+      "effect": "breath",
+      "rate": 96000,
+      "channels": 2,
+      "value": 100.0,
+      "mode": "auto",
+      "method": "smooth",
+      "oldCurrentMaxAbs": 0.0,
+      "scalarConstantMaxAbs": 0.0
+    }
+  ]
+}

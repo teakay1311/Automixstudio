@@ -131,6 +131,10 @@ final class Subsystem2Tests: XCTestCase {
         await qm.registerPlaybackAndQueueHandlers(on: router, player: player)
 
         let bridge=AudioEngineBridge(db:db);await bridge.registerHandlers(on:router)
+        let coordinator=try ProcessingExportCoordinator(db:db,bridge:bridge)
+        await coordinator.registerHandlers(on:router)
+        let pause=await router.dispatch(IPCRequestEnvelope(command:"queue.pauseAll",idempotencyKey:"qa-pause",jsonPayload:[:]))
+        XCTAssertTrue(pause.ok)
         let wav=tempDir.appendingPathComponent("queue.wav");try makeTestWav(at:wav)
         var projectIDs:[String]=[]
         for title in ["Song 1","Song 2"] {
@@ -148,6 +152,7 @@ final class Subsystem2Tests: XCTestCase {
         let reopened=QueueManager(db:db,resourceManager:rm,fsm:fsm)
         let jobs=try await reopened.listJobs()
         XCTAssertEqual(jobs.map(\.id),Array(ids.reversed()))
+        try await coordinator.shutdown()
         await bridge.stopWorker()
 
         let abResp = await router.dispatch(IPCRequestEnvelope(command: "playback.selectAB", jsonPayload: ["side": .string("A")]))

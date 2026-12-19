@@ -75,7 +75,7 @@ def bundle_sha256(path: str | Path) -> str:
     raise FileNotFoundError(str(p))
 
 
-def discover_plugins(custom_roots: list[str] | None = None) -> list[dict[str, Any]]:
+def discover_plugins(custom_roots: list[str] | None = None, *, scanned_roots: list[str] | None = None) -> list[dict[str, Any]]:
     """Discover installed macOS VST3 and AUv2 plugin bundles cleanly."""
     roots: list[tuple[str, Path]] = [
         ("VST3", Path("/Library/Audio/Plug-Ins/VST3")),
@@ -94,7 +94,13 @@ def discover_plugins(custom_roots: list[str] | None = None) -> list[dict[str, An
         if not root.exists():
             continue
         ext = ".vst3" if fmt == "VST3" else ".component"
-        for entry in sorted(root.iterdir()):
+        try:
+            entries = sorted(root.iterdir())
+        except OSError:
+            continue
+        if scanned_roots is not None:
+            scanned_roots.append(str(root.resolve()))
+        for entry in entries:
             if entry.suffix.lower() != ext:
                 continue
             resolved = str(entry.resolve())
@@ -237,7 +243,8 @@ class PluginWorkerClient:
             (size,) = struct.unpack("<I", self._read_exact(fd, 4, deadline))
             if not 0 < size <= self.MAX_FRAME_BYTES:
                 raise RuntimeError("PluginWorker response frame exceeds limit")
-            response = json.loads(self._read_exact(fd, size, deadline).decode("utf-8"))
+            response = json.loads(self._read_exact(fd, size, deadline).decode("utf-8"),
+                                  parse_constant=lambda value: (_ for _ in ()).throw(ValueError("Non-finite JSON: " + value)))
             if not isinstance(response, dict) or response.get("launchToken") != self.launch_token or type(response.get("seq")) is not int or response["seq"] != sequence:
                 raise RuntimeError("PluginWorker response authentication/correlation failed")
             return response
@@ -350,8 +357,7 @@ class PluginWorkerClient:
             try:
                 self.proc.wait(timeout=3)
             except subprocess.TimeoutExpired:
-                self.proc.kill()
-                self.proc.wait(timeout=1)
+                self._stop()
             for handle in (self.proc.stdin, self.proc.stdout):
                 if handle is not None and not handle.closed:
                     handle.close()
@@ -597,7 +603,7 @@ def probe_plugin_with_worker(
         native_descriptors = [
             {
                 "nativeParamId": str(p.get("nativeParamId", "")),
-                "title": str(p.get("name", "")),
+                "title": str(p.get("name", "")).strip() or f"Parameter {p.get('nativeParamId', '')}",
                 "unit": str(p.get("unit", p.get("label", ""))) or None,
                 "group": None,
                 "defaultNormalized": float(p.get("defaultNormalized", p.get("defaultValue", 0.0))),

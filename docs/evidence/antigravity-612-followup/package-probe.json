@@ -1,0 +1,88 @@
+{
+  "package": "/private/tmp/automix-612-followup-qa/package/AutoMixStudio QA.app",
+  "cwd": "/private/tmp/automix-612-followup-qa/package-probe",
+  "path": "/usr/bin:/bin:/usr/sbin:/sbin",
+  "runtime": {
+    "backend": {
+      "id": "rubberband",
+      "version": "4.0.0+automix.1",
+      "dspRevision": 2,
+      "binarySHA256": "8b25ab52ac3c6e021d2f9dfe1440848e57a80b5d09419acd700fdfe934cb6fe1",
+      "librarySHA256": "839adb10cc2008529962681460844bbbc46d699481d1f10cdd1aa7be2f16c32f"
+    },
+    "sourceHashes": [
+      "82d204912f832d0e72768368161d3b5128b36c6a92888bbae54b8b6c574605c0",
+      "2cdbaf1aecd9338fd13ea35a7aa56154ee4a18734334ab1c343f55d182c87b89"
+    ],
+    "sourceFiles": [
+      "/private/tmp/automix-612-followup-qa/package-probe/A.wav",
+      "/private/tmp/automix-612-followup-qa/package-probe/B.wav"
+    ],
+    "timingFrames": 52800,
+    "python": "/private/tmp/automix-612-followup-qa/package/AutoMixStudio QA.app/Contents/Resources/Runtime/AudioEngine/.venv/bin/python3.13",
+    "sourceUnchanged": true
+  },
+  "sourceFilesMatched": 216,
+  "workerExchanges": [
+    {
+      "operation": "hello",
+      "result": {
+        "ok": true,
+        "version": "6.0",
+        "seq": 1
+      }
+    },
+    {
+      "operation": "hello",
+      "result": {
+        "ok": true,
+        "version": "6.1",
+        "juceRevision": "9.0.7",
+        "maxShmFrames": 4096,
+        "maxShmBytes": 98304,
+        "seq": 1
+      }
+    },
+    {
+      "operation": "playback.measurePair",
+      "result": {
+        "ok": true,
+        "status": "unavailable",
+        "reason": "range",
+        "seq": 1
+      }
+    },
+    {
+      "operation": "playback.verifyPair",
+      "result": {
+        "ok": true,
+        "status": "verified",
+        "hashes": [
+          "82d204912f832d0e72768368161d3b5128b36c6a92888bbae54b8b6c574605c0",
+          "2cdbaf1aecd9338fd13ea35a7aa56154ee4a18734334ab1c343f55d182c87b89"
+        ],
+        "seq": 1
+      }
+    },
+    {
+      "operation": "processing.mix",
+      "result": {
+        "ok": true,
+        "outputPath": "/private/tmp/automix-612-followup-qa/package-probe/mix.wav",
+        "sampleRate": 48000,
+        "latencySamples": 0,
+        "candidatesEvaluated": 2,
+        "score": {
+          "total": 0.3034,
+          "clarity": 0.0,
+          "spectralBalance": 0.0,
+          "dynamics": 0.3418,
+          "stereo": 1.0,
+          "intentFit": 0.85
+        },
+        "maskingFindings": [],
+        "seq": 1
+      }
+    }
+  ]
+}

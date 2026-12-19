@@ -145,7 +145,8 @@ def render_effect_chain(
     return cur, total_lat
 
 
-def automation_envelope(lane: dict[str, Any], frames: int, sr: int) -> np.ndarray | None:
+def automation_envelope(lane: dict[str, Any], frames: int, sr: int,
+                        sample_frames: np.ndarray | None = None) -> np.ndarray | None:
     if lane.get("mode") == "off" or not lane.get("points"):
         return None
     points = lane["points"]
@@ -172,7 +173,6 @@ def automation_envelope(lane: dict[str, Any], frames: int, sr: int) -> np.ndarra
             return values[segment] + (values[next_segment] - values[segment]) * fraction ** 2 * (3 - 2 * fraction)
         raise AutomationError("Unsupported interpolation")
 
-    raw = interpolate(origin, origin + frames)
     if frames == 0:
         return np.empty(0, dtype=np.float32)
     smoothing_ms = float(lane.get("smoothingMs", 50))
@@ -181,7 +181,7 @@ def automation_envelope(lane: dict[str, Any], frames: int, sr: int) -> np.ndarra
     tau = sr * smoothing_ms / 1000
     coefficient = 1 - np.exp(-1 / tau)
     pole = 1 - coefficient
-    state = [raw[0] * pole]
+    state = [interpolate(origin, origin + 1)[0] * pole]
     if origin > 0 and lane.get("targetParam") in ("gain.db", "gain.pan"):
         # Both preview sides may start after a fader move. Replay only the
         # control curve, not the audio. Earlier state decays by exp(-40)
@@ -195,6 +195,23 @@ def automation_envelope(lane: dict[str, Any], frames: int, sr: int) -> np.ndarra
                 if start == first:
                     state = [previous[0] * pole]
                 _, state = lfilter([coefficient], [1, -pole], previous, zi=state)
+    if sample_frames is not None:
+        # ponytail: replay the existing smoother in bounded chunks; detectors
+        # need hop controls, not a full-song sample vector for each parameter.
+        grid = np.clip(np.asarray(sample_frames, dtype=np.int64), 0, frames-1)
+        if grid.ndim != 1 or np.any(np.diff(grid) < 0):
+            raise AutomationError("Control frames must be ordered")
+        result = np.empty(len(grid), dtype=np.float32)
+        if not len(grid):
+            return result
+        for start in range(0, int(grid[-1])+1, 65536):
+            end = min(start+65536, int(grid[-1])+1)
+            raw = interpolate(origin+start, origin+end)
+            smoothed, state = lfilter([coefficient], [1, -pole], raw, zi=state)
+            lo, hi = np.searchsorted(grid, [start, end])
+            result[lo:hi] = smoothed[grid[lo:hi]-start]
+        return result
+    raw = interpolate(origin, origin + frames)
     smoothed, _ = lfilter([coefficient], [1, -pole], raw, zi=state)
     return smoothed.astype(np.float32)
 
@@ -332,7 +349,8 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
                           actions: list[dict[str, Any]] | None = None, sidechain: np.ndarray | None = None,
                           permissions: dict[str, bool] | None = None,
                           plugin_sources: dict[str, dict[str, str]] | None = None,
-                          effective_plugin_auto_enabled: bool = True) -> tuple[np.ndarray, int, list[dict[str, Any]]]:
+                          effective_plugin_auto_enabled: bool = True,
+                          node_sources: dict[str,np.ndarray] | None = None) -> tuple[np.ndarray, int, list[dict[str, Any]]]:
     current = pcm
     latency = 0
     applied = []
@@ -381,6 +399,11 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
                 continue
         elif mode != "manual":
             raise ValueError("effect.invalidMode")
+        node_sidechain=sidechain
+        source=parameters.get(kind+".source")
+        if source is not None and kind in ("parallel_compression","offset_phase"):
+            if not isinstance(source,str) or source not in (node_sources or {}):raise ValueError("effect.sourceUnavailable")
+            node_sidechain=node_sources[source]
         node_delay = 0
         schedule = None
         matching = [a for a in proposals if a["effect"] == kind] if mode == "auto" else []
@@ -450,7 +473,7 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
                 fmt=plugin_fmt,
                 params=native_params or None,
                 state_b64=resolved_state_b64,
-                key_pcm=sidechain,
+                key_pcm=node_sidechain,
                 **({"native_id": runtime_src["nativeId"]} if runtime_src.get("nativeId") else {}),
             )
             node_delay = int(p_delay)
@@ -460,7 +483,7 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
             # so delay lines are never erased at block boundaries.
             if kind in ("delay", "reverb"):
                 envelopes = {lane["targetParam"]: automation_envelope(lane, current.shape[1], sr) for lane in active_lanes}
-                current = apply_time_effect(kind, current, sr, parameters, sidechain_pcm=sidechain, envelopes=envelopes)
+                current = apply_time_effect(kind, current, sr, parameters, sidechain_pcm=node_sidechain, envelopes=envelopes)
                 node_delay = 0
             elif kind == "gain" and all(lane["targetParam"] in ("gain.db", "gain.pan") for lane in active_lanes):
                 envelopes = {lane["targetParam"]: automation_envelope(lane, current.shape[1], sr) for lane in active_lanes}
@@ -473,16 +496,30 @@ def apply_persisted_chain(pcm: np.ndarray, sr: int, chain: list[dict[str, Any]],
                 else:
                     current = (current * np.power(10, np.asarray(gain) / 20)).astype(np.float32)
                 node_delay = 0
+            elif kind in ("pitch", "noise_reduction", "breath"):
+                controls = {}
+                for lane in (active_lanes if current.shape[1] else []):
+                    key = lane["targetParam"]
+                    if all(point["value"] == lane["points"][0]["value"] for point in lane["points"]):
+                        value = automation_envelope(lane, current.shape[1], sr, np.array([0]))[0]
+                        # Validate the curve above, but keep scalar percentage precision at the bypass boundary.
+                        parameters[key] = float(lane["points"][0]["value"] if key in
+                            ("noise_reduction.strength", "breath.amount") else value)
+                    else:
+                        controls[key] = lambda positions=None, curve=lane: automation_envelope(
+                            curve, current.shape[1], sr, positions)
+                current, node_delay = apply_effect(kind, current, sr, parameters, mode=mode,
+                    sidechain_pcm=node_sidechain, permissions=permissions, envelopes=controls)
             elif kind == "timing":
                 # Variable-length time-stretch cannot be sliced block-by-block; evaluate at midpoint.
                 blk_params = timing_parameters(parameters, active_lanes, current.shape[1], sr)
-                current, delay = apply_effect(kind, current, sr, blk_params, mode=mode, sidechain_pcm=sidechain, permissions=permissions)
+                current, delay = apply_effect(kind, current, sr, blk_params, mode=mode, sidechain_pcm=node_sidechain, permissions=permissions)
                 node_delay = int(delay)
             else:
                 current, node_delay = _process_blocks(kind, current, sr, parameters, active_lanes,
-                                                      mode, sidechain, permissions, schedule)
+                                                      mode, node_sidechain, permissions, schedule)
         else:
-            current, delay = apply_effect(kind, current, sr, parameters, mode=mode, sidechain_pcm=sidechain, permissions=permissions)
+            current, delay = apply_effect(kind, current, sr, parameters, mode=mode, sidechain_pcm=node_sidechain, permissions=permissions)
             node_delay = int(delay)
         latency += node_delay
         if kind != "external_plugin" and int(node.get("latencySamples", 0)) != node_delay:
@@ -515,6 +552,8 @@ def render_processing_graph(tracks: list[dict[str, Any]], sr: int, buses: list[d
                             actions: dict[str, list[dict[str, Any]]] | None = None, vocal_boost_db: float = 0,
                             plugin_sources: dict[str, dict[str, str]] | None = None,
                             effective_plugin_auto_enabled: bool = True) -> tuple[np.ndarray, int, list[dict[str, Any]]]:
+    if not tracks:
+        raise ValueError("mix.noAudioInRegion")
     nodes = {node["id"]: node for node in tracks + buses}
     if len(nodes) != len(tracks) + len(buses):
         raise ValueError("graph.duplicateNode")
@@ -546,6 +585,13 @@ def render_processing_graph(tracks: list[dict[str, Any]], sr: int, buses: list[d
         incoming[destination].append(edge)
         if edge["type"] != "detector":
             outgoing_audio.add(source)
+    for effect in effects:
+        if effect.get("mode")=="off" or effect["type"] not in ("parallel_compression","offset_phase"):continue
+        source=effect.get("params",{}).get(effect["type"]+".source")
+        if source is None:continue
+        target=next((n["id"] for n in tracks+buses if effect["id"] in n["effectIds"]),None)
+        if not isinstance(source,str) or source not in nodes or target is None or source==target:raise ValueError("effect.sourceUnavailable")
+        dag.add_edge(source,target)
     roots = [bus["id"] for bus in buses if bus["id"] not in outgoing_audio and bus["type"] == "master"]
     if not roots:
         raise ValueError("graph.masterOutputMissing")
@@ -578,9 +624,21 @@ def render_processing_graph(tracks: list[dict[str, Any]], sr: int, buses: list[d
             current, latency = np.zeros((2, frames), dtype=np.float32), 0
         key = delay_compensate_branches(detector_inputs)[0] if detector_inputs else None
         chain = [by_effect[effect_id] for effect_id in node["effectIds"]]
+        bound_sources={}
+        for fx in chain:
+            source=fx.get("params",{}).get(fx["type"]+".source")
+            if fx.get("mode")!="off" and fx["type"] in ("parallel_compression","offset_phase") and source is not None:
+                if source not in outputs:raise ValueError("effect.sourceUnavailable")
+                bound_sources[source]=outputs[source]
+        if bound_sources:
+            common=max([latency]+[value[1] for value in bound_sources.values()])
+            if common>latency:current=np.pad(current,((0,0),(common-latency,0)))
+            bound_sources={source:np.pad(value,((0,0),(common-delay,0))) for source,(value,delay) in bound_sources.items()}
+            latency=common
         current, effect_latency, applied = apply_persisted_chain(
             current, sr, chain, lanes, (actions or {}).get(identity), key, node.get("permissions"),
-            plugin_sources=plugin_sources, effective_plugin_auto_enabled=effective_plugin_auto_enabled
+            plugin_sources=plugin_sources, effective_plugin_auto_enabled=effective_plugin_auto_enabled,
+            node_sources=bound_sources
         )
         latency += effect_latency
         pre_fader[identity] = current, latency

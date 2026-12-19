@@ -163,6 +163,7 @@ extension DatabaseStore {
                 "pluginSources": pluginSourcesValue,
                 "modelSources": .object(ctx.modelSources.mapValues(JSONValue.string)),
                 "publication": .string("pending"),
+                "processingBackend": try RuntimeLocator.processingBackend(repoRoot:store.repoRoot),
                 "recoveryHold": .bool(false),
             ])
             let existing = try store.query("SELECT document FROM snapshots WHERE hash=?", params:[.text(snapshot.hash)])
@@ -260,7 +261,8 @@ extension DatabaseStore {
         return try requestTransaction(request) { store in
             let job=try store.renderJob(id,projectID:request.projectId)
             guard job.state=="paused" else { throw DatabaseError.invalidMutation("processing.notPaused") }
-            try store.execute("UPDATE jobs SET document=json_set(document,'$.resumeRequested',json('true'),'$.recoveryHold',json('false')) WHERE id=?",params:[.text(id)])
+            let backend=try RuntimeLocator.processingBackend(repoRoot:store.repoRoot)
+            try store.execute("UPDATE jobs SET document=json_set(document,'$.processingBackend',json(?),'$.resumeRequested',json('true'),'$.recoveryHold',json('false')) WHERE id=?",params:[.text(try CanonicalJSON.serialize(backend.foundation)),.text(id)])
             try store.appendRenderEvent(jobID:id,stage:"resumeRequested",state:"paused",progress:0)
             return ["jobId":id,"state":"paused","resumeRequested":"true"]
         }
@@ -283,6 +285,7 @@ extension DatabaseStore {
                 "pluginSources": metadata["pluginSources"] ?? .object([:]),
                 "modelSources": metadata["modelSources"] ?? .object([:]),
                 "publication": .string("pending"),
+                "processingBackend": try RuntimeLocator.processingBackend(repoRoot:store.repoRoot),
                 "recoveryHold": .bool(false),
             ]
             if let outputRequirements { metadata["outputRequirements"] = outputRequirements }
@@ -330,7 +333,8 @@ extension DatabaseStore {
                 let json=try CanonicalJSON.serialize(["paused":paused])
                 try store.execute("INSERT INTO settings(key,document) VALUES('queue.control',?) ON CONFLICT(key) DO UPDATE SET document=excluded.document",params:[.text(json)])
                 if !paused {
-                    try store.execute("UPDATE jobs SET document=json_set(document,'$.recoveryHold',json('false'),'$.resumeRequested',json('true')) WHERE state IN ('queued','paused')")
+                    let backend=try RuntimeLocator.processingBackend(repoRoot:store.repoRoot)
+                    try store.execute("UPDATE jobs SET document=json_set(document,'$.processingBackend',json(?),'$.recoveryHold',json('false'),'$.resumeRequested',json('true')) WHERE state IN ('queued','paused')",params:[.text(try CanonicalJSON.serialize(backend.foundation))])
                 }
                 return ["paused":String(paused)]
             case "queue.remove":

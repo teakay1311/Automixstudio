@@ -1,0 +1,124 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[2 / 6] StudioFixtures
+[3 / 7] StudioFixtures
+[8 / 12] StudioScreens
+[9 / 13] StudioScreens
+[13 / 17] StudioBackend
+[14 / 18] StudioBackend
+[17 / 21] AudioStudioApp
+[18 / 22] AudioStudioApp
+[21 / 24] AudioStudioApp-product
+[22 / 25] AudioStudioApp-product
+[24 / 27] StudioFixtures
+[28 / 31] StudioScreens
+[30 / 32] StudioScreens
+[32 / 34] AudioStudioApp
+[34 / 36] AudioStudioApp-product
+[37 / 40] AudioStudioAppTests-product
+[39 / 40] AudioStudioAppTests-product
+[40 / 43] AudioStudioAppTests-product
+[48 / 60] StudioFixtures-product
+[50 / 61] StudioSnapshotTests-product
+[53 / 62] StudioSnapshotTests-product
+[59 / 70] StudioBackendTests-product
+[60 / 70]
+[61 / 70] StudioSnapshotTests-product
+[63 / 71] StudioBackendTests-product
+[66 / 74] StudioUITests-product
+[70 / 76] StudioBackendTests-product
+[74 / 77] StudioUITests-product
+[76 / 80] StudioUITests-product
+Build complete! (15,83 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:53:33.723.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:53:33.724.
+Test Suite 'FollowupUIBoundaryTests' started at 2026-12-18 12:53:33.724.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testBackdropAndEscapeShareIntentLockWithoutDiscardingDraft]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testBackdropAndEscapeShareIntentLockWithoutDiscardingDraft]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testInvalidAutomationNeverBecomesAValidZeroPoint]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testInvalidAutomationNeverBecomesAValidZeroPoint]' passed (0.002 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testLiveEQShowsFifthBandAndRetainsDisabledBandData]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioUITests/FollowupUIBoundaryTests.swift:76: error: -[StudioUITests.FollowupUIBoundaryTests testLiveEQShowsFifthBandAndRetainsDisabledBandData] : XCTAssertTrue failed - • QA 0 track • 48 kHz • balanced •ll Audio Studio + New Project Q Search Projects = Processing Queue Today + Add File • On-Device Processing -* Settings 00:00 / 00:00 • Quick Preview Auto Mix & Master
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testLiveEQShowsFifthBandAndRetainsDisabledBandData]' failed (59.802 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' passed (0.000 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testTimelineProjectionUsesOffsetZoomAndSelectionBounds]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testTimelineProjectionUsesOffsetZoomAndSelectionBounds]' passed (0.000 seconds).
+Test Suite 'FollowupUIBoundaryTests' failed at 2026-12-18 12:54:33.530.
+	 Executed 5 tests, with 1 failure (0 unexpected) in 59.805 (59.806) seconds
+Test Suite 'RenderAndLocaleTests' started at 2026-12-18 12:54:33.530.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' passed (0.000 seconds).
+Test Suite 'RenderAndLocaleTests' passed at 2026-12-18 12:54:33.535.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'StudioUITests.xctest' failed at 2026-12-18 12:54:33.535.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 59.810 (59.811) seconds
+Test Suite 'Selected tests' failed at 2026-12-18 12:54:33.535.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 59.810 (59.812) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:54:33.649.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:54:33.650.
+Test Suite 'ArtboardSnapshotTests' started at 2026-12-18 12:54:33.650.
+Test Case '-[StudioSnapshotTests.ArtboardSnapshotTests testRenderAll150ArtboardsToPNG]' started.
+Test Case '-[StudioSnapshotTests.ArtboardSnapshotTests testRenderAll150ArtboardsToPNG]' passed (4.687 seconds).
+Test Suite 'ArtboardSnapshotTests' passed at 2026-12-18 12:54:38.337.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.687 (4.687) seconds
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:54:38.337.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.687 (4.687) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:54:38.337.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.687 (4.688) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:54:38.461.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:54:38.462.
+Test Suite 'EQBandPersistenceTests' started at 2026-12-18 12:54:38.462.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23MissingOrLockedBandCannotChangeGlobalEQ]' started.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23MissingOrLockedBandCannotChangeGlobalEQ]' passed (0.337 seconds).
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23SavingBandChangesOnlyItsStableIDAndReplays]' started.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23SavingBandChangesOnlyItsStableIDAndReplays]' passed (0.159 seconds).
+Test Suite 'EQBandPersistenceTests' passed at 2026-12-18 12:54:38.958.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.495 (0.496) seconds
+Test Suite 'FollowupStorageTests' started at 2026-12-18 12:54:38.958.
+Test Case '-[StudioBackendTests.FollowupStorageTests testAutomaticEvictionUsesNewestAccessAcrossSharedEntries]' started.
+Test Case '-[StudioBackendTests.FollowupStorageTests testAutomaticEvictionUsesNewestAccessAcrossSharedEntries]' passed (0.014 seconds).
+Test Case '-[StudioBackendTests.FollowupStorageTests testCommittedMoveRecoveryNeverUnlinksPublishedFiles]' started.
+Test Case '-[StudioBackendTests.FollowupStorageTests testCommittedMoveRecoveryNeverUnlinksPublishedFiles]' passed (0.120 seconds).
+Test Case '-[StudioBackendTests.FollowupStorageTests testPartialPublicationRecoveryKeepsPreexistingAndChangedFiles]' started.
+Test Case '-[StudioBackendTests.FollowupStorageTests testPartialPublicationRecoveryKeepsPreexistingAndChangedFiles]' passed (0.313 seconds).
+Test Suite 'FollowupStorageTests' passed at 2026-12-18 12:54:39.405.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.447 (0.448) seconds
+Test Suite 'PostReviewWorkflowTests' started at 2026-12-18 12:54:39.405.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' passed (1.325 seconds).
+Test Suite 'PostReviewWorkflowTests' passed at 2026-12-18 12:54:40.730.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.325 (1.325) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 12:54:40.730.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 2.267 (2.268) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:54:40.730.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 2.267 (2.269) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:54:40.839.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:54:40.840.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:54:40.840.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:54:40.840.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Note: Some test targets reported failures:
+  - StudioUITests (XCTest)

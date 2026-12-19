@@ -1,0 +1,4 @@
+{
+  "pre_patch_hydrate_has_legacy_decoder": false,
+  "classification": "pre-existing compatibility gap still reachable through newly revised source serialization; not claimed as newly introduced regression"
+}

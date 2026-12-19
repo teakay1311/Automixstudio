@@ -1,0 +1,14 @@
+{
+  "stopped": [
+    {
+      "pid": 98840,
+      "command": "/private/tmp/automix-f1f4-20261218/UI QA.app/Contents/MacOS/UIProbe"
+    },
+    {
+      "pid": 2992,
+      "command": "/private/tmp/automix-f1f4-20261218/AutoMixStudio QA.app/Contents/MacOS/AudioStudioApp"
+    }
+  ],
+  "preservedQAArtifacts": "/private/tmp/automix-f1f4-20261218",
+  "productionApplicationTouched": false
+}

@@ -9,7 +9,7 @@ public struct TimelineWorkspaceView: View {
     @State private var activePill = "Timeline"
     @State private var rowHeightMode: Int = 1 // 0 compact, 1 normal, 2 tall
     @State private var zoomLevel: Double = 1.0
-    @State private var selectionEnabled: Bool = true
+    private var selectionEnabled:Bool { state.liveSelectionStartSec != nil && state.liveSelectionEndSec != nil }
     private let tracks: [(String, String, Int)] = [
         ("Lead Vocal", "Giọng hát chính", 3),
         ("Backing Vocal", "Giọng bè", 4),
@@ -26,17 +26,17 @@ public struct TimelineWorkspaceView: View {
     }
 
     public var body: some View {
-        let liveRows: [(id: String, name: String, role: String, seed: Int, peaks: [Double]?, offset: String)] = {
+        let liveRows: [(id: String, name: String, role: String, seed: Int, peaks: [Double]?, offset: String, start:Double,duration:Double)] = {
             if StudioRenderEnvironment.isSnapshotMode {
-                return tracks.map { ($0.0, $0.0, $0.1, $0.2, nil, "0") }
+                return tracks.map { ($0.0, $0.0, $0.1, $0.2, nil, "0",0,240) }
             }
             return state.liveTracks.enumerated().map { idx, tr in
-                (tr.id, tr.name, "\(tr.role) · \(tr.sampleRate / 1000) kHz", idx + 1, tr.waveformPeaks.isEmpty ? nil : tr.waveformPeaks, tr.offsetText(rate: state.liveProjectSampleRate))
+                (tr.id, tr.name, "\(state.roleTitle(tr.role)) · \(tr.sampleRate / 1000) kHz", idx + 1, tr.waveformPeaks.isEmpty ? nil : tr.waveformPeaks, tr.offsetText(rate: state.liveProjectSampleRate),Double(tr.offsetFrames)/Double(max(1,state.liveProjectSampleRate)),tr.durationSec)
             }
         }()
         let subtitleText = StudioRenderEnvironment.isSnapshotMode
             ? "Đa track · 7 track · 48 kHz"
-            : "Đa track · \(liveRows.count) track · \(state.liveProjectSampleRate / 1000) kHz"
+            : state.t("Đa track") + " · \(liveRows.count) track · \(state.liveProjectSampleRate / 1000) kHz"
         StudioShellView(
             title: state.selectedProjectName,
             subtitle: subtitleText,
@@ -63,22 +63,17 @@ public struct TimelineWorkspaceView: View {
                         }
                     }
                     Spacer()
-                    let totalDuration = max(1.0, state.liveTracks.map(\.durationSec).max() ?? 240.0)
                     StudioButton("Vùng chọn", kind: (!StudioRenderEnvironment.isSnapshotMode && selectionEnabled && state.liveSelectionStartSec != nil) ? .primary : .secondary, width: 113, height: 32) {
                         if StudioRenderEnvironment.isSnapshotMode {
                             state.dispatchMockAction("timeline.selection", message: "Chế độ vùng chọn")
                         } else {
-                            selectionEnabled.toggle()
-                            if selectionEnabled && state.liveSelectionStartSec == nil {
-                                let start = (totalDuration * 0.2).rounded()
-                                let end = min(totalDuration, start + min(15.0, totalDuration * 0.25))
-                                state.liveSelectionStartSec = start
-                                state.liveSelectionEndSec = end
-                                state.dispatchAction("timeline.setSelection", payload: ["startSec": String(format: "%.3f", start), "endSec": String(format: "%.3f", end)])
-                            } else if !selectionEnabled {
-                                state.liveSelectionStartSec = nil
-                                state.liveSelectionEndSec = nil
+                            if selectionEnabled {
                                 state.dispatchAction("timeline.clearSelection")
+                            } else if state.liveProjectDurationSec > 0, state.liveProjectSampleRate > 0 {
+                                let duration = state.liveProjectDurationSec
+                                let start=min(duration*0.2,max(0,duration-1.0/Double(state.liveProjectSampleRate)))
+                                let end=min(duration,start+min(15,duration*0.25))
+                                state.dispatchAction("timeline.setSelection",payload:["startSec":String(start),"endSec":String(end)])
                             }
                         }
                     }
@@ -101,13 +96,13 @@ public struct TimelineWorkspaceView: View {
                     }
                 }
 
-                let maxDurationSec = StudioRenderEnvironment.isSnapshotMode ? 240.0 : max(8.0, state.liveTracks.map(\.durationSec).max() ?? 240.0)
+                let maxDurationSec = StudioRenderEnvironment.isSnapshotMode ? 240.0 : max(8.0, state.liveTracks.isEmpty ? 240.0 : state.liveProjectDurationSec)
                 let visibleDurationSec = maxDurationSec / max(1.0, zoomLevel)
                 let cardHeight: CGFloat = StudioRenderEnvironment.isSnapshotMode ? 66 : (rowHeightMode == 0 ? 48 : (rowHeightMode == 2 ? 88 : 66))
                 let waveHeight: CGFloat = max(36, cardHeight - 10)
 
                 HStack(spacing: 18) {
-                    Text("Track · vị trí bắt đầu")
+                    Text(state.t("Track · vị trí bắt đầu"))
                         .studioFont(12)
                         .foregroundStyle(StudioColors.muted)
                         .frame(width: 220, alignment: .leading)
@@ -148,7 +143,7 @@ public struct TimelineWorkspaceView: View {
                                 ZStack {
                                     RoundedRectangle(cornerRadius: 4)
                                         .fill(StudioColors.waveTrackBg)
-                                    StudioWaveformView(seed: t.seed, color: StudioColors.waveDefault, isSparse: isSparse, peaks: t.peaks)
+                                    StudioWaveformView(seed: t.seed, color: StudioColors.waveDefault, isSparse: isSparse, peaks: StudioRenderEnvironment.isSnapshotMode ? t.peaks : t.peaks.map { TimelineProjection.peaks($0,offset:t.start,duration:t.duration,visibleDuration:visibleDurationSec) })
                                         .padding(.horizontal, 5)
                                         .padding(.vertical, 4)
                                 }
@@ -157,8 +152,18 @@ public struct TimelineWorkspaceView: View {
                         }
                     }
 
+                    if !StudioRenderEnvironment.isSnapshotMode,let start=state.liveSelectionStartSec,let end=state.liveSelectionEndSec,
+                       let range=TimelineProjection.selection(start:start,end:end,visibleDuration:visibleDurationSec) {
+                        GeometryReader { proxy in
+                            let width=max(0,proxy.size.width-238)
+                            Rectangle().fill(StudioColors.selectionOverlay)
+                                .frame(width:width*range.width,height:proxy.size.height)
+                                .offset(x:238+width*range.start)
+                        }.allowsHitTesting(false)
+                    }
+
                     // Selection range highlight
-                    if StudioRenderEnvironment.isSnapshotMode || (selectionEnabled && state.liveSelectionStartSec != nil && state.liveSelectionEndSec != nil) {
+                    if StudioRenderEnvironment.isSnapshotMode {
                         HStack(spacing: 0) {
                             Spacer().frame(width: 532)
                             Rectangle()
@@ -187,7 +192,7 @@ public struct TimelineWorkspaceView: View {
                         let total = max(0, Int(sec.rounded()))
                         return String(format: "%02d:%02d", total / 60, total % 60)
                     }
-                    return "Vùng chọn: \(fmt(s)) – \(fmt(e)) · \(Int((e - s).rounded())) giây"
+                    return String(format: state.t("Vùng chọn: %@ – %@ · %@ giây"), fmt(s), fmt(e), String(Int((e-s).rounded())))
                 }()
 
                 HStack {
@@ -200,7 +205,7 @@ public struct TimelineWorkspaceView: View {
                             state.dispatchMockAction("timeline.setStart", message: "Đã đặt điểm bắt đầu vùng chọn")
                         } else {
                             // The ruler may have visual padding; it is not playable duration.
-                            let projectDuration = state.liveTracks.map(\.durationSec).max() ?? 0
+                            let projectDuration = state.liveProjectDurationSec
                             let curSec = state.livePlayheadProgress * projectDuration
                             let endSec = min(projectDuration, curSec + min(15.0, projectDuration * 0.25))
                             let rate = Double(max(1, state.liveProjectSampleRate))
@@ -209,19 +214,14 @@ public struct TimelineWorkspaceView: View {
                                 state.toastMessage = StudioStrings.localizeError("playback.emptySelection", language: state.language)
                                 return
                             }
-                            selectionEnabled = true
-                            state.liveSelectionStartSec = Double(first) / rate
-                            state.liveSelectionEndSec = Double(end) / rate
-                            state.dispatchAction("timeline.setSelection")
+                            state.dispatchAction("timeline.setSelection",payload:["startSec":String(Double(first)/rate),"endSec":String(Double(end)/rate)])
                         }
                     }
                     StudioButton("Xóa vùng chọn", kind: .secondary, width: 170, height: 36) {
                         if StudioRenderEnvironment.isSnapshotMode {
                             state.dispatchMockAction("timeline.clearSelection", message: "Đã xóa vùng chọn")
                         } else {
-                            selectionEnabled = false
-                            state.liveSelectionStartSec = nil
-                            state.liveSelectionEndSec = nil
+
                             state.dispatchAction("timeline.clearSelection")
                         }
                     }

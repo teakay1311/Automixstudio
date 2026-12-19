@@ -1,0 +1,392 @@
+--- /private/tmp/automix-f1f4-20261218/before/AudioEngine/pitch_time.py	2026-12-18 12:58:12
++++ AudioEngine/pitch_time.py	2026-12-18 13:55:57
+@@ -8,7 +8,7 @@
+ import tempfile
+ import numpy as np
+ import soundfile as sf
+-from scipy.signal import resample_poly, butter, sosfiltfilt, lfilter
++from scipy.signal import resample_poly, butter, sosfiltfilt
+ 
+ ROOT=Path(__file__).resolve().parent.parent
+ VERSION='4.0.0+automix.1'
+@@ -23,7 +23,7 @@
+ def backend_stamp():
+     path=backend_path()
+     info=json.loads((path/'backend.json').read_text())
+-    if info.get('version')!=VERSION or info.get('dspRevision')!=2:
++    if info.get('version')!=VERSION or info.get('dspRevision')!=3:
+         raise ValueError('processing.pitchBackendMismatch')
+     for filename,key in [('rubberband','binarySHA256'),('libsndfile.1.dylib','librarySHA256')]:
+         if hashlib.sha256((path/filename).read_bytes()).hexdigest()!=info.get(key):
+@@ -98,12 +98,14 @@
+     return np.rint(centers*sr/rate).astype(np.int64),pitches,confidence
+ 
+ 
+-def correction_map(pcm,sr,params):
++def correction_map(pcm,sr,params,*,controls=None):
+     frames,f0,confidence=yin_track(pcm,sr)
+     result=np.zeros(len(frames))
+     voiced=np.isfinite(f0)&(confidence>=.85)
+-    a4=float(params.get('pitch.a4',440));strength=float(params.get('pitch.strength',25))/100
+-    max_shift=float(params.get('pitch.maxShift',50));retune=max(.02,float(params.get('pitch.retune',80))*.001)
++    def value(key,default):
++        return np.broadcast_to((controls or {})[key](frames) if key in (controls or {}) else params.get(key,default), (len(frames),))
++    a4=float(params.get('pitch.a4',440));strength=value('pitch.strength',25)/100
++    max_shift=value('pitch.maxShift',50);retune=np.maximum(.02,value('pitch.retune',80)*.001)
+     keys={'c':0,'c#':1,'db':1,'d':2,'d#':3,'eb':3,'e':4,'f':5,'f#':6,'gb':6,'g':7,'g#':8,'ab':8,'a':9,'a#':10,'bb':10,'b':11}
+     scales={'major':(0,2,4,5,7,9,11),'minor':(0,2,3,5,7,8,10),'natural_minor':(0,2,3,5,7,8,10),'harmonic_minor':(0,2,3,5,7,8,11),'pentatonic_major':(0,2,4,7,9),'pentatonic_minor':(0,3,5,7,10),'dorian':(0,2,3,5,7,9,10),'mixolydian':(0,2,4,5,7,9,10)}
+     scale=str(params.get('pitch.scale','auto')).lower();root=keys.get(str(params.get('pitch.key','auto')).lower(),0)
+@@ -119,9 +121,12 @@
+         target=notes[np.argmin(abs(center[:,None]-notes[None,:]),axis=1)]
+         raw=100*(target-(center if params.get('pitch.preserveVibrato',True) else midi))
+         raw[np.abs(raw)<1.0]=0.0  # Analysis uncertainty is not an instruction to detune an in-tune note.
+-        raw=np.clip(raw,-max_shift,max_shift)*strength
+-        alpha=math.exp(-.01/retune)
+-        smooth=lfilter([1-alpha],[1,-alpha],raw,zi=[alpha*raw[0]])[0]
++        raw=np.clip(raw,-max_shift[begin:end],max_shift[begin:end])*strength[begin:end]
++        alpha=np.exp(-.01/retune[begin:end])
++        smooth=np.empty_like(raw);previous=raw[0]
++        for i in range(len(raw)):
++            previous=alpha[i]*previous+(1-alpha[i])*raw[i]
++            smooth[i]=previous
+         # Leave fast note transitions alone rather than inventing a stable note.
+         stable=np.abs(np.gradient(center))<.7
+         smooth[~stable]=0
+--- /private/tmp/automix-f1f4-20261218/before/AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift	2026-12-18 12:19:09
++++ AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift	2026-12-18 13:55:57
+@@ -1,6 +1,12 @@
+ import Foundation
+ 
+ extension StudioUIState {
++    public var liveProjectDurationSec: Double {
++        guard liveProjectSampleRate > 0 else { return 0 }
++        return max(0, liveTracks.map {
++            Double($0.offsetFrames)/Double(liveProjectSampleRate) + $0.durationSec
++        }.max() ?? 0)
++    }
+     public var canDismissActiveDialog:Bool {
+         !(liveIntentApplying && (activeDialog == .a33_advanced_processing || activeDialog == .a34_reference))
+     }
+--- /private/tmp/automix-f1f4-20261218/before/AudioStudioUI/Tests/StudioUITests/FollowupUIBoundaryTests.swift	2026-12-18 12:55:21
++++ AudioStudioUI/Tests/StudioUITests/FollowupUIBoundaryTests.swift	2026-12-18 13:58:04
+@@ -8,6 +8,22 @@
+ import Vision
+ 
+ @MainActor final class FollowupUIBoundaryTests:XCTestCase {
++    func testAutomationUsesProjectEndIncludingOffsetsWithoutRulerPadding() throws {
++        let state=StudioUIState()
++        state.liveProjectSampleRate=48000
++        state.liveTracks=[LiveTrackItem(id:"offset",assetId:"a",name:"Offset",path:"",role:"lead_vocal",sampleRate:44100,offsetFrames:960000,durationSec:10)]
++        XCTAssertEqual(state.liveProjectDurationSec,30)
++        let point=try XCTUnwrap(StudioUIState.automationPoint(time:"25",value:"-3",sampleRate:state.liveProjectSampleRate,duration:state.liveProjectDurationSec))
++        XCTAssertEqual(point.frame,1200000)
++        XCTAssertNotNil(StudioUIState.automationPoint(time:"30",value:"0",sampleRate:48000,duration:state.liveProjectDurationSec))
++        XCTAssertNil(StudioUIState.automationPoint(time:String(30+1.0/48000),value:"0",sampleRate:48000,duration:state.liveProjectDurationSec))
++        state.liveTracks.append(LiveTrackItem(id:"negative",assetId:"b",name:"Negative",path:"",role:"other",offsetFrames:-96000,durationSec:40))
++        XCTAssertEqual(state.liveProjectDurationSec,38)
++        state.liveTracks=[LiveTrackItem(id:"short",assetId:"c",name:"Short",path:"",role:"other",durationSec:0.5)]
++        XCTAssertEqual(state.liveProjectDurationSec,0.5)
++        XCTAssertNil(StudioUIState.automationPoint(time:"1",value:"0",sampleRate:48000,duration:state.liveProjectDurationSec))
++        state.liveTracks=[];XCTAssertEqual(state.liveProjectDurationSec,0)
++    }
+     func testInvalidAutomationNeverBecomesAValidZeroPoint() {
+         for (time,value) in [("abc","0"),("0","xyz"),("NaN","0"),("-1","0"),("1:60","0"),("0","25"),("11","0")] {
+             XCTAssertNil(StudioUIState.automationPoint(time:time,value:value,sampleRate:48000,duration:10))
+--- /private/tmp/automix-f1f4-20261218/before/NativeWorkers/build_pitch_time.py	2026-12-18 12:45:50
++++ NativeWorkers/build_pitch_time.py	2026-12-18 13:55:58
+@@ -56,7 +56,7 @@
+     for file in ['libsndfile.1.dylib','rubberband']:subprocess.run(['codesign','--force','--sign','-',str(out/file)],check=True)
+     version=subprocess.run([str(out/'rubberband'),'--version'],capture_output=True,text=True,check=True)
+     assert VERSION in version.stdout+version.stderr
+-    metadata={'id':'rubberband','version':VERSION,'dspRevision':2,'binarySHA256':hashlib.sha256((out/'rubberband').read_bytes()).hexdigest(),'librarySHA256':hashlib.sha256((out/'libsndfile.1.dylib').read_bytes()).hexdigest(),'sourceSHA256':SOURCE_SHA,'upstreamCommit':UPSTREAM_COMMIT,'floatOutputPreservesHeadroom':True}
++    metadata={'id':'rubberband','version':VERSION,'dspRevision':3,'binarySHA256':hashlib.sha256((out/'rubberband').read_bytes()).hexdigest(),'librarySHA256':hashlib.sha256((out/'libsndfile.1.dylib').read_bytes()).hexdigest(),'sourceSHA256':SOURCE_SHA,'upstreamCommit':UPSTREAM_COMMIT,'floatOutputPreservesHeadroom':True}
+     (out/'backend.json').write_text(json.dumps(metadata,indent=2)+'\n')
+     legal=ROOT/'licenses/rubberband';legal.mkdir(parents=True,exist_ok=True);shutil.copy2(source/'COPYING',legal/'COPYING')
+     print(json.dumps(metadata,indent=2))
+--- /private/tmp/automix-f1f4-20261218/before/AudioEngine/dsp.py	2026-12-18 12:22:06
++++ AudioEngine/dsp.py	2026-12-18 13:57:29
+@@ -512,6 +512,7 @@
+     mode: str = "auto",
+     sidechain_pcm: np.ndarray | None = None,
+     permissions: dict[str, bool] | None = None,
++    envelopes: dict[str, Any] | None = None,
+ ) -> tuple[np.ndarray, int]:
+     """Process `(channels, frames)` Float32 PCM through any of the 32 DSP groups.
+     Returns `(output_pcm, latency_samples)`. Mode `'off'`/`'bypass'` guarantees exact identity (`<= -100 dBFS`)."""
+@@ -524,6 +525,10 @@
+     raw_params = params or {}
+     p = clamp_params(effect_id, raw_params)
+     perms = permissions or {}
++    controls = envelopes or {}
++
++    def control(key, positions=None):
++        return controls[key](positions) if key in controls else p[key]
+ 
+     if effect_id == "gain":
+         if bool(_p(p, "gain.mute", "mute", default=False)):
+@@ -737,10 +742,8 @@
+     if effect_id == "noise_reduction":
+         if arr.shape[1] < 4:
+             return arr.copy(), 0
+-        red_db = abs(float(_p(p, "noise_reduction.reduction", "amount_db", default=8.0)))
+-        strength = float(_p(p, "noise_reduction.strength", default=50.0)) / 100.0
+-        smooth_pct = float(np.clip(_p(p, "noise_reduction.smoothing", default=0.0), 0.0, 100.0)) / 100.0
+-        if red_db < 1e-3 or strength < 1e-3:
++        if (("noise_reduction.reduction" not in controls and p["noise_reduction.reduction"] < 1e-3)
++                or ("noise_reduction.strength" not in controls and p["noise_reduction.strength"] < 1e-3)):
+             return arr.copy(), 0
+         profile_start,profile_end=0,arr.shape[1]
+         if p["noise_reduction.profile"] == "selection":
+@@ -750,9 +753,13 @@
+         # Learn from the selected noise-only interval, apply to the full target.
+         nperseg = min(1024, arr.shape[1],profile_end-profile_start)
+         out = np.empty_like(arr)
+-        floor_lin = 10.0 ** (-red_db / 20.0)
+         for ch in range(arr.shape[0]):
+-            _, _, Z = stft(arr[ch], fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
++            _, times, Z = stft(arr[ch], fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
++            positions = np.rint(times*sr).astype(np.int64)
++            red_db = control("noise_reduction.reduction", positions)
++            strength = control("noise_reduction.strength", positions)/100
++            smooth_pct = np.clip(control("noise_reduction.smoothing", positions), 0, 100)/100
++            floor_lin = 10.0 ** (-red_db / 20.0)
+             mag = np.abs(Z)
+             if p["noise_reduction.profile"] == "selection":
+                 _,_,profile=stft(arr[ch,profile_start:profile_end],fs=sr,nperseg=nperseg,noverlap=nperseg//2)
+@@ -760,10 +767,11 @@
+             else:
+                 noise_est = np.percentile(mag, 15, axis=1, keepdims=True)
+             gain = np.clip(1.0 - strength * (noise_est / np.maximum(mag, 1e-12)), floor_lin, 1.0)
+-            if smooth_pct > 0.05 and gain.shape[1] > 2:
+-                a_sm = 0.85 * smooth_pct
++            if np.any(smooth_pct > 0.05) and gain.shape[1] > 2:
++                a_sm = np.broadcast_to(0.85 * smooth_pct, (gain.shape[1],))
+                 for ti in range(1, gain.shape[1]):
+-                    gain[:, ti] = a_sm * gain[:, ti - 1] + (1.0 - a_sm) * gain[:, ti]
++                    coefficient = float(a_sm[ti]) if a_sm[ti] > 0.85*0.05 else 0
++                    gain[:, ti] = coefficient * gain[:, ti - 1] + (1.0 - coefficient) * gain[:, ti]
+             _, y = istft(Z * gain, fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
+             out[ch] = y[: arr.shape[1]].astype(np.float32)
+         return out, 0
+@@ -864,9 +872,7 @@
+         return ((arr - lows) + lows * gain[None, :]).astype(np.float32), 0
+ 
+     if effect_id == "breath":
+-        amt = float(_p(p, "breath.amount", default=50.0)) / 100.0
+-        rng_db = -abs(float(_p(p, "breath.range", default=8.0)))
+-        if amt < 1e-3:
++        if "breath.amount" not in controls and p["breath.amount"] < 1e-3:
+             return arr.copy(), 0
+         # Attenuate quiet high-frequency breath passages (-45..-24 dBFS, high HF/LF ratio)
+         sos_hp = butter(2, 1800.0 / (0.5 * sr), btype="highpass", output="sos")
+@@ -876,10 +882,17 @@
+         tot_db = 20.0 * np.log10(np.maximum(env_tot, 1e-12))
+         hf_ratio = env_hf / np.maximum(env_tot, 1e-9)
+         is_breath = (tot_db > -50.0) & (tot_db < -22.0) & (hf_ratio > 0.45)
+-        gain = np.ones(arr.shape[1], dtype=np.float32)
+         start,end=processing_region(arr.shape[1],raw_params,perms,"breath")
+         attenuation=np.zeros(arr.shape[1],dtype=np.float32)
+-        attenuation[start:end]=is_breath[start:end]*np.float32(1-10.0**((rng_db*amt)/20))
++        # Generate sample controls one at a time and reuse their product buffer.
++        amount = np.asarray(control("breath.amount"), dtype=np.float32)/100
++        reduction = np.asarray(np.asarray(control("breath.range"), dtype=np.float32)*amount,
++                               dtype=np.float32)
++        reduction *= np.float32(-1/20)
++        np.power(10., reduction, out=reduction)
++        np.subtract(np.float32(1), reduction, out=reduction)
++        attenuation[start:end]=is_breath[start:end]*np.broadcast_to(reduction, (arr.shape[1],))[start:end]
++        del amount, reduction
+         depth=_envelope_follower(attenuation,sr,10,50).astype(np.float32)
+         depth[:start]=0;depth[end:]=0
+         fade=min(round(.01*sr),max(0,(end-start)//2))
+@@ -910,12 +923,15 @@
+         return out, 0
+ 
+     if effect_id == "pitch":
+-        if not perms.get("pitch", False) or float(p["pitch.strength"])<=0 or float(p["pitch.maxShift"])<=0:
++        if (not perms.get("pitch", False)
++                or ("pitch.strength" not in controls and float(p["pitch.strength"])<=0)
++                or ("pitch.maxShift" not in controls and float(p["pitch.maxShift"])<=0)):
+             return arr.copy(),0
+         start,end=processing_region(arr.shape[1],raw_params,perms,"pitch")
+         if end-start<64:return arr.copy(),0
+         from .pitch_time import correction_map, stretch
+-        frames,shifts=correction_map(arr[:,start:end],sr,p)
++        frames,shifts=correction_map(arr[:,start:end],sr,p,
++            controls={key: (lambda frames, key=key: control(key, frames+start)) for key in controls})
+         if not np.any(abs(shifts)>.005):return arr.copy(),0
+         corrected=stretch(arr[:,start:end],sr,pitch_map=(frames,shifts),preserve_formant=bool(p["pitch.preserveFormant"]))
+         fade=min(round(.01*sr),(end-start)//2)
+--- /private/tmp/automix-f1f4-20261218/before/AudioEngine/graph.py	2026-12-18 12:23:24
++++ AudioEngine/graph.py	2026-12-18 13:56:59
+@@ -145,7 +145,8 @@
+     return cur, total_lat
+ 
+ 
+-def automation_envelope(lane: dict[str, Any], frames: int, sr: int) -> np.ndarray | None:
++def automation_envelope(lane: dict[str, Any], frames: int, sr: int,
++                        sample_frames: np.ndarray | None = None) -> np.ndarray | None:
+     if lane.get("mode") == "off" or not lane.get("points"):
+         return None
+     points = lane["points"]
+@@ -172,7 +173,6 @@
+             return values[segment] + (values[next_segment] - values[segment]) * fraction ** 2 * (3 - 2 * fraction)
+         raise AutomationError("Unsupported interpolation")
+ 
+-    raw = interpolate(origin, origin + frames)
+     if frames == 0:
+         return np.empty(0, dtype=np.float32)
+     smoothing_ms = float(lane.get("smoothingMs", 50))
+@@ -181,7 +181,7 @@
+     tau = sr * smoothing_ms / 1000
+     coefficient = 1 - np.exp(-1 / tau)
+     pole = 1 - coefficient
+-    state = [raw[0] * pole]
++    state = [interpolate(origin, origin + 1)[0] * pole]
+     if origin > 0 and lane.get("targetParam") in ("gain.db", "gain.pan"):
+         # Both preview sides may start after a fader move. Replay only the
+         # control curve, not the audio. Earlier state decays by exp(-40)
+@@ -195,6 +195,23 @@
+                 if start == first:
+                     state = [previous[0] * pole]
+                 _, state = lfilter([coefficient], [1, -pole], previous, zi=state)
++    if sample_frames is not None:
++        # ponytail: replay the existing smoother in bounded chunks; detectors
++        # need hop controls, not a full-song sample vector for each parameter.
++        grid = np.clip(np.asarray(sample_frames, dtype=np.int64), 0, frames-1)
++        if grid.ndim != 1 or np.any(np.diff(grid) < 0):
++            raise AutomationError("Control frames must be ordered")
++        result = np.empty(len(grid), dtype=np.float32)
++        if not len(grid):
++            return result
++        for start in range(0, int(grid[-1])+1, 65536):
++            end = min(start+65536, int(grid[-1])+1)
++            raw = interpolate(origin+start, origin+end)
++            smoothed, state = lfilter([coefficient], [1, -pole], raw, zi=state)
++            lo, hi = np.searchsorted(grid, [start, end])
++            result[lo:hi] = smoothed[grid[lo:hi]-start]
++        return result
++    raw = interpolate(origin, origin + frames)
+     smoothed, _ = lfilter([coefficient], [1, -pole], raw, zi=state)
+     return smoothed.astype(np.float32)
+ 
+@@ -479,6 +496,17 @@
+                 else:
+                     current = (current * np.power(10, np.asarray(gain) / 20)).astype(np.float32)
+                 node_delay = 0
++            elif kind in ("pitch", "noise_reduction", "breath"):
++                controls = {}
++                for lane in (active_lanes if current.shape[1] else []):
++                    key = lane["targetParam"]
++                    if all(point["value"] == lane["points"][0]["value"] for point in lane["points"]):
++                        parameters[key] = float(automation_envelope(lane, current.shape[1], sr, np.array([0]))[0])
++                    else:
++                        controls[key] = lambda positions=None, curve=lane: automation_envelope(
++                            curve, current.shape[1], sr, positions)
++                current, node_delay = apply_effect(kind, current, sr, parameters, mode=mode,
++                    sidechain_pcm=node_sidechain, permissions=permissions, envelopes=controls)
+             elif kind == "timing":
+                 # Variable-length time-stretch cannot be sliced block-by-block; evaluate at midpoint.
+                 blk_params = timing_parameters(parameters, active_lanes, current.shape[1], sr)
+--- /private/tmp/automix-f1f4-20261218/before/AudioEngine/io_engine.py	2026-12-18 12:40:41
++++ AudioEngine/io_engine.py	2026-12-18 13:55:57
+@@ -130,8 +130,11 @@
+         with tempfile.TemporaryDirectory(prefix="automix-decode-") as directory:
+             decoded = str(Path(directory) / "decoded.wav")
+             cmd = ["ffmpeg", "-nostdin", "-v", "error", "-i", str(p),
+-                   "-map", "0:a:0", "-vn", "-t", str(MAX_TRACK_SECONDS + 1),
+-                   "-ac", str(min(ch, 2)), "-ar", str(sr), "-c:a", "pcm_f32le", decoded]
++                   "-map", "0:a:0", "-vn", "-t", str(MAX_TRACK_SECONDS + 1)]
++            if ch > 2:
++                mean = "+".join(f"{1/ch:.17g}*c{i}" for i in range(ch))
++                cmd += ["-af", f"pan=stereo|c0={mean}|c1={mean}"]
++            cmd += ["-ac", str(min(ch, 2)), "-ar", str(sr), "-c:a", "pcm_f32le", decoded]
+             proc = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                   check=False, timeout=60)
+             if proc.returncode != 0:
+--- /private/tmp/automix-f1f4-20261218/before/AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift	2026-12-18 12:24:16
++++ AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift	2026-12-18 13:55:58
+@@ -36,7 +36,7 @@
+         let candidates=[Bundle.main.resourceURL?.appendingPathComponent("Runtime/PitchTime/bin"),repoRoot.appendingPathComponent("NativeWorkers/build_pitch_time/bin")].compactMap { $0 }
+         for root in candidates where FileManager.default.fileExists(atPath:root.appendingPathComponent("backend.json").path) {
+             let value=try JSONValue.decode(Data(contentsOf:root.appendingPathComponent("backend.json")))
+-            guard value["version"] == .string("4.0.0+automix.1"),value["dspRevision"] == .integer(2),
++            guard value["version"] == .string("4.0.0+automix.1"),value["dspRevision"] == .integer(3),
+                   value["binarySHA256"]?.string == (try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("rubberband"))),
+                   value["librarySHA256"]?.string == (try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("libsndfile.1.dylib"))) else { throw DatabaseError.invalidMutation("processing.pitchBackendMismatch") }
+             return .object((value.object ?? [:]).filter { ["id","version","dspRevision","binarySHA256","librarySHA256"].contains($0.key) })
+--- /private/tmp/automix-f1f4-20261218/before/AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift	2026-12-18 12:38:44
++++ AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift	2026-12-18 13:55:58
+@@ -63,7 +63,7 @@
+                         }
+                     }
+                     Spacer()
+-                    let totalDuration = max(1.0, state.liveTracks.map { Double($0.offsetFrames)/Double(max(1,state.liveProjectSampleRate)) + $0.durationSec }.max() ?? 240.0)
++                    let totalDuration = max(1.0, state.liveTracks.isEmpty ? 240.0 : state.liveProjectDurationSec)
+                     StudioButton("Vùng chọn", kind: (!StudioRenderEnvironment.isSnapshotMode && selectionEnabled && state.liveSelectionStartSec != nil) ? .primary : .secondary, width: 113, height: 32) {
+                         if StudioRenderEnvironment.isSnapshotMode {
+                             state.dispatchMockAction("timeline.selection", message: "Chế độ vùng chọn")
+@@ -96,7 +96,7 @@
+                     }
+                 }
+ 
+-                let maxDurationSec = StudioRenderEnvironment.isSnapshotMode ? 240.0 : max(8.0, state.liveTracks.map { Double($0.offsetFrames)/Double(max(1,state.liveProjectSampleRate)) + $0.durationSec }.max() ?? 240.0)
++                let maxDurationSec = StudioRenderEnvironment.isSnapshotMode ? 240.0 : max(8.0, state.liveTracks.isEmpty ? 240.0 : state.liveProjectDurationSec)
+                 let visibleDurationSec = maxDurationSec / max(1.0, zoomLevel)
+                 let cardHeight: CGFloat = StudioRenderEnvironment.isSnapshotMode ? 66 : (rowHeightMode == 0 ? 48 : (rowHeightMode == 2 ? 88 : 66))
+                 let waveHeight: CGFloat = max(36, cardHeight - 10)
+@@ -205,7 +205,7 @@
+                             state.dispatchMockAction("timeline.setStart", message: "Đã đặt điểm bắt đầu vùng chọn")
+                         } else {
+                             // The ruler may have visual padding; it is not playable duration.
+-                            let projectDuration = state.liveTracks.map { Double($0.offsetFrames)/Double(max(1,state.liveProjectSampleRate)) + $0.durationSec }.max() ?? 0
++                            let projectDuration = state.liveProjectDurationSec
+                             let curSec = state.livePlayheadProgress * projectDuration
+                             let endSec = min(projectDuration, curSec + min(15.0, projectDuration * 0.25))
+                             let rate = Double(max(1, state.liveProjectSampleRate))
+--- /private/tmp/automix-f1f4-20261218/before/AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift	2026-12-18 12:19:42
++++ AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift	2026-12-18 13:55:57
+@@ -162,7 +162,7 @@
+                                 state.activeDialog = nil
+                                 state.dispatchMockAction("automation.savePoint", message: "Đã lưu điểm automation")
+                             } else {
+-                                let duration=state.liveTracks.map(\.durationSec).max() ?? 0
++                                let duration=state.liveProjectDurationSec
+                                 guard let point=StudioUIState.automationPoint(time:autoTimeText,value:autoValueText,sampleRate:state.liveProjectSampleRate,duration:duration),!state.liveTracks.isEmpty else { state.showError("Thời điểm hoặc giá trị automation không hợp lệ.");return }
+                                 let frame=point.frame,dbVal=point.value
+                                 state.activeDialog=nil
+--- /private/tmp/automix-f1f4-20261218/before/AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift	2026-12-18 12:43:04
++++ AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift	2026-12-18 14:04:50
+@@ -613,9 +613,15 @@
+         try await create(router)
+         let revision=try await importTrack(db,router,root:root)
+         for state in ["paused","failed"] {
++          for legacyStamp in ["missing","revision2"] {
+             let admitted=try await db.enqueueRender(IPCRequestEnvelope(command:"processing.start",projectId:"A",expectedRevision:revision,jsonPayload:[:]),intentJSON:nil)
+             let id=try XCTUnwrap(admitted.result?["jobId"])
+             try await db.execute("UPDATE jobs SET state=?,document=json_remove(document,'$.processingBackend') WHERE id=?",params:[.text(state),.text(id)])
++            if legacyStamp == "revision2" {
++                var stamp=try RuntimeLocator.processingBackend(repoRoot:await db.repoRoot).object!
++                stamp["dspRevision"] = .integer(2)
++                try await db.execute("UPDATE jobs SET document=json_set(document,'$.processingBackend',json(?)) WHERE id=?",params:[.text(try CanonicalJSON.serialize(JSONValue.object(stamp).foundation)),.text(id)])
++            }
+             let old=try await db.renderJob(id)
+             _=try await db.reconcileRenderRecords()
+             if state == "paused" {
+@@ -623,13 +629,14 @@
+                 _=try await db.requestRenderResume(IPCRequestEnvelope(command:"processing.resume",projectId:"A",idempotencyKey:UUID().uuidString,jsonPayload:["jobId":.string(id)]))
+                 let next=try await db.renderJob(id)
+                 XCTAssertEqual(next.snapshotHash,old.snapshotHash);XCTAssertEqual(next.document["sources"],old.document["sources"])
+-                XCTAssertEqual(next.document["processingBackend"]?["dspRevision"],.integer(2));XCTAssertEqual(next.document["resumeRequested"],.bool(true))
++                XCTAssertEqual(next.document["processingBackend"]?["dspRevision"],.integer(3));XCTAssertEqual(next.document["resumeRequested"],.bool(true))
+             } else {
+                 let response=try await db.retryRender(IPCRequestEnvelope(command:"processing.retry",projectId:"A",idempotencyKey:UUID().uuidString,jsonPayload:["jobId":.string(id)]))
+                 let next=try await db.renderJob(try XCTUnwrap(response.result?["jobId"]))
+                 XCTAssertNotEqual(next.id,id);XCTAssertEqual(next.snapshotHash,old.snapshotHash);XCTAssertEqual(next.document["sources"],old.document["sources"])
+-                XCTAssertEqual(next.document["processingBackend"]?["dspRevision"],.integer(2));XCTAssertNil(next.document["result"])
++                XCTAssertEqual(next.document["processingBackend"]?["dspRevision"],.integer(3));XCTAssertNil(next.document["result"])
+             }
++          }
+         }
+     }
+ }

@@ -1,0 +1,79 @@
+{
+  "baselineHEAD": "df350f6455a731b41e4f4770eb135464eef04b0e",
+  "branch": "codex/antigravity-612-followup",
+  "baselineFileCount": 1198,
+  "unchangedBaselineFiles": 1190,
+  "changedBaselineFiles": [
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift",
+      "beforeSHA256": "fd925779ad7454e4d78568a25e6b774901bcd65b29fa1b0269cdccc43f7f70b2",
+      "afterSHA256": "70149749e4f403755ff6a131b51ea6bba7b310e32823e63cb75680899ba1686a"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+      "beforeSHA256": "4a04dcdab83143125ca3c058a2809c3f167929b4b35ee603e34291bb0c9544c9",
+      "afterSHA256": "1ee0a6ae3ad2c065df24e56da502902503439a1455a6a43c2a0d2c90522f6c87"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+      "beforeSHA256": "aac2209354dca73e5fb4acab47599c5204f252a558e0df32c208055fbe2e4851",
+      "afterSHA256": "58a7ac0fb5429d79b6fbeaebc60077f7139a886b8b0a872d10cc9d2d4f014401"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+      "beforeSHA256": "937edd03b312451078f09806b4b95895caf1cc2bdc48d0deaac30aee6894a3f1",
+      "afterSHA256": "a349b9224706e43d559284b212a0e0421c315a3cca4cd82677972fc21484a0b6"
+    },
+    {
+      "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+      "beforeSHA256": "8293ab54ad57b025853e454167f1cac9ef1d2553e094aabd373935bd94a73515",
+      "afterSHA256": "b406152ce402e2a8cc9142f5c128ca9de4a070901827656c2961474f05691280"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift",
+      "beforeSHA256": "dfa69e57da7d2783b597abae7e1fedf2112e21f1909782f260b11d6d5e421c50",
+      "afterSHA256": "d5c0872a54fcf37c71c25afdfa390eaed4436afaa5ca665db8c30c2ed2f7344b"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioBackendTests/ResidualBoundaryTests.swift",
+      "beforeSHA256": "24416479c0445aa88fd3619b32487f26c6a0262efbc404f97f1d3617a572bf2d",
+      "afterSHA256": "22c0e2d53d1c8157bcad6a85d84c01ebe7b0bd18d27c7ea8af4ca4cd1d52f63a"
+    },
+    {
+      "path": "AudioStudioUI/Tests/StudioUITests/ResidualWorkflowTests.swift",
+      "beforeSHA256": "b0e54d5d8ff633ef0e71893e383678e9eacb6d16eaf9a3721f8826662e297051",
+      "afterSHA256": "d3a103cc98ab54d512917a67903c88509afaf661fc0d0cd0987f3be0c26b6adc"
+    }
+  ],
+  "scopeCheck": "exactly 5 product files and 3 test files; all other baseline files unchanged",
+  "tests": {
+    "xctest": 36,
+    "swiftTesting": 3,
+    "total": 39,
+    "failures": 0,
+    "warningsInFinalRun": 0,
+    "suites": {
+      "ResidualWorkflowTests": 7,
+      "RoutingDraftRecoveryTests": 10,
+      "EQBandPersistenceTests": 2,
+      "PostReviewWorkflowTests": 14,
+      "ResidualBoundaryTests": 3,
+      "SnapshotDependencyTests": 3
+    }
+  },
+  "nativeSmoke": "NSHostingView with the production Save action and the control handlers shared with the actual controls; isolated QA data; not a physical mouse/keyboard end-to-end app test",
+  "guards": {
+    "malformedDocumentsAtomic": 26,
+    "lockedChangeRejected": 2,
+    "staleRevisionRejected": 2,
+    "deletedSelfDownstreamSourceRejected": 6,
+    "modernNullAndLiteralNullIDPrecedenceRealSaves": 4
+  },
+  "redEvidence": "Before the fix, the mixed-source backend test made 7 failing assertions: both source links and untouched legacy values were lost. The initial UI test fixture was corrected before final verification; its invalid-graph failure is not counted as a product reproduction.",
+  "testCommand": "AUTOMIX_QA_ROOT=/private/tmp/automix-legacy-source-save-20261219/qa CLANG_MODULE_CACHE_PATH=/private/tmp/automix-residuals-20261218/clang-cache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/automix-residuals-20261218/swift-cache swift test --package-path AudioStudioUI --disable-sandbox --cache-path /private/tmp/automix-residuals-20261218/spm-cache --filter 'ResidualWorkflowTests|ResidualBoundaryTests|PostReviewWorkflowTests|EQBandPersistenceTests|SnapshotDependencyTests|RoutingDraftRecoveryTests'",
+  "limitations": [
+    "Existing already-lost source bindings are not inferred or repaired.",
+    "No DSP algorithm/schema/dependency change. No broad audio quality test or full application smoke repeated.",
+    "No commit, merge, push, release or DMG build performed."
+  ]
+}

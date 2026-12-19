@@ -1,0 +1,37 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "rule_group": "Swift Review Principles",
+    "basis": "Full HEAD-to-working-tree diff and current caller context; latest delta isolated against approved pre-fix baseline"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "rule_group": "Swift Review Principles",
+    "basis": "Full HEAD-to-working-tree diff and current caller context; latest delta isolated against approved pre-fix baseline"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "rule_group": "Swift Review Principles",
+    "basis": "Full HEAD-to-working-tree diff and current caller context; latest delta isolated against approved pre-fix baseline"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "rule_group": "Swift Review Principles",
+    "basis": "Full HEAD-to-working-tree diff and current caller context; latest delta isolated against approved pre-fix baseline"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "rule_group": "Swift Review Principles",
+    "basis": "Full HEAD-to-working-tree diff and current caller context; latest delta isolated against approved pre-fix baseline"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "staticBeforeAfterMaxAbs": {
+    "pitch": 0.0,
+    "noise_reduction": 0.0,
+    "breath": 7.450580596923828e-09
+  },
+  "nativeBackend": "Same verified binary/library; old checker accepts revision3 solely for this algorithm comparison."
+}

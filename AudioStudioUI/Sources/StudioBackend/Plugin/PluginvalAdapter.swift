@@ -36,6 +36,13 @@ private final class PluginvalLogTail: @unchecked Sendable {
     }
 }
 
+private final class PluginvalCancellation: @unchecked Sendable {
+    private let lock=NSLock()
+    private var value=false
+    func cancel() { lock.withLock { value=true } }
+    var cancelled:Bool { lock.withLock { value } }
+}
+
 /// Runs the pinned validator CLI without blocking its stdout/stderr pipes.
 public actor PluginvalAdapter {
     private let repoRoot: URL
@@ -66,11 +73,23 @@ public actor PluginvalAdapter {
         guard let binURL = locateBinary() else {
             return PluginvalResult(passed: false, exitCode: -1, strictnessLevel: strictnessLevel, outputSummary: "pluginval binary not found", binaryPath: "")
         }
+        let cancellation=PluginvalCancellation()
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                DispatchQueue.global(qos:.utility).async {
+                    continuation.resume(returning:Self.runValidation(binURL:binURL,pluginPath:pluginPath,strictnessLevel:strictnessLevel,timeoutSeconds:timeoutSeconds,cancellation:cancellation))
+                }
+            }
+        } onCancel: { cancellation.cancel() }
+    }
+
+    private nonisolated static func runValidation(binURL:URL,pluginPath:String,strictnessLevel:Int,timeoutSeconds:TimeInterval,cancellation:PluginvalCancellation) -> PluginvalResult {
+        func checkCancellation() throws { if cancellation.cancelled { throw CancellationError() } }
         func result(_ passed: Bool, _ code: Int32, _ text: String) -> PluginvalResult {
             PluginvalResult(passed: passed, exitCode: code, strictnessLevel: strictnessLevel, outputSummary: text, binaryPath: binURL.path)
         }
         guard (1...10).contains(strictnessLevel), timeoutSeconds.isFinite, timeoutSeconds > 0,
-              timeoutSeconds < Double(Int.max) / 1000, !pluginPath.isEmpty else {
+              timeoutSeconds < Double(Int.max) / 1000, pluginPath.hasPrefix("/"), !pluginPath.contains("\0") else {
             return result(false, -3, "Invalid validator arguments")
         }
 
@@ -108,7 +127,7 @@ public actor PluginvalAdapter {
         }
 
         do {
-            try Task.checkCancellation()
+            try checkCancellation()
             try proc.run()
             launched = true
             try? pipe.fileHandleForWriting.close()
@@ -136,9 +155,10 @@ public actor PluginvalAdapter {
             }
             let deadline = ProcessInfo.processInfo.systemUptime + timeoutSeconds
             while proc.isRunning && ProcessInfo.processInfo.systemUptime < deadline {
-                try await Task.sleep(for: .milliseconds(25))
+                try checkCancellation()
+                Thread.sleep(forTimeInterval:0.025)
             }
-            try Task.checkCancellation()
+            try checkCancellation()
             if proc.isRunning { return result(false, -2, "pluginval timed out after \(timeoutSeconds)s") }
             finishReading()
             return result(proc.terminationStatus == 0, proc.terminationStatus, log.summary)

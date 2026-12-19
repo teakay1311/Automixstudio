@@ -16,6 +16,8 @@ public actor ProcessingExportCoordinator {
     var activeExportBridges: [String: AudioEngineBridge] = [:]
     var schedulerLockFD:Int32?
     var schedulerReady=false
+    var schedulerInitializationTask: Task<Void, Error>?
+    var schedulerInitializationError: String?
     var wakeTask:Task<Void,Never>?
 
     deinit { if let schedulerLockFD { close(schedulerLockFD) } }
@@ -44,8 +46,8 @@ public actor ProcessingExportCoordinator {
     public func registerHandlers(on router: IPCCommandRouter) async {
         exportRouter = router
         if !schedulerReady {
-            do { try await initializeScheduler(); try await db.recoverInterruptedExports() }
-            catch { schedulerReady=false }
+            do { try await initializeScheduler(); schedulerInitializationError=nil }
+            catch { schedulerReady=false; schedulerInitializationError=error.localizedDescription }
         }
         // processing.plan
         await router.registerHandler(for: "processing.plan") { [self] req in

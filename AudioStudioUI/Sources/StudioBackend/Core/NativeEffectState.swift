@@ -2,6 +2,23 @@ import Foundation
 
 /// The same native parameter/lock representation is used by snapshots and presets.
 enum NativeEffectState {
+    /// Merge only parameters: callers that persist raw documents must keep their other fields intact.
+    static func mergedParameters(_ document: JSONValue, strictContainers: Bool = false) throws -> [String: JSONValue] {
+        if strictContainers, let modern = document["params"], modern.object == nil {
+            throw DatabaseError.invalidMutation("effect.invalidParameters")
+        }
+        var params = document["params"]?.object ?? [:]
+        if strictContainers, let legacy = document["paramsJson"], legacy != .null {
+            guard let raw = legacy.string, let decoded = try? JSONValue.decode(Data(raw.utf8)),
+                  let values = decoded.object else { throw DatabaseError.invalidMutation("effect.invalidParameters") }
+            params.merge(values) { current, _ in current }
+        } else if let raw = document["paramsJson"]?.string {
+            guard let legacy = try JSONValue.decode(Data(raw.utf8)).object else { throw DatabaseError.invalidMutation("effect.invalidParameters") }
+            params.merge(legacy) { current, _ in current }
+        }
+        return params
+    }
+
     static func read(_ document: JSONValue, repoRoot: URL) throws -> [String: JSONValue] {
         guard let kind = document["type"]?.string ?? document["effectType"]?.string ?? document["effectId"]?.string,
               kind != "external_plugin" else { throw DatabaseError.invalidMutation("snapshot.pluginPinRequired") }
@@ -12,11 +29,7 @@ enum NativeEffectState {
         let definitions = Dictionary(uniqueKeysWithValues: (definition["parameters"]?.array ?? []).compactMap { parameter in
             parameter["id"]?.string.map { ($0, parameter) }
         })
-        var params = document["params"]?.object ?? [:]
-        if let raw = document["paramsJson"]?.string {
-            guard let legacy = try JSONValue.decode(Data(raw.utf8)).object else { throw DatabaseError.invalidMutation("effect.invalidParameters") }
-            params.merge(legacy) { current, _ in current }
-        }
+        var params = try mergedParameters(document, strictContainers: ["offset_phase", "parallel_compression"].contains(kind))
         if let bands = document["bands"] { params["bands"] = bands }
         func validate(_ patch: [String: JSONValue]) throws {
             for (key, value) in patch {

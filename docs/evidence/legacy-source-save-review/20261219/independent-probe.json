@@ -1,0 +1,379 @@
+{
+  "cases" : [
+    {
+      "action" : "noop",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "key",
+      "storage" : "legacy",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "none",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+        "offset_phase.source" : null
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : null,
+      "storage" : "legacy",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "literal-null",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+        "offset_phase.source" : "null"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "null",
+      "storage" : "legacy",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "next",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+        "offset_phase.source" : "next"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "next",
+      "storage" : "legacy",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "noop",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "key",
+      "storage" : "mixed",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "none",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+        "offset_phase.source" : null
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : null,
+      "storage" : "mixed",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "literal-null",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+        "offset_phase.source" : "null"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "null",
+      "storage" : "mixed",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "next",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+        "offset_phase.source" : "next"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "next",
+      "storage" : "mixed",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "noop",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "key",
+      "storage" : "modern",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "none",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+        "offset_phase.source" : null
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : null,
+      "storage" : "modern",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "literal-null",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+        "offset_phase.source" : "null"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "null",
+      "storage" : "modern",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "next",
+      "effect" : "offset_phase",
+      "outgoingPatch" : {
+        "offset_phase.source" : "next"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "next",
+      "storage" : "modern",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "noop",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "key",
+      "storage" : "legacy",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "none",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+        "parallel_compression.source" : null
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : null,
+      "storage" : "legacy",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "literal-null",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+        "parallel_compression.source" : "null"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "null",
+      "storage" : "legacy",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "next",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+        "parallel_compression.source" : "next"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "next",
+      "storage" : "legacy",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "noop",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "key",
+      "storage" : "mixed",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "none",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+        "parallel_compression.source" : null
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : null,
+      "storage" : "mixed",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "literal-null",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+        "parallel_compression.source" : "null"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "null",
+      "storage" : "mixed",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "next",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+        "parallel_compression.source" : "next"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "next",
+      "storage" : "mixed",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "noop",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "key",
+      "storage" : "modern",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "none",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+        "parallel_compression.source" : null
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : null,
+      "storage" : "modern",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "literal-null",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+        "parallel_compression.source" : "null"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "null",
+      "storage" : "modern",
+      "untouchedTypedParamsPreserved" : true
+    },
+    {
+      "action" : "next",
+      "effect" : "parallel_compression",
+      "outgoingPatch" : {
+        "parallel_compression.source" : "next"
+      },
+      "replayWithoutExtraRevision" : true,
+      "sourceAfter" : "next",
+      "storage" : "modern",
+      "untouchedTypedParamsPreserved" : true
+    }
+  ],
+  "foreignKeyCount" : 0,
+  "integrity" : "ok",
+  "qaDatabase" : "\/private\/tmp\/automix-legacy-save-review-20261219\/probe-qa-CAB6073F-4B80-44F5-85B5-23D1CC8277B6\/studio.sqlite",
+  "relatedActionsPassed" : 4,
+  "relatedSaveActions" : [
+    {
+      "artboard" : "13-pitch-timing",
+      "commands" : [
+
+      ],
+      "expectedNoDispatch" : true,
+      "passed" : true,
+      "permission" : false,
+      "resultMode" : "missing",
+      "toast" : ""
+    },
+    {
+      "artboard" : "13-pitch-timing",
+      "commands" : [
+        {
+          "command" : "effect.setParams",
+          "payload" : {
+            "effectId" : "pitch",
+            "effectType" : "pitch",
+            "paramsJson" : "{\"pitch.key\":\"C\",\"pitch.preserveFormant\":true,\"pitch.preserveVibrato\":true,\"pitch.region\":null,\"pitch.retune\":80,\"pitch.scale\":\"major\",\"pitch.strength\":25}",
+            "trackId" : "track"
+          }
+        },
+        {
+          "command" : "effect.setMode",
+          "payload" : {
+            "effectId" : "pitch",
+            "effectType" : "pitch",
+            "mode" : "manual",
+            "trackId" : "track"
+          }
+        }
+      ],
+      "expectedNoDispatch" : false,
+      "passed" : true,
+      "permission" : true,
+      "resultMode" : "manual",
+      "toast" : ""
+    },
+    {
+      "artboard" : "88-timing",
+      "commands" : [
+        {
+          "command" : "effect.setParams",
+          "payload" : {
+            "effectId" : "offset_phase",
+            "effectType" : "offset_phase",
+            "paramsJson" : "{\"offset_phase.offsetFrames\":0,\"offset_phase.source\":null}",
+            "trackId" : "track"
+          }
+        },
+        {
+          "command" : "effect.setMode",
+          "payload" : {
+            "effectId" : "timing",
+            "effectType" : "timing",
+            "mode" : "off",
+            "trackId" : "track"
+          }
+        }
+      ],
+      "expectedNoDispatch" : false,
+      "passed" : true,
+      "permission" : false,
+      "resultMode" : "off",
+      "toast" : ""
+    },
+    {
+      "artboard" : "88-timing",
+      "commands" : [
+        {
+          "command" : "effect.setParams",
+          "payload" : {
+            "effectId" : "timing",
+            "effectType" : "timing",
+            "paramsJson" : "{\"timing.preserveFormant\":true,\"timing.region\":null,\"timing.stretch\":100}",
+            "trackId" : "track"
+          }
+        },
+        {
+          "command" : "effect.setParams",
+          "payload" : {
+            "effectId" : "offset_phase",
+            "effectType" : "offset_phase",
+            "paramsJson" : "{\"offset_phase.offsetFrames\":0,\"offset_phase.source\":null}",
+            "trackId" : "track"
+          }
+        },
+        {
+          "command" : "effect.setMode",
+          "payload" : {
+            "effectId" : "timing",
+            "effectType" : "timing",
+            "mode" : "manual",
+            "trackId" : "track"
+          }
+        }
+      ],
+      "expectedNoDispatch" : false,
+      "passed" : true,
+      "permission" : true,
+      "resultMode" : "manual",
+      "toast" : ""
+    }
+  ],
+  "sourceCasesPassed" : 24
+}

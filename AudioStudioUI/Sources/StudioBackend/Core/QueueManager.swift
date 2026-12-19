@@ -183,8 +183,5 @@ public actor QueueManager {
             }
             return .success(requestId:request.requestId,result:["targetId":target,"mode":mode,"scope":"source","isPlaying":String(await player.isPlaying)])
         }
-        for command in ["queue.add","queue.reorder","queue.remove","queue.pauseAll","queue.resume","queue.edit"] {
-            await router.registerHandler(for:command) { [self] request in try await self.db.updateRenderQueue(request) }
-        }
     }
 }

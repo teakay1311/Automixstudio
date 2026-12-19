@@ -1,0 +1,24 @@
+{
+  "mode": "delegation",
+  "target_mode": "workspace",
+  "preview_total_files": 335,
+  "total_files": 157,
+  "reviewed_files": 23,
+  "skipped_files": 134,
+  "coverage_rate": 14.65,
+  "target_product_files": 17,
+  "target_product_reviewed": 17,
+  "target_product_coverage_rate": 100.0,
+  "target_tests_excluded_by_ocr": 9,
+  "excluded_files": 178,
+  "excluded_reason_counts": {
+    "default_path": 25,
+    "unsupported_ext": 145,
+    "binary": 8
+  },
+  "source_hash_drift": [],
+  "fresh_python_passed": 193,
+  "fresh_xctest_passed": 53,
+  "fresh_swift_testing_passed": 17,
+  "fresh_swift_total_passed": 70
+}

@@ -1,0 +1,10 @@
+/private/tmp/automix-f1f4-20261218/M7Probe.swift:49:34: warning: weak variable 'weakStore' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]
+47 |                         let cancelled=await store.resolveURL(token:staged)
+48 |                         var ephemeral:SecurityBookmarkStore?=SecurityBookmarkStore()
+49 |                         weak var weakStore=ephemeral
+   |                                  `- warning: weak variable 'weakStore' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]
+50 |                         _=await ephemeral!.registerURL(url)
+51 |                         ephemeral=nil
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>

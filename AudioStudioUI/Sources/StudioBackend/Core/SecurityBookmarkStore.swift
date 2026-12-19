@@ -42,28 +42,41 @@ public actor SecurityBookmarkStore {
     private var consentGrants: [String: TrackPermissionGrant] = [:]
     private weak var persistentDB: DatabaseStore?
 
+    private var scopedResources: [String:URL] = [:]
     public init() {}
+    deinit { for url in scopedResources.values { url.stopAccessingSecurityScopedResource() } }
+
+    private func retainScope(_ url:URL) {
+        let key=url.standardizedFileURL.path
+        if scopedResources[key] == nil, url.startAccessingSecurityScopedResource() { scopedResources[key]=url }
+    }
 
     /// Attach SQLite persistence so security-scoped bookmark tokens survive app restarts (`BUG-15`).
     public func attachDatabase(_ db: DatabaseStore) async {
+        for url in scopedResources.values { url.stopAccessingSecurityScopedResource() }
+        scopedResources.removeAll(); tokens.removeAll(); exportDestinations.removeAll()
         self.persistentDB = db
+        var refresh=false
         guard let rows = try? await db.query("SELECT document FROM settings WHERE key='security.bookmarks'"),
               case .text(let raw) = rows.first?.first,
               let obj = try? JSONValue.decode(Data(raw.utf8)).object else { return }
         if let savedTokens = obj["tokens"]?.object {
             for (tok, entry) in savedTokens {
                 if let resolved = Self.resolvePersistedEntry(entry) {
-                    tokens[tok] = resolved
+                    tokens[tok] = resolved.url
+                    retainScope(resolved.url); refresh = refresh || resolved.stale
                 }
             }
         }
         if let savedDests = obj["exportDestinations"]?.object {
             for (tok, entry) in savedDests {
                 if let resolved = Self.resolvePersistedEntry(entry) {
-                    exportDestinations[tok] = resolved
+                    exportDestinations[tok] = resolved.url
+                    retainScope(resolved.url); refresh = refresh || resolved.stale
                 }
             }
         }
+        if refresh { await persistBookmarks() }
     }
 
     private static func encodePersistedEntry(_ url: URL) -> JSONValue {
@@ -74,16 +87,15 @@ public actor SecurityBookmarkStore {
         return .object(obj)
     }
 
-    private static func resolvePersistedEntry(_ entry: JSONValue) -> URL? {
+    private static func resolvePersistedEntry(_ entry: JSONValue) -> (url:URL, stale:Bool)? {
         if let b64 = entry["bookmark"]?.string, let data = Data(base64Encoded: b64) {
             var stale = false
             if let url = try? URL(resolvingBookmarkData: data, options: .withSecurityScope, relativeTo: nil, bookmarkDataIsStale: &stale) {
-                _ = url.startAccessingSecurityScopedResource()
-                return url.standardizedFileURL
+                return (url,stale)
             }
         }
         if let path = entry["path"]?.string, !path.isEmpty {
-            return URL(fileURLWithPath: path).standardizedFileURL
+            return (URL(fileURLWithPath: path).standardizedFileURL,false)
         }
         return nil
     }
@@ -122,6 +134,7 @@ public actor SecurityBookmarkStore {
 
     public func registerURL(_ url: URL) async -> String {
         let token = "loc_\(UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(16))"
+        retainScope(url)
         tokens[token] = url.standardizedFileURL
         await persistBookmarks()
         return token
@@ -154,6 +167,7 @@ public actor SecurityBookmarkStore {
         return grant.versionID==versionID && grant.snapshotHash==snapshotHash && grant.qcHash==qcHash
     }
     public func registerExportDestination(_ url:URL) async -> String {
+        retainScope(url)
         let token="destination_"+UUID().uuidString;exportDestinations[token]=url.standardizedFileURL
         await persistBookmarks()
         return token

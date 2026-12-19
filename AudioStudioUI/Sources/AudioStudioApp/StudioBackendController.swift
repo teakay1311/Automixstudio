@@ -100,6 +100,7 @@ final class StudioBackendController {
     private var pendingRoleProcessing: PendingRoleProcessing?
     deinit { meterLifetime.cancel(); loudnessLifetime.cancel() }
 
+    private var pluginListGeneration=UUID()
     private var activePluginEditorSessionID: String?
 
     func start(binding state: StudioUIState) async {
@@ -120,9 +121,13 @@ final class StudioBackendController {
             let dbURL = appSupport.appendingPathComponent("studio.sqlite")
             let backupsURL = appSupport.appendingPathComponent("backups", isDirectory: true)
 
+            let legalURL=Bundle.main.resourceURL?.appendingPathComponent("Legal/THIRD_PARTY_NOTICES.md")
+            state.liveCodeLicenseSummary=(legalURL.flatMap { try? String(contentsOf:$0,encoding:.utf8) }) ?? (try? String(contentsOf:RegistryLoader.locateRepoRoot().appendingPathComponent("THIRD_PARTY_NOTICES.md"),encoding:.utf8)) ?? ""
             let dbStore = try DatabaseStore(dbURL: dbURL)
             let ipcRouter = try IPCCommandRouter(db: dbStore, backupDirectory: backupsURL)
             await ipcRouter.securityStore.attachDatabase(dbStore)
+            do { try await dbStore.recoverStorageMove() }
+            catch { state.showError(error.localizedDescription) }
             let audioPlayer = AudioPlayerService()
             let resMgr = ResourceManager()
             let fsm = try StateMachineEngine()
@@ -166,7 +171,7 @@ final class StudioBackendController {
                 try await refreshApplicationSettings(state: state)
                 _ = try? await ipcRouter.cacheManager.evictIfNeeded()
             } catch {
-                state.toastMessage = "Không đọc được thiết lập ứng dụng; dữ liệu dự án được giữ nguyên."
+                state.toastMessage = state.t("Không đọc được thiết lập ứng dụng; dữ liệu dự án được giữ nguyên.")
             }
             await refreshProjects(state: state)
             if state.liveProjects.isEmpty {
@@ -410,20 +415,27 @@ final class StudioBackendController {
         }
     }
 
-    private func handleTimelineEdit(_ command: String, payload: [String: String], state: StudioUIState) -> Bool {
+    func handleTimelineEdit(_ command: String, payload: [String: String], state: StudioUIState) -> Bool {
         guard command == "timeline.setSelection" || command == "timeline.clearSelection" else { return false }
         var range: ClosedRange<Int64>?
         if command == "timeline.setSelection" {
-            let sr = Double(max(1, state.liveProjectSampleRate))
-            guard let s = payload["startSec"].flatMap(Double.init) ?? state.liveSelectionStartSec,
-                  let e = payload["endSec"].flatMap(Double.init) ?? state.liveSelectionEndSec,
+            let sr = Double(state.liveProjectSampleRate)
+            // Preserve a present-but-invalid value; flatMap would silently reuse old bounds.
+            let start = payload["startSec"].map(Double.init) ?? state.liveSelectionStartSec
+            let finish = payload["endSec"].map(Double.init) ?? state.liveSelectionEndSec
+            guard sr > 0, let s = start, let e = finish,
                   let first = Int64(exactly: (s * sr).rounded()), first >= 0,
-                  let end = Int64(exactly: (e * sr).rounded()), end > first else { return true }
+                  let end = Int64(exactly: (e * sr).rounded()), end > first else {
+                state.showError("playback.emptySelection"); return true
+            }
+            guard player != nil else { state.showError("playback.playFailed"); return true }
             range = first...end
         }
         previewToken = UUID()
         if player?.exitPreview() != nil { syncPlayback(state) }
         player?.setSelectionLoop(range)
+        state.liveSelectionStartSec = range.map { Double($0.lowerBound) / Double(state.liveProjectSampleRate) }
+        state.liveSelectionEndSec = range.map { Double($0.upperBound) / Double(state.liveProjectSampleRate) }
         return true
     }
 
@@ -765,7 +777,7 @@ final class StudioBackendController {
                 if let rev = resp.result?["revision"].flatMap(Int.init) { activeProjectRevision = rev }
                 await refreshProjects(state: state)
                 await refreshCurrentProject(state: state)
-                state.toastMessage = "Đã đổi tên dự án."
+                state.toastMessage = state.t("Đã đổi tên dự án.")
             } else {
                 state.showError(resp.error?.messageKey ?? "project.renameFailed", owner: toastOwner)
             }
@@ -804,7 +816,7 @@ final class StudioBackendController {
                         await openProject(id: nextProj.id, state: state)
                     }
                 }
-                state.toastMessage = "Đã xóa dự án."
+                state.toastMessage = state.t("Đã xóa dự án.")
             } else {
                 state.showError(resp.error?.messageKey ?? "project.deleteFailed", owner: toastOwner)
             }
@@ -822,7 +834,7 @@ final class StudioBackendController {
             await refreshSystemMetricsAndNotifications(state: state)
             if resp.ok {
                 state.liveCacheBytes = try? await db?.managedCacheBytes()
-                state.toastMessage = "Đã dọn " + (resp.result?["removed"] ?? "0") + " mục · " + ByteCountFormatter.string(fromByteCount: Int64(resp.result?["freedBytes"] ?? "0") ?? 0, countStyle: .file)
+                state.toastMessage = String(format: state.t("Đã dọn %@ mục · %@"), resp.result?["removed"] ?? "0", ByteCountFormatter.string(fromByteCount: Int64(resp.result?["freedBytes"] ?? "0") ?? 0, countStyle: .file))
             } else { state.showError(resp.error?.messageKey ?? "storage.clearCacheFailed", owner: toastOwner) }
             return
         case "queue.add":
@@ -840,7 +852,7 @@ final class StudioBackendController {
                     jsonPayload: ["projectIds": .array([.string(pid)]), "intent": currentIntent]
                 ))
                 await refreshQueue(state: state)
-                if resp.ok { state.toastMessage = "Đã thêm dự án vào hàng đợi." } else { state.showError(resp.error?.messageKey ?? "queue.addFailed", owner: toastOwner) }
+                if resp.ok { state.toastMessage = state.t("Đã thêm dự án vào hàng đợi.") } else { state.showError(resp.error?.messageKey ?? "queue.addFailed", owner: toastOwner) }
             } catch {
                 state.showError(error.localizedDescription, owner: toastOwner)
             }
@@ -855,7 +867,7 @@ final class StudioBackendController {
                 if command == "project.backup" {
                     let result = await router.dispatch(IPCRequestEnvelope(command: command, projectId: pid, expectedRevision: revision, idempotencyKey: UUID().uuidString, jsonPayload: ["projectId": .string(pid)]))
                     guard projectSelectionToken == selection else { return }
-                    if result.ok { state.toastMessage = "Đã tạo bản sao lưu." } else { state.showError(result.error?.messageKey ?? "operation.failed", owner: toastOwner) }
+                    if result.ok { state.toastMessage = state.t("Đã tạo bản sao lưu.") } else { state.showError(result.error?.messageKey ?? "operation.failed", owner: toastOwner) }
                 } else {
                     let panel = NSOpenPanel(); panel.canChooseDirectories = false; panel.allowsMultipleSelection = false
                     panel.directoryURL = await router.backupManager.backupDirectory
@@ -865,9 +877,9 @@ final class StudioBackendController {
                     guard managed.path == url.standardizedFileURL.resolvingSymlinksInPath().path else { throw DatabaseError.invalidMutation("backup.invalidID") }
                     let hash = try await router.backupManager.restoreConfirmationHash(projectID: pid, backupID: id, expectedRevision: revision)
                     guard projectSelectionToken == selection, activeProjectRevision == revision else { return }
-                    let alert = NSAlert(); alert.messageText = "Khôi phục bản nháp từ backup?"
-                    alert.informativeText = "\(state.selectedProjectName)\n\(id)\nFile nguồn, phiên bản render và lịch sử hiện có được giữ nguyên."
-                    alert.addButton(withTitle: "Hủy"); alert.addButton(withTitle: "Khôi phục")
+                    let alert = NSAlert(); alert.messageText = state.t("Khôi phục bản nháp từ backup?")
+                    alert.informativeText = state.selectedProjectName + "\n" + id + "\n" + state.t("File nguồn, phiên bản render và lịch sử hiện có được giữ nguyên.")
+                    alert.addButton(withTitle: state.t("Hủy")); alert.addButton(withTitle: state.t("Khôi phục"))
                     guard alert.runModal() == .alertSecondButtonReturn, projectSelectionToken == selection else { return }
                     let token = await router.securityStore.registerConfirmation(action: command, entityID: pid, contentHash: hash)
                     let result = await router.dispatch(IPCRequestEnvelope(command: command, projectId: pid, expectedRevision: revision, idempotencyKey: UUID().uuidString,
@@ -880,14 +892,14 @@ final class StudioBackendController {
                     syncPlayback(state)
                     state.isPlaying = false
                     await refreshHistory(state: state); await refreshProjects(state: state)
-                    if projectSelectionToken == selection { state.toastMessage = "Đã khôi phục bản nháp; cần xử lý lại trước khi xuất bản mới." }
+                    if projectSelectionToken == selection { state.toastMessage = state.t("Đã khôi phục bản nháp; cần xử lý lại trước khi xuất bản mới.") }
                 }
             } catch { if projectSelectionToken == selection { state.showError(error.localizedDescription, owner: toastOwner) } }
             return
         case "track.remove":
             guard let db, let pid = activeProjectId, extraPayload["projectId"] == pid,
                   let id = extraPayload["trackId"], state.liveTracks.contains(where: { $0.id == id }),
-                  let revision = extraPayload["revision"].flatMap(Int.init), revision == activeProjectRevision else { state.toastMessage = "Dự án đã thay đổi; hãy chọn lại track cần xóa."; return }
+                  let revision = extraPayload["revision"].flatMap(Int.init), revision == activeProjectRevision else { state.toastMessage = state.t("Dự án đã thay đổi; hãy chọn lại track cần xóa."); return }
             let selection = projectSelectionToken
             do {
                 let hash = try await db.assetRemovalConfirmationHash(projectID: pid, trackID: id, expectedRevision: revision)
@@ -902,7 +914,7 @@ final class StudioBackendController {
                 if response.ok {
                     try player?.loadFiles(originalURL: state.liveTracks.first.map { URL(fileURLWithPath: $0.path) }, processedURL: nil)
                     syncPlayback(state)
-                    state.isPlaying = false; state.toastMessage = "Đã xóa track khỏi bản nháp; file nguồn và lịch sử được giữ nguyên."
+                    state.isPlaying = false; state.toastMessage = state.t("Đã xóa track khỏi bản nháp; file nguồn và lịch sử được giữ nguyên.")
                 } else { state.showError(response.error?.messageKey ?? "operation.failed", owner: toastOwner) }
             } catch { if projectSelectionToken == selection { state.showError(error.localizedDescription, owner: toastOwner) } }
             return
@@ -958,7 +970,7 @@ final class StudioBackendController {
             if resp.ok {
                 try? await refreshApplicationSettings(state: state)
                 await refreshSystemMetricsAndNotifications(state: state)
-                state.toastMessage = "Đã cập nhật thư mục \(kind): \(url.lastPathComponent)"
+                state.toastMessage = String(format: state.t("Đã cập nhật thư mục %@: %@"), kind, url.lastPathComponent)
             } else {
                 state.showError(resp.error?.messageKey ?? "storage.moveFailed", owner: toastOwner)
             }
@@ -992,10 +1004,21 @@ final class StudioBackendController {
                 idempotencyKey: UUID().uuidString,
                 jsonPayload: ["confirmationToken": .string(tok)]
             ))
-            state.toastMessage = resp.result?["safeToQuit"] == "true" ? "Có thể thoát ứng dụng an toàn." : "Đang có tác vụ xử lý chạy nền."
+            state.toastMessage = resp.result?["safeToQuit"] == "true" ? state.t("Có thể thoát ứng dụng an toàn.") : state.t("Đang có tác vụ xử lý chạy nền.")
             return
         case "model.list":
             await refreshModels(router, state: state, owner: state.modelNoticeOwner, selection: selection)
+            return
+        case "model.verify":
+            guard let mid=extraPayload["modelId"],let version=extraPayload["version"],
+                  state.currentModelRows.contains(where:{ $0["modelId"]==mid && $0["version"]==version }) else { return }
+            let owner=state.beginModelNotice()
+            let response=await router.dispatch(IPCRequestEnvelope(command:"model.verify",idempotencyKey:UUID().uuidString,jsonPayload:["modelId":.string(mid),"version":.string(version)]))
+            if projectSelectionToken==selection {
+                if response.ok { state.toastMessage=state.t(response.result?["state"] == "VERIFIED" ? state.t("Đã xác minh model."):state.t("Model chưa vượt qua kiểm tra toàn vẹn.")) }
+                else { state.showError(response.error?.messageKey ?? "model.verificationFailed") }
+            }
+            await refreshModels(router,state:state,owner:owner,selection:selection)
             return
         case "model.install", "model.remove":
             guard let row = reviewedModel, state.currentModelRows.contains(row),
@@ -1084,7 +1107,7 @@ final class StudioBackendController {
             let kind = command == "pitch.allow" ? "pitch" : "timing"
             let tr = state.liveTracks.first(where: { $0.id == (extraPayload["trackId"] ?? state.liveSelectedTrackID) }) ?? state.liveTracks.first
             guard let track = tr, !track.sha256.isEmpty else {
-                state.toastMessage = "Chưa có track hợp lệ để cấp quyền \(kind)."
+                state.toastMessage = String(format: state.t("Chưa có track hợp lệ để cấp quyền %@."), kind)
                 return
             }
             let startF = Int64(extraPayload["startFrame"] ?? "0") ?? 0
@@ -1106,7 +1129,7 @@ final class StudioBackendController {
             if resp.ok, let rev = resp.result?["revision"].flatMap(Int.init) {
                 activeProjectRevision = rev
                 await refreshCurrentProject(state: state)
-                state.toastMessage = "Đã cấp quyền \(kind) cho \(track.name)."
+                state.toastMessage = String(format: state.t("Đã cấp quyền %@ cho %@."), kind, track.name)
             } else {
                 state.showError(resp.error?.messageKey ?? "consent.failed", owner: toastOwner)
             }
@@ -1117,7 +1140,7 @@ final class StudioBackendController {
         case "intent.reset":
             for key in ["vocal","bass","space","punch"] { state.setIntentGoal(key,value:50) }
             state.liveIntentDraftJSON=nil;state.liveIntentSourceText=""
-            state.toastMessage="Đã đặt mục tiêu về 50%; áp dụng để lưu thay đổi."
+            state.toastMessage=state.t("Đã đặt mục tiêu về 50%; áp dụng để lưu thay đổi.")
             return
         case "edit.undo","edit.redo":
             await moveHistory(redo:command=="edit.redo",state:state)
@@ -1170,7 +1193,7 @@ final class StudioBackendController {
             let result = await router.dispatch(IPCRequestEnvelope(command: command == "plugin.ui.addRoot" ? "plugin.addRoot" : "plugin.removeRoot", idempotencyKey: UUID().uuidString,
                 jsonPayload: ["locatorToken": .string(token), "expectedRevision": .integer(pluginSettingsRevision)]))
             await refreshPluginSettings(state: state)
-            if result.ok { state.toastMessage = "Đã cập nhật thư mục quét plugin." } else { state.showError(result.error?.messageKey ?? "operation.failed", owner: toastOwner) }
+            if result.ok { state.toastMessage = state.t("Đã cập nhật thư mục quét plugin.") } else { state.showError(result.error?.messageKey ?? "operation.failed", owner: toastOwner) }
             return
         case "plugin.ui.discover", "plugin.discover":
             await discoverAndRefreshPlugins(state: state)
@@ -1187,10 +1210,10 @@ final class StudioBackendController {
                     idempotencyKey: UUID().uuidString,
                     jsonPayload: ["installationId": .string(iid), "expectedRevision": .integer(rev)]
                 ))
-                if resp.ok { state.toastMessage = "Đã quét plugin: \(resp.result?["support"] ?? "manual")" } else { state.showError(resp.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "plugin.scanFailed", owner: toastOwner) }
+                if resp.ok { state.toastMessage = String(format: state.t("Đã quét plugin: %@"), resp.result?["support"] ?? "manual") } else { state.showError(resp.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "plugin.scanFailed", owner: toastOwner) }
                 await refreshPluginListOnly(state: state)
             } else {
-                state.toastMessage = "Hãy chọn plugin trong thư viện trước khi quét."
+                state.toastMessage = state.t("Hãy chọn plugin trong thư viện trước khi quét.")
             }
             return
         case "plugin.ui.setPolicy":
@@ -1204,7 +1227,7 @@ final class StudioBackendController {
                 jsonPayload: ["installationId": .string(iid), "policy": .string(policy), "expectedRevision": .integer(rev)]
             ))
             await refreshPluginListOnly(state: state)
-            if resp.ok { state.toastMessage = "Đã cập nhật chính sách plugin." } else { state.showError(resp.error?.messageKey ?? "plugin.setPolicyFailed", owner: toastOwner) }
+            if resp.ok { state.toastMessage = state.t("Đã cập nhật chính sách plugin.") } else { state.showError(resp.error?.messageKey ?? "plugin.setPolicyFailed", owner: toastOwner) }
             return
         case "plugin.ui.forgetProfile":
             guard let iid = extraPayload["installationId"], !iid.isEmpty else { return }
@@ -1217,7 +1240,7 @@ final class StudioBackendController {
                 jsonPayload: ["installationId": .string(iid), "expectedRevision": .integer(rev), "confirmationToken": .string(tok)]
             ))
             await refreshPluginListOnly(state: state)
-            if resp.ok { state.toastMessage = "Đã xóa hồ sơ auto của plugin." } else { state.showError(resp.error?.messageKey ?? "plugin.forgetProfileFailed", owner: toastOwner) }
+            if resp.ok { state.toastMessage = state.t("Đã xóa hồ sơ auto của plugin.") } else { state.showError(resp.error?.messageKey ?? "plugin.forgetProfileFailed", owner: toastOwner) }
             return
         case "plugin.ui.batchStart":
             let rawScope = extraPayload["scope"] ?? "unscanned"
@@ -1235,7 +1258,7 @@ final class StudioBackendController {
             if resp.ok {
                 let queued = Int(resp.result?["queuedJobs"] ?? "0") ?? 0
                 state.pluginBatchStatus = queued > 0 ? .running(done: 0, total: queued, currentName: "Đang quét…") : .idle
-                state.toastMessage = "Đã bắt đầu quét hàng loạt (\(queued) plugin)."
+                state.toastMessage = String(format: state.t("Đã bắt đầu quét hàng loạt (%@ plugin)."), String(queued))
             } else {
                 state.showError(resp.error?.messageKey ?? "plugin.batchStartFailed", owner: toastOwner)
             }
@@ -1330,7 +1353,7 @@ final class StudioBackendController {
                 jsonPayload: ["installationId": .string(iid), "expectedRevision": .integer(rev), "strictness": .integer(strict)]
             ))
             await refreshQueue(state: state)
-            if resp.ok { state.toastMessage = "Đã xếp hàng kiểm tra sâu plugin; kết quả sẽ có trong nhật ký." } else { state.showError(resp.error?.messageKey ?? "plugin.diagnoseFailed", owner: toastOwner) }
+            if resp.ok { state.toastMessage = state.t("Đã xếp hàng kiểm tra sâu plugin; kết quả sẽ có trong nhật ký.") } else { state.showError(resp.error?.messageKey ?? "plugin.diagnoseFailed", owner: toastOwner) }
             return
         case "plugin.ui.setProjectPolicy", "plugin.setProjectPolicy":
             guard let pid = activeProjectId else { return }
@@ -1347,7 +1370,7 @@ final class StudioBackendController {
             if resp.ok {
                 if let rev = resp.result?["revision"].flatMap(Int.init) { activeProjectRevision = rev }
                 await refreshCurrentProject(state: state)
-                state.toastMessage = "Đã cập nhật chính sách plugin dự án."
+                state.toastMessage = state.t("Đã cập nhật chính sách plugin dự án.")
             } else {
                 state.showError(resp.error?.messageKey ?? "plugin.setProjectPolicyFailed", owner: toastOwner)
             }
@@ -1432,7 +1455,7 @@ final class StudioBackendController {
                 if let editorTitle = extraPayload["openGenericEditor"], !editorTitle.isEmpty {
                     state.activePluginModal = .genericEditor(pluginName: editorTitle)
                 }
-                state.toastMessage = "Đã gắn plugin vào dự án."
+                state.toastMessage = state.t("Đã gắn plugin vào dự án.")
             } else {
                 state.showError(resp.error?.messageKey ?? "plugin.addEffectFailed", owner: toastOwner)
             }
@@ -1453,7 +1476,7 @@ final class StudioBackendController {
                 activeProjectRevision = rev
                 await refreshCurrentProject(state: state)
             }
-            if resp.ok { state.toastMessage = "Đã liên kết lại plugin." } else { state.showError(resp.error?.messageKey ?? "operation.failed", owner: toastOwner) }
+            if resp.ok { state.toastMessage = state.t("Đã liên kết lại plugin.") } else { state.showError(resp.error?.messageKey ?? "operation.failed", owner: toastOwner) }
             return
         case "plugin.ui.setEffectMode", "plugin.ui.setParams", "plugin.ui.setLocks", "plugin.ui.reorderEffect", "plugin.ui.removeEffect", "plugin.ui.replaceEffect", "plugin.ui.editorOpen", "plugin.ui.editorClose", "plugin.ui.resolveRequired":
             let nativeEditorAction = ["plugin.ui.editorOpen", "plugin.ui.editorClose"].contains(command)
@@ -1613,7 +1636,7 @@ final class StudioBackendController {
             default:
                 ipcCmd = "effect.bandRemove"
                 guard let bandId = extraPayload["bandId"], !bandId.isEmpty else {
-                    state.toastMessage = "Chưa có dải EQ hợp lệ để xóa."
+                    state.toastMessage = state.t("Chưa có dải EQ hợp lệ để xóa.")
                     return
                 }
                 body["bandId"] = .string(bandId)
@@ -1630,7 +1653,7 @@ final class StudioBackendController {
                 if let rev = resp.result?["revision"].flatMap(Int.init) { activeProjectRevision = rev }
                 if let eid = resp.result?["effectId"] { state.liveSelectedEffectID = eid }
                 await refreshCurrentProject(state: state)
-                state.toastMessage = command == "effect.reset" ? "Đã khôi phục thông số mặc định." : "Đã lưu thay đổi hiệu ứng."
+                state.toastMessage = command == "effect.reset" ? state.t("Đã khôi phục thông số mặc định.") : state.t("Đã lưu thay đổi hiệu ứng.")
             } else {
                 state.showError(resp.error.flatMap { $0.messageKey.isEmpty ? nil : $0.messageKey } ?? "operation.failed", owner: toastOwner)
             }
@@ -1665,7 +1688,7 @@ final class StudioBackendController {
                 guard projectSelectionToken == selection else { return }
             }
             guard let resolvedEffectId = effectId else {
-                state.toastMessage = "Chưa có hiệu ứng mục tiêu cho automation."
+                state.toastMessage = state.t("Chưa có hiệu ứng mục tiêu cho automation.")
                 return
             }
             let laneId = extraPayload["laneId"] ?? "lane-\(resolvedEffectId)-\(targetParam)"
@@ -1709,7 +1732,7 @@ final class StudioBackendController {
                 if op == "add" || op == "update" { state.liveLastAutomationFrame = frame }
                 else if op == "remove" || op == "reset" { state.liveLastAutomationFrame = nil }
                 await refreshCurrentProject(state: state)
-                state.toastMessage = "Đã cập nhật automation."
+                state.toastMessage = state.t("Đã cập nhật automation.")
             } else {
                 if createdEffect { await refreshCurrentProject(state: state) }
                 state.showError(resp.error?.messageKey ?? "automation.editFailed", owner: toastOwner)
@@ -1774,7 +1797,7 @@ final class StudioBackendController {
                     jsonPayload: ["jobId": .string(jid), "intent": currentIntent, "outputRequirements":output]
                 ))
                 await refreshQueue(state: state)
-                if resp.ok { state.toastMessage = "Đã cập nhật công việc hàng đợi." } else { state.showError(resp.error?.messageKey ?? "queue.editFailed", owner: toastOwner) }
+                if resp.ok { state.toastMessage = state.t("Đã cập nhật công việc hàng đợi.") } else { state.showError(resp.error?.messageKey ?? "queue.editFailed", owner: toastOwner) }
             } catch {
                 state.showError(error.localizedDescription, owner: toastOwner)
             }
@@ -1799,7 +1822,7 @@ final class StudioBackendController {
             let token = await router.securityStore.registerExportDestination(url)
             let result = await router.dispatch(IPCRequestEnvelope(command: "plugin.exportLog", idempotencyKey: UUID().uuidString,
                 jsonPayload: ["diagnosticId": .string(diagnostic), "destinationToken": .string(token)]))
-            if result.ok { state.toastMessage = "Đã xuất nhật ký: \(url.lastPathComponent)" } else { state.showError(result.error?.messageKey ?? "plugin.logExportFailed", owner: toastOwner) }
+            if result.ok { state.toastMessage = String(format: state.t("Đã xuất nhật ký: %@"), url.lastPathComponent) } else { state.showError(result.error?.messageKey ?? "plugin.logExportFailed", owner: toastOwner) }
             return
         case "plugin.ui.closeDetail", "plugin.ui.copyLog", "plugin.ui.selectRows":
             // Pure local UI actions (no backend IPC needed)
@@ -1966,7 +1989,7 @@ final class StudioBackendController {
             var body:[String:JSONValue] = [:]
             if let presetID { body["presetId"] = .string(presetID) }
             if command=="preset.save" || command=="preset.replace" {
-                guard let pid=projectID,let name=payload["name"],!name.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else { state.toastMessage="Nhập tên cấu hình và chọn dự án.";return }
+                guard let pid=projectID,let name=payload["name"],!name.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else { state.toastMessage=state.t("Nhập tên cấu hình và chọn dự án.");return }
                 let current=try await db.projectIntent(projectID:pid)
                 guard projectSelectionToken==selection,current.revision==revision else { state.showError("project.staleRevision", owner: toastOwner);return }
                 var intent=current.intent.object!
@@ -1975,20 +1998,20 @@ final class StudioBackendController {
                 body["name"] = .string(name);body["intent"] = .object(intent)
             }
             if command=="preset.rename" {
-                guard let presetID else { state.toastMessage="Chọn cấu hình cần đổi tên.";return }
-                let alert=NSAlert();alert.messageText="Đổi tên cấu hình"
+                guard let presetID else { state.toastMessage=state.t("Chọn cấu hình cần đổi tên.");return }
+                let alert=NSAlert();alert.messageText=state.t("Đổi tên cấu hình")
                 let field=NSTextField(string:state.livePresets.first { $0.id==presetID }?.name ?? "")
                 field.frame=NSRect(x:0,y:0,width:300,height:24);alert.accessoryView=field
-                alert.addButton(withTitle:"Lưu");alert.addButton(withTitle:"Hủy")
+                alert.addButton(withTitle:state.t("Lưu"));alert.addButton(withTitle:state.t("Hủy"))
                 guard alert.runModal() == .alertFirstButtonReturn else { return }
                 body["name"] = .string(field.stringValue)
             }
             if command=="preset.replace" || command=="preset.delete" {
-                guard let presetID else { state.toastMessage="Chọn cấu hình cần thay đổi.";return }
+                guard let presetID else { state.toastMessage=state.t("Chọn cấu hình cần thay đổi.");return }
                 let hash=try await db.presetContentHash(id:presetID)
-                let alert=NSAlert();alert.messageText=command=="preset.delete" ? "Xóa cấu hình?":"Thay thế cấu hình?"
+                let alert=NSAlert();alert.messageText=command=="preset.delete" ? state.t("Xóa cấu hình?"):state.t("Thay thế cấu hình?")
                 alert.informativeText=state.livePresets.first { $0.id==presetID }?.name ?? presetID
-                alert.addButton(withTitle:"Hủy");alert.addButton(withTitle:command=="preset.delete" ? "Xóa":"Thay thế")
+                alert.addButton(withTitle:state.t("Hủy"));alert.addButton(withTitle:state.t(command=="preset.delete" ? "Xóa":"Thay thế"))
                 guard alert.runModal() == .alertSecondButtonReturn else { return }
                 body["confirmationToken"] = .string(await router.securityStore.registerConfirmation(action:command,entityID:presetID,contentHash:hash))
             }
@@ -1998,9 +2021,9 @@ final class StudioBackendController {
                 let key=name.trimmingCharacters(in:.whitespacesAndNewlines).precomposedStringWithCanonicalMapping.lowercased()
                 if let existing=state.livePresets.first(where: { $0.name.precomposedStringWithCanonicalMapping.lowercased()==key }) {
                     let hash=try await db.presetContentHash(id:existing.id)
-                    let alert=NSAlert();alert.messageText="Cấu hình đã tồn tại"
-                    alert.informativeText="Thay thế cấu hình “\(existing.name)” bằng mục tiêu và thông số đang lưu?"
-                    alert.addButton(withTitle:"Hủy");alert.addButton(withTitle:"Thay thế")
+                    let alert=NSAlert();alert.messageText=state.t("Cấu hình đã tồn tại")
+                    alert.informativeText=String(format: state.t("Thay thế cấu hình “%@” bằng mục tiêu và thông số đang lưu?"), existing.name)
+                    alert.addButton(withTitle:state.t("Hủy"));alert.addButton(withTitle:state.t("Thay thế"))
                     guard alert.runModal() == .alertSecondButtonReturn,projectSelectionToken==selection else { return }
                     body["presetId"] = .string(existing.id)
                     body["confirmationToken"] = .string(await router.securityStore.registerConfirmation(action:"preset.replace",entityID:existing.id,contentHash:hash))
@@ -2019,7 +2042,7 @@ final class StudioBackendController {
                 if case .results=route { state.currentRoute = .results(stale:true) } else { state.currentRoute=route }
             }
             if command=="preset.save" || command=="preset.replace" { state.activeDialog=nil }
-            state.toastMessage="Đã cập nhật cấu hình."
+            state.toastMessage=state.t("Đã cập nhật cấu hình.")
             await refreshHistory(state:state)
             await refreshPresets(state:state)
         } catch { state.showError(error.localizedDescription) }
@@ -2117,14 +2140,14 @@ final class StudioBackendController {
                 guard parsed.ok,let json=parsed.result?["intentJson"] else { state.showError(parsed.error?.messageKey ?? "intent.parseFailed");return }
                 let status=parsed.result?["status"] ?? "INTENT_UNSUPPORTED"
                 guard status == "INTENT_OK" else {
-                    state.toastMessage = "Yêu cầu cần làm rõ: \(status)"
+                    state.toastMessage = String(format: state.t("Yêu cầu cần làm rõ: %@"), status)
                     return
                 }
                 try state.setIntentDraft(json:json,status:status,sourceText:text,revision:revision)
                 draft=try JSONValue.decode(Data(json.utf8))
             }
             guard projectSelectionToken==selection,intentActionToken==token else { return }
-            guard applying else { state.toastMessage="Đã phân tích yêu cầu: \(state.liveIntentStatus ?? "")";return }
+            guard applying else { state.toastMessage=String(format: state.t("Đã phân tích yêu cầu: %@"), state.liveIntentStatus ?? "");return }
             guard var intent=draft.object else { throw CocoaError(.coderReadCorrupt) }
             if let task = extraPayload["task"] {
                 guard ["mix_master", "mix_only", "master_only", "restore_only", "separate_only"].contains(task) else {
@@ -2141,7 +2164,7 @@ final class StudioBackendController {
             if extraPayload["task"] != nil, state.currentRoute == .tableOrDetail(.a92_processing_modes) {
                 state.currentRoute = .overview(state.liveOverviewVariant)
             }
-            state.toastMessage="Đã lưu tinh chỉnh."
+            state.toastMessage=state.t("Đã lưu tinh chỉnh.")
             await refreshCurrentProject(state:state)
             guard projectSelectionToken==selection else { return }
             if extraPayload["processAfterApply"]=="true" { await runMixAndMaster(state:state,profile:state.liveSelectedMasteringProfile,intentJSON:json) }
@@ -2364,6 +2387,19 @@ final class StudioBackendController {
             let jobs = try await queueManager.listJobs()
             guard projectSelectionToken == selection else { return }
             state.queueJobs = jobs
+            if let db {
+                let events=try await db.query("SELECT job_id,document FROM job_events WHERE rowid IN (SELECT MAX(rowid) FROM job_events GROUP BY job_id)")
+                guard projectSelectionToken==selection else { return }
+                var progress:[String:Double]=[:]
+                for row in events {
+                    guard case .text(let id)=row[0],case .text(let raw)=row[1],let value=try JSONValue.decode(Data(raw.utf8))["progress"]?.number,value.isFinite else { continue }
+                    progress[id]=min(1,max(0,value))
+                }
+                state.liveJobProgressByID=progress
+                let held=try await db.query("SELECT 1 FROM jobs WHERE state IN ('queued','paused') AND json_extract(document,'$.recoveryHold')=1 LIMIT 1")
+                guard projectSelectionToken==selection else { return }
+                state.liveQueueNeedsReview = !held.isEmpty
+            }
             let activeJob = jobs.first { $0.projectID == project && $0.kind == .audio && ["running", "preflight", "pausing", "cancelling"].contains($0.runtimeState ?? "") }
                 ?? jobs.first { $0.projectID == project && $0.kind == .audio && ["queued", "paused", "waitingForConsent", "waitingForModel"].contains($0.runtimeState ?? "") }
             state.liveActiveJobID = activeJob?.id
@@ -2419,9 +2455,9 @@ final class StudioBackendController {
             if command == "version.restore" {
                 let hash = try await db.versionRestoreConfirmationHash(versionID: id, projectID: pid, expectedRevision: revision)
                 guard projectSelectionToken == selection else { return }
-                let alert = NSAlert(); alert.messageText = "Khôi phục recipe phiên bản?"
-                alert.informativeText = "\(id)\nThay thế các thiết lập của bản nháp hiện tại. File nguồn và lịch sử render/QC được giữ nguyên. Bản nháp cần xử lý lại."
-                alert.addButton(withTitle: "Hủy"); alert.addButton(withTitle: "Khôi phục")
+                let alert = NSAlert(); alert.messageText = state.t("Khôi phục recipe phiên bản?")
+                alert.informativeText = id + "\n" + state.t("Thay thế các thiết lập của bản nháp hiện tại. File nguồn và lịch sử render/QC được giữ nguyên. Bản nháp cần xử lý lại.")
+                alert.addButton(withTitle: state.t("Hủy")); alert.addButton(withTitle: state.t("Khôi phục"))
                 guard alert.runModal() == .alertSecondButtonReturn, projectSelectionToken == selection else { return }
                 let token = await router.securityStore.registerConfirmation(action: command, entityID: id, contentHash: hash)
                 let response = await router.dispatch(IPCRequestEnvelope(command: command, projectId: pid, expectedRevision: revision, idempotencyKey: UUID().uuidString, jsonPayload: ["versionId": .string(id), "confirmationToken": .string(token)]))
@@ -2436,7 +2472,7 @@ final class StudioBackendController {
                 activeProjectRevision = next
                 try state.setIntentDraft(json: intent, status: "INTENT_OK", sourceText: "", revision: next)
                 await refreshHistory(state: state)
-                state.toastMessage = "Đã khôi phục recipe; bản nháp cần xử lý lại."
+                state.toastMessage = state.t("Đã khôi phục recipe; bản nháp cần xử lý lại.")
             } else {
                 let response = await router.dispatch(IPCRequestEnvelope(command: "version.select", projectId: pid, jsonPayload: ["versionId": .string(id)]))
                 guard response.ok, let raw = response.result?["document"], let result = try JSONValue.decode(Data(raw.utf8))["renderResult"] else {
@@ -2541,14 +2577,21 @@ final class StudioBackendController {
             guard projectSelectionToken==selection,let graph=response.result?["graphJson"],let revision=response.result?["revision"].flatMap(Int.init) else { return }
             try state.hydrateLiveProject(id:pid,name:state.selectedProjectName,graphJSON:graph,resetPresentation:false)
             activeProjectRevision=revision
+            if response.result?["command"] == "project.rename" {
+                await refreshProjects(state: state)
+                guard projectSelectionToken == selection, activeProjectId == pid else { return }
+                let names = try await db.query("SELECT name FROM projects WHERE id=?", params: [.text(pid)])
+                guard projectSelectionToken == selection, activeProjectId == pid else { return }
+                if case .text(let name) = names.first?.first { state.selectedProjectName = name }
+            }
             if ["intent.apply","preset.apply","version.restore"].contains(response.result?["command"] ?? "") {
                 let current=try await db.projectIntent(projectID:pid)
                 guard projectSelectionToken==selection else { return }
                 try state.setIntentDraft(json:CanonicalJSON.serialize(current.intent.foundation),status:"INTENT_OK",sourceText:"",revision:current.revision)
             }
-            state.toastMessage=redo ? "Đã làm lại thay đổi.":"Đã hoàn tác thay đổi."
+            state.toastMessage=redo ? state.t("Đã làm lại thay đổi."):state.t("Đã hoàn tác thay đổi.")
         } catch RoutingValidationError.cycle {
-            if projectSelectionToken==selection { state.toastMessage="Không thể hoàn tác/làm lại vì tuyến âm thanh sẽ tạo vòng lặp." }
+            if projectSelectionToken==selection { state.toastMessage=state.t("Không thể hoàn tác/làm lại vì tuyến âm thanh sẽ tạo vòng lặp.") }
         } catch {
             if projectSelectionToken==selection { state.showError(error.localizedDescription) }
         }
@@ -2598,7 +2641,7 @@ final class StudioBackendController {
         do {
             let body: [String: JSONValue]
             if command == "settings.reset" {
-                guard payload["revision"].flatMap(Int.init) == applicationSettingsRevision else { state.toastMessage = "Thiết lập đã thay đổi; hãy xác nhận lại."; return }
+                guard payload["revision"].flatMap(Int.init) == applicationSettingsRevision else { state.toastMessage = state.t("Thiết lập đã thay đổi; hãy xác nhận lại."); return }
                 let hash = try await db.settingsResetConfirmationHash(expectedRevision: applicationSettingsRevision)
                 let token = await router.securityStore.registerConfirmation(action: command, entityID: "application.settings", contentHash: hash)
                 body = ["confirmationToken": .string(token)]
@@ -2678,16 +2721,21 @@ final class StudioBackendController {
 
     func refreshPluginListOnly(state: StudioUIState) async {
         guard let router else { return }
-        let listResp = await router.dispatch(IPCRequestEnvelope(
-            command: "plugin.list",
-            jsonPayload: ["query": .string(""), "filter": .string("all"), "cursor": .null, "limit": .integer(200)]
-        ))
-        guard listResp.ok,
-              let json = listResp.result?["pluginsJson"],
-              let data = json.data(using: .utf8),
-              let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: String]] else {
-            return
-        }
+        let generation=UUID()
+        pluginListGeneration=generation
+        var cursor: String?=nil,seenCursors=Set<String>(),seenIDs=Set<String>(),arr:[[String:String]]=[]
+        repeat {
+            let listResp=await router.dispatch(IPCRequestEnvelope(command:"plugin.list",jsonPayload:["query":.string(""),"filter":.string("all"),"cursor":cursor.map(JSONValue.string) ?? .null,"limit":.integer(200)]))
+            guard pluginListGeneration==generation,listResp.ok,let json=listResp.result?["pluginsJson"],
+                  let data=json.data(using:.utf8),let page=try? JSONSerialization.jsonObject(with:data) as? [[String:String]] else { return }
+            for row in page {
+                guard let id=row["installationId"],seenIDs.insert(id).inserted else { continue }
+                arr.append(row)
+            }
+            cursor=listResp.result?["nextCursor"]
+            if let cursor, !seenCursors.insert(cursor).inserted { state.showError("plugin.list.invalidCursor");return }
+        } while cursor != nil
+        guard pluginListGeneration==generation else { return }
         state.pluginItems = arr.map { item in
             let scanState = item["scanState"] ?? "unscanned"
             let sup = item["support"] ?? "unverified"
@@ -2791,12 +2839,12 @@ final class StudioBackendController {
                 let rows=try await db.query("SELECT v.project_id,v.snapshot_hash,q.document FROM render_versions v JOIN qc_reports q ON q.version_id=v.id WHERE v.id=?",params:[.text(versionID)])
                 guard self.activeProjectId == projectID, self.projectSelectionToken == selection, self.exportPresentationToken == intent else { return }
                 guard let row=rows.first,case .text(let owner)=row[0],owner==projectID,case .text(let snapshotHash)=row[1],case .text(let qcJSON)=row[2] else {
-                    if state.ownsToastOperation(noticeOwner) { state.showError("Không tìm thấy kết quả QC của phiên bản này.") }
+                    if state.ownsToastOperation(noticeOwner) { state.showError(state.t("Không tìm thấy kết quả QC của phiên bản này.")) }
                     return
                 }
                 let qc=try JSONValue.decode(Data(qcJSON.utf8))
                 guard qc["overall"]?.string != "FAIL" else {
-                    if state.ownsToastOperation(noticeOwner) { state.showError("Phiên bản chưa đạt QC. Hãy xem báo cáo trước khi xuất.") }
+                    if state.ownsToastOperation(noticeOwner) { state.showError(state.t("Phiên bản chưa đạt QC. Hãy xem báo cáo trước khi xuất.")) }
                     return
                 }
                 var reviewToken:String?
@@ -3006,10 +3054,12 @@ final class StudioBackendController {
 #if DEBUG
 // Internal dependency injection for controller regressions; absent from release builds.
 extension StudioBackendController {
+    var previewTokenForTesting: UUID { previewToken }
     func configureForTesting(router: IPCCommandRouter, db: DatabaseStore? = nil, projectID: String, revision: Int,
-                             processingCoordinator: ProcessingExportCoordinator? = nil) {
+                             processingCoordinator: ProcessingExportCoordinator? = nil, player: AudioPlayerService? = nil) {
         self.router = router; self.db = db
         self.processingCoordinator = processingCoordinator
+        self.player = player
         activeProjectId = projectID; activeProjectRevision = revision
         projectSelectionToken = UUID()
     }

@@ -1,0 +1,15 @@
+{
+  "checkedFilesAtReviewStart": 1114,
+  "changedDuringReview": [],
+  "preR1BaselineFiles": 1084,
+  "preservedUnrelatedFiles": 1077,
+  "unexpectedChangesFromPreR1Baseline": [],
+  "productionCodeEdited": false,
+  "reviewedSourceSHA256": {
+    "AudioEngine/pitch_time.py": "8fd3a6fb10166755fe1c3d1a147ff6ee0cabf02607d7c0ae6511f772825764cc",
+    "NativeWorkers/build_pitch_time.py": "055b0600d3980dfc6b6bce16c1163662ea22fcc04bc535a2506938dac1c85c73",
+    "AudioEngine/dsp.py": "18868fc9d229a18dc5d4bdfe64967744eb39806ae43b89d66c00fcdddac56a47",
+    "AudioEngine/graph.py": "fa0e63a3fb87334468d481cabd33972c3ff7a64f242f1d514ebff0edf6559bad",
+    "AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift": "c1da2cc91afdaeeced6e05ae53c0ae45a00c405aa39a0a5bc21aa7867c3fa756"
+  }
+}

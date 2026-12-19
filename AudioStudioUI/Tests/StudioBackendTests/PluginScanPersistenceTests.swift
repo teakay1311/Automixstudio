@@ -32,6 +32,8 @@ final class PluginScanPersistenceTests: XCTestCase {
             if not h:break
             r=json.loads(sys.stdin.buffer.read(struct.unpack('<I',h)[0]))
             if r['op']=='hello':out={'ok':True,'version':'6.0'}
+            elif r['op']=='plugin.discover' and os.path.isfile('\(root.appendingPathComponent("discover.json").path)'):
+                with open('\(root.appendingPathComponent("discover.json").path)') as f:out=json.load(f)
             elif r['op']=='plugin.discover':out={'ok':True,'plugins':[{'pluginId':'qa-found','identityKey':'qa-found-identity','format':'VST3','nativeId':'qa-found','locatorToken':'qa-found-path','fingerprint':'\(fp)'}]}
             else:
                 with open('\(payload.path)') as f:out=json.load(f)
@@ -47,6 +49,7 @@ final class PluginScanPersistenceTests: XCTestCase {
         try Data("#!/bin/sh\nexit 1\n".utf8).write(to: worker)
         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: worker.path)
         if withValidator {
+            try await db.execute("UPDATE plugin_installations SET locator_token=?",params:[.text(root.appendingPathComponent("QA.vst3").path)])
             let validator = root.appendingPathComponent("NativeWorkers/build_pluginval/pluginval_build/pluginval")
             try FileManager.default.createDirectory(at: validator.deletingLastPathComponent(), withIntermediateDirectories: true)
             try Data("#!/bin/sh\nprintf '%s\\n' 'QA pluginval completed' \"$*\"\nexit 0\n".utf8).write(to: validator)
@@ -189,5 +192,87 @@ final class PluginScanPersistenceTests: XCTestCase {
         let installations = try await db.query("SELECT COUNT(*) FROM plugin_installations WHERE plugin_id='qa-found'")
         XCTAssertEqual(catalog, [[.int(0)]])
         XCTAssertEqual(installations, [[.int(0)]])
+    }
+}
+
+extension PluginScanPersistenceTests {
+    func testDiscoveryRefreshesFingerprintAndMissingOnlyInsideCompletedRoots() async throws {
+        let (db,router,root)=try await fixture(reuseHash:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        try await db.execute("UPDATE plugin_settings SET document=json_set(document,'$.discoveryConsent',json('true'))")
+        let scanned=root.appendingPathComponent("plugins").path
+        func discover(_ fingerprint:String?,roots:[String]) async throws -> IPCResponseEnvelope {
+            var item:[String:Any]=["pluginId":"qa-found","identityKey":"qa-found-identity","format":"VST3","nativeId":"qa-found","locatorToken":scanned+"/QA.vst3"]
+            if let fingerprint { item["fingerprint"]=fingerprint }
+            let value:[String:Any]=["ok":true,"plugins":fingerprint == nil ? []:[item],"scannedRoots":roots]
+            try JSONSerialization.data(withJSONObject:value).write(to:root.appendingPathComponent("discover.json"))
+            return await router.dispatch(IPCRequestEnvelope(command:"plugin.discover",idempotencyKey:UUID().uuidString,jsonPayload:[:]))
+        }
+        let first=try await discover(String(repeating:"a",count:64),roots:[scanned]);XCTAssertTrue(first.ok)
+        try await db.execute("UPDATE plugin_installations SET support='auto',policy='prefer',quarantined=1 WHERE installation_id='inst-qa-found'")
+        let changed=try await discover(String(repeating:"b",count:64),roots:[scanned]);XCTAssertTrue(changed.ok)
+        let rows=try await db.query("SELECT fingerprint,support,policy,quarantined,scan_state,revision FROM plugin_installations WHERE installation_id='inst-qa-found'")
+        XCTAssertEqual(rows,[[.text(String(repeating:"b",count:64)),.text("unverified"),.text("prefer"),.int(1),.text("stale"),.int(1)]])
+        let repeated=try await discover(String(repeating:"b",count:64),roots:[scanned]);XCTAssertTrue(repeated.ok)
+        let stable=try await db.query("SELECT revision FROM plugin_installations WHERE installation_id='inst-qa-found'");XCTAssertEqual(stable,[[.int(1)]])
+        _=try await discover(nil,roots:[])
+        let unavailableRoot=try await db.query("SELECT availability FROM plugin_installations WHERE installation_id='inst-qa-found'");XCTAssertEqual(unavailableRoot,[[.text("present")]])
+        _=try await discover(nil,roots:[scanned])
+        let missing=try await db.query("SELECT availability,revision FROM plugin_installations WHERE installation_id='inst-qa-found'");XCTAssertEqual(missing,[[.text("missing"),.int(2)]])
+        let unrelated=try await db.query("SELECT availability FROM plugin_installations WHERE installation_id='installation'");XCTAssertEqual(unrelated,[[.text("present")]])
+    }
+
+    func testCompositePaginationRetainsEveryInstallationAcrossPageBoundary() async throws {
+        let (db,router,root)=try await fixture(reuseHash:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        var statements:[(String,[SQLiteValue])]=[]
+        for index in 0..<205 {
+            let id=String(format:"p%03d",index)+String(repeating:"x",count:80)
+            statements.append(("INSERT INTO plugin_catalog VALUES(?,?,'VST3',?,'{}')",[.text(id),.text(id),.text(id)]))
+            for copy in 0..<(index==199 ? 3:1) {
+                statements.append(("INSERT INTO plugin_installations VALUES(?,?,?,?,'present','manual','manual_only','completed',0,0,'{}')",[.text(id+"-\(copy)"),.text(id),.text("/qa/"+id+"-\(copy)"),.text(String(repeating:"a",count:64))]))
+            }
+        }
+        try await db.executeBatch(statements)
+        var cursor:String?=nil,all:[String]=[],pages=0
+        repeat {
+            let response=await router.dispatch(IPCRequestEnvelope(command:"plugin.list",jsonPayload:["query":.string(""),"filter":.string("all"),"cursor":cursor.map(JSONValue.string) ?? .null,"limit":.integer(200)]))
+            XCTAssertTrue(response.ok,response.error?.messageKey ?? "")
+            let rows=try JSONValue.decode(Data(try XCTUnwrap(response.result?["pluginsJson"]).utf8)).array!
+            all += rows.compactMap { $0["installationId"]?.string }
+            cursor=response.result?["nextCursor"];if pages==0 { XCTAssertGreaterThan(cursor?.count ?? 0,128) };pages += 1
+            XCTAssertLessThan(pages,4)
+        } while cursor != nil
+        XCTAssertEqual(pages,2);XCTAssertEqual(all.count,208);XCTAssertEqual(Set(all).count,208)
+        for copy in 0..<3 { XCTAssertTrue(all.contains("p199"+String(repeating:"x",count:80)+"-\(copy)")) }
+    }
+}
+
+extension PluginScanPersistenceTests {
+    func testModelVerificationRejectsTransientAndMalformedConclusionsWithoutCorruptingState() async throws {
+        let (db,router,root)=try await fixture(reuseHash:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let hash=String(repeating:"a",count:64)
+        try await db.execute("INSERT INTO model_versions VALUES('qa','1',?,'VERIFIED','{\"localPath\":\"/qa/model\"}')",params:[.text(hash)])
+        let bridge=AudioEngineBridge(db:db,repoRoot:root)
+        let manager=ModelManager(db:db,bridge:bridge);await manager.registerHandlers(on:router)
+        let responses:[String]=[
+            "{\"ok\":false,\"error\":\"io_timeout\"}",
+            "{\"ok\":false,\"state\":\"OTHER\"}",
+            "{\"ok\":false,\"state\":\"CORRUPTED\"}",
+            "{\"ok\":1,\"state\":\"VERIFIED\",\"actualSha256\":\"\(hash)\"}",
+            "{\"ok\":false,\"state\":\"CORRUPTED\",\"actualSha256\":\"\(hash)\"}",
+        ]
+        for raw in responses {
+            try Data(raw.utf8).write(to:root.appendingPathComponent("probe.json"))
+            let reply=await router.dispatch(IPCRequestEnvelope(command:"model.verify",idempotencyKey:UUID().uuidString,jsonPayload:["modelId":.string("qa"),"version":.string("1")]))
+            XCTAssertFalse(reply.ok,raw)
+            let state=try await db.query("SELECT state FROM model_versions WHERE model_id='qa'");XCTAssertEqual(state,[[.text("VERIFIED")]])
+        }
+        try Data("{\"ok\":false,\"state\":\"CORRUPTED\",\"actualSha256\":\"\(String(repeating:"b",count:64))\"}".utf8).write(to:root.appendingPathComponent("probe.json"))
+        let mismatch=await router.dispatch(IPCRequestEnvelope(command:"model.verify",idempotencyKey:UUID().uuidString,jsonPayload:["modelId":.string("qa"),"version":.string("1")]))
+        XCTAssertTrue(mismatch.ok)
+        let state=try await db.query("SELECT state FROM model_versions WHERE model_id='qa'");XCTAssertEqual(state,[[.text("CORRUPTED")]])
+        await bridge.stopWorker()
     }
 }

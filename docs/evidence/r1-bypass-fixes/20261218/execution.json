@@ -1,0 +1,140 @@
+{
+  "runtime": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "macOS": "27.3",
+    "architecture": "arm64"
+  },
+  "qaRoot": "/private/tmp/automix-r1-bypass-20261218",
+  "evidenceRoot": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/docs/evidence/r1-bypass-fixes/20261218",
+  "commands": [
+    {
+      "command": "AudioEngine/.venv/bin/python -m pytest AudioEngine/tests/test_f1f4_regressions.py -k r1 -q",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "stage": "before fix",
+      "exitCode": 1,
+      "result": "11 failed,21 passed,26 deselected; expected product regression assertions",
+      "log": "python-red.log"
+    },
+    {
+      "command": "AudioEngine/.venv/bin/python -m pytest AudioEngine/tests/test_f1f4_regressions.py -k r1 -q",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "stage": "guards only; precise boundary added",
+      "exitCode": 1,
+      "result": "2 constant-lane boundary failures,32 passed,26 deselected",
+      "log": "python-guard-only.log"
+    },
+    {
+      "command": "AudioEngine/.venv/bin/python -m pytest AudioEngine/tests/test_f1f4_regressions.py -k r1 -q",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "stage": "R1 fixed",
+      "exitCode": 0,
+      "result": "34 passed,27 deselected",
+      "log": "python-r1-green.log"
+    },
+    {
+      "command": "AudioEngine/.venv/bin/python -m pytest AudioEngine/tests/test_f1f4_regressions.py AudioEngine/tests/test_registered_dsp_controls.py AudioEngine/tests/test_preview_region.py AudioEngine/tests/test_snapshot_graph.py AudioEngine/tests/test_export_publication.py -q",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "exitCode": 0,
+      "log": "python-focused.log"
+    },
+    {
+      "command": "swift test --disable-sandbox --filter testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs|testR21FailedAndCancelledCheckpointsCreateNewAttemptWhilePausedResumesInPlace|testF18QueuePersistsReorderEditAndResumeAcrossManagers|testF11RenderPublicationAndInjectedDatabaseFailurePreservePreviousVersion|testF01CoordinatorProtectsSourceOfAnotherProject|testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry|testF42PresetRoundTripAppliesNativeEffectsAndIntentAtomically|testAutomationScopeBoundsDuplicateAndLockedPoints|SnapshotDependencyTests|PlaybackLoudnessPairTests|PreviewPairTests|testR1Bypass",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/AudioStudioUI",
+      "env": {
+        "CLANG_MODULE_CACHE_PATH": "/private/tmp/automix-r1-bypass-20261218/clang-cache",
+        "SWIFT_MODULECACHE_PATH": "/private/tmp/automix-r1-bypass-20261218/clang-cache",
+        "AUTOMIX_QA_ROOT": "/private/tmp/automix-r1-bypass-20261218/swift-qa"
+      },
+      "toolSandbox": "escalated for CoreAudio/IPC",
+      "exitCode": 0,
+      "log": "swift-focused.log"
+    },
+    {
+      "command": "swift test --disable-sandbox --filter testR1BypassJobStateMatrix",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/AudioStudioUI",
+      "exitCode": 0,
+      "log": "swift-matrix-final.log",
+      "reason": "Additional terminal-state assertion in matrix; product source unchanged"
+    },
+    {
+      "command": "swift build --disable-sandbox --product AudioStudioApp",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/AudioStudioUI",
+      "exitCode": 0,
+      "log": "swift-build.log"
+    },
+    {
+      "command": "swiftc -parse-as-library -I AudioStudioUI/.build/out/Products/Debug R1RuntimeProbe.swift StudioBackend.o StudioFixtures.o StudioDesignSystem.o -lsqlite3 -framework AVFoundation -framework Accelerate -o <qa-app>/Contents/MacOS/R1RuntimeProbe",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "exitCode": 0,
+      "log": "runtime-probe-build.log",
+      "note": "Object paths and probe source are under repo .build/out/Products/Debug and current evidence directory respectively"
+    },
+    {
+      "command": "<qa-app>/Contents/MacOS/R1RuntimeProbe check",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "env": {
+        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+      },
+      "exitCode": 0,
+      "log": "runtime-swift-check.log"
+    },
+    {
+      "command": "<qa-runtime>/AudioEngine/.venv/bin/python <evidence>/probe_r1_runtime.py",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "env": {
+        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+        "PYTHONPATH": "/private/tmp/automix-r1-bypass-20261218/AutoMixStudio R1 QA.app/Contents/Resources/Runtime",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exitCode": 0,
+      "log": "runtime-python.json"
+    },
+    {
+      "command": "<qa-app>/Contents/MacOS/R1RuntimeProbe smoke",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "env": {
+        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+        "AUTOMIX_QA_ROOT": "/private/tmp/automix-r1-bypass-20261218/smoke-data"
+      },
+      "toolSandbox": "escalated for actual packaged worker/IPC",
+      "exitCode": 0,
+      "log": "runtime-smoke.log",
+      "smokeCount": 1
+    },
+    {
+      "command": "<qa-runtime>/AudioEngine/.venv/bin/python <evidence>/verify_smoke.py",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+      "exitCode": 0,
+      "log": "smoke-postconditions.json",
+      "note": "Postconditions and one dry counterfactual on same fixture; not a second user-flow smoke"
+    },
+    {
+      "command": "codesign --verify --deep --strict <qa-app>",
+      "exitCode": 0,
+      "log": "package-verification.json"
+    }
+  ],
+  "intermediateIssues": [
+    {
+      "logs": [
+        "swift-r1-first.log"
+      ],
+      "classification": "QA test compile/working-directory setup; corrected Swift floating literals to0.05; no product workaround"
+    },
+    {
+      "logs": [
+        "swift-r1-second.log"
+      ],
+      "classification": "QA fixture rejected by existing parameter lock/typed IPC schema; create automation before locking and send required intent; kept production guards"
+    },
+    {
+      "logs": [
+        "swift-r1-third.log"
+      ],
+      "classification": "Three R1 tests passed after fixture correction"
+    },
+    {
+      "classification": "QA Info.plist restored to product main after probe run; helper and app had to be re-signed; final deep/strict verify succeeded"
+    }
+  ]
+}

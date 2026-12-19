@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "pythonFull": 1195,
+  "swiftXCTest": 326,
+  "swiftTesting": 47,
+  "nativeAndDSPFocused": 26,
+  "DSPPostcheck": 56,
+  "findingsAddressed": 35,
+  "evidence": {
+    "python-acceptance.log": "e07ca70fd0c935e8c06ccddb0c2f9233c800bf6e4c372c779cf8a2b97f4116ad",
+    "python-dsp-postcheck.log": "cb49aed4da468db974e2a227071b2705bcde56c31dedc1db8f4fe01ae8fb228b",
+    "swift-acceptance.log": "c9341d67faad6a32e5402d44f510e475020639f11260bab8c670a7e1aaff29e2",
+    "swift-long-cursor.log": "6b849ab0e7be0e7798af7057f7cbaf3a53bd3befe5e83896be53a08c990775ac",
+    "swift-live-render.log": "1202424b07f87dc4672ba59249a12b93acffdbb739a860ea11c361ea39e8bc75",
+    "native-dsp-final.log": "9af1684a0534966fdabd0efccc576b1ca30eb255c7456edc310e1bdd819d50ea",
+    "native-identity.log": "9822d380542dfdc5261ac7209b19e1e99c4cf22eef5dce28ad4900b003a14cce",
+    "package-probe.json": "83521cb863f0cc7b1bda44d9f26a72c1c682740fc898b4de97a5510e8a3ed1f2",
+    "package-manifest.json": "9f99f92f5fe26de932b9aadeaded8b01d0f4bc7e25839d3e1c70f8639f2c6f4a",
+    "scope-verification.json": "9e2961cadec9d822c87c4712e1a8535b48c9aa89c0873bf390c45f0e6df8b378"
+  }
+}

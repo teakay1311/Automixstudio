@@ -1,0 +1,30 @@
+...........F........F.                                                   [100%]
+=================================== FAILURES ===================================
+_ test_each_existing_numeric_lane_changes_continuous_processing[breath-breath.amount-10-100] _
+AudioEngine/tests/test_f1f4_regressions.py:111: in test_each_existing_numeric_lane_changes_continuous_processing
+    dynamic=render(pcm,sr,effect,[curve],{"pitch":True})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_f1f4_regressions.py:40: in render
+    return apply_persisted_chain(pcm, sr, [effect], list(curves), permissions=permissions)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/graph.py:508: in apply_persisted_chain
+    current, node_delay = apply_effect(kind, current, sr, parameters, mode=mode,
+AudioEngine/dsp.py:890: in apply_effect
+    reduction *= amount
+E   ValueError: non-broadcastable output operand with shape () doesn't match the broadcast shape (192000,)
+_ test_project_region_and_consent_are_exact_outside_boundaries[breath-breath.amount] _
+AudioEngine/tests/test_f1f4_regressions.py:150: in test_project_region_and_consent_are_exact_outside_boundaries
+    y=render(pcm,sr,effect,[curve],permissions)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_f1f4_regressions.py:40: in render
+    return apply_persisted_chain(pcm, sr, [effect], list(curves), permissions=permissions)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/graph.py:508: in apply_persisted_chain
+    current, node_delay = apply_effect(kind, current, sr, parameters, mode=mode,
+AudioEngine/dsp.py:890: in apply_effect
+    reduction *= amount
+E   ValueError: non-broadcastable output operand with shape () doesn't match the broadcast shape (96000,)
+=========================== short test summary info ============================
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_each_existing_numeric_lane_changes_continuous_processing[breath-breath.amount-10-100]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_project_region_and_consent_are_exact_outside_boundaries[breath-breath.amount]
+2 failed, 20 passed in 4.20s

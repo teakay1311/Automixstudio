@@ -1,0 +1,492 @@
+{
+  "backend": {
+    "id": "rubberband",
+    "version": "4.0.0+automix.1",
+    "dspRevision": 3,
+    "binarySHA256": "8b25ab52ac3c6e021d2f9dfe1440848e57a80b5d09419acd700fdfe934cb6fe1",
+    "librarySHA256": "839adb10cc2008529962681460844bbbc46d699481d1f10cdd1aa7be2f16c32f"
+  },
+  "baselineDSP_SHA256": "596999430a583fe406f4a2e4353ae09b006f6256dfdec8001e2c67652d749372",
+  "staticCompatibility": [
+    {
+      "effect": "noise_reduction",
+      "params": {
+        "noise_reduction.strength": 0,
+        "noise_reduction.reduction": 18
+      },
+      "beforeIdentity": true,
+      "maxAbsDelta": 0.0,
+      "planTolerance": 1e-06,
+      "withinTolerance": true
+    },
+    {
+      "effect": "noise_reduction",
+      "params": {
+        "noise_reduction.strength": 0.0005,
+        "noise_reduction.reduction": 18
+      },
+      "beforeIdentity": true,
+      "maxAbsDelta": 0.0,
+      "planTolerance": 1e-06,
+      "withinTolerance": true
+    },
+    {
+      "effect": "noise_reduction",
+      "params": {
+        "noise_reduction.strength": 0.05,
+        "noise_reduction.reduction": 18
+      },
+      "beforeIdentity": true,
+      "maxAbsDelta": 0.0003371238708496094,
+      "planTolerance": 1e-06,
+      "withinTolerance": false
+    },
+    {
+      "effect": "noise_reduction",
+      "params": {
+        "noise_reduction.strength": 0.1,
+        "noise_reduction.reduction": 18
+      },
+      "beforeIdentity": false,
+      "maxAbsDelta": 0.0,
+      "planTolerance": 1e-06,
+      "withinTolerance": true
+    },
+    {
+      "effect": "noise_reduction",
+      "params": {
+        "noise_reduction.strength": 50,
+        "noise_reduction.reduction": 18
+      },
+      "beforeIdentity": false,
+      "maxAbsDelta": 0.0,
+      "planTolerance": 1e-06,
+      "withinTolerance": true
+    },
+    {
+      "effect": "breath",
+      "params": {
+        "breath.amount": 0,
+        "breath.range": 12
+      },
+      "beforeIdentity": true,
+      "maxAbsDelta": 0.0,
+      "planTolerance": 1e-06,
+      "withinTolerance": true
+    },
+    {
+      "effect": "breath",
+      "params": {
+        "breath.amount": 0.0005,
+        "breath.range": 12
+      },
+      "beforeIdentity": true,
+      "maxAbsDelta": 0.0,
+      "planTolerance": 1e-06,
+      "withinTolerance": true
+    },
+    {
+      "effect": "breath",
+      "params": {
+        "breath.amount": 0.05,
+        "breath.range": 12
+      },
+      "beforeIdentity": true,
+      "maxAbsDelta": 3.452599048614502e-05,
+      "planTolerance": 1e-06,
+      "withinTolerance": false
+    },
+    {
+      "effect": "breath",
+      "params": {
+        "breath.amount": 0.1,
+        "breath.range": 12
+      },
+      "beforeIdentity": false,
+      "maxAbsDelta": 3.725290298461914e-09,
+      "planTolerance": 1e-06,
+      "withinTolerance": true
+    },
+    {
+      "effect": "breath",
+      "params": {
+        "breath.amount": 50,
+        "breath.range": 12
+      },
+      "beforeIdentity": false,
+      "maxAbsDelta": 3.725290298461914e-09,
+      "planTolerance": 1e-06,
+      "withinTolerance": true
+    }
+  ],
+  "nearZeroSelection": {
+    "params": {
+      "noise_reduction.profile": "selection",
+      "noise_reduction.region": null,
+      "noise_reduction.strength": 0.05,
+      "noise_reduction.reduction": 18
+    },
+    "beforeIdentity": true,
+    "afterError": "effect.regionSelectionRequired"
+  },
+  "persistedParameterValidation": [
+    {
+      "parameter": "noise_reduction.strength",
+      "value": 0.05,
+      "accepted": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "policy": "NativeParameterSchema.swift:157-161"
+    },
+    {
+      "parameter": "breath.amount",
+      "value": 0.05,
+      "accepted": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "policy": "NativeParameterSchema.swift:157-161"
+    }
+  ],
+  "pitchIndependentFFT": {
+    "inputHz": 224.49297011090175,
+    "staticHz": 219.9858014848939,
+    "automatedHz": 219.9858014848939,
+    "staticConstantMaxAbsDelta": 0.0,
+    "algorithm": "Hann-windowed FFT with logarithmic peak interpolation; no YIN oracle"
+  },
+  "sparseEnvelopeCases": [
+    {
+      "rate": 44100,
+      "method": "linear",
+      "target": "gain.db",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "linear",
+      "target": "gain.db",
+      "origin": 22050,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "linear",
+      "target": "pitch.strength",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "linear",
+      "target": "pitch.strength",
+      "origin": 22050,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "hold",
+      "target": "gain.db",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "hold",
+      "target": "gain.db",
+      "origin": 22050,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "hold",
+      "target": "pitch.strength",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "hold",
+      "target": "pitch.strength",
+      "origin": 22050,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "smooth",
+      "target": "gain.db",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "smooth",
+      "target": "gain.db",
+      "origin": 22050,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "smooth",
+      "target": "pitch.strength",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 44100,
+      "method": "smooth",
+      "target": "pitch.strength",
+      "origin": 22050,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "linear",
+      "target": "gain.db",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "linear",
+      "target": "gain.db",
+      "origin": 24000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "linear",
+      "target": "pitch.strength",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "linear",
+      "target": "pitch.strength",
+      "origin": 24000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "hold",
+      "target": "gain.db",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "hold",
+      "target": "gain.db",
+      "origin": 24000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "hold",
+      "target": "pitch.strength",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "hold",
+      "target": "pitch.strength",
+      "origin": 24000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "smooth",
+      "target": "gain.db",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "smooth",
+      "target": "gain.db",
+      "origin": 24000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "smooth",
+      "target": "pitch.strength",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 48000,
+      "method": "smooth",
+      "target": "pitch.strength",
+      "origin": 24000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "linear",
+      "target": "gain.db",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "linear",
+      "target": "gain.db",
+      "origin": 48000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "linear",
+      "target": "pitch.strength",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "linear",
+      "target": "pitch.strength",
+      "origin": 48000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "hold",
+      "target": "gain.db",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "hold",
+      "target": "gain.db",
+      "origin": 48000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "hold",
+      "target": "pitch.strength",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "hold",
+      "target": "pitch.strength",
+      "origin": 48000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "smooth",
+      "target": "gain.db",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "smooth",
+      "target": "gain.db",
+      "origin": 48000,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "smooth",
+      "target": "pitch.strength",
+      "origin": 0,
+      "maxAbsDelta": 0.0
+    },
+    {
+      "rate": 96000,
+      "method": "smooth",
+      "target": "pitch.strength",
+      "origin": 48000,
+      "maxAbsDelta": 0.0
+    }
+  ],
+  "decoderCases": [
+    {
+      "channels": 1,
+      "activeChannel": 0,
+      "maxAbsDelta": 0.0,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 2,
+      "activeChannel": 0,
+      "maxAbsDelta": 0.0,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 2,
+      "activeChannel": 1,
+      "maxAbsDelta": 0.0,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 3,
+      "activeChannel": 0,
+      "maxAbsDelta": 7.450580596923828e-09,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 3,
+      "activeChannel": 1,
+      "maxAbsDelta": 7.450580596923828e-09,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 3,
+      "activeChannel": 2,
+      "maxAbsDelta": 7.450580596923828e-09,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 6,
+      "activeChannel": 0,
+      "maxAbsDelta": 3.725290298461914e-09,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 6,
+      "activeChannel": 1,
+      "maxAbsDelta": 3.725290298461914e-09,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 6,
+      "activeChannel": 2,
+      "maxAbsDelta": 3.725290298461914e-09,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 6,
+      "activeChannel": 3,
+      "maxAbsDelta": 3.725290298461914e-09,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 6,
+      "activeChannel": 4,
+      "maxAbsDelta": 3.725290298461914e-09,
+      "sourceUnchanged": true
+    },
+    {
+      "channels": 6,
+      "activeChannel": 5,
+      "maxAbsDelta": 3.725290298461914e-09,
+      "sourceUnchanged": true
+    }
+  ],
+  "status": "residual-static-compatibility-failure"
+}

@@ -1,0 +1,146 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 1]
+[2 / 27] StudioScreens
+[4 / 29] StudioScreens
+[8 / 32] AudioStudioApp
+[9 / 33] StudioScreens
+[16 / 29] StudioScreens-product
+[16 / 29] AudioStudioApp
+[21 / 32] StudioSnapshotTests-product
+[25 / 36] StudioUITests-product
+[26 / 37] StudioBackendTests-product
+[26 / 37] AudioStudioApp-product
+[33 / 37] AudioStudioAppTests-product
+[35 / 39] StudioBackendTests-product
+[37 / 39] StudioBackendTests-product
+Build complete! (6,90 giây)
+Test Suite 'Selected tests' started at 2026-12-19 01:09:51.732.
+Test Suite 'StudioUITests.xctest' started at 2026-12-19 01:09:51.733.
+Test Suite 'ResidualWorkflowTests' started at 2026-12-19 01:09:51.733.
+Test Case '-[StudioUITests.ResidualWorkflowTests testBatchAddPreflightKeepsDialogAndValidConfirmDispatchesOnce]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testBatchAddPreflightKeepsDialogAndValidConfirmDispatchesOnce]' passed (0.002 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testLegacyAndMixedSourceHydrateWithoutLosingNullIdentity]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testLegacyAndMixedSourceHydrateWithoutLosingNullIdentity]' passed (0.002 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testMalformedSourceDocumentsBlockSaveAndReplaceReadMetadata]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testMalformedSourceDocumentsBlockSaveAndReplaceReadMetadata]' passed (0.011 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testMountedSourceEditorTracksOnlyUserChangesAndResetsContext]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testMountedSourceEditorTracksOnlyUserChangesAndResetsContext]' passed (1.263 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testScopedStaticDialogLabelsTranslateAndDynamicValuesArePreserved]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testScopedStaticDialogLabelsTranslateAndDynamicValuesArePreserved]' passed (0.001 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceSelectionPreservesNullAndLiteralNullIDAndContext]' passed (0.001 seconds).
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceTransitionsAndLanguageChangeKeepIdentity]' started.
+Test Case '-[StudioUITests.ResidualWorkflowTests testSourceTransitionsAndLanguageChangeKeepIdentity]' passed (0.000 seconds).
+Test Suite 'ResidualWorkflowTests' passed at 2026-12-19 01:09:53.013.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.279 (1.280) seconds
+Test Suite 'RoutingDraftRecoveryTests' started at 2026-12-19 01:09:53.013.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' passed (0.002 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' passed (0.000 seconds).
+Test Suite 'RoutingDraftRecoveryTests' passed at 2026-12-19 01:09:53.023.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-19 01:09:53.023.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 1.288 (1.290) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 01:09:53.023.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 1.288 (1.291) seconds
+Test Suite 'Selected tests' started at 2026-12-19 01:09:53.119.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-19 01:09:53.120.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-19 01:09:53.120.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 01:09:53.120.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 01:09:53.214.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-19 01:09:53.215.
+Test Suite 'EQBandPersistenceTests' started at 2026-12-19 01:09:53.215.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23MissingOrLockedBandCannotChangeGlobalEQ]' started.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23MissingOrLockedBandCannotChangeGlobalEQ]' passed (0.333 seconds).
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23SavingBandChangesOnlyItsStableIDAndReplays]' started.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23SavingBandChangesOnlyItsStableIDAndReplays]' passed (0.155 seconds).
+Test Suite 'EQBandPersistenceTests' passed at 2026-12-19 01:09:53.704.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.489 (0.489) seconds
+Test Suite 'PostReviewWorkflowTests' started at 2026-12-19 01:09:53.704.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testActualRoutingUISaveUsesTypedAdapterPersistsReplaysAndUndoRedo]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testActualRoutingUISaveUsesTypedAdapterPersistsReplaysAndUndoRedo]' passed (1.031 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testMixedSourceSavePreservesUntouchedLegacyParameters]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testMixedSourceSavePreservesUntouchedLegacyParameters]' passed (0.291 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testMountedLegacyMixedModernSaveReopenSnapshotAndHistory]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testMountedLegacyMixedModernSaveReopenSnapshotAndHistory]' passed (5.956 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' passed (1.220 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRegionKindsKeepTheirSchemaNullAndFrameGuards]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRegionKindsKeepTheirSchemaNullAndFrameGuards]' passed (0.036 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingAllPrunedDraftAcknowledgesWithoutDatabaseMutation]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingAllPrunedDraftAcknowledgesWithoutDatabaseMutation]' passed (0.933 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingFailureAtEveryPositionKeepsCommittedPrefixDraftAndRetry]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingFailureAtEveryPositionKeepsCommittedPrefixDraftAndRetry]' passed (2.523 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingPreflightsAllPayloadsAndStopsOnSelectionChange]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingPreflightsAllPayloadsAndStopsOnSelectionChange]' passed (0.866 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedBusKeepsActualBusAndOtherEdits]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedBusKeepsActualBusAndOtherEdits]' passed (1.020 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedEdgePersistsSurvivingEditsAndHistory]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedEdgePersistsSurvivingEditsAndHistory]' passed (1.037 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedTrackPersistsSurvivingEditsAndHistory]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedTrackPersistsSurvivingEditsAndHistory]' passed (0.876 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks]' passed (1.974 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceSaveRejectsMalformedLegacyLocksConflictsAndCyclesAtomically]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testSourceSaveRejectsMalformedLegacyLocksConflictsAndCyclesAtomically]' passed (2.849 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testStringRegionsSaveSnapshotPresetAndLegacyReadWithoutChangingSources]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testStringRegionsSaveSnapshotPresetAndLegacyReadWithoutChangingSources]' passed (2.721 seconds).
+Test Suite 'PostReviewWorkflowTests' passed at 2026-12-19 01:10:17.040.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 23.334 (23.336) seconds
+Test Suite 'ResidualBoundaryTests' started at 2026-12-19 01:10:17.040.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testBackendStampFailuresAreDomainErrorsAndValidStampUnchanged]' started.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testBackendStampFailuresAreDomainErrorsAndValidStampUnchanged]' passed (0.007 seconds).
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testLegacyDSPSourceUsesCanonicalParamsAndStrictness]' started.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testLegacyDSPSourceUsesCanonicalParamsAndStrictness]' passed (0.717 seconds).
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testSourceParameterMergeContractAndRawLayout]' started.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testSourceParameterMergeContractAndRawLayout]' passed (1.140 seconds).
+Test Suite 'ResidualBoundaryTests' passed at 2026-12-19 01:10:18.904.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.864 (1.864) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-19 01:10:18.904.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 25.687 (25.689) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 01:10:18.904.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 25.687 (25.691) seconds
+LEGACY_SAVE_MATRIX 6/6 Save/reopen/snapshot/preset/undo/redo sourceHash=unchanged integrity=ok foreignKeys=0
+ROUTING_ZERO_COMMAND_ACK revision=1 database=unchanged history=empty
+ROUTING_RECOVERY kind=bus prefix=1 retryCommands=2 revision=4->6 snapshot/version/source/otherProject=unchanged integrity=ok db=/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-post-review-EAA6AAC4-B44B-4955-A0CC-6C5FE5BA4B95/studio.sqlite
+ROUTING_RECOVERY kind=edge prefix=1 retryCommands=2 revision=4->6 snapshot/version/source/otherProject=unchanged integrity=ok db=/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-post-review-99EA4674-E699-4D31-BDA1-27E20B87253A/studio.sqlite
+ROUTING_RECOVERY kind=track prefix=1 retryCommands=1 revision=4->5 snapshot/version/source/otherProject=unchanged integrity=ok db=/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-post-review-CD7686EF-6337-479F-AF2E-6AA41BDAA4C9/studio.sqlite
+LEGACY_SAVE_GUARDS malformed=26 locked=2 conflict=2 sourceOrCycle=6 allAtomic=true
+Test Suite 'Selected tests' started at 2026-12-19 01:10:19.010.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 01:10:19.011.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-19 01:10:19.011.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 01:10:19.011.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SnapshotDependencyTests started.
+◇ Test replacingReferenceAndRestoringHistoricalSuperset() started.
+◇ Test conservativeLinkClosure() started.
+◇ Test policyIsPreservedOnV1AndRestoredOnV2() started.
+✔ Test conservativeLinkClosure() passed after 0.001 seconds.
+✔ Test policyIsPreservedOnV1AndRestoredOnV2() passed after 0.908 seconds.
+✔ Test replacingReferenceAndRestoringHistoricalSuperset() passed after 1.981 seconds.
+✔ Suite SnapshotDependencyTests passed after 1.981 seconds.
+✔ Test run with 3 tests in 1 suite passed after 1.981 seconds.

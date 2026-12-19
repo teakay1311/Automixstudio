@@ -88,7 +88,7 @@ def detect_issues_and_plan(
         # 7. Low-end rumble on vocal/guitar/overhead
         low_e = sum(erb[:3]) / 3.0
         mid_e = sum(erb[8:16]) / 8.0
-        if role in ("lead_vocal", "backing_vocal", "guitar", "acoustic_guitar") and (low_e - mid_e) > 4.0:
+        if role in ("lead_vocal", "backing_vocal", "acoustic_guitar", "electric_guitar", "rhythm_guitar", "lead_guitar") and (low_e - mid_e) > 4.0:
             sev = ramp(low_e - mid_e, 4.0, 12.0)
             issues.append({"type": "low_end_rumble", "severity": sev, "evidence": {"lowMinusMidDB": round(low_e - mid_e, 2)}})
             if "parametric_eq" not in locked:

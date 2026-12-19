@@ -75,10 +75,11 @@ public struct LiveEQBandItem: Identifiable, Equatable, Sendable {
     public var gain: Double
     public var q: Double
     public var filterType: String
+    public var isEnabled: Bool
     public var locked: Bool
 
-    public init(id: String, frequency: Double, gain: Double, q: Double, filterType: String, locked: Bool = false) {
-        self.id = id; self.frequency = frequency; self.gain = gain; self.q = q; self.filterType = filterType; self.locked = locked
+    public init(id: String, frequency: Double, gain: Double, q: Double, filterType: String, locked: Bool = false, isEnabled: Bool = true) {
+        self.id = id; self.frequency = frequency; self.gain = gain; self.q = q; self.filterType = filterType; self.locked = locked; self.isEnabled = isEnabled
     }
 }
 
@@ -88,6 +89,8 @@ public struct LiveEffectItem: Identifiable, Equatable, Sendable {
     public let type: String
     public var mode: String
     public var params: [String: String]
+    public var nullParameterKeys: Set<String>
+    public var parameterReadError: String?
     public var bands: [LiveEQBandItem]
     public var nativeParameterNames: [String: String]
     public var nativeReadOnlyParameters: Set<String>
@@ -96,8 +99,10 @@ public struct LiveEffectItem: Identifiable, Equatable, Sendable {
     public var pluginRequired: Bool
 
     public init(id: String, targetId: String, type: String, mode: String, params: [String: String] = [:], bands: [LiveEQBandItem] = [],
-                nativeParameterNames: [String: String] = [:], nativeReadOnlyParameters: Set<String> = [], nativeParamLocks: Set<String> = [], pluginLocked: Bool = false, pluginRequired: Bool = false) {
+                nativeParameterNames: [String: String] = [:], nativeReadOnlyParameters: Set<String> = [], nativeParamLocks: Set<String> = [], pluginLocked: Bool = false, pluginRequired: Bool = false, nullParameterKeys: Set<String> = [], parameterReadError: String? = nil) {
         self.id = id; self.targetId = targetId; self.type = type; self.mode = mode; self.params = params; self.bands = bands
+        self.nullParameterKeys = nullParameterKeys
+        self.parameterReadError = parameterReadError
         self.nativeParameterNames = nativeParameterNames; self.nativeReadOnlyParameters = nativeReadOnlyParameters
         self.nativeParamLocks = nativeParamLocks; self.pluginLocked = pluginLocked; self.pluginRequired = pluginRequired
     }
@@ -312,7 +317,7 @@ public final class StudioUIState {
     public var pinnedArtboard: ArtboardID? = nil
     public var activeDialog: ArtboardID? = nil {
         didSet {
-            if oldValue != activeDialog && (oldValue == .a39_model_download || oldValue == .a45_model_remove) {
+            if oldValue != activeDialog && (oldValue == .a39_model_download || oldValue == .a45_model_remove || oldValue == .a63_license) {
                 selectedModelRow = nil
             }
         }
@@ -615,6 +620,9 @@ public final class StudioUIState {
     var cancelledExportOrigins: [String: StudioRoute] = [:]
     public var liveActiveJobID: String? = nil
     public var liveJobStageLabel: String = "Đang xử lý…"
+    public var liveJobProgressByID:[String:Double] = [:]
+    public var liveQueueNeedsReview=false
+    public var liveCodeLicenseSummary=""
     public var liveJobProgress: Double = 0.0
     public var liveDiagnosticsLog: String = ""
     public var liveMixPeaks: [Double] = []
@@ -676,6 +684,11 @@ public final class StudioUIState {
     public var pendingReplaceEffectID: String? = nil
     public private(set) var selectedModelRow: [String: String]?
     public var liveSelectedModelID: String? { selectedModelRow?["modelId"] }
+
+    public func openModelLicense(_ row:[String:String]?=nil) {
+        activeDialog = .a63_license
+        selectedModelRow=row
+    }
 
     public func openModelDialog(_ row: [String: String]? = nil, remove: Bool = false) {
         guard row == nil || !modelListRefreshFailed else { return }
@@ -964,7 +977,20 @@ public final class StudioUIState {
             let effType = (doc["type"] as? String) ?? (doc["effectType"] as? String) ?? ""
             let mode = (doc["mode"] as? String) ?? "manual"
             var flatParams: [String: String] = [:]
-            if let pObj = doc["params"] as? [String: Any] {
+            var nullParameterKeys = Set<String>()
+            var parameterReadError: String?
+            var parameters = doc["params"] as? [String: Any]
+            if ["offset_phase", "parallel_compression"].contains(effType) {
+                if doc["params"] != nil, parameters == nil { parameterReadError = "effect.invalidParameters" }
+                if let legacy = doc["paramsJson"], !(legacy is NSNull) {
+                    if let raw = legacy as? String,
+                       let decoded = try? JSONSerialization.jsonObject(with: Data(raw.utf8), options: .fragmentsAllowed),
+                       let values = decoded as? [String: Any] {
+                        parameters = (parameters ?? [:]).merging(values) { current, _ in current }
+                    } else { parameterReadError = "effect.invalidParameters" }
+                }
+            }
+            if let pObj = parameters {
                 for (k, v) in pObj where k != "bands" {
                     if let num = v as? NSNumber, CFGetTypeID(num) == CFBooleanGetTypeID() {
                         flatParams[k] = num.boolValue ? "true" : "false"
@@ -974,6 +1000,7 @@ public final class StudioUIState {
                         flatParams[k] = s
                     } else if v is NSNull {
                         flatParams[k] = "null"
+                        nullParameterKeys.insert(k)
                     } else if JSONSerialization.isValidJSONObject(v), let data = try? JSONSerialization.data(withJSONObject:v,options:.sortedKeys), let json = String(data:data,encoding:.utf8) {
                         flatParams[k] = json
                     }
@@ -990,7 +1017,8 @@ public final class StudioUIState {
                     gain: (bp["parametric_eq.gain"] as? Double) ?? 0.0,
                     q: (bp["parametric_eq.q"] as? Double) ?? 1.2,
                     filterType: (bp["parametric_eq.filterType"] as? String) ?? "bell",
-                    locked: (b["locked"] as? Bool) == true
+                    locked: (b["locked"] as? Bool) == true,
+                    isEnabled: (bp["parametric_eq.bandEnabled"] as? Bool) ?? true
                 ))
             }
             let pinRow = (graph["plugin_effect_pins"] ?? []).first { $0["effect_id"] as? String == eid }
@@ -1012,7 +1040,7 @@ public final class StudioUIState {
             let mergedLocks = Set((pin["nativeParamLocks"] as? [String] ?? []) + (doc["paramLocks"] as? [String] ?? []) + (doc["locks"] as? [String:Bool] ?? [:]).filter { $0.value }.map(\.key))
             return LiveEffectItem(id: eid, targetId: target, type: effType, mode: mode, params: flatParams, bands: parsedBands,
                 nativeParameterNames: nativeNames, nativeReadOnlyParameters: nativeReadOnly,
-                nativeParamLocks: mergedLocks, pluginLocked: pin["locked"] as? Bool == true || doc["locked"] as? Bool == true, pluginRequired: pin["required"] as? Bool == true)
+                nativeParamLocks: mergedLocks, pluginLocked: pin["locked"] as? Bool == true || doc["locked"] as? Bool == true, pluginRequired: pin["required"] as? Bool == true, nullParameterKeys: nullParameterKeys, parameterReadError: parameterReadError)
         }
         trackMuteStates = Dictionary(uniqueKeysWithValues: tracks.map { ($0.id, $0.muted) })
         let trackIDs = Set(tracks.map(\.id))

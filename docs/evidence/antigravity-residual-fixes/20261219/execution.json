@@ -1,0 +1,132 @@
+{
+  "environment": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "swift_test_env": {
+      "AUTOMIX_QA_ROOT": "/private/tmp/automix-residuals-20261218/qa",
+      "CLANG_MODULE_CACHE_PATH": "/private/tmp/automix-residuals-20261218/clang-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/private/tmp/automix-residuals-20261218/swift-cache"
+    },
+    "native_test_execution": "outside sandbox after restricted native-audio process abort; isolated QA root throughout"
+  },
+  "commands": [
+    {
+      "argv": [
+        "AudioEngine/.venv/bin/python",
+        "-m",
+        "pytest",
+        "AudioEngine/tests/test_residual_boundaries.py",
+        "-q"
+      ],
+      "log": "python-red.log",
+      "exit_code": 1,
+      "stage": "before-fix",
+      "result": "8 failed, 7 passed",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio"
+    },
+    {
+      "argv": [
+        "AudioEngine/.venv/bin/python",
+        "-m",
+        "pytest",
+        "AudioEngine/tests/test_residual_boundaries.py",
+        "AudioEngine/tests/test_followup_612.py",
+        "AudioEngine/tests/test_f1f4_regressions.py",
+        "AudioEngine/tests/test_preview_region.py",
+        "AudioEngine/tests/test_snapshot_graph.py",
+        "-q"
+      ],
+      "log": "python-focused.log",
+      "exit_code": 0,
+      "result": "190 passed",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio"
+    },
+    {
+      "argv": [
+        "AudioEngine/.venv/bin/python",
+        "-m",
+        "pytest",
+        "AudioEngine/tests/test_residual_boundaries.py",
+        "-q"
+      ],
+      "log": "python-boundaries-green.log",
+      "exit_code": 0,
+      "result": "18 passed, including 3 additional valid-PCM cases",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio"
+    },
+    {
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/automix-residuals-20261218/spm-cache",
+        "--filter",
+        "ResidualBoundaryTests|CacheCleanupRegressionTests|ResidualWorkflowTests|TimelineSelectionTests|QueueAddCompletionTests|testSourceNullEditor|testPresetRemapsDSPSource|testStringRegionsSave|testRegionKindsKeep|testAutomaticEviction|PlaybackLoudnessPairTests|RoleConfirmationTests|RoleConfirmationFIFOTests|testNewErrorsAndScopedLiveLabels"
+      ],
+      "log": "swift-focused.log",
+      "exit_code": 1,
+      "result": "fixture used paramsJson instead of IPC params; fixed and rerun separately",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/AudioStudioUI"
+    },
+    {
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/automix-residuals-20261218/spm-cache",
+        "--filter",
+        "testSourceNullEditor"
+      ],
+      "log": "swift-roundtrip.log",
+      "exit_code": 0,
+      "result": "round-trip passed after fixture correction",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/AudioStudioUI"
+    },
+    {
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/automix-residuals-20261218/spm-cache",
+        "--filter",
+        "ResidualRenderSmokeTests|LiveModelDialogRegressionTests"
+      ],
+      "log": "swift-ui-smoke.log",
+      "exit_code": 1,
+      "result": "missing None translation and obsolete non-model Cancel expectation; corrected",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/AudioStudioUI"
+    },
+    {
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/automix-residuals-20261218/spm-cache",
+        "--filter",
+        "testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs|testR1Bypass"
+      ],
+      "log": "swift-job-policy.log",
+      "exit_code": 0,
+      "result": "4 passed",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/AudioStudioUI"
+    },
+    {
+      "argv": [
+        "swift",
+        "test",
+        "--disable-sandbox",
+        "--cache-path",
+        "/private/tmp/automix-residuals-20261218/spm-cache",
+        "--filter",
+        "ResidualRenderSmokeTests|LiveModelDialogRegressionTests|ResidualWorkflowTests|testSourceNullEditor|testNewErrorsAndScopedLiveLabels"
+      ],
+      "log": "swift-ui-final.log",
+      "exit_code": 0,
+      "result": "all selected passed, final smoke passed",
+      "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio/AudioStudioUI"
+    }
+  ]
+}

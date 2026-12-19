@@ -85,6 +85,29 @@ def _temporary_output(parent: str, suffix: str = ""):
             os.close(fd)
 
 
+
+def write_processed_wav(pcm: np.ndarray, sr: int, destination: str, sources: list[str]) -> None:
+    """Shared mix/master publication; never publishes invalid or aliased source bytes."""
+    if pcm.ndim != 2 or not pcm.size or not np.isfinite(pcm).all():
+        raise ValueError("processing.nonfiniteOutput")
+    _protect_sources(destination, sources)
+    parent = os.path.dirname(os.path.abspath(destination))
+    os.makedirs(parent, exist_ok=True)
+    with _temporary_output(parent, ".wav") as temp:
+        sf.write(temp, pcm.T, sr, format="WAV", subtype="FLOAT")
+        written = sf.info(temp)
+        if (written.frames, written.channels, written.samplerate) != (pcm.shape[1], pcm.shape[0], sr):
+            raise ValueError("processing.invalidOutput")
+        _fsync_file(temp)
+        _protect_sources(destination, sources)
+        os.replace(temp, destination)
+        fd = os.open(parent, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
 def export_audio(
     pcm: np.ndarray,
     src_sr: int,

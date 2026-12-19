@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "findingsFixed": [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+  ],
+  "python": {
+    "passed": 1221,
+    "skipped": 0,
+    "includesNative": 23,
+    "newRegressionCases": 26
+  },
+  "swift": {
+    "xctest": 327,
+    "swiftTesting": 47,
+    "total": 374,
+    "failures": 0
+  },
+  "m7": "Actual App Sandbox, NSOpenPanel and NSSavePanel; bookmark stale refreshed after restart; source/export file hashes preserved.",
+  "qaPackage": "/private/tmp/automix-f1f4-20261218/AutoMixStudio QA.app",
+  "matchedRuntimeSourceFiles": 216,
+  "dspRevision": 3,
+  "scope": {
+    "modifiedExisting": 11,
+    "newRegressionFiles": 1,
+    "otherBaselineFilesPreserved": 1000
+  },
+  "environment": {
+    "macOS": "27.3",
+    "architecture": "arm64"
+  },
+  "committed": false,
+  "released": false
+}

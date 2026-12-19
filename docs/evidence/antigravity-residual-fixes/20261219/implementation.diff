@@ -1,0 +1,1167 @@
+--- baseline/AudioEngine/pitch_time.py
++++ AudioEngine/pitch_time.py
+@@ -16,18 +16,23 @@
+ 
+ def backend_path():
+     for path in [ROOT/'NativeWorkers/build_pitch_time/bin',ROOT/'PitchTime/bin',ROOT.parent/'PitchTime/bin',ROOT/'Runtime/PitchTime/bin']:
+-        if (path/'backend.json').is_file() and (path/'rubberband').is_file():return path
++        if (path/'backend.json').is_file():return path
+     raise ValueError('processing.pitchBackendUnavailable')
+ 
+ 
+ def backend_stamp():
+     path=backend_path()
+-    info=json.loads((path/'backend.json').read_text())
+-    if info.get('version')!=VERSION or info.get('dspRevision')!=4:
+-        raise ValueError('processing.pitchBackendMismatch')
+-    for filename,key in [('rubberband','binarySHA256'),('libsndfile.1.dylib','librarySHA256')]:
+-        if hashlib.sha256((path/filename).read_bytes()).hexdigest()!=info.get(key):
++    try:
++        info=json.loads((path/'backend.json').read_text())
++        if not isinstance(info,dict) or not isinstance(info.get('id'),str) or not info['id']:
+             raise ValueError('processing.pitchBackendMismatch')
++        if info.get('version')!=VERSION or info.get('dspRevision')!=4:
++            raise ValueError('processing.pitchBackendMismatch')
++        for filename,key in [('rubberband','binarySHA256'),('libsndfile.1.dylib','librarySHA256')]:
++            if hashlib.sha256((path/filename).read_bytes()).hexdigest()!=info.get(key):
++                raise ValueError('processing.pitchBackendMismatch')
++    except (OSError,UnicodeError,json.JSONDecodeError) as error:
++        raise ValueError('processing.pitchBackendMismatch') from error
+     return {key:info[key] for key in ['id','version','dspRevision','binarySHA256','librarySHA256']}
+ 
+ 
+--- baseline/AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift
++++ AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift
+@@ -1,4 +1,32 @@
+ import Foundation
++
++/// Source identity stays independent of translated labels and unsaved control values.
++public enum EffectSourceSelection: Equatable, Sendable {
++    case none
++    case node(String)
++
++    public init(effect: LiveEffectItem?, parameter: String) {
++        if let effect, !effect.nullParameterKeys.contains(parameter), let id = effect.params[parameter] {
++            self = .node(id)
++        } else { self = .none }
++    }
++
++    public var foundation: Any {
++        switch self { case .none: return NSNull(); case .node(let id): return id }
++    }
++
++    public func label(nodes: [(String, String)], none: String) -> String {
++        switch self {
++        case .none: return none
++        case .node(let id): return nodes.first(where: { $0.0 == id }).map { "\($0.1) [\(id)]" } ?? id
++        }
++    }
++
++    public static func chosen(_ label: String, nodes: [(String, String)], none: String) -> Self? {
++        if label == none { return .some(.none) }
++        return nodes.first(where: { "\($0.1) [\($0.0)]" == label }).map { .node($0.0) }
++    }
++}
+ 
+ extension StudioUIState {
+     public var liveProjectDurationSec: Double {
+--- baseline/AudioEngine/graph.py
++++ AudioEngine/graph.py
+@@ -590,7 +590,7 @@
+         source=effect.get("params",{}).get(effect["type"]+".source")
+         if source is None:continue
+         target=next((n["id"] for n in tracks+buses if effect["id"] in n["effectIds"]),None)
+-        if source not in nodes or target is None or source==target:raise ValueError("effect.sourceUnavailable")
++        if not isinstance(source,str) or source not in nodes or target is None or source==target:raise ValueError("effect.sourceUnavailable")
+         dag.add_edge(source,target)
+     roots = [bus["id"] for bus in buses if bus["id"] not in outgoing_audio and bus["type"] == "master"]
+     if not roots:
+--- baseline/AudioEngine/mixer.py
++++ AudioEngine/mixer.py
+@@ -750,7 +750,7 @@
+ ) -> dict[str, Any]:
+     """Mix multitrack stems with canonical DSP keys, restorative decision plan, masking cuts, PDC & bounded optimizer."""
+     if not tracks:
+-        raise ValueError("No tracks to mix")
++        raise ValueError("mix.noAudioInRegion")
+ 
+     expected_frames = max(int(np.asarray(tr["pcm"]).shape[-1]) + int(tr.get("offsetFrames", 0)) for tr in tracks)
+     if expected_frames <= 0:
+--- baseline/AudioEngine/snapshot_renderer.py
++++ AudioEngine/snapshot_renderer.py
+@@ -79,8 +79,6 @@
+                 return True
+             if node["type"] in ("delay", "reverb") and (
+                     params.get(node["type"] + ".dryWet", 20) or effect_id in automated):
+-                return True
+-            if node["type"] == "offset_phase" and params.get("offset_phase.offsetFrames", 0):
+                 return True
+             if node["type"] == "timing" and "assetId" in target:
+                 permissions = _track_permissions_from_intent(
+--- baseline/AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
++++ AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
+@@ -415,20 +415,27 @@
+         }
+     }
+ 
+-    private func handleTimelineEdit(_ command: String, payload: [String: String], state: StudioUIState) -> Bool {
++    func handleTimelineEdit(_ command: String, payload: [String: String], state: StudioUIState) -> Bool {
+         guard command == "timeline.setSelection" || command == "timeline.clearSelection" else { return false }
+         var range: ClosedRange<Int64>?
+         if command == "timeline.setSelection" {
+-            let sr = Double(max(1, state.liveProjectSampleRate))
+-            guard let s = payload["startSec"].flatMap(Double.init) ?? state.liveSelectionStartSec,
+-                  let e = payload["endSec"].flatMap(Double.init) ?? state.liveSelectionEndSec,
++            let sr = Double(state.liveProjectSampleRate)
++            // Preserve a present-but-invalid value; flatMap would silently reuse old bounds.
++            let start = payload["startSec"].map(Double.init) ?? state.liveSelectionStartSec
++            let finish = payload["endSec"].map(Double.init) ?? state.liveSelectionEndSec
++            guard sr > 0, let s = start, let e = finish,
+                   let first = Int64(exactly: (s * sr).rounded()), first >= 0,
+-                  let end = Int64(exactly: (e * sr).rounded()), end > first else { return true }
++                  let end = Int64(exactly: (e * sr).rounded()), end > first else {
++                state.showError("playback.emptySelection"); return true
++            }
++            guard player != nil else { state.showError("playback.playFailed"); return true }
+             range = first...end
+         }
+         previewToken = UUID()
+         if player?.exitPreview() != nil { syncPlayback(state) }
+         player?.setSelectionLoop(range)
++        state.liveSelectionStartSec = range.map { Double($0.lowerBound) / Double(state.liveProjectSampleRate) }
++        state.liveSelectionEndSec = range.map { Double($0.upperBound) / Double(state.liveProjectSampleRate) }
+         return true
+     }
+ 
+@@ -3047,10 +3054,12 @@
+ #if DEBUG
+ // Internal dependency injection for controller regressions; absent from release builds.
+ extension StudioBackendController {
++    var previewTokenForTesting: UUID { previewToken }
+     func configureForTesting(router: IPCCommandRouter, db: DatabaseStore? = nil, projectID: String, revision: Int,
+-                             processingCoordinator: ProcessingExportCoordinator? = nil) {
++                             processingCoordinator: ProcessingExportCoordinator? = nil, player: AudioPlayerService? = nil) {
+         self.router = router; self.db = db
+         self.processingCoordinator = processingCoordinator
++        self.player = player
+         activeProjectId = projectID; activeProjectRevision = revision
+         projectSelectionToken = UUID()
+     }
+--- baseline/AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
++++ AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
+@@ -131,6 +131,9 @@
+     private var currentFrameOffset: AVAudioFramePosition = 0
+     private var meterTapInstalled = false
+     private var selectionRange: ClosedRange<AVAudioFramePosition>?
++    #if DEBUG
++    package var timelineLoopForTesting: ClosedRange<Int64>? { selectionRange }
++    #endif
+     private var requestedSelection: PlaybackSelection?
+     private var finishExistingLoop = false
+     private struct Preview {
+--- baseline/AudioStudioUI/Sources/StudioBackend/Core/RoutingGraph.swift
++++ AudioStudioUI/Sources/StudioBackend/Core/RoutingGraph.swift
+@@ -75,7 +75,8 @@
+                     guard let start=region["startFrame"]?.number,let end=region["endFrame"]?.number,start>=offset,end<=offset+length else { throw DatabaseError.invalidMutation("effect.regionOutsideTrack") }
+                 }
+             }
+-            guard d["mode"] != .string("off"),["offset_phase","parallel_compression"].contains(type),let source=d["params"]?[type+".source"]?.string else { continue }
++            guard d["mode"] != .string("off"),["offset_phase","parallel_compression"].contains(type) else { continue }
++            guard let source=try NativeEffectState.read(d,repoRoot:repoRoot)["params"]?[type+".source"]?.string else { continue }
+             let target:String?
+             if case .text(let value)=row["target_track_id"] { target=value }
+             else if case .text(let value)=row["target_bus_id"] { target=value }
+--- baseline/AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift
++++ AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift
+@@ -34,12 +34,22 @@
+ extension RuntimeLocator {
+     public static func processingBackend(repoRoot:URL) throws -> JSONValue {
+         let candidates=[Bundle.main.resourceURL?.appendingPathComponent("Runtime/PitchTime/bin"),repoRoot.appendingPathComponent("NativeWorkers/build_pitch_time/bin")].compactMap { $0 }
++        return try processingBackend(candidates: candidates)
++    }
++
++    static func processingBackend(candidates:[URL]) throws -> JSONValue {
+         for root in candidates where FileManager.default.fileExists(atPath:root.appendingPathComponent("backend.json").path) {
+-            let value=try JSONValue.decode(Data(contentsOf:root.appendingPathComponent("backend.json")))
+-            guard value["version"] == .string("4.0.0+automix.1"),value["dspRevision"] == .integer(4),
++            do {
++                let value=try JSONValue.decode(Data(contentsOf:root.appendingPathComponent("backend.json")))
++                guard let id=value["id"]?.string,!id.isEmpty,
++                  value["version"] == .string("4.0.0+automix.1"),value["dspRevision"] == .integer(4),
+                   value["binarySHA256"]?.string == (try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("rubberband"))),
+                   value["librarySHA256"]?.string == (try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("libsndfile.1.dylib"))) else { throw DatabaseError.invalidMutation("processing.pitchBackendMismatch") }
+-            return .object((value.object ?? [:]).filter { ["id","version","dspRevision","binarySHA256","librarySHA256"].contains($0.key) })
++                return .object((value.object ?? [:]).filter { ["id","version","dspRevision","binarySHA256","librarySHA256"].contains($0.key) })
++            } catch {
++                // File/JSON failures at this pinned-backend boundary are all mismatches.
++                throw DatabaseError.invalidMutation("processing.pitchBackendMismatch")
++            }
+         }
+         throw DatabaseError.invalidMutation("processing.pitchBackendUnavailable")
+     }
+--- baseline/AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift
++++ AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift
+@@ -115,8 +115,9 @@
+                 guard case .text(let id) = row[0], onlyArtifactIDs == nil || onlyArtifactIDs!.contains(id), case .text(let relative) = row[1], let url = scoped(relative), !sources.contains(url.path) else { continue }
+                 let owned = try file(relative)
+                 try execute("DELETE FROM cache_entries WHERE artifact_id=?",params:[.text(id)])
+-                count += changesCount()
++                let cacheRows = changesCount()
+                 try execute("DELETE FROM artifacts WHERE id=?",params:[.text(id)])
++                if changesCount() > 0 { count += max(1, cacheRows) }
+                 // A newly selected artifact supersedes an older pending generation at this path.
+                 pending.removeAll { $0.relativePath == relative }
+                 if let owned { pending.append(owned) }
+--- baseline/AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
++++ AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
+@@ -43,6 +43,130 @@
+ 
+ public enum StudioStrings {
+     private static let enMap: [String: String] = [
++        "Không có": "None",
++        "Tác vụ đang được giữ an toàn. Tiếp tục sẽ chạy lại từ đầu bằng DSP hiện tại.": "This job is safely held. Resume will restart it with the current DSP.",
++        "Chưa có thông tin giấy phép.": "No license information yet.",
++        "Sắp xếp": "Reorder",
++        "Thông số track": "Track parameters",
++        "Vai trò: %@ · Gain: %@ · Vấn đề: %@": "Role: %@ · Gain: %@ · Issues: %@",
++        "Chọn nhóm hiệu ứng để mở bảng điều khiển riêng.": "Select an effect group to open its controls.",
++        "Kiểm tra an toàn đầu ra luôn bật": "Output safety checks always enabled",
++        "Bù loudness khi nghe A/B": "Match loudness during A/B playback",
++        "Đồng bộ vị trí track": "Align track positions",
++        "Giữ khoảng lặng đầu file; chỉ chỉnh offset nếu có căn cứ.": "Keep leading silence; adjust the offset only when justified.",
++        "Giữ nguyên": "Keep unchanged",
++        "Nguồn thời gian": "Timing source",
++        "Không thể xuất file": "Unable to export",
++        "Kiểm tra quyền ghi và dung lượng trống. Project và file nguồn vẫn an toàn.": "Check write permissions and free space. The project and source files are safe.",
++        "Chọn thư mục khác": "Choose another folder",
++        "Bản master": "Master",
++        "Tải model AI": "Download AI model",
++        "Model sẽ được xác minh tương thích và kiểm tra tính toàn vẹn sau khi tải.": "The model will be checked for compatibility and integrity after download.",
++        "Dung lượng trọng số": "Weight size",
++        "Thiết bị": "Device",
++        "Giấy phép": "License",
++        "Model chưa tương thích": "Model is incompatible",
++        "Phiên bản macOS hoặc runtime hiện tại chưa đáp ứng yêu cầu model.": "The current macOS or runtime version does not meet the model requirements.",
++        "Dùng phương án nhẹ": "Use a lighter alternative",
++        "Phương án thay thế": "Alternative",
++        "Tải hoặc xác minh thất bại": "Download or verification failed",
++        "Không kích hoạt model chưa kiểm tra checksum hoặc inference thành công.": "Do not activate a model until checksum verification and inference succeed.",
++        "Dữ liệu tạm": "Temporary data",
++        "Thông tin model": "Model information",
++        "Chỉ cài đặt checkpoint và runtime đã kiểm tra tương thích.": "Install only checkpoints and runtimes verified for compatibility.",
++        "Kiểm tra model": "Check model",
++        "Nguồn & checksum": "Source & checksum",
++        "Cập nhật model": "Update model",
++        "Phiên bản cũ vẫn được giữ nếu bản mới không vượt kiểm tra inference.": "The previous version is retained if the new version fails inference validation.",
++        "Cập nhật": "Update",
++        "Để sau": "Later",
++        "Phiên bản mới": "New version",
++        "Dự án cũ": "Existing projects",
++        "Gỡ cài đặt model?": "Uninstall model?",
++        "Không xóa dự án hay file đã xuất. Có thể tải lại khi cần.": "Projects and exported files are preserved. You can download the model again.",
++        "Gỡ model": "Uninstall model",
++        "Dung lượng giải phóng": "Space to free",
++        "Không đủ dung lượng trống": "Not enough free space",
++        "Cần thêm dung lượng cho cache và kết quả trung gian. Không tự xóa file nguồn.": "More space is needed for cache and intermediate results. Source files will not be deleted automatically.",
++        "Quản lý lưu trữ": "Manage storage",
++        "Dung lượng cần": "Space needed",
++        "Giải pháp": "Solution",
++        "Kết quả chưa đạt kiểm tra": "Result failed validation",
++        "Phát hiện True Peak vượt mục tiêu. Bản hợp lệ trước đó được bảo toàn.": "True Peak exceeds the target. The previous valid version is preserved.",
++        "Dùng bản hợp lệ": "Use valid version",
++        "Không có cải thiện rõ ràng": "No clear improvement",
++        "Bản xử lý chưa cho thấy lợi ích đáng tin cậy. Ưu tiên giữ bản gốc hoặc bản mix nhẹ hơn.": "Processing has not shown a reliable improvement. Keep the original or a lighter mix.",
++        "Giữ bản gốc": "Keep original",
++        "Đánh giá": "Assessment",
++        "Nguồn": "Source",
++        "Khôi phục dự án": "Recover project",
++        "Tìm thấy checkpoint hợp lệ từ phiên làm việc trước.": "A valid checkpoint from the previous session was found.",
++        "Mở bản đã lưu": "Open saved version",
++        "File nguồn": "Source file",
++        "Không tìm thấy file nguồn": "Source file not found",
++        "Chọn lại vị trí file hoặc mở project ở chế độ chỉ xem.": "Locate the file again or open the project as read-only.",
++        "Định vị file": "Locate file",
++        "Chỉ xem": "Read-only",
++        "File thiếu": "Missing file",
++        "Vị trí cũ": "Previous location",
++        "File không thể đọc": "Cannot read file",
++        "File bị lỗi hoặc định dạng không được hỗ trợ. Các file hợp lệ khác vẫn được giữ.": "The file is damaged or unsupported. Other valid files are preserved.",
++        "Chọn file khác": "Choose another file",
++        "Xóa dự án?": "Delete project?",
++        "Chỉ xóa dữ liệu project đã chọn. File âm thanh gốc nằm ngoài project không bị xóa.": "Only the selected project data is deleted. Original audio files outside the project are preserved.",
++        "File gốc": "Original files",
++        "Tên mới được cập nhật trong lịch sử và thư mục quản lý.": "The new name is updated in the history and managed folder.",
++        "Lưu tên": "Save name",
++        "Tên dự án": "Project name",
++        "Dọn bộ nhớ đệm": "Clear cache",
++        "Chỉ xóa dữ liệu trung gian có thể tạo lại. Không xóa model, nguồn hoặc bản master.": "Only recreatable intermediate data is removed. Models, sources and masters are preserved.",
++        "Dữ liệu đang dùng": "Data in use",
++        "Xác nhận yêu cầu tinh chỉnh": "Confirm refinement request",
++        "Hệ thống chỉ thực hiện những mục tiêu đã nhận diện được.": "Only recognized goals will be applied.",
++        "Áp dụng & nghe thử": "Apply & preview",
++        "Yêu cầu": "Request",
++        "Kế hoạch": "Plan",
++        "Chưa hiểu yêu cầu": "Request not understood",
++        "Hãy mô tả độ rõ, bass, âm lượng, độ chói, stereo hoặc độ động.": "Describe clarity, bass, loudness, brightness, stereo or dynamics.",
++        "Sửa yêu cầu": "Edit request",
++        "Không thay đổi": "No changes",
++        "Thêm vào hàng đợi": "Add to queue",
++        "Các project được xử lý tuần tự theo cấu hình đã chọn.": "Projects are processed sequentially with the selected settings.",
++        "Thêm hàng đợi": "Add to queue",
++        "Xuất tự động": "Automatic export",
++        "Không thể đạt loudness an toàn": "Cannot reach loudness safely",
++        "Mục tiêu hiện tại cần limiting quá mạnh. Nên giảm mức âm lượng mục tiêu.": "The current target requires excessive limiting. Reduce the target loudness.",
++        "Dùng mức an toàn": "Use safe level",
++        "Tự chỉnh": "Adjust manually",
++        "Mục tiêu": "Target",
++        "Đề xuất": "Suggestion",
++        "Giấy phép model": "Model licenses",
++        "Kiểm tra giấy phép mã nguồn và checkpoint riêng. Model chưa xác minh không được phân phối tự động.": "Check source-code and checkpoint licenses separately. Unverified models are not distributed automatically.",
++        "Đã hiểu": "Understood",
++        "Mã nguồn": "Source code",
++        "Thiết lập lần đầu": "Initial setup",
++        "Ứng dụng chạy local. Có thể bắt đầu bằng DSP và tải model khi cần.": "The app runs locally. Start with DSP and download models when needed.",
++        "Tải bộ khuyến nghị": "Download recommended pack",
++        "Bắt đầu với DSP": "Start with DSP",
++        "Không thể nghe thử": "Unable to preview",
++        "Kiểm tra thiết bị âm thanh. Kết quả xử lý vẫn được lưu.": "Check the audio device. Processing results remain saved.",
++        "Chọn thiết bị": "Choose device",
++        "Tình trạng": "Status",
++        "Không có kết nối mạng": "No network connection",
++        "Mixing và mastering local vẫn hoạt động. Tải model cần mạng.": "Local mixing and mastering still work. Model downloads require a connection.",
++        "Tiếp tục offline": "Continue offline",
++        "Model thiếu": "Missing model",
++        "Thử lại tác vụ": "Retry job",
++        "Chọn cấu hình nhẹ hơn hoặc tiếp tục từ checkpoint hợp lệ.": "Choose lighter settings or resume from a valid checkpoint.",
++        "Khôi phục thông số hiệu ứng?": "Reset effect parameters?",
++        "Các thay đổi thủ công của hiệu ứng này sẽ được bỏ. Có thể hoàn tác.": "Manual changes to this effect will be discarded. You can undo this.",
++        "Hiệu ứng": "Effect",
++        "Thông số đang được khóa": "Parameters are locked",
++        "Tự động mixing không ghi đè các tham số đã khóa.": "Automatic mixing does not overwrite locked parameters.",
++        "Giữ khóa": "Keep locked",
++        "Mở khóa": "Unlock",
++        "Thông số": "Parameters",
++        "Giá trị": "Value",
+         "Không đọc được thiết lập ứng dụng; dữ liệu dự án được giữ nguyên.": "Could not read application settings; project data was preserved.",
+         "Đã đổi tên dự án.": "Project renamed.",
+         "Đã xóa dự án.": "Project deleted.",
+--- baseline/AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
++++ AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
+@@ -89,6 +89,7 @@
+     public let type: String
+     public var mode: String
+     public var params: [String: String]
++    public var nullParameterKeys: Set<String>
+     public var bands: [LiveEQBandItem]
+     public var nativeParameterNames: [String: String]
+     public var nativeReadOnlyParameters: Set<String>
+@@ -97,8 +98,9 @@
+     public var pluginRequired: Bool
+ 
+     public init(id: String, targetId: String, type: String, mode: String, params: [String: String] = [:], bands: [LiveEQBandItem] = [],
+-                nativeParameterNames: [String: String] = [:], nativeReadOnlyParameters: Set<String> = [], nativeParamLocks: Set<String> = [], pluginLocked: Bool = false, pluginRequired: Bool = false) {
++                nativeParameterNames: [String: String] = [:], nativeReadOnlyParameters: Set<String> = [], nativeParamLocks: Set<String> = [], pluginLocked: Bool = false, pluginRequired: Bool = false, nullParameterKeys: Set<String> = []) {
+         self.id = id; self.targetId = targetId; self.type = type; self.mode = mode; self.params = params; self.bands = bands
++        self.nullParameterKeys = nullParameterKeys
+         self.nativeParameterNames = nativeParameterNames; self.nativeReadOnlyParameters = nativeReadOnlyParameters
+         self.nativeParamLocks = nativeParamLocks; self.pluginLocked = pluginLocked; self.pluginRequired = pluginRequired
+     }
+@@ -973,6 +975,7 @@
+             let effType = (doc["type"] as? String) ?? (doc["effectType"] as? String) ?? ""
+             let mode = (doc["mode"] as? String) ?? "manual"
+             var flatParams: [String: String] = [:]
++            var nullParameterKeys = Set<String>()
+             if let pObj = doc["params"] as? [String: Any] {
+                 for (k, v) in pObj where k != "bands" {
+                     if let num = v as? NSNumber, CFGetTypeID(num) == CFBooleanGetTypeID() {
+@@ -983,6 +986,7 @@
+                         flatParams[k] = s
+                     } else if v is NSNull {
+                         flatParams[k] = "null"
++                        nullParameterKeys.insert(k)
+                     } else if JSONSerialization.isValidJSONObject(v), let data = try? JSONSerialization.data(withJSONObject:v,options:.sortedKeys), let json = String(data:data,encoding:.utf8) {
+                         flatParams[k] = json
+                     }
+@@ -1022,7 +1026,7 @@
+             let mergedLocks = Set((pin["nativeParamLocks"] as? [String] ?? []) + (doc["paramLocks"] as? [String] ?? []) + (doc["locks"] as? [String:Bool] ?? [:]).filter { $0.value }.map(\.key))
+             return LiveEffectItem(id: eid, targetId: target, type: effType, mode: mode, params: flatParams, bands: parsedBands,
+                 nativeParameterNames: nativeNames, nativeReadOnlyParameters: nativeReadOnly,
+-                nativeParamLocks: mergedLocks, pluginLocked: pin["locked"] as? Bool == true || doc["locked"] as? Bool == true, pluginRequired: pin["required"] as? Bool == true)
++                nativeParamLocks: mergedLocks, pluginLocked: pin["locked"] as? Bool == true || doc["locked"] as? Bool == true, pluginRequired: pin["required"] as? Bool == true, nullParameterKeys: nullParameterKeys)
+         }
+         trackMuteStates = Dictionary(uniqueKeysWithValues: tracks.map { ($0.id, $0.muted) })
+         let trackIDs = Set(tracks.map(\.id))
+--- baseline/AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift
++++ AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift
+@@ -63,16 +63,16 @@
+                         }
+                     }
+                     Spacer()
+-                    let totalDuration = max(1.0, state.liveTracks.isEmpty ? 240.0 : state.liveProjectDurationSec)
+                     StudioButton("Vùng chọn", kind: (!StudioRenderEnvironment.isSnapshotMode && selectionEnabled && state.liveSelectionStartSec != nil) ? .primary : .secondary, width: 113, height: 32) {
+                         if StudioRenderEnvironment.isSnapshotMode {
+                             state.dispatchMockAction("timeline.selection", message: "Chế độ vùng chọn")
+                         } else {
+                             if selectionEnabled {
+                                 state.dispatchAction("timeline.clearSelection")
+-                            } else if totalDuration>0 {
+-                                let start=min(totalDuration*0.2,max(0,totalDuration-1.0/Double(state.liveProjectSampleRate)))
+-                                let end=min(totalDuration,start+min(15,totalDuration*0.25))
++                            } else if state.liveProjectDurationSec > 0, state.liveProjectSampleRate > 0 {
++                                let duration = state.liveProjectDurationSec
++                                let start=min(duration*0.2,max(0,duration-1.0/Double(state.liveProjectSampleRate)))
++                                let end=min(duration,start+min(15,duration*0.25))
+                                 state.dispatchAction("timeline.setSelection",payload:["startSec":String(start),"endSec":String(end)])
+                             }
+                         }
+@@ -214,9 +214,7 @@
+                                 state.toastMessage = StudioStrings.localizeError("playback.emptySelection", language: state.language)
+                                 return
+                             }
+-                            state.liveSelectionStartSec = Double(first) / rate
+-                            state.liveSelectionEndSec = Double(end) / rate
+-                            state.dispatchAction("timeline.setSelection")
++                            state.dispatchAction("timeline.setSelection",payload:["startSec":String(Double(first)/rate),"endSec":String(Double(end)/rate)])
+                         }
+                     }
+                     StudioButton("Xóa vùng chọn", kind: .secondary, width: 170, height: 36) {
+@@ -224,8 +222,6 @@
+                             state.dispatchMockAction("timeline.clearSelection", message: "Đã xóa vùng chọn")
+                         } else {
+ 
+-                            state.liveSelectionStartSec = nil
+-                            state.liveSelectionEndSec = nil
+                             state.dispatchAction("timeline.clearSelection")
+                         }
+                     }
+--- baseline/AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift
++++ AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift
+@@ -29,7 +29,7 @@
+         let trackTitle = activeTrack?.name ?? "Lead Vocal"
+         let subtitleText = StudioRenderEnvironment.isSnapshotMode
+             ? "Beat + Vocal · 2 track · 48 kHz · Đã lưu"
+-            : "\(trackTitle) · \(state.roleTitle(activeTrack?.role ?? "other")) · \((activeTrack?.sampleRate ?? state.liveProjectSampleRate) / 1000) kHz · Đã lưu"
++            : "\(trackTitle) · \(state.roleTitle(activeTrack?.role ?? "other")) · \((activeTrack?.sampleRate ?? state.liveProjectSampleRate) / 1000) kHz · \(state.t("Đã lưu"))"
+         StudioShellView(
+             title: state.selectedProjectName,
+             subtitle: subtitleText,
+@@ -46,10 +46,10 @@
+             VStack(alignment: .leading, spacing: 14) {
+                 HStack {
+                     VStack(alignment: .leading, spacing: 4) {
+-                        Text("\(trackTitle) · Thông số track")
++                        Text("\(trackTitle) · \(state.t("Thông số track"))")
+                             .studioFont(17, weight: .semibold)
+                             .foregroundStyle(StudioColors.ink)
+-                        Text(activeTrack.map { "Vai trò: \(state.roleTitle($0.role)) · Gain: \(String(format: "%+.1f dB", $0.gainDb)) · Vấn đề: \($0.issues.isEmpty ? "Không có" : $0.issues.joined(separator: ", "))" } ?? "Chọn nhóm hiệu ứng để mở bảng điều khiển riêng.")
++                        Text(activeTrack.map { String(format:state.t("Vai trò: %@ · Gain: %@ · Vấn đề: %@"),state.roleTitle($0.role),String(format: "%+.1f dB", $0.gainDb),$0.issues.isEmpty ? state.t("Không có") : $0.issues.joined(separator: ", ")) } ?? state.t("Chọn nhóm hiệu ứng để mở bảng điều khiển riêng."))
+                             .studioFont(13)
+                             .foregroundStyle(StudioColors.muted)
+                     }
+--- baseline/AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift
++++ AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift
+@@ -163,7 +163,7 @@
+                                 state.dispatchMockAction("automation.savePoint", message: "Đã lưu điểm automation")
+                             } else {
+                                 let duration=state.liveProjectDurationSec
+-                                guard let point=StudioUIState.automationPoint(time:autoTimeText,value:autoValueText,sampleRate:state.liveProjectSampleRate,duration:duration),!state.liveTracks.isEmpty else { state.showError("Thời điểm hoặc giá trị automation không hợp lệ.");return }
++                                guard let point=StudioUIState.automationPoint(time:autoTimeText,value:autoValueText,sampleRate:state.liveProjectSampleRate,duration:duration),!state.liveTracks.isEmpty else { state.showError("Thời gian hoặc giá trị automation không hợp lệ.");return }
+                                 let frame=point.frame,dbVal=point.value
+                                 state.activeDialog=nil
+                                 let locked = state.dialogCheckboxValues["automation.lockPoint", default: true]
+--- baseline/AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift
++++ AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift
+@@ -53,7 +53,7 @@
+     }
+ 
+     func displayText(_ text: String) -> String {
+-        guard spec.id == .a39_model_download else { return text }
++        guard spec.id == .a39_model_download else { return state.t(text) }
+         if isRecommendedPackDownload && !StudioRenderEnvironment.isSnapshotMode {
+             let vi = state.language == .vi
+             switch text {
+@@ -245,24 +245,7 @@
+                         state.activeDialog = nil
+                     }
+                     StudioButton(displayText(spec.primary), kind: spec.kind == "danger" ? .danger : .primary, width: 185, height: 36, isDisabled: !StudioRenderEnvironment.isSnapshotMode && isModelConfirmation && !canConfirmModel) {
+-                        if isModelConfirmation && !StudioRenderEnvironment.isSnapshotMode {
+-                            confirmModel()
+-                            return
+-                        }
+-                        if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a32_timeline_offset {
+-                            dispatchLiveDialogConfirm()
+-                            return
+-                        }
+-                        if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a56_rename_project {
+-                            guard reviewedProject.id == state.liveProjectId, reviewedProject.revision == state.liveProjectRevision else { state.showError("Dự án đã thay đổi; hãy xác nhận lại."); return }
+-                            guard !renameText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else { state.showError("Tên dự án không được để trống.");return }
+-                        }
+-                        state.activeDialog = nil
+-                        if StudioRenderEnvironment.isSnapshotMode {
+-                            state.dispatchMockAction("dialog.confirm", message: spec.primary)
+-                        } else {
+-                            dispatchLiveDialogConfirm()
+-                        }
++                        confirmPrimary()
+                     }
+                 }
+             }
+@@ -310,6 +293,33 @@
+         }
+         state.dispatchAction(spec.id == .a45_model_remove ? "model.remove" : "model.install",
+                              payload: ["modelId": mid, "version": version])
++    }
++
++    func confirmPrimary() {
++        if isModelConfirmation && !StudioRenderEnvironment.isSnapshotMode {
++            confirmModel()
++            return
++        }
++        if !StudioRenderEnvironment.isSnapshotMode && spec.id == .a32_timeline_offset {
++            dispatchLiveDialogConfirm()
++            return
++        }
++        if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a56_rename_project {
++            guard reviewedProject.id == state.liveProjectId, reviewedProject.revision == state.liveProjectRevision else { state.showError("Dự án đã thay đổi; hãy xác nhận lại."); return }
++            guard !renameText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else { state.showError("Tên dự án không được để trống.");return }
++        }
++        if !StudioRenderEnvironment.isSnapshotMode, spec.id == .a61_batch_add {
++            guard let pid = reviewedProject.id, !pid.isEmpty, pid == state.liveProjectId,
++                  reviewedProject.revision == state.liveProjectRevision else {
++                state.showError("Dự án đã thay đổi; hãy xác nhận lại."); return
++            }
++        }
++        state.activeDialog = nil
++        if StudioRenderEnvironment.isSnapshotMode {
++            state.dispatchMockAction("dialog.confirm", message: spec.primary)
++        } else {
++            dispatchLiveDialogConfirm()
++        }
+     }
+ 
+     private func dispatchLiveDialogConfirm() {
+--- baseline/AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift
++++ AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift
+@@ -12,6 +12,11 @@
+     @State private var selectedBandID: String?
+     @State private var editedRegions = Set<String>()
+     @State private var liveSelectValues: [String: String] = [:]
++    @State private var sourceSelections: [String: EffectSourceSelection] = [:]
++
++    private var sourceNodes: [(String, String)] {
++        (state.liveTracks.map { ($0.id, $0.name) } + state.liveRoutingNodes.map { ($0.id, $0.name) }).filter { $0.0 != resolvedTargetID }
++    }
+ 
+     public init(state: StudioUIState, spec: EffectSpec, sidebarWidth: CGFloat = StudioMetrics.sidebarWidth) {
+         self.state = state
+@@ -105,6 +110,7 @@
+     private func hydrateFromPersistedEffect() {
+         guard !StudioRenderEnvironment.isSnapshotMode else { return }
+         editedRegions = []
++        sourceSelections = [:]
+         if !variantPairs.isEmpty,
+            let kindCtrl = spec.controls.first(where: { EffectParamCodec.foldVietnamese($0.label) == "kieu" }) {
+             let kindKey = scopedKey(for: kindCtrl)
+@@ -173,6 +179,10 @@
+                         continue
+                     }
+                 }
++            }
++            if ["offset_phase.source", "parallel_compression.source"].contains(entry.id) {
++                sourceSelections[key] = EffectSourceSelection(effect: persistedEffect(forGroup: resolved.groupID), parameter: entry.id)
++                continue
+             }
+             if let eff = persistedEffect(forGroup: resolved.groupID), let rawVal = eff.params[entry.id] {
+                 if entry.type == "object", entry.reference == "region" {
+@@ -250,7 +260,7 @@
+         }
+     }
+ 
+-    private func buildGroupedParamsJSON() -> [(groupID: String, effectID: String, json: String)] {
++    func buildGroupedParamsJSON() -> [(groupID: String, effectID: String, json: String)] {
+         var grouped = EffectParamCodec.buildGroupedParams(
+             spec: spec,
+             store: .shared,
+@@ -285,12 +295,9 @@
+         }
+         for group in ["offset_phase","parallel_compression"] where grouped[group] != nil {
+             let key=group+".source"
+-            if let label=grouped[group]?[key] as? String {
+-                if label == state.t("Không có") { grouped[group]?[key]=NSNull() }
+-                else if let node=(state.liveTracks.map { ($0.id,$0.name) } + state.liveRoutingNodes.map { ($0.id,$0.name) }).first(where:{ "\($0.1) [\($0.0)]" == label || $0.0 == label }) {
+-                    grouped[group]?[key]=node.0
+-                } else if let old=persistedEffect(forGroup:group)?.params[key],!editedRegions.contains(group+".source") { grouped[group]?[key]=old }
+-                else { state.showError("effect.sourceUnavailable");return [] }
++            if let control=spec.controls.first(where: { resolveParameter(forLabel:$0.label)?.entry.id == key }) {
++                let selection=sourceSelections[scopedKey(for:control)] ?? EffectSourceSelection(effect:persistedEffect(forGroup:group),parameter:key)
++                grouped[group]?[key]=selection.foundation
+             }
+         }
+         var results: [(groupID: String, effectID: String, json: String)] = []
+@@ -423,6 +430,7 @@
+                                     let on = state.effectCheckboxValues[sliderKey] ?? EffectParamCodec.mapBoolean(param.value)
+                                     return on ? "Bật" : "Tắt"
+                                 case .select:
++                                    if let selection=sourceSelections[sliderKey] { return selection.label(nodes:sourceNodes,none:state.t("Không có")) }
+                                     return liveSelectValues[sliderKey] ?? param.value
+                                 case .slider:
+                                     if let entry, let lo = entry.min, let hi = entry.max, let p = state.effectSliderValues[sliderKey] {
+@@ -447,7 +455,7 @@
+                                 kind: param.kind,
+                                 isDisabled: (param.isDisabled && !dynamicUnlock) || (activeMode == "Tắt" && !isPitchPermissionToggle && !isTimingPermissionToggle),
+                                 sliderProgress: resolvedProgress,
+-                                options: StudioRenderEnvironment.isSnapshotMode ? [] : (isBandSelector ? bandChoices : ((entry?.id == "offset_phase.source" || entry?.id == "parallel_compression.source") ? [state.t("Không có")] + (state.liveTracks.map { ($0.id,$0.name) } + state.liveRoutingNodes.map { ($0.id,$0.name) }).filter { $0.0 != resolvedTargetID }.map { "\($0.1) [\($0.0)]" } : EffectParamCodec.selectOptions(for:param,entry:entry,artboardID:spec.id,trackNames:state.liveTracks.map(\.name)))),
++                                options: StudioRenderEnvironment.isSnapshotMode ? [] : (isBandSelector ? bandChoices : ((entry?.id == "offset_phase.source" || entry?.id == "parallel_compression.source") ? [state.t("Không có")] + sourceNodes.map { "\($0.1) [\($0.0)]" } : EffectParamCodec.selectOptions(for:param,entry:entry,artboardID:spec.id,trackNames:state.liveTracks.map(\.name)))),
+                                 onToggle: { on in
+                                     state.effectCheckboxValues[sliderKey] = on
+                                     if !StudioRenderEnvironment.isSnapshotMode && isPitchPermissionToggle && on {
+@@ -479,6 +487,10 @@
+                                     state.effectSliderValues[sliderKey] = p
+                                 },
+                                 onSelectOption: { chosen in
++                                    if let entry,["offset_phase.source","parallel_compression.source"].contains(entry.id) {
++                                        if let selection=EffectSourceSelection.chosen(chosen,nodes:sourceNodes,none:state.t("Không có")) { sourceSelections[sliderKey]=selection }
++                                        return
++                                    }
+                                     if isBandSelector,let index=bandChoices.firstIndex(of:chosen),let bands=persistedEffect?.bands,bands.indices.contains(index) {
+                                         selectedBandID=bands[index].id;hydrateSelectedEQBandControls();return
+                                     }
+@@ -595,7 +607,7 @@
+                     .studioFont(13)
+                     .foregroundStyle(StudioColors.muted)
+                     .frame(maxWidth: 680, alignment: .leading)
+-                StudioCheckbox("Kiểm tra an toàn đầu ra luôn bật", isChecked: Binding(
++                StudioCheckbox(state.t("Kiểm tra an toàn đầu ra luôn bật"), isChecked: Binding(
+                     get: { true }, set: { _ in }
+                 )).disabled(true)
+             }
+@@ -669,7 +681,7 @@
+                 Text("−3,2 dB · minh họa")
+                     .studioFont(13, weight: .medium)
+                     .foregroundStyle(StudioColors.ink)
+-                StudioCheckbox("Bù loudness khi nghe A/B", isChecked: Binding(get:{ state.isLoudnessMatched },set:{ value in
++                StudioCheckbox(state.t("Bù loudness khi nghe A/B"), isChecked: Binding(get:{ state.isLoudnessMatched },set:{ value in
+                     state.isLoudnessMatched=value
+                     if !StudioRenderEnvironment.isSnapshotMode { state.dispatchAction("playback.selectAB",payload:["side":state.abSelection,"timeSync":state.isTimeSynced ? "true":"false"]) }
+                 }))
+--- baseline/AudioStudioUI/Tests/StudioBackendTests/CacheCleanupRegressionTests.swift
++++ AudioStudioUI/Tests/StudioBackendTests/CacheCleanupRegressionTests.swift
+@@ -21,6 +21,20 @@
+         let report = try await CacheManager(db:db).clearRecreateableCache()
+         XCTAssertEqual(report.removedEntries,1); XCTAssertEqual(report.freedBytes,64)
+         XCTAssertFalse(FileManager.default.fileExists(atPath:file.path))
++    }
++
++    func testOrphanArtifactCountsOneEntryAndRetryDoesNotRecount() async throws {
++        for missing in [false, true] {
++            let (db,_,file) = try await fixture()
++            try await db.execute("DELETE FROM cache_entries")
++            if missing { try FileManager.default.removeItem(at:file) }
++            let report = try await CacheManager(db:db).clearRecreateableCache()
++            XCTAssertEqual(report.removedEntries,1)
++            XCTAssertEqual(report.freedBytes,missing ? 0 : 64)
++            let again = try await CacheManager(db:db).clearRecreateableCache()
++            XCTAssertEqual(again.removedEntries,0); XCTAssertEqual(again.freedBytes,0)
++            XCTAssertFalse(FileManager.default.fileExists(atPath:file.path))
++        }
+     }
+ 
+     func testSharedCacheArtifactIsCountedOnceAndAnyLiveReferenceProtectsIt() async throws {
+--- baseline/AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift
++++ AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift
+@@ -1,6 +1,7 @@
+ import Foundation
+ import XCTest
+ import StudioFixtures
++import StudioDesignSystem
+ @testable import StudioBackend
+ @testable import StudioScreens
+ 
+@@ -26,6 +27,44 @@
+         let track = try await db.query("SELECT id FROM tracks WHERE project_id='A'")
+         guard case .text(let id) = track.first?.first else { throw DatabaseError.integrityCheckFailed("test.trackMissing") }
+         return (db, router, root, id, try XCTUnwrap(imported.result?["revision"].flatMap(Int.init)))
++    }
++
++    func testSourceNullEditorSaveReopenKeepsSnapshotAndSourceLinks() async throws {
++        let old=StudioRenderEnvironment.isSnapshotMode;StudioRenderEnvironment.isSnapshotMode=false
++        defer { StudioRenderEnvironment.isSnapshotMode=old }
++        let (db,router,root,track,initial)=try await fixture()
++        let source=root.appendingPathComponent("source.wav"),checksum=try CanonicalJSON.sha256Hex(fileAt:root.appendingPathComponent("source.wav"))
++        _ = try await db.enqueueRender(IPCRequestEnvelope(command:"processing.start",projectId:"A",expectedRevision:initial),intentJSON:nil)
++        let frozen=try await db.query("SELECT hash,document FROM snapshots ORDER BY hash")
++        let untouched=try await db.projectArchive(projectID:"B")
++        var revision=initial
++        for (kind,artboard) in [("offset_phase",ArtboardID.a87_phase),("parallel_compression",.a90_parallel)] {
++            let set=await router.dispatch(IPCRequestEnvelope(command:"effect.setParams",projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,
++                jsonPayload:["effectId":.string(track+"::"+kind),"params":.object([kind+".source":.null])]))
++            XCTAssertTrue(set.ok,"\(String(describing:set.error))")
++            revision=try XCTUnwrap(set.result?["revision"].flatMap(Int.init))
++            let archive=try await db.projectArchive(projectID:"A")
++            let state=StudioUIState()
++            try state.hydrateLiveProject(id:"A",name:"QA",graphJSON:archive.json())
++            state.liveSelectedTrackID=track;state.liveSelectedEffectID=track+"::"+kind;state.currentRoute = .effectEditor(artboard)
++            let editor=EffectEditorView(state:state,spec:try XCTUnwrap(EffectFixtures.byID[artboard]))
++            let payload=try XCTUnwrap(editor.buildGroupedParamsJSON().first(where:{$0.groupID==kind}))
++            XCTAssertEqual(try JSONValue.decode(Data(payload.json.utf8))[kind+".source"],.null)
++            let save=await router.dispatch(IPCRequestEnvelope(command:"effect.setParams",projectId:"A",expectedRevision:revision,idempotencyKey:UUID().uuidString,
++                jsonPayload:["effectId":.string(payload.effectID),"params":try JSONValue.decode(Data(payload.json.utf8))]))
++            XCTAssertTrue(save.ok,"\(String(describing:save.error))")
++            revision=try XCTUnwrap(save.result?["revision"].flatMap(Int.init))
++            let reopened=try DatabaseStore(dbURL:root.appendingPathComponent("studio.sqlite"))
++            let snapshot=try ProjectSnapshot.build(archive:await reopened.projectArchive(projectID:"A"),intentJSON:nil)
++            let effect=try JSONValue.decode(Data(snapshot.json.utf8))["effects"]?.array?.first(where:{$0["type"] == .string(kind)})
++            XCTAssertEqual(effect?["params"]?[kind+".source"],.null)
++        }
++        let frozenAfter=try await db.query("SELECT hash,document FROM snapshots ORDER BY hash")
++        XCTAssertEqual(frozenAfter,frozen)
++        let other=try await db.projectArchive(projectID:"B");XCTAssertEqual(other.tables,untouched.tables)
++        XCTAssertEqual(try CanonicalJSON.sha256Hex(fileAt:source),checksum)
++        let integrity=try await db.query("PRAGMA integrity_check"),foreign=try await db.query("PRAGMA foreign_key_check")
++        XCTAssertEqual(integrity.first?.first,.text("ok"));XCTAssertTrue(foreign.isEmpty)
+     }
+ 
+     func testStringRegionsSaveSnapshotPresetAndLegacyReadWithoutChangingSources() async throws {
+--- baseline/AudioStudioUI/Tests/StudioUITests/LiveModelDialogRegressionTests.swift
++++ AudioStudioUI/Tests/StudioUITests/LiveModelDialogRegressionTests.swift
+@@ -328,7 +328,7 @@
+         }
+         for id in [ArtboardID.a45_model_remove, .a55_delete_project, .a56_rename_project] {
+             let other = try XCTUnwrap(DialogFixtures.structuredByID[id])
+-            XCTAssertEqual(StructuredDialogView(state: state, spec: other).displayText(other.secondary), other.secondary)
++            XCTAssertEqual(StructuredDialogView(state: state, spec: other).displayText(other.secondary), "Cancel")
+         }
+         XCTAssertEqual(StudioStrings.recommendedModelCount(0, language: .en), "0 recommended models")
+         XCTAssertEqual(StudioStrings.recommendedModelCount(1, language: .en), "1 recommended model")
+--- baseline/AudioEngine/tests/test_residual_boundaries.py
++++ AudioEngine/tests/test_residual_boundaries.py
+@@ -0,0 +1,78 @@
++"""Domain failures at the existing mixer, graph and pinned-backend boundaries."""
++import hashlib
++import json
++
++import numpy as np
++import pytest
++
++from AudioEngine import pitch_time
++from AudioEngine.graph import render_processing_graph
++from AudioEngine.mixer import mix_tracks
++
++
++def test_empty_mixer_uses_domain_error():
++    with pytest.raises(ValueError, match=r"^mix\.noAudioInRegion$"):
++        mix_tracks([], 48000)
++
++
++@pytest.mark.parametrize("source", [{}, [], 1, True, "", "missing"])
++def test_graph_source_invalid_type_uses_domain_error(source):
++    tracks = [{"id": "track", "pcm": np.zeros((2, 32), np.float32),
++               "groupBusId": "master", "effectIds": ["fx"]}]
++    buses = [{"id": "master", "type": "master", "parentBusId": None, "effectIds": []}]
++    effects = [{"id": "fx", "type": "offset_phase", "mode": "manual",
++                "params": {"offset_phase.source": source}}]
++    with pytest.raises(ValueError, match=r"^effect\.sourceUnavailable$"):
++        render_processing_graph(tracks, 48000, buses, effects, [], [])
++
++
++@pytest.mark.parametrize("source,mode", [(None,"manual"),("key","manual"),({},"off")])
++def test_graph_valid_and_bypassed_sources_preserve_pcm(source, mode):
++    pcm = np.arange(32,dtype=np.float32)[None,:].repeat(2,axis=0)/100
++    tracks = [{"id":"track","pcm":pcm,"groupBusId":"master","effectIds":["fx"]},
++              {"id":"key","pcm":np.zeros_like(pcm),"groupBusId":"master","effectIds":[]}]
++    buses = [{"id":"master","type":"master","parentBusId":None,"effectIds":[]}]
++    effects = [{"id":"fx","type":"offset_phase","mode":mode,
++                "params":{"offset_phase.source":source,"offset_phase.offsetFrames":0,"offset_phase.autoAlign":False}}]
++    actual,_,_ = render_processing_graph(tracks,48000,buses,effects,[],[])
++    tracks[0]["effectIds"] = []
++    expected,_,_ = render_processing_graph(tracks,48000,buses,[],[],[])
++    np.testing.assert_array_equal(actual,expected)
++
++
++def backend_fixture(tmp_path, monkeypatch):
++    monkeypatch.setattr(pitch_time, "ROOT", tmp_path / "repo")
++    root = pitch_time.ROOT / "NativeWorkers/build_pitch_time/bin"
++    root.mkdir(parents=True)
++    manifest = {"id": "fixture", "version": pitch_time.VERSION, "dspRevision": 4}
++    for filename, key in [("rubberband", "binarySHA256"), ("libsndfile.1.dylib", "librarySHA256")]:
++        data = filename.encode()
++        (root / filename).write_bytes(data)
++        manifest[key] = hashlib.sha256(data).hexdigest()
++    (root / "backend.json").write_text(json.dumps(manifest))
++    return root, manifest
++
++
++@pytest.mark.parametrize("damage", ["library", "binary", "json", "type", "id", "hash", "revision"])
++def test_backend_stamp_failures_are_domain_errors(tmp_path, monkeypatch, damage):
++    root, info = backend_fixture(tmp_path, monkeypatch)
++    if damage in ("library", "binary"):
++        (root / ("libsndfile.1.dylib" if damage == "library" else "rubberband")).unlink()
++    elif damage == "json":
++        (root / "backend.json").write_text("{")
++    else:
++        if damage == "type": info = []
++        elif damage == "id": del info["id"]
++        elif damage == "hash": info["librarySHA256"] = "0" * 64
++        elif damage == "revision": info["dspRevision"] = 3
++        (root / "backend.json").write_text(json.dumps(info))
++    with pytest.raises(ValueError, match=r"^processing\.pitchBackendMismatch$"):
++        pitch_time.backend_stamp()
++
++
++def test_backend_valid_stamp_and_unavailable(tmp_path, monkeypatch):
++    root, info = backend_fixture(tmp_path, monkeypatch)
++    assert pitch_time.backend_stamp() == info
++    (root / "backend.json").unlink()
++    with pytest.raises(ValueError, match=r"^processing\.pitchBackendUnavailable$"):
++        pitch_time.backend_stamp()
+--- baseline/AudioStudioUI/Tests/StudioBackendTests/ResidualBoundaryTests.swift
++++ AudioStudioUI/Tests/StudioBackendTests/ResidualBoundaryTests.swift
+@@ -0,0 +1,66 @@
++import Foundation
++import XCTest
++import StudioFixtures
++@testable import StudioBackend
++
++final class ResidualBoundaryTests: XCTestCase {
++    func testLegacyDSPSourceUsesCanonicalParamsAndStrictness() throws {
++        for kind in ["offset_phase", "parallel_compression"] {
++            func archive(_ source: String?, mode: String = "manual", modern: JSONValue? = nil) throws -> ProjectArchive {
++                var document: [String: JSONValue] = ["type": .string(kind), "mode": .string(mode)]
++                if let source { document["paramsJson"] = .string(try CanonicalJSON.serialize([kind + ".source": source])) }
++                if let modern { document["params"] = .object([kind + ".source": modern]) }
++                return ProjectArchive(tables: [
++                    "tracks": [["id": .text("track"), "bus_id": .text("master")], ["id": .text("key"), "bus_id": .text("master")]],
++                    "buses": [["id": .text("master"), "parent_id": .null]],
++                    "effects": [["id": .text("fx"), "target_track_id": .text("track"), "document": .text(try CanonicalJSON.serialize(document.mapValues(\.foundation)))]]
++                ])
++            }
++            for source in [nil, "key"] { XCTAssertNoThrow(try RoutingGraph.validateDSPBindings(archive: archive(source))) }
++            for source in ["missing", "track"] {
++                XCTAssertThrowsError(try RoutingGraph.validateDSPBindings(archive: archive(source)))
++                XCTAssertNoThrow(try RoutingGraph.validateDSPBindings(archive: archive(source), strictEffects: []))
++                XCTAssertNoThrow(try RoutingGraph.validateDSPBindings(archive: archive(source, mode: "off")))
++            }
++            XCTAssertThrowsError(try RoutingGraph.validateDSPBindings(archive: archive("master"), strictEffects: []))
++            XCTAssertNoThrow(try RoutingGraph.validateDSPBindings(archive: archive("missing", modern: .null)))
++            XCTAssertNoThrow(try RoutingGraph.validateDSPBindings(archive: archive("missing", modern: .string("key"))))
++        }
++    }
++
++    func testBackendStampFailuresAreDomainErrorsAndValidStampUnchanged() throws {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent("backend-boundary-\(UUID().uuidString)")
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let binary = root.appendingPathComponent("rubberband"), library = root.appendingPathComponent("libsndfile.1.dylib"), manifest = root.appendingPathComponent("backend.json")
++        func restore() throws -> JSONValue {
++            try Data("binary".utf8).write(to: binary); try Data("library".utf8).write(to: library)
++            let info: JSONValue = .object(["id": .string("fixture"), "version": .string("4.0.0+automix.1"), "dspRevision": .integer(4),
++                "binarySHA256": .string(try CanonicalJSON.sha256Hex(fileAt: binary)), "librarySHA256": .string(try CanonicalJSON.sha256Hex(fileAt: library))])
++            try Data(CanonicalJSON.serialize(info.foundation).utf8).write(to: manifest)
++            return info
++        }
++        XCTAssertThrowsError(try RuntimeLocator.processingBackend(candidates: [root])) {
++            XCTAssertEqual($0.localizedDescription, "processing.pitchBackendUnavailable")
++        }
++        let valid = try restore()
++        XCTAssertEqual(try RuntimeLocator.processingBackend(candidates: [root]), valid)
++        for damage in ["library", "binary", "json", "type", "id", "hash", "revision"] {
++            _ = try restore()
++            if damage == "library" { try FileManager.default.removeItem(at: library) }
++            else if damage == "binary" { try FileManager.default.removeItem(at: binary) }
++            else if damage == "json" { try Data("{".utf8).write(to: manifest) }
++            else {
++                var values = valid.object!
++                if damage == "id" { values.removeValue(forKey: "id") }
++                if damage == "hash" { values["librarySHA256"] = .string("wrong") }
++                if damage == "revision" { values["dspRevision"] = .integer(3) }
++                let value: JSONValue = damage == "type" ? .array([]) : .object(values)
++                try Data(CanonicalJSON.serialize(value.foundation).utf8).write(to: manifest)
++            }
++            XCTAssertThrowsError(try RuntimeLocator.processingBackend(candidates: [root]), damage) {
++                XCTAssertEqual($0.localizedDescription, "processing.pitchBackendMismatch")
++            }
++        }
++    }
++}
+--- baseline/AudioStudioUI/Tests/AudioStudioAppTests/TimelineSelectionTests.swift
++++ AudioStudioUI/Tests/AudioStudioAppTests/TimelineSelectionTests.swift
+@@ -0,0 +1,74 @@
++import Foundation
++import XCTest
++@testable import AudioStudioApp
++import StudioBackend
++import StudioFixtures
++
++#if DEBUG
++@MainActor final class TimelineSelectionTests: XCTestCase {
++    func testSetClearUpdatesPlayerAndUIFromSameFrames() async throws {
++        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        let db=try DatabaseStore(dbURL:root.appendingPathComponent("qa.sqlite"))
++        let router=try IPCCommandRouter(db:db,backupDirectory:root.appendingPathComponent("backups"))
++        let controller=StudioBackendController(), state=StudioUIState(), player=AudioPlayerService()
++        controller.configureForTesting(router:router,db:db,projectID:"A",revision:0,player:player)
++        state.liveProjectId="A";state.liveProjectSampleRate=48000
++        XCTAssertTrue(controller.handleTimelineEdit("timeline.setSelection",payload:["startSec":"0.1234567","endSec":"1.25"],state:state))
++        XCTAssertEqual(player.timelineLoopForTesting,5926...60000)
++        XCTAssertEqual(state.liveSelectionStartSec,5926.0/48000)
++        XCTAssertEqual(state.liveSelectionEndSec,1.25)
++        let token=controller.previewTokenForTesting
++        for invalid in ["", "bad", "nan", "inf", "1e300", "-1", "2"] {
++            XCTAssertTrue(controller.handleTimelineEdit("timeline.setSelection",payload:["startSec":invalid],state:state))
++            XCTAssertEqual(player.timelineLoopForTesting,5926...60000)
++            XCTAssertEqual(state.liveSelectionStartSec,5926.0/48000)
++            XCTAssertEqual(controller.previewTokenForTesting,token)
++        }
++        XCTAssertTrue(controller.handleTimelineEdit("timeline.setSelection",payload:["endSec":"2"],state:state))
++        XCTAssertEqual(player.timelineLoopForTesting,5926...96000)
++        XCTAssertTrue(controller.handleTimelineEdit("timeline.setSelection",payload:[:],state:state))
++        XCTAssertEqual(player.timelineLoopForTesting,5926...96000)
++        XCTAssertTrue(controller.handleTimelineEdit("timeline.clearSelection",payload:[:],state:state))
++        XCTAssertNil(player.timelineLoopForTesting);XCTAssertNil(state.liveSelectionStartSec);XCTAssertNil(state.liveSelectionEndSec)
++        XCTAssertFalse(controller.handleTimelineEdit("unrelated",payload:[:],state:state))
++    }
++
++    func testNilPlayerDoesNotCreateSelectionAndClearIsIdempotent() async {
++        let controller=StudioBackendController(),state=StudioUIState()
++        let token=controller.previewTokenForTesting
++        XCTAssertTrue(controller.handleTimelineEdit("timeline.setSelection",payload:["startSec":"0","endSec":"1"],state:state))
++        XCTAssertNil(state.liveSelectionStartSec);XCTAssertNil(state.liveSelectionEndSec)
++        XCTAssertEqual(controller.previewTokenForTesting,token)
++        state.liveSelectionStartSec=1;state.liveSelectionEndSec=2
++        for _ in 0..<2 { XCTAssertTrue(controller.handleTimelineEdit("timeline.clearSelection",payload:[:],state:state)) }
++        XCTAssertNil(state.liveSelectionStartSec);XCTAssertNil(state.liveSelectionEndSec)
++    }
++
++    func testOldPreviewCannotRestoreSelectionOrOverwriteNewNotice() async throws {
++        let root=FileManager.default.temporaryDirectory.appendingPathComponent("preview-race-\(UUID().uuidString)")
++        let db=try DatabaseStore(dbURL:root.appendingPathComponent("qa.sqlite"))
++        let router=try IPCCommandRouter(db:db,backupDirectory:root.appendingPathComponent("backups"))
++        let created=await router.dispatch(IPCRequestEnvelope(command:"project.create",projectId:"A",idempotencyKey:UUID().uuidString,jsonPayload:["name":.string("A"),"type":.string("multitrack")]))
++        XCTAssertTrue(created.ok)
++        let controller=StudioBackendController(),state=StudioUIState(),player=AudioPlayerService()
++        state.liveProjectId="A";state.liveProjectSampleRate=48000
++        state.liveTracks=[LiveTrackItem(id:"track",assetId:"asset",name:"QA",path:"",role:"other",durationSec:3)]
++        controller.configureForTesting(router:router,db:db,projectID:"A",revision:0,player:player)
++        let entered=AsyncStream<Void>.makeStream(),release=AsyncStream<Void>.makeStream()
++        await router.registerHandler(for:"processing.preview") { request in
++            entered.continuation.yield(())
++            _ = await release.stream.first(where:{ @Sendable _ in true })
++            return .failure(requestId:request.requestId,code:"TEST_OLD_PREVIEW",messageKey:"Old preview error")
++        }
++        let task=Task { await controller.handleUICommand("processing.preview",state:state) }
++        _ = await entered.stream.first(where:{ @Sendable _ in true })
++        XCTAssertTrue(controller.handleTimelineEdit("timeline.setSelection",payload:["startSec":"1","endSec":"2"],state:state))
++        state.showError("Newer action")
++        release.continuation.yield(())
++        await task.value
++        XCTAssertEqual(state.liveSelectionStartSec,1);XCTAssertEqual(state.liveSelectionEndSec,2)
++        XCTAssertEqual(player.timelineLoopForTesting,48000...96000)
++        XCTAssertEqual(state.toastMessage,"Newer action")
++    }
++}
++#endif
+--- baseline/AudioStudioUI/Tests/AudioStudioAppTests/QueueAddCompletionTests.swift
++++ AudioStudioUI/Tests/AudioStudioAppTests/QueueAddCompletionTests.swift
+@@ -0,0 +1,51 @@
++import Foundation
++import XCTest
++@testable import AudioStudioApp
++import StudioBackend
++import StudioFixtures
++
++#if DEBUG
++private actor QueueRequests {
++    var count=0
++    func append() { count+=1 }
++}
++
++@MainActor final class QueueAddCompletionTests: XCTestCase {
++    func testQueueAddRevisionRaceDoesNotCreateJobOrRetryAndPreservesNotice() async throws {
++        for newerNotice in [false,true] {
++            let root=FileManager.default.temporaryDirectory.appendingPathComponent("queue-race-\(UUID().uuidString)")
++            let db=try DatabaseStore(dbURL:root.appendingPathComponent("qa.sqlite"))
++            let router=try IPCCommandRouter(db:db,backupDirectory:root.appendingPathComponent("backups"))
++            let created=await router.dispatch(IPCRequestEnvelope(command:"project.create",projectId:"A",idempotencyKey:UUID().uuidString,jsonPayload:["name":.string("A"),"type":.string("multitrack")]))
++            XCTAssertTrue(created.ok)
++            let controller=StudioBackendController(),state=StudioUIState(),calls=QueueRequests()
++            state.liveProjectId="A";state.liveProjectRevision=0
++            controller.configureForTesting(router:router,db:db,projectID:"A",revision:0)
++            let entered=AsyncStream<Void>.makeStream(),release=AsyncStream<Void>.makeStream()
++            await router.registerHandler(for:"queue.add") { request in
++                await calls.append();entered.continuation.yield(())
++                guard await release.stream.first(where:{ @Sendable _ in true }) != nil else {
++                    return .failure(requestId:request.requestId,code:"TEST_CANCELLED",messageKey:"operation.failed")
++                }
++                do { return try await db.updateRenderQueue(request) }
++                catch { return .failure(requestId:request.requestId,code:"CAS_CONFLICT",messageKey:error.localizedDescription) }
++            }
++            let task=Task { await controller.handleUICommand("queue.add",extraPayload:["projectId":"A","revision":"0"],state:state) }
++            _ = await entered.stream.first(where:{ @Sendable _ in true })
++            try await db.execute("UPDATE projects SET revision=1 WHERE id='A'")
++            if newerNotice { state.showError("Newer action") }
++            release.continuation.yield(())
++            await task.value
++            let requestCount=await calls.count
++            XCTAssertEqual(requestCount,1)
++            let jobs=try await db.query("SELECT count(*) FROM jobs"),snapshots=try await db.query("SELECT count(*) FROM snapshots")
++            XCTAssertEqual(jobs[0][0],.int(0));XCTAssertEqual(snapshots[0][0],.int(0))
++            XCTAssertNil(state.activeDialog)
++            XCTAssertNotNil(state.toastMessage)
++            if newerNotice { XCTAssertEqual(state.toastMessage,"Newer action") }
++            let integrity=try await db.query("PRAGMA integrity_check"),foreign=try await db.query("PRAGMA foreign_key_check")
++            XCTAssertEqual(integrity.first?.first,.text("ok"));XCTAssertTrue(foreign.isEmpty)
++        }
++    }
++}
++#endif
+--- baseline/AudioStudioUI/Tests/StudioUITests/ResidualWorkflowTests.swift
++++ AudioStudioUI/Tests/StudioUITests/ResidualWorkflowTests.swift
+@@ -0,0 +1,100 @@
++import Foundation
++import XCTest
++import StudioDesignSystem
++import StudioFixtures
++@testable import StudioScreens
++
++@MainActor final class ResidualWorkflowTests: XCTestCase {
++    func testSourceSelectionPreservesNullAndLiteralNullIDAndContext() throws {
++        let state=StudioUIState()
++        for kind in ["offset_phase","parallel_compression"] {
++            let key=kind+".source"
++            for raw in [NSNull(),"null","key"] as [Any] {
++                let document=String(decoding:try JSONSerialization.data(withJSONObject:["type":kind,"mode":"manual","params":[key:raw,kind+".mix":25]]),as:UTF8.self)
++                let graph:[String:Any]=["projects":[["id":"A","sample_rate":48000,"revision":0,"document":"{}"]],"effects":[["id":"fx","target_track_id":"track","document":document]]]
++                try state.hydrateLiveProject(id:"A",name:"QA",graphJSON:String(decoding:try JSONSerialization.data(withJSONObject:graph),as:UTF8.self))
++                let effect=try XCTUnwrap(state.liveEffects.first)
++                XCTAssertEqual(effect.nullParameterKeys.contains(key),raw is NSNull)
++                let selection=EffectSourceSelection(effect:effect,parameter:key)
++                let result=try JSONSerialization.jsonObject(with:JSONSerialization.data(withJSONObject:[key:selection.foundation])) as! [String:Any]
++                if raw is NSNull { XCTAssertTrue(result[key] is NSNull) }
++                else { XCTAssertEqual(result[key] as? String,raw as? String) }
++                XCTAssertEqual(effect.params[kind+".mix"],"25")
++                state.liveSelectedTrackID="track";state.liveSelectedEffectID="fx"
++                let artboard:ArtboardID = kind == "offset_phase" ? .a87_phase : .a90_parallel
++                state.currentRoute = .effectEditor(artboard)
++                let spec=try XCTUnwrap(EffectFixtures.byID[artboard])
++                let previous=StudioRenderEnvironment.isSnapshotMode;StudioRenderEnvironment.isSnapshotMode=false
++                defer { StudioRenderEnvironment.isSnapshotMode=previous }
++                let payloads=EffectEditorView(state:state,spec:spec).buildGroupedParamsJSON()
++                let payload=try XCTUnwrap(payloads.first(where:{$0.groupID==kind}))
++                let serialized=try JSONSerialization.jsonObject(with:Data(payload.json.utf8)) as! [String:Any]
++                if raw is NSNull { XCTAssertTrue(serialized[key] is NSNull) }
++                else { XCTAssertEqual(serialized[key] as? String,raw as? String) }
++            }
++        }
++    }
++
++    func testSourceTransitionsAndLanguageChangeKeepIdentity() throws {
++        let nodes=[("null","Không có"),("X","Same name"),("Y","Same name")]
++        var draft=EffectSourceSelection.none
++        for language in [StudioLanguage.vi,.en,.vi] {
++            let none=StudioStrings.t("Không có",language:language)
++            XCTAssertEqual(draft.label(nodes:nodes,none:none),none)
++        }
++        draft=try XCTUnwrap(EffectSourceSelection.chosen("Không có [null]",nodes:nodes,none:"Không có"))
++        XCTAssertEqual(draft,.node("null"));XCTAssertEqual(draft.foundation as? String,"null")
++        XCTAssertEqual(draft.label(nodes:nodes,none:"None"),"Không có [null]")
++        draft=try XCTUnwrap(EffectSourceSelection.chosen("None",nodes:nodes,none:"None"))
++        XCTAssertTrue(draft.foundation is NSNull)
++        draft=try XCTUnwrap(EffectSourceSelection.chosen("Same name [Y]",nodes:nodes,none:"None"))
++        XCTAssertEqual(draft,.node("Y"))
++        XCTAssertEqual(draft.label(nodes:[("Y","Renamed")],none:"None"),"Renamed [Y]")
++        XCTAssertEqual(draft.label(nodes:[],none:"None"),"Y")
++    }
++
++    func testBatchAddPreflightKeepsDialogAndValidConfirmDispatchesOnce() throws {
++        let old=StudioRenderEnvironment.isSnapshotMode;StudioRenderEnvironment.isSnapshotMode=false
++        defer { StudioRenderEnvironment.isSnapshotMode=old }
++        let spec=try XCTUnwrap(DialogFixtures.structuredByID[.a61_batch_add])
++        for invalid in ["missing","empty","project","revision"] {
++            let state=StudioUIState();state.liveProjectId="A";state.liveProjectRevision=2
++            if invalid=="missing" { state.liveProjectId=nil }
++            if invalid=="empty" { state.liveProjectId="" }
++            let view=StructuredDialogView(state:state,spec:spec)
++            state.activeDialog = .a61_batch_add
++            if invalid=="project" { state.liveProjectId="B" }
++            if invalid=="revision" { state.liveProjectRevision=3 }
++            var calls=0;state.liveCommandHandler={_,_ in calls+=1}
++            view.confirmPrimary()
++            XCTAssertEqual(calls,0);XCTAssertEqual(state.activeDialog,.a61_batch_add)
++            XCTAssertNotNil(state.toastMessage)
++        }
++        let state=StudioUIState();state.liveProjectId="A";state.liveProjectRevision=2;state.activeDialog = .a61_batch_add
++        var calls:[(String,[String:String])]=[];state.liveCommandHandler={calls.append(($0,$1))}
++        StructuredDialogView(state:state,spec:spec).confirmPrimary()
++        XCTAssertNil(state.activeDialog);XCTAssertEqual(calls.count,1)
++        XCTAssertEqual(calls.first?.0,"queue.add");XCTAssertEqual(calls.first?.1,["projectId":"A","revision":"2"])
++    }
++
++    func testScopedStaticDialogLabelsTranslateAndDynamicValuesArePreserved() throws {
++        let old=StudioRenderEnvironment.isSnapshotMode;StudioRenderEnvironment.isSnapshotMode=false
++        defer { StudioRenderEnvironment.isSnapshotMode=old }
++        let state=StudioUIState();state.language = .en
++        for spec in DialogFixtures.structured where spec.id != .a39_model_download {
++            let view=StructuredDialogView(state:state,spec:spec)
++            for literal in [spec.title,spec.body,spec.primary,spec.secondary]+spec.fields.map(\.label) {
++                // ASCII terms such as DSP/True Peak are already English.
++                if literal.unicodeScalars.contains(where: { $0.value > 127 && $0.properties.isAlphabetic }) {
++                    XCTAssertNotEqual(view.displayText(literal),literal,literal)
++                }
++            }
++        }
++        for literal in ["Tác vụ đang được giữ an toàn. Tiếp tục sẽ chạy lại từ đầu bằng DSP hiện tại.","Chưa có thông tin giấy phép.","Không có","Sắp xếp","Đã lưu","Thông số track","Kiểm tra an toàn đầu ra luôn bật","Bù loudness khi nghe A/B"] {
++            XCTAssertNotEqual(StudioStrings.t(literal,language:.en),literal)
++            XCTAssertEqual(StudioStrings.t(literal,language:.vi),literal)
++        }
++        let value="Bài hát null.wav"
++        XCTAssertTrue(String(format:StudioStrings.t("Vai trò: %@ · Gain: %@ · Vấn đề: %@",language:.en),value,"-3 dB",value).contains(value))
++    }
++}
+--- baseline/AudioStudioUI/Tests/StudioUITests/ResidualRenderSmokeTests.swift
++++ AudioStudioUI/Tests/StudioUITests/ResidualRenderSmokeTests.swift
+@@ -0,0 +1,45 @@
++import AppKit
++import Foundation
++import SwiftUI
++import Vision
++import XCTest
++import StudioDesignSystem
++import StudioFixtures
++import StudioScreens
++
++@MainActor final class ResidualRenderSmokeTests: XCTestCase {
++    func testEnglishSourceAndQueueRenderSmoke() throws {
++        let old=StudioRenderEnvironment.isSnapshotMode;StudioRenderEnvironment.isSnapshotMode=false
++        defer { StudioRenderEnvironment.isSnapshotMode=old }
++        let root=URL(fileURLWithPath:ProcessInfo.processInfo.environment["AUTOMIX_QA_ROOT"] ?? NSTemporaryDirectory()).appendingPathComponent("render-smoke")
++        try FileManager.default.createDirectory(at:root,withIntermediateDirectories:true)
++        var observations:[String:String]=[:]
++        for artboard in [ArtboardID.a87_phase,.a90_parallel,.a61_batch_add] {
++            let state=StudioUIState();state.language = .en;state.liveProjectId="A";state.liveProjectRevision=1
++            state.liveTracks=[LiveTrackItem(id:"track",assetId:"asset",name:"QA Track",path:"",role:"other",durationSec:3)]
++            state.liveSelectedTrackID="track"
++            let kind=artboard == .a87_phase ? "offset_phase" : "parallel_compression"
++            state.liveSelectedEffectID="fx"
++            state.liveEffects=[LiveEffectItem(id:"fx",targetId:"track",type:kind,mode:"manual",params:[kind+".source":"null"],nullParameterKeys:[kind+".source"])]
++            let view=ArtboardRendererView(artboard:artboard,state:state).environment(\.studioLanguage,.en).frame(width:1440,height:900)
++            let hosting=NSHostingView(rootView:view)
++            let window=NSWindow(contentRect:NSRect(x:0,y:0,width:1440,height:900),styleMask:[.borderless],backing:.buffered,defer:false)
++            window.isReleasedWhenClosed=false;window.contentView=hosting;window.orderBack(nil)
++            defer { window.close() }
++            hosting.frame=NSRect(x:0,y:0,width:1440,height:900)
++            hosting.layoutSubtreeIfNeeded();window.displayIfNeeded()
++            RunLoop.current.run(until:Date().addingTimeInterval(0.2))
++            let bitmap=try XCTUnwrap(hosting.bitmapImageRepForCachingDisplay(in:hosting.bounds))
++            hosting.cacheDisplay(in:hosting.bounds,to:bitmap)
++            let cg=try XCTUnwrap(bitmap.cgImage)
++            let recognize=VNRecognizeTextRequest();recognize.recognitionLevel = .accurate;recognize.recognitionLanguages=["en-US"]
++            try VNImageRequestHandler(cgImage:cg).perform([recognize])
++            let text=(recognize.results ?? []).compactMap{$0.topCandidates(1).first?.string}.joined(separator:" ")
++            observations[artboard.rawValue]=text
++            if artboard == .a61_batch_add { XCTAssertTrue(text.lowercased().contains("add to queue"),text) }
++            else { XCTAssertTrue(text.lowercased().contains("none"),text) }
++            try XCTUnwrap(NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])).write(to:root.appendingPathComponent(artboard.rawValue+".png"))
++        }
++        try JSONSerialization.data(withJSONObject:observations,options:[.prettyPrinted,.sortedKeys]).write(to:root.appendingPathComponent("ocr.json"))
++    }
++}

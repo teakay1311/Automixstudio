@@ -8,6 +8,7 @@ public enum StudioButtonKind: Sendable {
 }
 
 public struct StudioButton: View {
+    @Environment(\.studioLanguage) private var language
     public let title: String
     public let kind: StudioButtonKind
     public let icon: StudioIconName?
@@ -70,7 +71,7 @@ public struct StudioButton: View {
                 if let icon {
                     StudioIcon(icon, size: 17, color: labelColor)
                 }
-                Text(title)
+                Text(StudioStrings.t(title, language: language))
                     .studioFont(13, weight: .medium)
                     .foregroundStyle(labelColor)
                     .lineLimit(1)
@@ -89,6 +90,6 @@ public struct StudioButton: View {
         }
         .buttonStyle(.plain)
         .disabled(isDisabled)
-        .accessibilityLabel(title)
+        .accessibilityLabel(StudioStrings.t(title, language: language))
     }
 }

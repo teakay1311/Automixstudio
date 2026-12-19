@@ -1,0 +1,9 @@
+{
+  "NativeWorkers/build_followup/PluginWorker_artefacts/Release/PluginWorker": "ffe1b0dd7314b398c99591e76f4d59b540bcf0e318ee9b0849916c5e121508e5",
+  "NativeWorkers/PluginWorker/src/main.cpp": "a11fea0adc939842982545f50e26213c1aa7911092f2722f2833827650e5c45f",
+  "NativeWorkers/build_followup/AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3/Contents/Info.plist": "e34afff1b9dfa0b27cfdce8d16a251abd715bfc4e6509343d53fb169fba5b0c0",
+  "NativeWorkers/build_followup/AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3/Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+  "NativeWorkers/build_followup/AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+  "NativeWorkers/build_followup/AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3/Contents/MacOS/AutoMix QA": "13952f125e77f34f45bf0613c2faaf3f2e61dc8671afde58be4dc1fcfa921d62",
+  "NativeWorkers/build_followup/AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3/Contents/Resources/moduleinfo.json": "5a1a80ee477ae910cc4dd1d19348104a1d90375331207543b412f3d702a86a4c"
+}

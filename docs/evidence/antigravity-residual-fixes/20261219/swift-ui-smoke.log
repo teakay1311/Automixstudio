@@ -1,0 +1,103 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[12 / 30] StudioUITests-product
+[18 / 36] StudioUITests-product
+[22 / 35] StudioUITests-product
+[24 / 35] StudioUITests-product
+[30 / 41] AudioStudioApp-product
+[34 / 41] AudioStudioApp
+[34 / 44] AudioStudioApp-product
+[38 / 39] AudioStudioAppTests-product
+[40 / 42] AudioStudioAppTests-product
+Build complete! (39,40 giây)
+Test Suite 'Selected tests' started at 2026-12-19 00:09:16.505.
+Test Suite 'StudioUITests.xctest' started at 2026-12-19 00:09:16.507.
+Test Suite 'LiveModelDialogRegressionTests' started at 2026-12-19 00:09:16.507.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testBug28LocalizationAndErrorKeys]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testBug28LocalizationAndErrorKeys]' passed (0.003 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingListWarningDoesNotCancelPendingModelOrRepairList]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingListWarningDoesNotCancelPendingModelOrRepairList]' passed (0.002 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingPreviousToastPreservesPendingModelResponse]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testClosingPreviousToastPreservesPendingModelResponse]' passed (0.001 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD25ConfirmationDisplaysSelectedModelAndNeverFixtureFallback]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD25ConfirmationDisplaysSelectedModelAndNeverFixtureFallback]' passed (0.012 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD28DeleteDialogDisplaysReviewedProjectInsteadOfFixture]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testD28DeleteDialogDisplaysReviewedProjectInsteadOfFixture]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadLeavesModelDataUntranslated]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadLeavesModelDataUntranslated]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadPackFieldsFollowLanguage]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadPackFieldsFollowLanguage]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadTextIsScopedToLiveDownloadDialog]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioUITests/LiveModelDialogRegressionTests.swift:331: error: -[StudioUITests.LiveModelDialogRegressionTests testDownloadTextIsScopedToLiveDownloadDialog] : XCTAssertEqual failed: ("Cancel") is not equal to ("Hủy")
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioUITests/LiveModelDialogRegressionTests.swift:331: error: -[StudioUITests.LiveModelDialogRegressionTests testDownloadTextIsScopedToLiveDownloadDialog] : XCTAssertEqual failed: ("Cancel") is not equal to ("Hủy")
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioUITests/LiveModelDialogRegressionTests.swift:331: error: -[StudioUITests.LiveModelDialogRegressionTests testDownloadTextIsScopedToLiveDownloadDialog] : XCTAssertEqual failed: ("Cancel") is not equal to ("Hủy")
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testDownloadTextIsScopedToLiveDownloadDialog]' failed (0.322 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testEmptyLibraryDistinguishesFilterAndRefreshFailure]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testEmptyLibraryDistinguishesFilterAndRefreshFailure]' passed (0.001 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testExactVersionConfirmation]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testExactVersionConfirmation]' passed (0.001 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testInvalidSingleDownloadCannotBecomePackOrReplaceNewSelection]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testInvalidSingleDownloadCannotBecomePackOrReplaceNewSelection]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelActionMessagesSeparateRefreshFromMutation]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelActionMessagesSeparateRefreshFromMutation]' passed (0.001 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelDismissalNavigationAndRepeatedText]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelDismissalNavigationAndRepeatedText]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelErrorOwnershipAndRecovery]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelErrorOwnershipAndRecovery]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelOutcomesSurviveOverlappingRefreshAndRecovery]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelOutcomesSurviveOverlappingRefreshAndRecovery]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelTransferMessagesPreservePrimaryOutcome]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testModelTransferMessagesPreservePrimaryOutcome]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPackDoesNotInferEligibilityFromMetadataOrMissingRegistry]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPackDoesNotInferEligibilityFromMetadataOrMissingRegistry]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPauseAndPackWarningsAreIndependent]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPauseAndPackWarningsAreIndependent]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPluginQueuePreservesNamesFormatsAndRawStatus]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testPluginQueuePreservesNamesFormatsAndRawStatus]' passed (0.001 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRecommendedCheckNeverClaimsRuntimeReadiness]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRecommendedCheckNeverClaimsRuntimeReadiness]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRefreshFailureInvalidatesOnlySingleModelConfirmation]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRefreshFailureInvalidatesOnlySingleModelConfirmation]' passed (0.001 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testReg02RecommendedPackDownloadAndJsonDocumentMetadata]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testReg02RecommendedPackDownloadAndJsonDocumentMetadata]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRepeatedOrdinaryToastIgnoresStaleCloseAndExpiryWithoutCommands]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRepeatedOrdinaryToastIgnoresStaleCloseAndExpiryWithoutCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRuntimeRequiresExplicitWorkerStatus]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testRuntimeRequiresExplicitWorkerStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testVersionedBackendAgreesWithSearchAndDialog]' started.
+Test Case '-[StudioUITests.LiveModelDialogRegressionTests testVersionedBackendAgreesWithSearchAndDialog]' passed (0.001 seconds).
+Test Suite 'LiveModelDialogRegressionTests' failed at 2026-12-19 00:09:16.858.
+	 Executed 25 tests, with 3 failures (0 unexpected) in 0.348 (0.351) seconds
+Test Suite 'ResidualRenderSmokeTests' started at 2026-12-19 00:09:16.858.
+Test Case '-[StudioUITests.ResidualRenderSmokeTests testEnglishSourceAndQueueRenderSmoke]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioUITests/ResidualRenderSmokeTests.swift:40: error: -[StudioUITests.ResidualRenderSmokeTests testEnglishSourceAndQueueRenderSmoke] : XCTAssertTrue failed - ' I' Audio Studio + New Project Q Search Projects = Processing Queue Today • On-Device Processing Sö- Settings Summer Night 1 track • 48 kHz • balanced Overview Mixer Mastering Results Phase & Polarity Lead Vocal • Hiệu ứng không phá hủy • thông số minh họa Trước Sau Os 2 s • So sánh A/B tại cùng loudness Đồ thị và số liệu minh họa, không phải kết quả đo. Khôi phục mặc định • Khóa thông số D 00:00 / 00:00 • 85 Thông số Nguồn liên quan Offset Polarity Tự căn phase Bù latency Kiểm tra mono Quick Preview Auto + Add File Manual Off Không có v 0.0 frames Keep unchanged v Save parameters Auto Mix & Master
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioUITests/ResidualRenderSmokeTests.swift:40: error: -[StudioUITests.ResidualRenderSmokeTests testEnglishSourceAndQueueRenderSmoke] : XCTAssertTrue failed - ' I' Audio Studio + New Project Q Search Projects = Processing Queue Today Summer Night 1 track • 48 kHz • balanced Overview Mixer Mastering Results Parallel Compression Lead Vocal • Hiệu ứng không phá hủy • thông số minh họa Đầu ra (dB) -15 -30 -45 -60 -60 Gain reduction -45 • -3,2 dB • minh họa • Match loudness during A/B playback -30 Đầu vào (dB) Khôi phục mặc định • Khóa thông số • On-Device Processing So- Settings > D 00:00 /00:00 • -15 Auto + Add File Manual Off Thông số Source Threshold Ratio Attack Release -• Wet Bù latency Không có v -24.0 dBFS 6.0 :1 15.0 ms 120.0 ms 25.0 % Save parameters Quick Preview Auto Mix & Master
+Test Case '-[StudioUITests.ResidualRenderSmokeTests testEnglishSourceAndQueueRenderSmoke]' failed (2.203 seconds).
+Test Suite 'ResidualRenderSmokeTests' failed at 2026-12-19 00:09:19.061.
+	 Executed 1 test, with 2 failures (0 unexpected) in 2.203 (2.203) seconds
+Test Suite 'StudioUITests.xctest' failed at 2026-12-19 00:09:19.061.
+	 Executed 26 tests, with 5 failures (0 unexpected) in 2.552 (2.554) seconds
+Test Suite 'Selected tests' failed at 2026-12-19 00:09:19.061.
+	 Executed 26 tests, with 5 failures (0 unexpected) in 2.552 (2.557) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:09:19.164.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-19 00:09:19.166.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-19 00:09:19.166.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:09:19.166.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:09:19.266.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-19 00:09:19.267.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-19 00:09:19.267.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:09:19.267.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:09:19.366.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 00:09:19.367.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-19 00:09:19.368.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:09:19.368.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Note: Some test targets reported failures:
+  - StudioUITests (XCTest)

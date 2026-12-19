@@ -1,0 +1,10 @@
+{
+  "pid": 69926,
+  "app": "/private/tmp/automix-612-followup-qa/package/AutoMixStudio QA.app",
+  "qaRoot": "/private/tmp/automix-612-followup-qa/gui",
+  "database": "/private/tmp/automix-612-followup-qa/gui/native-app/studio.sqlite",
+  "integrity": "ok",
+  "foreignKeys": [],
+  "projectCount": 0,
+  "running": true
+}

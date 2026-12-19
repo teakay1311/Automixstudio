@@ -1,0 +1,126 @@
+[  9%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_processors/juce_audio_processors.mm.o
+[  9%] Building CXX object CMakeFiles/PluginWorker.dir/PluginWorker/src/main.cpp.o
+[  9%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_extra/juce_gui_extra.mm.o
+[  9%] Building CXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[ 11%] Building CXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[ 13%] Building CXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[ 16%] Building CXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[ 18%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics.mm.o
+[ 20%] Building CXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 23%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 25%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libjpg_1.c.o
+In file included from /Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics.mm:35:
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: warning: This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [-W#pragma-messages]
+   61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_core/system/juce_PlatformDefs.h:292:38: note: expanded from macro 'JUCE_COMPILER_WARNING'
+  292 |  #define JUCE_COMPILER_WARNING(msg)  _Pragma (JUCE_STRINGIFY (message (msg)))
+      |                                      ^
+<scratch space>:112:2: note: expanded from here
+  112 |  message ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^
+[ 27%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libjpg_2.c.o
+[ 30%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libjpg_3.c.o
+[ 32%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libpng.c.o
+[ 34%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dec.c.o
+[ 37%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_dec.c.o
+[ 39%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_dec_avx2.c.o
+[ 41%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_dec_sse41.c.o
+[ 44%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_enc.c.o
+[ 46%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_enc_avx2.c.o
+[ 48%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_enc_sse41.c.o
+[ 51%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_enc.c.o
+[ 53%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_sharpyuv.c.o
+[ 55%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_utils.c.o
+[ 58%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_lunasvg.c.o
+[ 60%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics.mm.o
+[ 62%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_events/juce_events.mm.o
+1 warning generated.
+[ 65%] Building CXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 67%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_core/juce_core_zlib.c.o
+[ 69%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_core/juce_core.mm.o
+[ 72%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_data_structures/juce_data_structures.mm.o
+[ 74%] Building CXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[ 76%] Building CXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[ 79%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[ 81%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_basics/juce_audio_basics.mm.o
+[ 83%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_formats/juce_audio_formats_flac_1.c.o
+[ 86%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_formats/juce_audio_formats_flac_2.c.o
+[ 88%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_formats/juce_audio_formats_ogg.c.o
+[ 90%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_formats/juce_audio_formats_opus.c.o
+[ 93%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_formats/juce_audio_formats_opusfile.c.o
+[ 95%] Building C object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_formats/juce_audio_formats_vorbis.c.o
+[ 97%] Building OBJCXX object CMakeFiles/PluginWorker.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_formats/juce_audio_formats.mm.o
+[100%] Linking CXX executable PluginWorker_artefacts/Release/PluginWorker
+[100%] Built target PluginWorker
+[  2%] Building VST3 manifest helper for AutoMixQAPlugin
+[  8%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_extra/juce_gui_extra.mm.o
+[  8%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_processors/juce_audio_processors.mm.o
+[  8%] Building CXX object CMakeFiles/AutoMixQAPlugin.dir/tests/QAPlugin.cpp.o
+-- The CXX compiler identification is AppleClang 21.0.0.21000401
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_followup/vst3_helpers/AutoMixQAPlugin
+make[4]: warning: jobserver unavailable: using -j1.  Add `+' to parent make rule.
+[ 50%] Building CXX object CMakeFiles/vst3_helper.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp.o
+[100%] Linking CXX executable vst3_helper
+[100%] Built target vst3_helper
+[  8%] Built target AutoMixQAPlugin_vst3_helper
+[ 10%] Building CXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[ 12%] Building CXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[ 14%] Building CXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[ 16%] Building CXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[ 18%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_gui_basics/juce_gui_basics.mm.o
+[ 20%] Building CXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 22%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 24%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libjpg_1.c.o
+[ 26%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libjpg_2.c.o
+[ 28%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libjpg_3.c.o
+[ 30%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libpng.c.o
+[ 32%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dec.c.o
+[ 34%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_dec.c.o
+[ 36%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_dec_avx2.c.o
+[ 38%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_dec_sse41.c.o
+[ 40%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_enc.c.o
+[ 42%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_enc_avx2.c.o
+[ 44%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_dsp_enc_sse41.c.o
+[ 46%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_enc.c.o
+[ 48%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_sharpyuv.c.o
+[ 50%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_libwebp_utils.c.o
+[ 52%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics_lunasvg.c.o
+[ 54%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_graphics/juce_graphics.mm.o
+[ 56%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_events/juce_events.mm.o
+[ 58%] Building CXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 60%] Building C object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_core/juce_core_zlib.c.o
+[ 62%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_core/juce_core.mm.o
+[ 64%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_data_structures/juce_data_structures.mm.o
+[ 66%] Building CXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[ 68%] Building CXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[ 70%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[ 72%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_basics/juce_audio_basics.mm.o
+[ 74%] Linking CXX static library "AutoMixQAPlugin_artefacts/Release/libAutoMix QA_SharedCode.a"
+[ 74%] Built target AutoMixQAPlugin
+[ 76%] Generating AutoMixQAPlugin_artefacts/JuceLibraryCode/AutoMixQAPlugin_VST3/PkgInfo
+[ 84%] Building CXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 84%] Building CXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 84%] Building CXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 84%] Building CXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 88%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[ 90%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[ 92%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[ 92%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[ 98%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[ 98%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[ 98%] Building OBJCXX object CMakeFiles/AutoMixQAPlugin_VST3.dir/Users/teakay/Downloads/ỨNG_DỤNG_+_EXTENSIONS/AutoMixStudio/JUCE-master/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[100%] Linking CXX CFBundle shared module "AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3/Contents/MacOS/AutoMix QA"
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_followup/AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_followup/AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3: replacing existing signature
+removing moduleinfo.json
+creating /Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_followup/AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3/Contents/Resources/moduleinfo.json
+[100%] Built target AutoMixQAPlugin_VST3

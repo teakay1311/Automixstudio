@@ -1,0 +1,38 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 4] StudioFixtures
+[2 / 8] StudioBackendTests-product
+[4 / 10] StudioBackendTests-product
+[7 / 11] StudioBackendTests-product
+[9 / 11] StudioBackendTests-product
+[11 / 13] StudioBackendTests-product
+Build complete! (2,96 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:58:22.044.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:58:22.046.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:58:22.046.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:58:22.046.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:58:22.139.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:58:22.140.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:58:22.140.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:58:22.140.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:58:22.212.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:58:22.213.
+Test Suite 'PluginScanPersistenceTests' started at 2026-12-18 12:58:22.213.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testCompositePaginationRetainsEveryInstallationAcrossPageBoundary]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testCompositePaginationRetainsEveryInstallationAcrossPageBoundary]' passed (0.150 seconds).
+Test Suite 'PluginScanPersistenceTests' passed at 2026-12-18 12:58:22.363.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.150 (0.150) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 12:58:22.364.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.150 (0.150) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:58:22.364.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.150 (0.151) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:58:22.459.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:58:22.460.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:58:22.460.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:58:22.460.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

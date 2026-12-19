@@ -1,0 +1,34 @@
+{
+  "baselineFiles": 1084,
+  "modifiedExistingFiles": [
+    "AudioEngine/pitch_time.py",
+    "AudioEngine/tests/test_f1f4_regressions.py",
+    "NativeWorkers/build_pitch_time.py",
+    "AudioEngine/dsp.py",
+    "AudioEngine/graph.py",
+    "AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift",
+    "AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift"
+  ],
+  "preservedExistingFiles": 1077,
+  "unexpectedModifiedFiles": [],
+  "runtimeMetadataUpdated": "NativeWorkers/build_pitch_time/bin/backend.json",
+  "productionSourceFiles": 5,
+  "testFiles": 2,
+  "newDependencies": false,
+  "schemaMigration": false,
+  "nativeBinaryChanged": false,
+  "sourceSHA256": {
+    "AudioEngine/pitch_time.py": "8fd3a6fb10166755fe1c3d1a147ff6ee0cabf02607d7c0ae6511f772825764cc",
+    "AudioEngine/tests/test_f1f4_regressions.py": "073edbaca51996b8f100d6c20d52f8f42bba9a6e42657a3b14627ec621e8d890",
+    "NativeWorkers/build_pitch_time.py": "055b0600d3980dfc6b6bce16c1163662ea22fcc04bc535a2506938dac1c85c73",
+    "AudioEngine/dsp.py": "18868fc9d229a18dc5d4bdfe64967744eb39806ae43b89d66c00fcdddac56a47",
+    "AudioEngine/graph.py": "fa0e63a3fb87334468d481cabd33972c3ff7a64f242f1d514ebff0edf6559bad",
+    "AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift": "c1da2cc91afdaeeced6e05ae53c0ae45a00c405aa39a0a5bc21aa7867c3fa756",
+    "AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift": "6971fbaeaa46ff2ecefa394b11108f5fde58afaabc5719e9adce0b9602b41e67"
+  },
+  "environment": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "macOS": "27.3",
+    "architecture": "arm64"
+  }
+}

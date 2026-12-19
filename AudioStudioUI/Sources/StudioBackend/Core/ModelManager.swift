@@ -90,10 +90,18 @@ public actor ModelManager {
                 "expectedSha256": expected,
             ])
             let respData = try await self.bridge.callWorkerData(jsonData: payloadData)
-            let obj = (try? JSONSerialization.jsonObject(with: respData) as? [String: Any]) ?? [:]
-            let ok = (obj["ok"] as? Bool) == true
-            let state = (obj["state"] as? String) ?? "CORRUPTED"
+            let obj=try JSONValue.decode(respData)
+            let actual=obj["actualSha256"]?.string
+            let hasDigest=actual.map { $0.count==64 && $0.allSatisfy { "0123456789abcdef".contains($0) } } ?? false
+            guard let ok = obj["ok"]?.bool, let state = obj["state"]?.string,
+                  ["VERIFIED", "CORRUPTED", "MISSING"].contains(state),
+                  (ok && state == "VERIFIED" && hasDigest && actual == expected.lowercased()) || (!ok && state == "MISSING") ||
+                    (!ok && state == "CORRUPTED" && hasDigest && actual != expected.lowercased()) else {
+                throw DatabaseError.invalidMutation("model.verificationFailed")
+            }
             return try await self.db.requestTransaction(req) { store in
+                let current = try store.query("SELECT sha256,state,document FROM model_versions WHERE model_id=? AND version=?", params: [.text(modelId), .text(version)])
+                guard current == [[.text(expected), row[2], .text(document)]] else { throw DatabaseError.invalidMutation("model.verificationContextChanged") }
                 try store.execute(
                     "UPDATE model_versions SET state = ? WHERE model_id = ? AND version = ?",
                     params: [.text(state), .text(modelId), .text(version)]

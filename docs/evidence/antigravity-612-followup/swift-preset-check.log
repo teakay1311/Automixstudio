@@ -1,0 +1,38 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[2 / 7] StudioBackendTests-product
+[4 / 9] StudioBackendTests-product
+[7 / 10] StudioBackendTests-product
+[9 / 13] StudioBackendTests-product
+[11 / 13] StudioBackendTests-product
+Build complete! (3,74 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:46:22.143.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:46:22.144.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:46:22.144.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:46:22.144.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:46:22.236.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:46:22.237.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:46:22.237.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:46:22.237.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:46:22.309.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:46:22.309.
+Test Suite 'PostReviewWorkflowTests' started at 2026-12-18 12:46:22.309.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testPresetRemapsDSPSourceByExistingTargetMappingAndRejectsMissingSourceAtomically]' passed (1.407 seconds).
+Test Suite 'PostReviewWorkflowTests' passed at 2026-12-18 12:46:23.717.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.407 (1.407) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 12:46:23.717.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.407 (1.407) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:46:23.717.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.407 (1.408) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:46:23.813.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:46:23.814.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:46:23.814.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:46:23.814.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

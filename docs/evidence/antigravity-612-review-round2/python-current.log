@@ -1,0 +1,378 @@
+
+==================================== ERRORS ====================================
+_______ ERROR collecting AudioEngine/tests/test_antigravity_20261216.py ________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_antigravity_20261216.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_antigravity_20261216.py:10: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+_________ ERROR collecting AudioEngine/tests/test_audio_corrections.py _________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_audio_corrections.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_audio_corrections.py:5: in <module>
+    from AudioEngine.analyzer import analyze_audio, measure_loudness_bs1770
+AudioEngine/analyzer.py:9: in <module>
+    import pyloudnorm as pyln
+E   ModuleNotFoundError: No module named 'pyloudnorm'
+_________ ERROR collecting AudioEngine/tests/test_audit_regressions.py _________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_audit_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_audit_regressions.py:7: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+_______ ERROR collecting AudioEngine/tests/test_dsp_edge_regressions.py ________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_dsp_edge_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_dsp_edge_regressions.py:7: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+_______ ERROR collecting AudioEngine/tests/test_eq_chain_regressions.py ________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_eq_chain_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_eq_chain_regressions.py:3: in <module>
+    from AudioEngine.dsp import apply_effect
+AudioEngine/dsp.py:11: in <module>
+    from scipy.interpolate import CubicSpline
+E   ModuleNotFoundError: No module named 'scipy'
+________ ERROR collecting AudioEngine/tests/test_export_publication.py _________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_export_publication.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_export_publication.py:7: in <module>
+    from AudioEngine import exporter
+AudioEngine/exporter.py:16: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+___________ ERROR collecting AudioEngine/tests/test_followup_612.py ____________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_followup_612.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_followup_612.py:8: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+________ ERROR collecting AudioEngine/tests/test_intent_bright_vocal.py ________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_intent_bright_vocal.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_intent_bright_vocal.py:5: in <module>
+    from AudioEngine.worker_main import handle_request
+AudioEngine/worker_main.py:14: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+____ ERROR collecting AudioEngine/tests/test_model_integrity_regressions.py ____
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_model_integrity_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_model_integrity_regressions.py:8: in <module>
+    from AudioEngine.ai_adapters import run_separation_or_fallback, verify_local_model_sha256
+AudioEngine/ai_adapters.py:12: in <module>
+    from .dsp import apply_effect
+AudioEngine/dsp.py:11: in <module>
+    from scipy.interpolate import CubicSpline
+E   ModuleNotFoundError: No module named 'scipy'
+_______ ERROR collecting AudioEngine/tests/test_native_plugin_guards.py ________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_native_plugin_guards.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_native_plugin_guards.py:9: in <module>
+    from AudioEngine.plugin_probe import PluginWorkerClient
+AudioEngine/plugin_probe.py:21: in <module>
+    from Plugin_Engine import semantic_validator
+Plugin_Engine/semantic_validator.py:6: in <module>
+    from jsonschema import Draft202012Validator, FormatChecker
+E   ModuleNotFoundError: No module named 'jsonschema'
+________ ERROR collecting AudioEngine/tests/test_pitch_time_quality.py _________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_pitch_time_quality.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_pitch_time_quality.py:4: in <module>
+    from scipy.signal import butter, hilbert, sosfiltfilt
+E   ModuleNotFoundError: No module named 'scipy'
+______ ERROR collecting AudioEngine/tests/test_plan_audio_regressions.py _______
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_plan_audio_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_plan_audio_regressions.py:7: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+_________ ERROR collecting AudioEngine/tests/test_plan_phase2_fixes.py _________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_plan_phase2_fixes.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_plan_phase2_fixes.py:12: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+______ ERROR collecting AudioEngine/tests/test_playback_loudness_pair.py _______
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_playback_loudness_pair.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_playback_loudness_pair.py:6: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+_____ ERROR collecting AudioEngine/tests/test_plugin_render_regressions.py _____
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_plugin_render_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_plugin_render_regressions.py:4: in <module>
+    import AudioEngine.plugin_probe as probe
+AudioEngine/plugin_probe.py:21: in <module>
+    from Plugin_Engine import semantic_validator
+Plugin_Engine/semantic_validator.py:6: in <module>
+    from jsonschema import Draft202012Validator, FormatChecker
+E   ModuleNotFoundError: No module named 'jsonschema'
+______ ERROR collecting AudioEngine/tests/test_plugin_state_integrity.py _______
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_plugin_state_integrity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_plugin_state_integrity.py:9: in <module>
+    from AudioEngine import plugin_probe, worker_main
+AudioEngine/plugin_probe.py:21: in <module>
+    from Plugin_Engine import semantic_validator
+Plugin_Engine/semantic_validator.py:6: in <module>
+    from jsonschema import Draft202012Validator, FormatChecker
+E   ModuleNotFoundError: No module named 'jsonschema'
+______ ERROR collecting AudioEngine/tests/test_plugin_worker_transport.py ______
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_plugin_worker_transport.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_plugin_worker_transport.py:11: in <module>
+    from AudioEngine.plugin_probe import PluginWorkerClient
+AudioEngine/plugin_probe.py:21: in <module>
+    from Plugin_Engine import semantic_validator
+Plugin_Engine/semantic_validator.py:6: in <module>
+    from jsonschema import Draft202012Validator, FormatChecker
+E   ModuleNotFoundError: No module named 'jsonschema'
+__________ ERROR collecting AudioEngine/tests/test_preview_region.py ___________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_preview_region.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_preview_region.py:4: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+____ ERROR collecting AudioEngine/tests/test_probe_evidence_regressions.py _____
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_probe_evidence_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_probe_evidence_regressions.py:3: in <module>
+    import AudioEngine.plugin_probe as probe
+AudioEngine/plugin_probe.py:21: in <module>
+    from Plugin_Engine import semantic_validator
+Plugin_Engine/semantic_validator.py:6: in <module>
+    from jsonschema import Draft202012Validator, FormatChecker
+E   ModuleNotFoundError: No module named 'jsonschema'
+____ ERROR collecting AudioEngine/tests/test_qc_measurement_regressions.py _____
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_qc_measurement_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_qc_measurement_regressions.py:3: in <module>
+    import AudioEngine.analyzer as analyzer
+AudioEngine/analyzer.py:9: in <module>
+    import pyloudnorm as pyln
+E   ModuleNotFoundError: No module named 'pyloudnorm'
+_____ ERROR collecting AudioEngine/tests/test_refine_goals_regressions.py ______
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_refine_goals_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_refine_goals_regressions.py:4: in <module>
+    from AudioEngine.mixer import mix_tracks, score_mix_candidate
+AudioEngine/mixer.py:10: in <module>
+    from .analyzer import ERB_EDGES_HZ, _extract_features, analyze_audio
+AudioEngine/analyzer.py:9: in <module>
+    import pyloudnorm as pyln
+E   ModuleNotFoundError: No module named 'pyloudnorm'
+______ ERROR collecting AudioEngine/tests/test_registered_dsp_controls.py ______
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_registered_dsp_controls.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_registered_dsp_controls.py:5: in <module>
+    from AudioEngine.dsp import apply_effect
+AudioEngine/dsp.py:11: in <module>
+    from scipy.interpolate import CubicSpline
+E   ModuleNotFoundError: No module named 'scipy'
+______ ERROR collecting AudioEngine/tests/test_remediation_regressions.py ______
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_remediation_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_remediation_regressions.py:12: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+____ ERROR collecting AudioEngine/tests/test_remediation_v2_regressions.py _____
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_remediation_v2_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_remediation_v2_regressions.py:11: in <module>
+    from AudioEngine import mastering, plugin_probe
+AudioEngine/mastering.py:11: in <module>
+    from .analyzer import ERB_EDGES_HZ, analyze_audio, compute_lufs_and_tp
+AudioEngine/analyzer.py:9: in <module>
+    import pyloudnorm as pyln
+E   ModuleNotFoundError: No module named 'pyloudnorm'
+__________ ERROR collecting AudioEngine/tests/test_snapshot_graph.py ___________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_snapshot_graph.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_snapshot_graph.py:8: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+____________ ERROR collecting AudioEngine/tests/test_subsystem3.py _____________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_subsystem3.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_subsystem3.py:10: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+____________ ERROR collecting AudioEngine/tests/test_subsystem4.py _____________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_subsystem4.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_subsystem4.py:11: in <module>
+    from AudioEngine.ai_adapters import run_dereverb_or_fallback, run_separation_or_fallback, verify_local_model_sha256
+AudioEngine/ai_adapters.py:12: in <module>
+    from .dsp import apply_effect
+AudioEngine/dsp.py:11: in <module>
+    from scipy.interpolate import CubicSpline
+E   ModuleNotFoundError: No module named 'scipy'
+____________ ERROR collecting AudioEngine/tests/test_subsystem5.py _____________
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_subsystem5.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_subsystem5.py:11: in <module>
+    from AudioEngine.plugin_probe import (
+AudioEngine/plugin_probe.py:21: in <module>
+    from Plugin_Engine import semantic_validator
+Plugin_Engine/semantic_validator.py:6: in <module>
+    from jsonschema import Draft202012Validator, FormatChecker
+E   ModuleNotFoundError: No module named 'jsonschema'
+____ ERROR collecting AudioEngine/tests/test_worker_protocol_regressions.py ____
+ImportError while importing test module '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioEngine/tests/test_worker_protocol_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AudioEngine/tests/test_worker_protocol_regressions.py:14: in <module>
+    from AudioEngine import worker_main
+AudioEngine/worker_main.py:14: in <module>
+    import soundfile as sf
+E   ModuleNotFoundError: No module named 'soundfile'
+=========================== short test summary info ============================
+ERROR AudioEngine/tests/test_antigravity_20261216.py
+ERROR AudioEngine/tests/test_audio_corrections.py
+ERROR AudioEngine/tests/test_audit_regressions.py
+ERROR AudioEngine/tests/test_dsp_edge_regressions.py
+ERROR AudioEngine/tests/test_eq_chain_regressions.py
+ERROR AudioEngine/tests/test_export_publication.py
+ERROR AudioEngine/tests/test_followup_612.py
+ERROR AudioEngine/tests/test_intent_bright_vocal.py
+ERROR AudioEngine/tests/test_model_integrity_regressions.py
+ERROR AudioEngine/tests/test_native_plugin_guards.py
+ERROR AudioEngine/tests/test_pitch_time_quality.py
+ERROR AudioEngine/tests/test_plan_audio_regressions.py
+ERROR AudioEngine/tests/test_plan_phase2_fixes.py
+ERROR AudioEngine/tests/test_playback_loudness_pair.py
+ERROR AudioEngine/tests/test_plugin_render_regressions.py
+ERROR AudioEngine/tests/test_plugin_state_integrity.py
+ERROR AudioEngine/tests/test_plugin_worker_transport.py
+ERROR AudioEngine/tests/test_preview_region.py
+ERROR AudioEngine/tests/test_probe_evidence_regressions.py
+ERROR AudioEngine/tests/test_qc_measurement_regressions.py
+ERROR AudioEngine/tests/test_refine_goals_regressions.py
+ERROR AudioEngine/tests/test_registered_dsp_controls.py
+ERROR AudioEngine/tests/test_remediation_regressions.py
+ERROR AudioEngine/tests/test_remediation_v2_regressions.py
+ERROR AudioEngine/tests/test_snapshot_graph.py
+ERROR AudioEngine/tests/test_subsystem3.py
+ERROR AudioEngine/tests/test_subsystem4.py
+ERROR AudioEngine/tests/test_subsystem5.py
+ERROR AudioEngine/tests/test_worker_protocol_regressions.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 29 errors during collection !!!!!!!!!!!!!!!!!!!
+29 errors in 0.80s

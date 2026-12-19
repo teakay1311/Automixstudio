@@ -1,0 +1,144 @@
+{
+  "matchedRuntimeSourceFiles": 216,
+  "sourceMismatches": [],
+  "codesignExitCode": 0,
+  "productBinaryHashMatches": true,
+  "backend": {
+    "id": "rubberband",
+    "version": "4.0.0+automix.1",
+    "dspRevision": 4,
+    "binarySHA256": "8b25ab52ac3c6e021d2f9dfe1440848e57a80b5d09419acd700fdfe934cb6fe1",
+    "librarySHA256": "839adb10cc2008529962681460844bbbc46d699481d1f10cdd1aa7be2f16c32f",
+    "sourceSHA256": "24300f48a8014b7c863b573a9647e61b1b19b37875e2cdd92005e64c6424d266",
+    "upstreamCommit": "1d95888bec3ae0a17c0c4af791810d5a63f6bc35",
+    "floatOutputPreservesHeadroom": true
+  },
+  "dbIntegrity": [
+    [
+      "ok"
+    ]
+  ],
+  "foreignKeys": [],
+  "jobAndResultStamp": {
+    "binarySHA256": "8b25ab52ac3c6e021d2f9dfe1440848e57a80b5d09419acd700fdfe934cb6fe1",
+    "dspRevision": 4,
+    "id": "rubberband",
+    "librarySHA256": "839adb10cc2008529962681460844bbbc46d699481d1f10cdd1aa7be2f16c32f",
+    "version": "4.0.0+automix.1"
+  },
+  "publishedArtifacts": [
+    {
+      "type": "mix",
+      "path": "/private/tmp/automix-r1-bypass-20261218/smoke-data/artifacts/renders/D04DE973-BCF5-46B0-8C77-6E0AC8F6A56D/mix.wav",
+      "sha256": "7595be2cbe7e87209d24d1ec67868c2f565caa9bb39bfbd05d4f3b69714daae4"
+    },
+    {
+      "type": "master",
+      "path": "/private/tmp/automix-r1-bypass-20261218/smoke-data/artifacts/renders/D04DE973-BCF5-46B0-8C77-6E0AC8F6A56D/master.wav",
+      "sha256": "6699ee9f7bb477ddef28394e32d3b63939377a175aa08d635a07bd2e26ba06df"
+    }
+  ],
+  "sourceHash": "a858e0b42a4823bb74830963a9d43687df502b38a63c0c4c5f90137f61e2dafb",
+  "exportHash": "56541c24f623b3abdf1c27e1c9d153720560c3dd95884f416a1673ddb7be9aae",
+  "automation": [
+    {
+      "bounds": [
+        0,
+        100
+      ],
+      "effectId": "BD02F46A-05C7-493F-8EA7-BB7A98BD8ED1::breath",
+      "id": "r1-lane",
+      "interpolation": "linear",
+      "mode": "manual",
+      "points": [
+        {
+          "frame": 48000,
+          "locked": true,
+          "value": 0.05
+        }
+      ],
+      "smoothingMs": 50,
+      "targetParam": "breath.amount"
+    }
+  ],
+  "qc": {
+    "gateCount": 10,
+    "gates": [
+      {
+        "detail": "True peak measured at -2.46 dBTP",
+        "id": "true_peak",
+        "status": "PASS",
+        "threshold": "<= -1.0 dBTP",
+        "value": -2.463
+      },
+      {
+        "detail": "Integrated loudness -14.00 LUFS (target -14.0)",
+        "id": "integrated_lufs",
+        "status": "PASS",
+        "threshold": "-14.0 +/- 0.5 LUFS",
+        "value": -14
+      },
+      {
+        "detail": "Loudness range 12.06 LU",
+        "id": "lra",
+        "status": "PASS",
+        "threshold": "2.0 .. 18.0 LU",
+        "value": 12.065
+      },
+      {
+        "detail": "Crest factor 17.08 dB",
+        "id": "crest_factor",
+        "status": "PASS",
+        "threshold": ">= 6.0 dB",
+        "value": 17.082
+      },
+      {
+        "detail": "DC offset 0.00016",
+        "id": "dc_offset",
+        "status": "PASS",
+        "threshold": "<= 0.005",
+        "value": 0
+      },
+      {
+        "detail": "Mono fold-down loss 0.00 dB",
+        "id": "mono_compatibility",
+        "status": "PASS",
+        "threshold": "<= 3.0 dB loss",
+        "value": 0
+      },
+      {
+        "detail": "Phase correlation 1.00",
+        "id": "stereo_correlation",
+        "status": "PASS",
+        "threshold": ">= +0.20",
+        "value": 1
+      },
+      {
+        "detail": "Head silence 0.00s, tail silence 0.00s",
+        "id": "silence_head_tail",
+        "status": "PASS",
+        "threshold": "<= 5.0 s",
+        "value": 0
+      },
+      {
+        "detail": "Detected 0 digital clipping plateaus",
+        "id": "clipping_plateaus",
+        "status": "PASS",
+        "threshold": "0 plateaus",
+        "value": 0
+      },
+      {
+        "detail": "High/low spectral tilt -1.56 dB",
+        "id": "spectral_tilt",
+        "status": "PASS",
+        "threshold": "-18 .. +18 dB",
+        "value": -1.557
+      }
+    ],
+    "integratedLUFS": -14.000000306159835,
+    "overall": "PASS",
+    "truePeakDBTP": -2.462805000854499
+  },
+  "fullSmokeRerunThisReview": false,
+  "originalSmokeEvidence": "docs/evidence/r1-bypass-fixes/20261218/runtime-smoke.log"
+}

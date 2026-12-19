@@ -254,3 +254,27 @@ def test_F34_dehum_range_zero_is_identity_and_requested_depth_is_bounded():
     processed,_ = apply_effect("dehum", pcm, SR, {"dehum.frequency":50,"dehum.harmonics":1,"dehum.range":6})
     ratio = np.sqrt(np.mean(processed[:,-SR:] ** 2) / np.mean(pcm[:,-SR:] ** 2))
     assert 20 * np.log10(ratio) == pytest.approx(-6, abs=0.1)
+
+
+def test_followup_detector_reference_is_scheduled_without_becoming_audio_send(tmp_path):
+    snapshot, sources, original, checksum = source_snapshot(tmp_path)
+    # A muted route still supplies the selected detector's pre/post output; use a
+    # silent bus as the audible sink so detector audio cannot enter the master.
+    detector=copy.deepcopy(snapshot['tracks'][0]);detector.update(id='detector',name='Detector',gainDb=20,groupBusId='discard')
+    snapshot['tracks'].append(detector)
+    snapshot['buses'].append({'id':'discard','projectId':'project','type':'group','name':'Discard','parentBusId':None,'gainDb':0,'pan':0,'effectIds':[],'sendIds':[]})
+    node={'id':'parallel','targetId':'track','type':'parallel_compression','mode':'manual',
+          'params':{'parallel_compression.source':'detector','parallel_compression.threshold':-24,'parallel_compression.ratio':10,'parallel_compression.attack':1,'parallel_compression.dryWet':100},
+          'paramLocks':[],'schemaVersion':1,'latencySamples':0,'tailPolicy':'none'}
+    snapshot['tracks'][0]['effectIds']=['parallel'];snapshot['effects']=[node]
+    output,_=execute(snapshot,sources,tmp_path/'with-detector')
+    node['params']['parallel_compression.source']=None
+    self_detected,_=execute(snapshot,sources,tmp_path/'self-detector')
+    assert np.sqrt(np.mean(output**2)) < .4*np.sqrt(np.mean(self_detected**2))
+    assert hashlib.sha256(Path(sources['asset']).read_bytes()).hexdigest()==checksum
+    node['params']['parallel_compression.source']='master'
+    with pytest.raises(ValueError,match='cycle|Cycle'):
+        execute(snapshot,sources,tmp_path/'cycle')
+    node['params']['parallel_compression.source']='deleted'
+    with pytest.raises(ValueError,match='sourceUnavailable'):
+        execute(snapshot,sources,tmp_path/'missing')

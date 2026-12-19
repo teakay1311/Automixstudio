@@ -1,0 +1,40 @@
+{
+  "before_.wav": {
+    "rms": [
+      0.011785113252699375,
+      0.011785113252699375
+    ],
+    "stereoMaxDelta": 0.0,
+    "frames": 48000
+  },
+  "before_.mka": {
+    "rms": [
+      0.011785113252699375,
+      0.011785113252699375
+    ],
+    "stereoMaxDelta": 0.0,
+    "frames": 48000
+  },
+  "before_containerMaxDelta": 0.0,
+  "after_.wav": {
+    "rms": [
+      0.011785113252699375,
+      0.011785113252699375
+    ],
+    "stereoMaxDelta": 0.0,
+    "frames": 48000
+  },
+  "after_.mka": {
+    "rms": [
+      0.011785113252699375,
+      0.011785113252699375
+    ],
+    "stereoMaxDelta": 0.0,
+    "frames": 48000
+  },
+  "after_containerMaxDelta": 1.862645149230957e-09,
+  "sources": {
+    "/private/tmp/automix-612-review/six.wav": "f9aa0ccaef10c26fcf08799ed5210d38c796c1612e5afb27968d33cc2ad68913",
+    "/private/tmp/automix-612-review/six.mka": "18a54bdecb329c478e51e22aed0463d946f0dd0407d07f20c96748a0705569a9"
+  }
+}

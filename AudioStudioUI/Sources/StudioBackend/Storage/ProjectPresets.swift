@@ -31,6 +31,13 @@ extension DatabaseStore {
     }
 
     private func capturedPresetTargets(_ archive: ProjectArchive) throws -> [JSONValue] {
+        let sourceIDs = try Set((archive.tables["effects"] ?? []).compactMap { row -> String? in
+            guard case .text(let raw) = row["document"] else { return nil }
+            let document = try JSONValue.decode(Data(raw.utf8))
+            let type = document["type"]?.string ?? document["effectType"]?.string ?? document["effectId"]?.string ?? ""
+            guard ["offset_phase", "parallel_compression"].contains(type) else { return nil }
+            return try NativeEffectState.read(document, repoRoot: repoRoot)["params"]?[type + ".source"]?.string
+        })
         var targets: [JSONValue] = []
         for (table, kind) in [("tracks", "track"), ("buses", "bus")] {
             for row in archive.tables[table] ?? [] {
@@ -47,7 +54,7 @@ extension DatabaseStore {
                     state["id"] = .string(eid)
                     return .object(state)
                 }
-                if !effects.isEmpty {
+                if !effects.isEmpty || sourceIDs.contains(id) {
                     targets.append(.object(["id": .string(id), "kind": .string(kind),
                         "role": document["role"] ?? .string("other"), "name": document["name"] ?? .string(""),
                         "busType": document["type"] ?? document["kind"] ?? .string(row["parent_id"] == .null ? "master" : "group"),
@@ -136,6 +143,7 @@ extension DatabaseStore {
                 let json = try CanonicalJSON.serialize(intent.foundation)
                 let next = try store.mutateProject(projectID: pid, expectedRevision: revision, statements: statements + [
                     ("UPDATE projects SET document=json_set(document,'$.intent',json(?),'$.intentGoals',json(?)) WHERE id=?", [.text(json), .text(try CanonicalJSON.serialize(intent["goals"]!.foundation)), .text(pid)])])
+                try RoutingGraph.validateDSPBindings(archive: store.projectArchive(projectID: pid),repoRoot:store.repoRoot)
                 return ["id": id, "name": preset["name"]!.string!, "revision": String(next), "intentJson": json, "consentInherited": "false", "graphJson": try store.projectArchive(projectID: pid).json()]
             default: throw DatabaseError.invalidMutation("preset.unknownCommand")
             }
@@ -147,8 +155,8 @@ extension DatabaseStore {
         guard let targets = preset["roleParams"]?["targets"]?.array else { throw DatabaseError.invalidMutation("preset.invalidTargets") }
         let sameProject = preset["roleParams"]?["sourceProjectId"] == .string(projectID)
         var statements: [(String, [SQLiteValue])] = [], mappedEffects = Set<String>()
-        for target in targets {
-            guard let kind = target["kind"]?.string, ["track", "bus"].contains(kind), let savedEffects = target["effects"]?.array else { throw DatabaseError.invalidMutation("preset.invalidTarget") }
+        func resolveTarget(_ target: JSONValue) throws -> String {
+            guard let kind = target["kind"]?.string, ["track", "bus"].contains(kind) else { throw DatabaseError.invalidMutation("preset.invalidTarget") }
             let candidates = try (archive.tables[kind == "track" ? "tracks" : "buses"] ?? []).filter { row in
                 if sameProject { return row["id"] == target["id"]?.string.map(SQLiteValue.text) }
                 guard case .text(let raw) = row["document"] else { throw DatabaseError.integrityCheckFailed("preset.target") }
@@ -157,9 +165,26 @@ extension DatabaseStore {
                 let type = doc["type"] ?? doc["kind"] ?? .string(row["parent_id"] == .null ? "master" : "group")
                 return type == target["busType"] && (doc["name"] ?? .string("")) == target["name"]
             }
-            guard candidates.count == 1, case .text(let targetID) = candidates[0]["id"] else { throw DatabaseError.invalidMutation("preset.targetMappingRequired") }
+            guard candidates.count == 1, case .text(let id) = candidates[0]["id"] else { throw DatabaseError.invalidMutation("preset.targetMappingRequired") }
+            return id
+        }
+        var targetMap: [String: String] = [:]
+        for target in targets {
+            let targetID = try resolveTarget(target)
+            if let savedID = target["id"]?.string { targetMap[savedID] = targetID }
+        }
+        for target in targets {
+            guard let kind = target["kind"]?.string, let savedEffects = target["effects"]?.array else { throw DatabaseError.invalidMutation("preset.invalidTarget") }
+            let targetID = try resolveTarget(target)
             for saved in savedEffects {
                 var state = try NativeEffectState.read(saved, repoRoot: repoRoot)
+                if let type = state["type"]?.string, ["offset_phase", "parallel_compression"].contains(type),
+                   let source = state["params"]?[type + ".source"]?.string {
+                    let nodes=Set(((archive.tables["tracks"] ?? []) + (archive.tables["buses"] ?? [])).compactMap { row -> String? in if case .text(let id)=row["id"] { return id };return nil })
+                    guard let mapped = targetMap[source] ?? (sameProject && nodes.contains(source) ? source:nil) else { throw DatabaseError.invalidMutation("preset.targetMappingRequired") }
+                    var params = state["params"]!.object!; params[type + ".source"] = .string(mapped)
+                    state["params"] = .object(params)
+                }
                 let existing = try (archive.tables["effects"] ?? []).filter { row in
                     guard row[kind == "track" ? "target_track_id" : "target_bus_id"] == .text(targetID), case .text(let raw) = row["document"] else { return false }
                     if sameProject { return row["id"] == saved["id"]?.string.map(SQLiteValue.text) }

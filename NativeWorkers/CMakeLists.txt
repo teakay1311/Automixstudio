@@ -41,3 +41,17 @@ target_link_libraries(PluginWorker PRIVATE
     juce::juce_recommended_config_flags
     juce::juce_recommended_lto_flags
 )
+
+option(AUTOMIX_BUILD_QA_PLUGIN "Build the isolated headless VST3 regression fixture" OFF)
+if (AUTOMIX_BUILD_QA_PLUGIN)
+    juce_add_plugin(AutoMixQAPlugin
+        COMPANY_NAME "AutoMixStudio QA"
+        PLUGIN_MANUFACTURER_CODE AmQa
+        PLUGIN_CODE Aq12
+        FORMATS VST3
+        PRODUCT_NAME "AutoMix QA"
+        COPY_PLUGIN_AFTER_BUILD FALSE)
+    target_sources(AutoMixQAPlugin PRIVATE tests/QAPlugin.cpp)
+    target_compile_definitions(AutoMixQAPlugin PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+    target_link_libraries(AutoMixQAPlugin PRIVATE juce::juce_audio_processors juce::juce_audio_plugin_client juce::juce_recommended_config_flags)
+endif()

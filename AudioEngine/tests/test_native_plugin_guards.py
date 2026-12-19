@@ -16,7 +16,7 @@ def native():
     path = os.environ.get("AUTOMIX_NATIVE_QA_PLUGIN")
     if not path:
         pytest.skip("Explicit installed QA plugin path is required")
-    client = PluginWorkerClient(ROOT / "NativeWorkers/build/PluginWorker_artefacts/PluginWorker", timeout_seconds=3)
+    client = PluginWorkerClient(os.environ.get("AUTOMIX_NATIVE_QA_WORKER",str(ROOT / "NativeWorkers/build/PluginWorker_artefacts/PluginWorker")), timeout_seconds=3)
     try:
         assert client.hello()["ok"]
         assert client.load(path, fmt="VST3")["ok"]
@@ -67,3 +67,44 @@ def test_c13_invalid_parameter_batch_is_not_partially_applied(native):
     result = native.set_params([{"index": parameter["index"], "normalized": 1.0 if parameter["value"] < 0.5 else 0.0}, {"nativeParamId": "__missing__", "normalized": 0.5}])
     assert result["ok"] is False
     assert native.read_params()["parameters"][parameter["index"]]["value"] == parameter["value"]
+
+
+@pytest.mark.parametrize("index", ["bad",None,False,True,0.5,2**62,-1])
+def test_followup_invalid_index_never_changes_parameter_zero(native,index):
+    before=native.read_params()["parameters"][0]["value"]
+    response=native.set_params([{"index":index,"normalized":.9}])
+    assert not response["ok"] and response["error"]=="INVALID_PARAMETER"
+    assert native.read_params()["parameters"][0]["value"]==before
+
+
+@pytest.mark.parametrize("payload", [{},{"stateBase64":None},{"stateBase64":False},{"stateBase64":123},{"stateBase64":"!invalid!"}])
+def test_followup_invalid_state_is_not_applied(native,payload):
+    before=native.get_state()["stateBase64"]
+    result=native._call({"op":"setState",**payload})
+    assert not result["ok"] and result["error"]=="INVALID_STATE"
+    assert native.get_state()["stateBase64"]==before
+
+
+def test_followup_load_response_matches_strict_schema(native):
+    import json
+    from jsonschema import Draft202012Validator
+    response=native.load(os.environ['AUTOMIX_NATIVE_QA_PLUGIN'],fmt='VST3')
+    schema=json.loads((ROOT/'Plugin_Engine/contracts/plugin_worker_response.schema.json').read_text())
+    Draft202012Validator(schema).validate(response)
+    assert response['nativeId']
+
+
+def test_unnamed_native_parameter_produces_a_schema_valid_profile(native):
+    import json
+    from jsonschema import Draft202012Validator
+    from AudioEngine.plugin_probe import probe_plugin_with_worker
+    result = probe_plugin_with_worker(
+        os.environ['AUTOMIX_NATIVE_QA_WORKER'], os.environ['AUTOMIX_NATIVE_QA_PLUGIN'],
+        installation_id='qa-unnamed')
+    assert result['ok'], result
+    profile = result['profile']
+    assert profile['nativeParameters']
+    assert all(row['title'].strip() for row in profile['nativeParameters'])
+    schema = json.loads((ROOT/'Plugin_Engine/contracts/plugin_domain.schema.json').read_text())
+    validator = Draft202012Validator(schema)
+    validator.evolve(schema={'$ref':'#/$defs/profile'}).validate(profile)

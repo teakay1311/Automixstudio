@@ -1,0 +1,77 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[1 / 5]
+[2 / 6] StudioBackend
+[3 / 7] StudioBackend
+[10 / 15] StudioBackend
+[11 / 15] StudioBackend
+[13 / 17] AudioStudioApp-product
+[17 / 18] AudioStudioAppTests-product
+[29 / 40] StudioBackend-product
+[29 / 40] StudioBackendTests-product
+[32 / 43] StudioBackendTests-product
+[37 / 42] StudioBackendTests-product
+[38 / 42] StudioBackendTests-product
+Build complete! (5,23 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:41:37.757.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:41:37.758.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:41:37.758.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:41:37.758.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:41:37.851.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:41:37.852.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:41:37.853.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:41:37.853.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:41:37.924.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:41:37.925.
+Test Suite 'FollowupStorageTests' started at 2026-12-18 12:41:37.925.
+Test Case '-[StudioBackendTests.FollowupStorageTests testAutomaticEvictionUsesNewestAccessAcrossSharedEntries]' started.
+Test Case '-[StudioBackendTests.FollowupStorageTests testAutomaticEvictionUsesNewestAccessAcrossSharedEntries]' passed (0.027 seconds).
+Test Case '-[StudioBackendTests.FollowupStorageTests testCommittedMoveRecoveryNeverUnlinksPublishedFiles]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/FollowupStorageTests.swift:61: error: -[StudioBackendTests.FollowupStorageTests testCommittedMoveRecoveryNeverUnlinksPublishedFiles] : XCTAssertEqual failed: ("file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/move-committed-950238BF-01DA-4BBB-BC24-8B01E7969F95/destination/") is not equal to ("file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/move-committed-950238BF-01DA-4BBB-BC24-8B01E7969F95/destination")
+Test Case '-[StudioBackendTests.FollowupStorageTests testCommittedMoveRecoveryNeverUnlinksPublishedFiles]' failed (0.566 seconds).
+Test Case '-[StudioBackendTests.FollowupStorageTests testPartialPublicationRecoveryKeepsPreexistingAndChangedFiles]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/FollowupStorageTests.swift:32: error: -[StudioBackendTests.FollowupStorageTests testPartialPublicationRecoveryKeepsPreexistingAndChangedFiles] : XCTAssertEqual failed: ("file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/move-recovery-A536440D-12FA-41CB-B80C-CF346A6EA7D8/artifacts/") is not equal to ("file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/move-recovery-A536440D-12FA-41CB-B80C-CF346A6EA7D8/artifacts")
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/FollowupStorageTests.swift:32: error: -[StudioBackendTests.FollowupStorageTests testPartialPublicationRecoveryKeepsPreexistingAndChangedFiles] : XCTAssertEqual failed: ("file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/move-recovery-7E819FEB-A1AA-4B6C-8CD0-8758E206E5A9/artifacts/") is not equal to ("file:///var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/move-recovery-7E819FEB-A1AA-4B6C-8CD0-8758E206E5A9/artifacts")
+Test Case '-[StudioBackendTests.FollowupStorageTests testPartialPublicationRecoveryKeepsPreexistingAndChangedFiles]' failed (0.314 seconds).
+Test Suite 'FollowupStorageTests' failed at 2026-12-18 12:41:38.834.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 0.908 (0.908) seconds
+Test Suite 'PluginScanPersistenceTests' started at 2026-12-18 12:41:38.834.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17BatchAllocationRollsBackWhenDedupReceiptFails]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17BatchAllocationRollsBackWhenDedupReceiptFails]' passed (0.095 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17DiscoveryInventoryRollsBackWhenDedupReceiptFails]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17DiscoveryInventoryRollsBackWhenDedupReceiptFails]' passed (0.161 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17FailedScanCommitLeavesNoPublishedOrphanState]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17FailedScanCommitLeavesNoPublishedOrphanState]' passed (0.126 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17RescanUsesCanonicalProfileForEvidenceAndActivePins]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17RescanUsesCanonicalProfileForEvidenceAndActivePins]' passed (0.125 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB15DeepDiagnosticWaitsForRenderUsesRequestedStrictnessAndPreservesProfile]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB15DeepDiagnosticWaitsForRenderUsesRequestedStrictnessAndPreservesProfile]' passed (0.409 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB15ScanLogLinksValidatorOutputAndRejectsTamperedArtifact]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB15ScanLogLinksValidatorOutputAndRejectsTamperedArtifact]' passed (0.308 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB30SecondConnectionCannotClaimACompetingPluginJob]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB30SecondConnectionCannotClaimACompetingPluginJob]' passed (0.096 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testCompositePaginationRetainsEveryInstallationAcrossPageBoundary]' started.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Sources/StudioBackend/Storage/DatabaseStore.swift:174: error: -[StudioBackendTests.PluginScanPersistenceTests testCompositePaginationRetainsEveryInstallationAcrossPageBoundary] : failed: caught error: "sqlError("UNIQUE constraint failed: plugin_installations.plugin_id, plugin_installations.locator_token")"
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testCompositePaginationRetainsEveryInstallationAcrossPageBoundary]' failed (0.105 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testDiscoveryRefreshesFingerprintAndMissingOnlyInsideCompletedRoots]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testDiscoveryRefreshesFingerprintAndMissingOnlyInsideCompletedRoots]' passed (0.315 seconds).
+Test Suite 'PluginScanPersistenceTests' failed at 2026-12-18 12:41:40.575.
+	 Executed 9 tests, with 1 failure (1 unexpected) in 1.740 (1.741) seconds
+Test Suite 'StudioBackendTests.xctest' failed at 2026-12-18 12:41:40.575.
+	 Executed 12 tests, with 4 failures (1 unexpected) in 2.648 (2.649) seconds
+Test Suite 'Selected tests' failed at 2026-12-18 12:41:40.575.
+	 Executed 12 tests, with 4 failures (1 unexpected) in 2.648 (2.650) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:41:40.671.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:41:40.672.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:41:40.673.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:41:40.673.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Note: Some test targets reported failures:
+  - StudioBackendTests (XCTest)

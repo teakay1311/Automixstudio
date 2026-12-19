@@ -1,0 +1,202 @@
+[
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/M7ExportProbe.swift",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/M7Probe.swift",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/UIProbe.swift",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/after-downmix.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/after-dsp.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/approved-plan.md",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/automation-dialog.png",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/baseline.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/before-downmix.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/before-dsp.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/check_static.py",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/dsp-first.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/dynamic-first.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/implementation.diff",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/linked-first.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-build.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-entitlements.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-export-build.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-export-pick.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-export-restore.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-pick-final.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-restore-final.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-result.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7.entitlements",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/native-23.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/native-fixture-manifest.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-manifest.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-probe.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-sign.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-signature.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-startup.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-verify.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/performance.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/performance.py",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/probe_package.py",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/python-final.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/qa-cleanup.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/queue-export-smoke.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/red-regressions.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/regressions-final.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/scope-verification.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/static-compatibility.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/summary.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/swift-acceptance.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/swift-final.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/swift-focused-final.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/swift-focused.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/ui-build.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/ui-result.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/ui-runtime.log",
+    "matches": true
+  }
+]

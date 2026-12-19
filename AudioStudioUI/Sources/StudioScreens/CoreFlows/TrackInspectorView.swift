@@ -29,7 +29,7 @@ public struct TrackInspectorView: View {
         let trackTitle = activeTrack?.name ?? "Lead Vocal"
         let subtitleText = StudioRenderEnvironment.isSnapshotMode
             ? "Beat + Vocal · 2 track · 48 kHz · Đã lưu"
-            : "\(trackTitle) · \(activeTrack?.role ?? "other") · \((activeTrack?.sampleRate ?? state.liveProjectSampleRate) / 1000) kHz · Đã lưu"
+            : "\(trackTitle) · \(state.roleTitle(activeTrack?.role ?? "other")) · \((activeTrack?.sampleRate ?? state.liveProjectSampleRate) / 1000) kHz · \(state.t("Đã lưu"))"
         StudioShellView(
             title: state.selectedProjectName,
             subtitle: subtitleText,
@@ -46,19 +46,19 @@ public struct TrackInspectorView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("\(trackTitle) · Thông số track")
+                        Text("\(trackTitle) · \(state.t("Thông số track"))")
                             .studioFont(17, weight: .semibold)
                             .foregroundStyle(StudioColors.ink)
-                        Text(activeTrack.map { "Vai trò: \($0.role) · Gain: \(String(format: "%+.1f dB", $0.gainDb)) · Vấn đề: \($0.issues.isEmpty ? "Không có" : $0.issues.joined(separator: ", "))" } ?? "Chọn nhóm hiệu ứng để mở bảng điều khiển riêng.")
+                        Text(activeTrack.map { String(format:state.t("Vai trò: %@ · Gain: %@ · Vấn đề: %@"),state.roleTitle($0.role),String(format: "%+.1f dB", $0.gainDb),$0.issues.isEmpty ? state.t("Không có") : $0.issues.joined(separator: ", ")) } ?? state.t("Chọn nhóm hiệu ứng để mở bảng điều khiển riêng."))
                             .studioFont(13)
                             .foregroundStyle(StudioColors.muted)
                     }
                     Spacer()
                     if !StudioRenderEnvironment.isSnapshotMode {
                         if let tr = activeTrack {
-                            Menu("Vai trò: \(tr.role)") {
+                            Menu(state.t("Vai trò") + ": " + state.roleTitle(tr.role)) {
                                 ForEach(["lead_vocal", "backing_vocal", "beat", "drum_kit", "electric_bass", "electric_guitar", "keys", "other"], id: \.self) { role in
-                                    Button(role) {
+                                    Button(state.roleTitle(role)) {
                                         state.dispatchAction("track.setRole", payload: ["trackId": tr.id, "role": role])
                                     }
                                 }
@@ -66,7 +66,7 @@ public struct TrackInspectorView: View {
                             .frame(width: 150)
                         }
                         StudioButton("Thêm plugin ngoài", kind: .secondary, icon: .plus, height: 32) {
-                            state.activePluginModal = .picker(targetName: trackTitle, targetID: state.liveSelectedTrackID)
+                            state.activePluginModal = .picker(targetName: trackTitle, targetID: activeTrack?.id)
                         }
                     }
                 }

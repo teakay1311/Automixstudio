@@ -1,0 +1,116 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[1 / 5]
+[2 / 6] StudioDesignSystem
+[12 / 73]
+[15 / 73]
+[23 / 73]
+[25 / 73]
+[26 / 73]
+[32 / 73]
+[34 / 73]
+[37 / 73]
+[43 / 73]
+[46 / 73]
+[48 / 73]
+[49 / 73]
+[61 / 73]
+[62 / 73]
+[66 / 73]
+[67 / 73]
+[69 / 73] StudioDesignSystem
+[73 / 77] StudioFixtures
+[74 / 78] StudioFixtures
+[78 / 82] StudioScreens
+[79 / 83] StudioScreens
+[85 / 89] StudioBackend
+[90 / 99]
+[91 / 99]
+[93 / 99]
+[94 / 99]
+[95 / 99] StudioBackend
+[100 / 104] AudioStudioApp
+[103 / 109]
+[104 / 109]
+[105 / 109] AudioStudioApp
+[110 / 113] AudioStudioApp-product
+[111 / 114] AudioStudioApp-product
+[116 / 117] StudioFixtures
+[118 / 119] StudioScreens
+[126 / 129] StudioBackend
+[131 / 139] StudioBackend
+[134 / 139] StudioBackend
+[135 / 139] StudioBackend
+[136 / 139] StudioBackend
+[142 / 144] AudioStudioApp
+[147 / 149] AudioStudioApp-product
+[149 / 152] AudioStudioApp-product
+[152 / 153] AudioStudioAppTests-product
+[153 / 156] AudioStudioAppTests-product
+[155 / 168]
+[157 / 168]
+[159 / 168]
+[165 / 168] AudioStudioAppTests-product
+[167 / 168] AudioStudioAppTests-product
+[172 / 172] AudioStudioAppTests-product
+[186 / 205] StudioSnapshotTests-product
+[192 / 206] SVGRenderer-product
+[202 / 220] StudioBackendTests-product
+[203 / 220] StudioSnapshotTests-product
+[208 / 225] StudioSnapshotTests-product
+[210 / 225] StudioUITests-product
+[217 / 226] SVGRenderer-product
+[221 / 226] SVGRenderer-product
+[223 / 228] StudioBackendTests-product
+[223 / 229] StudioBackendTests-product
+[225 / 229] StudioBackendTests-product
+Build complete! (95,68 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:15:57.432.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:15:57.434.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:15:57.434.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:15:57.434.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:15:57.526.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:15:57.527.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:15:57.527.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:15:57.527.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:15:57.599.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:15:57.600.
+Test Suite 'Followup612Tests' started at 2026-12-18 12:15:57.600.
+Test Case '-[StudioBackendTests.Followup612Tests testInventoryCursorRoundTripAndMalformedInput]' started.
+Test Case '-[StudioBackendTests.Followup612Tests testInventoryCursorRoundTripAndMalformedInput]' passed (0.002 seconds).
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' started.
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' passed (0.023 seconds).
+Test Suite 'Followup612Tests' passed at 2026-12-18 12:15:57.626.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.026 (0.026) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 12:15:57.626.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.026 (0.026) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:15:57.626.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.026 (0.027) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:15:57.721.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:15:57.721.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:15:57.722.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:15:57.722.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MeterTapBoundaryTests started.
+◇ Test manualRenderDeliversRealTapWithoutChangingPCM() started.
+◇ Test offMainCallbackReadsOnlyValidPCM() started.
+◇ Test queuedLevelsCannotCrossSourceOrStop() started.
+✔ Test offMainCallbackReadsOnlyValidPCM() passed after 0.013 seconds.
+2026-12-18 12:15:58.066 swiftpm-testing-helper[53021:3413646] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 12:15:58.068 swiftpm-testing-helper[53021:3413646] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Real tap: 2 callbacks, off-main 2, peak -12.041199826559248, RMS -14.082399653118497, PCM delta 0.0
+✔ Test manualRenderDeliversRealTapWithoutChangingPCM() passed after 0.137 seconds.
+Player: new source peak -12.041199826559248, RMS -14.082399653118497, stopped -120.0
+✔ Test queuedLevelsCannotCrossSourceOrStop() passed after 0.190 seconds.
+✔ Suite MeterTapBoundaryTests passed after 0.190 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.190 seconds.

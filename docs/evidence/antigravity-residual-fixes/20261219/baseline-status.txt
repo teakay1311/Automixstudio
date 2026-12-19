@@ -1,0 +1,298 @@
+ M AudioEngine/ai_adapters.py
+ M AudioEngine/decision.py
+ M AudioEngine/dsp.py
+ M AudioEngine/exporter.py
+ M AudioEngine/graph.py
+ M AudioEngine/io_engine.py
+ M AudioEngine/mixer.py
+ M AudioEngine/plugin_probe.py
+ M AudioEngine/snapshot_renderer.py
+ M AudioEngine/tests/test_audit_regressions.py
+ M AudioEngine/tests/test_native_plugin_guards.py
+ M AudioEngine/tests/test_snapshot_graph.py
+ M AudioEngine/worker_main.py
+ M AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift
+ M AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift
+ M AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ModelManager.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/RoutingGraph.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift
+ M AudioStudioUI/Sources/StudioBackend/Core/SecurityBookmarkStore.swift
+ M AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift
+ M AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift
+ M AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift
+ M AudioStudioUI/Sources/StudioBackend/Plugin/PluginvalAdapter.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/AssetMutations.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift
+ M AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioButton.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioControlRow.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioSidebarView.swift
+ M AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift
+ M AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift
+ M AudioStudioUI/Sources/StudioScreens/ArtboardRendererView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift
+ M AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift
+ M AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift
+ M AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift
+ M AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift
+ M AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift
+ M AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginExtraViews.swift
+ M AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginInteractiveModalsView.swift
+ M AudioStudioUI/Sources/StudioScreens/Settings/SettingsWorkspaceView.swift
+ M AudioStudioUI/Tests/AudioStudioAppTests/SaveCompletionTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/AntigravityRemediationTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/PluginScanPersistenceTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/PluginvalExecutionTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/PostReviewWorkflowTests.swift
+ M AudioStudioUI/Tests/StudioBackendTests/Subsystem2Tests.swift
+ M NativeWorkers/CMakeLists.txt
+ M NativeWorkers/PluginWorker/src/main.cpp
+ M Plugin_Engine/contracts/plugin_commands.json
+ M Plugin_Engine/contracts/plugin_domain.schema.json
+ M Plugin_Engine/contracts/plugin_ipc_request.schema.json
+ M Plugin_Engine/contracts/plugin_ipc_response.schema.json
+ M Plugin_Engine/contracts/plugin_worker_response.schema.json
+ M THIRD_PARTY_NOTICES.md
+ M contracts/domain.schema.json
+ M contracts/ipc_commands.json
+ M contracts/ipc_request.schema.json
+ M contracts/ipc_response.schema.json
+ M docs/BUILD.md
+ M registries/dsp_parameters.json
+?? AudioEngine/pitch_time.py
+?? AudioEngine/tests/test_f1f4_regressions.py
+?? AudioEngine/tests/test_followup_612.py
+?? AudioEngine/tests/test_pitch_time_quality.py
+?? AudioStudioUI/Sources/StudioBackend/Plugin/PluginInventoryCursor.swift
+?? AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift
+?? AudioStudioUI/Sources/StudioFixtures/TimelineProjection.swift
+?? AudioStudioUI/Tests/StudioBackendTests/Followup612Tests.swift
+?? AudioStudioUI/Tests/StudioBackendTests/FollowupRelinkTests.swift
+?? AudioStudioUI/Tests/StudioBackendTests/FollowupStorageTests.swift
+?? AudioStudioUI/Tests/StudioUITests/FollowupUIBoundaryTests.swift
+?? NativeWorkers/build_pitch_time.py
+?? NativeWorkers/tests/QAPlugin.cpp
+?? docs/ANTIGRAVITY_612_FOLLOWUP_2026-12-18.md
+?? docs/ANTIGRAVITY_RESIDUAL_SUMMARY_2026-12-18.md
+?? docs/F1F4_FIXES_2026-12-18.md
+?? docs/R1_BYPASS_FIX_2026-12-18.md
+?? docs/REVIEW_ANTIGRAVITY_612_2026-12-18.md
+?? docs/REVIEW_F1F4_2026-12-18.md
+?? docs/REVIEW_R1_BYPASS_2026-12-18.md
+?? docs/evidence/antigravity-612-followup/PLUGIN_MERGE_VALIDATION.md
+?? docs/evidence/antigravity-612-followup/VALIDATION_REPORT.md
+?? docs/evidence/antigravity-612-followup/acceptance-summary.json
+?? docs/evidence/antigravity-612-followup/baseline.json
+?? docs/evidence/antigravity-612-followup/dsp-source-graph.log
+?? docs/evidence/antigravity-612-followup/eq-live-en.png
+?? docs/evidence/antigravity-612-followup/native-build.log
+?? docs/evidence/antigravity-612-followup/native-configure.log
+?? docs/evidence/antigravity-612-followup/native-dsp-final.log
+?? docs/evidence/antigravity-612-followup/native-guards.log
+?? docs/evidence/antigravity-612-followup/native-identity.log
+?? docs/evidence/antigravity-612-followup/package-manifest.json
+?? docs/evidence/antigravity-612-followup/package-probe.json
+?? docs/evidence/antigravity-612-followup/package-probe.log
+?? docs/evidence/antigravity-612-followup/package-sign.log
+?? docs/evidence/antigravity-612-followup/package-startup.json
+?? docs/evidence/antigravity-612-followup/package-verify.log
+?? docs/evidence/antigravity-612-followup/pitch-96-delay.log
+?? docs/evidence/antigravity-612-followup/pitch-backend-build.log
+?? docs/evidence/antigravity-612-followup/pitch-backend-final.log
+?? docs/evidence/antigravity-612-followup/pitch-map-delay-probe.log
+?? docs/evidence/antigravity-612-followup/pitch-quality-acceptance.log
+?? docs/evidence/antigravity-612-followup/pitch-quality-current.log
+?? docs/evidence/antigravity-612-followup/pitch-quality-initial.log
+?? docs/evidence/antigravity-612-followup/probe_package.py
+?? docs/evidence/antigravity-612-followup/python-acceptance.log
+?? docs/evidence/antigravity-612-followup/python-dsp-behavior.log
+?? docs/evidence/antigravity-612-followup/python-dsp-current.log
+?? docs/evidence/antigravity-612-followup/python-dsp-initial.log
+?? docs/evidence/antigravity-612-followup/python-dsp-postcheck.log
+?? docs/evidence/antigravity-612-followup/python-final.log
+?? docs/evidence/antigravity-612-followup/python-foundation-final.log
+?? docs/evidence/antigravity-612-followup/python-foundation.log
+?? docs/evidence/antigravity-612-followup/python-full-initial.log
+?? docs/evidence/antigravity-612-followup/python-linked-final.log
+?? docs/evidence/antigravity-612-followup/python-shm-recheck.log
+?? docs/evidence/antigravity-612-followup/scope-verification.json
+?? docs/evidence/antigravity-612-followup/swift-acceptance.log
+?? docs/evidence/antigravity-612-followup/swift-final-eq.log
+?? docs/evidence/antigravity-612-followup/swift-final-isolated.log
+?? docs/evidence/antigravity-612-followup/swift-final-targeted.log
+?? docs/evidence/antigravity-612-followup/swift-final.log
+?? docs/evidence/antigravity-612-followup/swift-followup-current.log
+?? docs/evidence/antigravity-612-followup/swift-foundation.log
+?? docs/evidence/antigravity-612-followup/swift-full-initial.log
+?? docs/evidence/antigravity-612-followup/swift-linked-current.log
+?? docs/evidence/antigravity-612-followup/swift-live-render.log
+?? docs/evidence/antigravity-612-followup/swift-long-cursor.log
+?? docs/evidence/antigravity-612-followup/swift-preset-check.log
+?? docs/evidence/antigravity-612-followup/swift-recheck.log
+?? docs/evidence/antigravity-612-followup/swift-regressions-v2.log
+?? docs/evidence/antigravity-612-followup/swift-regressions.log
+?? docs/evidence/antigravity-612-followup/swift-storage.log
+?? docs/evidence/antigravity-612-followup/swift-ui-current.log
+?? docs/evidence/antigravity-612-followup/swift-ui-initial.log
+?? docs/evidence/antigravity-612-followup/validate_bundle.py.log
+?? docs/evidence/antigravity-612-followup/validate_plugin_merge.py.log
+?? docs/evidence/antigravity-612-review-round2/SHA256SUMS
+?? docs/evidence/antigravity-612-review-round2/automation-repro.json
+?? docs/evidence/antigravity-612-review-round2/compile-probe.log
+?? docs/evidence/antigravity-612-review-round2/coverage.json
+?? docs/evidence/antigravity-612-review-round2/downmix-repro.json
+?? docs/evidence/antigravity-612-review-round2/dsp-repro.json
+?? docs/evidence/antigravity-612-review-round2/findings.json
+?? docs/evidence/antigravity-612-review-round2/io_before.py
+?? docs/evidence/antigravity-612-review-round2/native-availability.log
+?? docs/evidence/antigravity-612-review-round2/preview.json
+?? docs/evidence/antigravity-612-review-round2/probe_automation.swift
+?? docs/evidence/antigravity-612-review-round2/probe_downmix.py
+?? docs/evidence/antigravity-612-review-round2/probe_dsp.py
+?? docs/evidence/antigravity-612-review-round2/production-hashes.json
+?? docs/evidence/antigravity-612-review-round2/python-current.log
+?? docs/evidence/antigravity-612-review-round2/python-shm-rerun.log
+?? docs/evidence/antigravity-612-review-round2/python-venv.log
+?? docs/evidence/antigravity-612-review-round2/rules.json
+?? docs/evidence/antigravity-612-review-round2/source-integrity.json
+?? docs/evidence/antigravity-612-review-round2/summary.json
+?? docs/evidence/antigravity-612-review-round2/swift-build.log
+?? docs/evidence/antigravity-612-review-round2/swift-current.log
+?? docs/evidence/antigravity-612-review-round2/swift-focused.log
+?? docs/evidence/antigravity-612-review-round2/swift-native.log
+?? docs/evidence/antigravity-612-review/coverage.json
+?? docs/evidence/antigravity-612-review/preview.json
+?? docs/evidence/antigravity-612-review/rules.json
+?? docs/evidence/antigravity-612-review/rules.stderr
+?? docs/evidence/antigravity-612-review/workspace-before.json
+?? docs/evidence/f1f4-fixes-2026-12-18/M7ExportProbe.swift
+?? docs/evidence/f1f4-fixes-2026-12-18/M7Probe.swift
+?? docs/evidence/f1f4-fixes-2026-12-18/SHA256SUMS
+?? docs/evidence/f1f4-fixes-2026-12-18/UIProbe.swift
+?? docs/evidence/f1f4-fixes-2026-12-18/after-downmix.json
+?? docs/evidence/f1f4-fixes-2026-12-18/after-dsp.log
+?? docs/evidence/f1f4-fixes-2026-12-18/approved-plan.md
+?? docs/evidence/f1f4-fixes-2026-12-18/automation-dialog.png
+?? docs/evidence/f1f4-fixes-2026-12-18/baseline.json
+?? docs/evidence/f1f4-fixes-2026-12-18/before-downmix.json
+?? docs/evidence/f1f4-fixes-2026-12-18/before-dsp.log
+?? docs/evidence/f1f4-fixes-2026-12-18/check_static.py
+?? docs/evidence/f1f4-fixes-2026-12-18/dsp-first.log
+?? docs/evidence/f1f4-fixes-2026-12-18/dynamic-first.log
+?? docs/evidence/f1f4-fixes-2026-12-18/implementation.diff
+?? docs/evidence/f1f4-fixes-2026-12-18/linked-first.log
+?? docs/evidence/f1f4-fixes-2026-12-18/m7-build.log
+?? docs/evidence/f1f4-fixes-2026-12-18/m7-entitlements.log
+?? docs/evidence/f1f4-fixes-2026-12-18/m7-export-build.log
+?? docs/evidence/f1f4-fixes-2026-12-18/m7-export-pick.log
+?? docs/evidence/f1f4-fixes-2026-12-18/m7-export-restore.log
+?? docs/evidence/f1f4-fixes-2026-12-18/m7-pick-final.log
+?? docs/evidence/f1f4-fixes-2026-12-18/m7-restore-final.log
+?? docs/evidence/f1f4-fixes-2026-12-18/m7-result.json
+?? docs/evidence/f1f4-fixes-2026-12-18/m7.entitlements
+?? docs/evidence/f1f4-fixes-2026-12-18/native-23.log
+?? docs/evidence/f1f4-fixes-2026-12-18/native-fixture-manifest.json
+?? docs/evidence/f1f4-fixes-2026-12-18/package-manifest.json
+?? docs/evidence/f1f4-fixes-2026-12-18/package-probe.json
+?? docs/evidence/f1f4-fixes-2026-12-18/package-sign.log
+?? docs/evidence/f1f4-fixes-2026-12-18/package-signature.json
+?? docs/evidence/f1f4-fixes-2026-12-18/package-startup.json
+?? docs/evidence/f1f4-fixes-2026-12-18/package-verify.log
+?? docs/evidence/f1f4-fixes-2026-12-18/performance.json
+?? docs/evidence/f1f4-fixes-2026-12-18/performance.py
+?? docs/evidence/f1f4-fixes-2026-12-18/probe_package.py
+?? docs/evidence/f1f4-fixes-2026-12-18/python-final.log
+?? docs/evidence/f1f4-fixes-2026-12-18/qa-cleanup.json
+?? docs/evidence/f1f4-fixes-2026-12-18/queue-export-smoke.log
+?? docs/evidence/f1f4-fixes-2026-12-18/red-regressions.log
+?? docs/evidence/f1f4-fixes-2026-12-18/regressions-final.log
+?? docs/evidence/f1f4-fixes-2026-12-18/scope-verification.json
+?? docs/evidence/f1f4-fixes-2026-12-18/static-compatibility.json
+?? docs/evidence/f1f4-fixes-2026-12-18/summary.json
+?? docs/evidence/f1f4-fixes-2026-12-18/swift-acceptance.log
+?? docs/evidence/f1f4-fixes-2026-12-18/swift-final.log
+?? docs/evidence/f1f4-fixes-2026-12-18/swift-focused-final.log
+?? docs/evidence/f1f4-fixes-2026-12-18/swift-focused.log
+?? docs/evidence/f1f4-fixes-2026-12-18/ui-build.log
+?? docs/evidence/f1f4-fixes-2026-12-18/ui-result.json
+?? docs/evidence/f1f4-fixes-2026-12-18/ui-runtime.log
+?? docs/evidence/f1f4-review-2026-12-18/SHA256SUMS
+?? docs/evidence/f1f4-review-2026-12-18/coverage.json
+?? docs/evidence/f1f4-review-2026-12-18/execution.json
+?? docs/evidence/f1f4-review-2026-12-18/findings.json
+?? docs/evidence/f1f4-review-2026-12-18/independent-probe.log
+?? docs/evidence/f1f4-review-2026-12-18/independent-results.json
+?? docs/evidence/f1f4-review-2026-12-18/independent_probe.py
+?? docs/evidence/f1f4-review-2026-12-18/native-current.log
+?? docs/evidence/f1f4-review-2026-12-18/package-and-db-current.json
+?? docs/evidence/f1f4-review-2026-12-18/preview.json
+?? docs/evidence/f1f4-review-2026-12-18/prior-evidence-verification.json
+?? docs/evidence/f1f4-review-2026-12-18/python-focused.log
+?? docs/evidence/f1f4-review-2026-12-18/reviewed-head-patches.txt
+?? docs/evidence/f1f4-review-2026-12-18/rules.json
+?? docs/evidence/f1f4-review-2026-12-18/scope-verification.json
+?? docs/evidence/f1f4-review-2026-12-18/summary.json
+?? docs/evidence/f1f4-review-2026-12-18/swift-focused.log
+?? docs/evidence/f1f4-review-2026-12-18/swift-list-initial-environment-error.log
+?? docs/evidence/f1f4-review-2026-12-18/swift-list-valid.log
+?? docs/evidence/r1-bypass-fixes/20261218/R1RuntimeProbe.swift
+?? docs/evidence/r1-bypass-fixes/20261218/SHA256SUMS
+?? docs/evidence/r1-bypass-fixes/20261218/approved-plan.md
+?? docs/evidence/r1-bypass-fixes/20261218/baseline.json
+?? docs/evidence/r1-bypass-fixes/20261218/execution.json
+?? docs/evidence/r1-bypass-fixes/20261218/implementation.diff
+?? docs/evidence/r1-bypass-fixes/20261218/package-verification.json
+?? docs/evidence/r1-bypass-fixes/20261218/probe_r1_runtime.py
+?? docs/evidence/r1-bypass-fixes/20261218/python-focused.log
+?? docs/evidence/r1-bypass-fixes/20261218/python-guard-only.log
+?? docs/evidence/r1-bypass-fixes/20261218/python-r1-green.log
+?? docs/evidence/r1-bypass-fixes/20261218/python-red.log
+?? docs/evidence/r1-bypass-fixes/20261218/runtime-probe-build.log
+?? docs/evidence/r1-bypass-fixes/20261218/runtime-python-error.log
+?? docs/evidence/r1-bypass-fixes/20261218/runtime-python.json
+?? docs/evidence/r1-bypass-fixes/20261218/runtime-smoke.log
+?? docs/evidence/r1-bypass-fixes/20261218/runtime-swift-check.log
+?? docs/evidence/r1-bypass-fixes/20261218/runtime-swift-negative.json
+?? docs/evidence/r1-bypass-fixes/20261218/scope-verification.json
+?? docs/evidence/r1-bypass-fixes/20261218/smoke-postconditions-error.log
+?? docs/evidence/r1-bypass-fixes/20261218/smoke-postconditions.json
+?? docs/evidence/r1-bypass-fixes/20261218/summary.json
+?? docs/evidence/r1-bypass-fixes/20261218/swift-build.log
+?? docs/evidence/r1-bypass-fixes/20261218/swift-focused.log
+?? docs/evidence/r1-bypass-fixes/20261218/swift-matrix-final.log
+?? docs/evidence/r1-bypass-fixes/20261218/swift-r1-first.log
+?? docs/evidence/r1-bypass-fixes/20261218/swift-r1-second.log
+?? docs/evidence/r1-bypass-fixes/20261218/swift-r1-third.log
+?? docs/evidence/r1-bypass-fixes/20261218/verify_smoke.py
+?? docs/evidence/r1-bypass-review/20261218/SHA256SUMS
+?? docs/evidence/r1-bypass-review/20261218/coverage.json
+?? docs/evidence/r1-bypass-review/20261218/execution.json
+?? docs/evidence/r1-bypass-review/20261218/findings.json
+?? docs/evidence/r1-bypass-review/20261218/independent-current.json
+?? docs/evidence/r1-bypass-review/20261218/independent-error.log
+?? docs/evidence/r1-bypass-review/20261218/independent_review.py
+?? docs/evidence/r1-bypass-review/20261218/package-db-current.json
+?? docs/evidence/r1-bypass-review/20261218/packaged-python-current.json
+?? docs/evidence/r1-bypass-review/20261218/packaged-python-error.log
+?? docs/evidence/r1-bypass-review/20261218/packaged-swift-current.log
+?? docs/evidence/r1-bypass-review/20261218/packaged-swift-negative-current.json
+?? docs/evidence/r1-bypass-review/20261218/preview.json
+?? docs/evidence/r1-bypass-review/20261218/prior-evidence-verification.json
+?? docs/evidence/r1-bypass-review/20261218/production-r1-delta.diff
+?? docs/evidence/r1-bypass-review/20261218/python-current.log
+?? docs/evidence/r1-bypass-review/20261218/reviewed-head-patches.txt
+?? docs/evidence/r1-bypass-review/20261218/rules.json
+?? docs/evidence/r1-bypass-review/20261218/scope-verification.json
+?? docs/evidence/r1-bypass-review/20261218/summary.json
+?? docs/evidence/r1-bypass-review/20261218/swift-current.log
+?? licenses/rubberband/COPYING

@@ -2760,8 +2760,7 @@
           "maxLength": 512
         },
         "version": {
-          "type": "string",
-          "minLength": 1
+          "type": "string"
         },
         "juceRevision": {
           "type": "string"
@@ -2825,6 +2824,10 @@
         },
         "bye": {
           "type": "boolean"
+        },
+        "nativeId": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [

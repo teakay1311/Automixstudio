@@ -1,0 +1,1258 @@
+[
+  {
+    "path": "AudioEngine/ai_adapters.py",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioEngine/decision.py",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioEngine/dsp.py",
+    "status": "modified",
+    "insertions": 91,
+    "deletions": 104,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioEngine/exporter.py",
+    "status": "modified",
+    "insertions": 23,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioEngine/graph.py",
+    "status": "modified",
+    "insertions": 68,
+    "deletions": 10,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioEngine/io_engine.py",
+    "status": "modified",
+    "insertions": 36,
+    "deletions": 15,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioEngine/mixer.py",
+    "status": "modified",
+    "insertions": 3,
+    "deletions": 1,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioEngine/plugin_probe.py",
+    "status": "modified",
+    "insertions": 12,
+    "deletions": 6,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioEngine/snapshot_renderer.py",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 4,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioEngine/worker_main.py",
+    "status": "modified",
+    "insertions": 13,
+    "deletions": 21,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 3,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "status": "modified",
+    "insertions": 122,
+    "deletions": 72,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+    "status": "modified",
+    "insertions": 14,
+    "deletions": 7,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ModelManager.swift",
+    "status": "modified",
+    "insertions": 11,
+    "deletions": 3,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift",
+    "status": "modified",
+    "insertions": 4,
+    "deletions": 2,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+    "status": "modified",
+    "insertions": 24,
+    "deletions": 5,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift",
+    "status": "modified",
+    "insertions": 0,
+    "deletions": 3,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/RoutingGraph.swift",
+    "status": "modified",
+    "insertions": 47,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift",
+    "status": "modified",
+    "insertions": 24,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/SecurityBookmarkStore.swift",
+    "status": "modified",
+    "insertions": 20,
+    "deletions": 6,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 1,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift",
+    "status": "modified",
+    "insertions": 20,
+    "deletions": 6,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift",
+    "status": "modified",
+    "insertions": 23,
+    "deletions": 45,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginvalAdapter.swift",
+    "status": "modified",
+    "insertions": 24,
+    "deletions": 4,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/AssetMutations.swift",
+    "status": "modified",
+    "insertions": 9,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift",
+    "status": "modified",
+    "insertions": 53,
+    "deletions": 67,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+    "status": "modified",
+    "insertions": 29,
+    "deletions": 4,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 2,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift",
+    "status": "modified",
+    "insertions": 110,
+    "deletions": 24,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioButton.swift",
+    "status": "modified",
+    "insertions": 3,
+    "deletions": 2,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioControlRow.swift",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 5,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioSidebarView.swift",
+    "status": "modified",
+    "insertions": 4,
+    "deletions": 1,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "status": "modified",
+    "insertions": 283,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "status": "modified",
+    "insertions": 20,
+    "deletions": 6,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/ArtboardRendererView.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 6,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 11,
+    "deletions": 4,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 9,
+    "deletions": 9,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 29,
+    "deletions": 29,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 6,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 16,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 2,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+    "status": "modified",
+    "insertions": 42,
+    "deletions": 15,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+    "status": "modified",
+    "insertions": 72,
+    "deletions": 24,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginExtraViews.swift",
+    "status": "modified",
+    "insertions": 10,
+    "deletions": 5,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginInteractiveModalsView.swift",
+    "status": "modified",
+    "insertions": 16,
+    "deletions": 12,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/SettingsWorkspaceView.swift",
+    "status": "modified",
+    "insertions": 6,
+    "deletions": 2,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "NativeWorkers/PluginWorker/src/main.cpp",
+    "status": "modified",
+    "insertions": 9,
+    "deletions": 3,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_commands.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_domain.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_ipc_request.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_ipc_response.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_worker_response.schema.json",
+    "status": "modified",
+    "insertions": 5,
+    "deletions": 2,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "contracts/domain.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "contracts/ipc_commands.json",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 2,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "contracts/ipc_request.schema.json",
+    "status": "modified",
+    "insertions": 2,
+    "deletions": 2,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "contracts/ipc_response.schema.json",
+    "status": "modified",
+    "insertions": 1,
+    "deletions": 1,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "registries/dsp_parameters.json",
+    "status": "modified",
+    "insertions": 34,
+    "deletions": 2,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioEngine/pitch_time.py",
+    "status": "added",
+    "insertions": 142,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginInventoryCursor.swift",
+    "status": "added",
+    "insertions": 63,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift",
+    "status": "added",
+    "insertions": 58,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/TimelineProjection.swift",
+    "status": "added",
+    "insertions": 20,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "NativeWorkers/build_pitch_time.py",
+    "status": "added",
+    "insertions": 63,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/acceptance-summary.json",
+    "status": "added",
+    "insertions": 21,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/baseline.json",
+    "status": "added",
+    "insertions": 917,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/package-manifest.json",
+    "status": "added",
+    "insertions": 233,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/package-probe.json",
+    "status": "added",
+    "insertions": 88,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/package-startup.json",
+    "status": "added",
+    "insertions": 10,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/probe_package.py",
+    "status": "added",
+    "insertions": 54,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/scope-verification.json",
+    "status": "added",
+    "insertions": 82,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/SHA256SUMS",
+    "status": "added",
+    "insertions": 23,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/automation-repro.json",
+    "status": "added",
+    "insertions": 9,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/coverage.json",
+    "status": "added",
+    "insertions": 1265,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/downmix-repro.json",
+    "status": "added",
+    "insertions": 40,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/dsp-repro.json",
+    "status": "added",
+    "insertions": 12,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/findings.json",
+    "status": "added",
+    "insertions": 72,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/io_before.py",
+    "status": "added",
+    "insertions": 166,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/preview.json",
+    "status": "added",
+    "insertions": 967,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/probe_automation.swift",
+    "status": "added",
+    "insertions": 11,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/probe_downmix.py",
+    "status": "added",
+    "insertions": 19,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/probe_dsp.py",
+    "status": "added",
+    "insertions": 25,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/production-hashes.json",
+    "status": "added",
+    "insertions": 66,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/rules.json",
+    "status": "added",
+    "insertions": 121,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/source-integrity.json",
+    "status": "added",
+    "insertions": 6,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/summary.json",
+    "status": "added",
+    "insertions": 44,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review/coverage.json",
+    "status": "added",
+    "insertions": 513,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review/preview.json",
+    "status": "added",
+    "insertions": 942,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review/rules.json",
+    "status": "added",
+    "insertions": 118,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review/workspace-before.json",
+    "status": "added",
+    "insertions": 145,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/baseline-manifest.json",
+    "status": "added",
+    "insertions": 4550,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/execution.json",
+    "status": "added",
+    "insertions": 132,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/render-smoke-final/ocr.json",
+    "status": "added",
+    "insertions": 5,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/render-smoke-red/ocr.json",
+    "status": "added",
+    "insertions": 5,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/scope-verification.json",
+    "status": "added",
+    "insertions": 65,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/summary.json",
+    "status": "added",
+    "insertions": 89,
+    "deletions": 0,
+    "review_status": "reviewed",
+    "reason": "Reviewed latest residual-fix delta and relevant caller contracts; prior workspace delta treated as context"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/M7ExportProbe.swift",
+    "status": "added",
+    "insertions": 81,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/M7Probe.swift",
+    "status": "added",
+    "insertions": 80,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/SHA256SUMS",
+    "status": "added",
+    "insertions": 50,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/UIProbe.swift",
+    "status": "added",
+    "insertions": 64,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/after-downmix.json",
+    "status": "added",
+    "insertions": 40,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/baseline.json",
+    "status": "added",
+    "insertions": 1018,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/before-downmix.json",
+    "status": "added",
+    "insertions": 40,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/check_static.py",
+    "status": "added",
+    "insertions": 26,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-result.json",
+    "status": "added",
+    "insertions": 21,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/native-fixture-manifest.json",
+    "status": "added",
+    "insertions": 9,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-manifest.json",
+    "status": "added",
+    "insertions": 234,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-probe.json",
+    "status": "added",
+    "insertions": 13,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-signature.json",
+    "status": "added",
+    "insertions": 17,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-startup.json",
+    "status": "added",
+    "insertions": 25,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/performance.json",
+    "status": "added",
+    "insertions": 50,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/performance.py",
+    "status": "added",
+    "insertions": 27,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/probe_package.py",
+    "status": "added",
+    "insertions": 20,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/qa-cleanup.json",
+    "status": "added",
+    "insertions": 14,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/scope-verification.json",
+    "status": "added",
+    "insertions": 23,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/static-compatibility.json",
+    "status": "added",
+    "insertions": 8,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/summary.json",
+    "status": "added",
+    "insertions": 36,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/ui-result.json",
+    "status": "added",
+    "insertions": 28,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/SHA256SUMS",
+    "status": "added",
+    "insertions": 19,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/coverage.json",
+    "status": "added",
+    "insertions": 2043,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/execution.json",
+    "status": "added",
+    "insertions": 46,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/findings.json",
+    "status": "added",
+    "insertions": 21,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/independent-results.json",
+    "status": "added",
+    "insertions": 492,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/independent_probe.py",
+    "status": "added",
+    "insertions": 136,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/package-and-db-current.json",
+    "status": "added",
+    "insertions": 29,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/preview.json",
+    "status": "added",
+    "insertions": 1476,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/prior-evidence-verification.json",
+    "status": "added",
+    "insertions": 202,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/rules.json",
+    "status": "added",
+    "insertions": 158,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/scope-verification.json",
+    "status": "added",
+    "insertions": 10,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/summary.json",
+    "status": "added",
+    "insertions": 52,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/R1RuntimeProbe.swift",
+    "status": "added",
+    "insertions": 105,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/SHA256SUMS",
+    "status": "added",
+    "insertions": 29,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/baseline.json",
+    "status": "added",
+    "insertions": 1102,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/execution.json",
+    "status": "added",
+    "insertions": 140,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/package-verification.json",
+    "status": "added",
+    "insertions": 238,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/probe_r1_runtime.py",
+    "status": "added",
+    "insertions": 62,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-python.json",
+    "status": "added",
+    "insertions": 66,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-swift-negative.json",
+    "status": "added",
+    "insertions": 35,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/scope-verification.json",
+    "status": "added",
+    "insertions": 34,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/smoke-postconditions.json",
+    "status": "added",
+    "insertions": 93,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/summary.json",
+    "status": "added",
+    "insertions": 45,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/verify_smoke.py",
+    "status": "added",
+    "insertions": 48,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/SHA256SUMS",
+    "status": "added",
+    "insertions": 21,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/coverage.json",
+    "status": "added",
+    "insertions": 2493,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/execution.json",
+    "status": "added",
+    "insertions": 71,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/findings.json",
+    "status": "added",
+    "insertions": 1,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/independent-current.json",
+    "status": "added",
+    "insertions": 6491,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/independent_review.py",
+    "status": "added",
+    "insertions": 66,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/package-db-current.json",
+    "status": "added",
+    "insertions": 144,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/packaged-python-current.json",
+    "status": "added",
+    "insertions": 66,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/packaged-swift-negative-current.json",
+    "status": "added",
+    "insertions": 32,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/preview.json",
+    "status": "added",
+    "insertions": 1802,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/prior-evidence-verification.json",
+    "status": "added",
+    "insertions": 118,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/rules.json",
+    "status": "added",
+    "insertions": 182,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/scope-verification.json",
+    "status": "added",
+    "insertions": 15,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/summary.json",
+    "status": "added",
+    "insertions": 44,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  },
+  {
+    "path": "licenses/rubberband/COPYING",
+    "status": "added",
+    "insertions": 561,
+    "deletions": 0,
+    "review_status": "skipped",
+    "reason": "Outside latest residual-fix patch; pre-existing work or unrelated audit artifacts"
+  }
+]

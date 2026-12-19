@@ -1,0 +1,118 @@
+[
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/R1RuntimeProbe.swift",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/approved-plan.md",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/baseline.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/execution.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/implementation.diff",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/package-verification.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/probe_r1_runtime.py",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/python-focused.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/python-guard-only.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/python-r1-green.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/python-red.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-probe-build.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-python-error.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-python.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-smoke.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-swift-check.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-swift-negative.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/scope-verification.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/smoke-postconditions-error.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/smoke-postconditions.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/summary.json",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/swift-build.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/swift-focused.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/swift-matrix-final.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/swift-r1-first.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/swift-r1-second.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/swift-r1-third.log",
+    "matches": true
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/verify_smoke.py",
+    "matches": true
+  },
+  {
+    "path": "docs/R1_BYPASS_FIX_2026-12-18.md",
+    "matches": true
+  }
+]

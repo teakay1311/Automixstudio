@@ -275,7 +275,7 @@ juce::var handleOp(WorkerState& st, const juce::var& req) {
         const auto& params = st.instance->getParameters();
         for (int i = 0; i < params.size(); ++i) {
             auto* p = params[i];
-            auto* po = new juce::DynamicObject();
+            juce::DynamicObject::Ptr po = new juce::DynamicObject();
             const double curVal = static_cast<double>(p->getValue());
             const double defVal = static_cast<double>(p->getDefaultValue());
             if (!std::isfinite(curVal) || !std::isfinite(defVal)) return makeError("INVALID_PARAMETER_METADATA", "Plugin parameter is non-finite");
@@ -304,7 +304,7 @@ juce::var handleOp(WorkerState& st, const juce::var& req) {
             po->setProperty("readOnly", meter);
             po->setProperty("hidden", hidden);
             po->setProperty("meter", meter);
-            list.add(juce::var(po));
+            list.add(juce::var(po.get()));
         }
         auto res = makeOk();
         res.getDynamicObject()->setProperty("parameters", juce::var(list));
@@ -322,7 +322,11 @@ juce::var handleOp(WorkerState& st, const juce::var& req) {
                 const auto& item = items[i];
                 int idx = -1;
                 if (item.hasProperty("index")) {
-                    idx = static_cast<int>(item["index"]);
+                    const auto value = item["index"];
+                    if (!(value.isInt() || value.isInt64())) return makeError("INVALID_PARAMETER", "index must be an integer");
+                    const auto index = static_cast<juce::int64>(value);
+                    if (index < 0 || index >= params.size()) return makeError("INVALID_PARAMETER", "Unknown plugin parameter");
+                    idx = static_cast<int>(index);
                 } else if (item.hasProperty("nativeParamId")) {
                     const auto nidStr = item["nativeParamId"].toString().trim();
                     for (int j = 0; j < params.size(); ++j) {
@@ -379,6 +383,8 @@ juce::var handleOp(WorkerState& st, const juce::var& req) {
 
     if (op == "setState") {
         if (!st.instance) return makeError("NO_PLUGIN_LOADED", "Call load first");
+        if (!req.hasProperty("stateBase64") || !req["stateBase64"].isString())
+            return makeError("INVALID_STATE", "stateBase64 must be a string");
         juce::MemoryBlock mb;
         juce::MemoryOutputStream decoded(mb, false);
         if (!juce::Base64::convertFromBase64(decoded, req["stateBase64"].toString())) {

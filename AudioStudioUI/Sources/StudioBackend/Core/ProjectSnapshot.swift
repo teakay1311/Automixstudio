@@ -345,6 +345,7 @@ public struct ProjectSnapshot: Sendable {
         let busIDs=Set(buses.compactMap { $0["id"] as? String })
         guard tracks.allSatisfy({ assetIDs.contains($0["assetId"] as? String ?? "") && busIDs.contains($0["groupBusId"] as? String ?? "") }),effects.allSatisfy({ trackIDs.union(busIDs).contains($0["targetId"] as? String ?? "") }) else { throw DatabaseError.scopeMismatch }
         try RoutingGraph.validate(archive:archive)
+        try RoutingGraph.validateDSPBindings(archive:archive,repoRoot:repoRoot)
         return ProjectSnapshot(projectID: pid, revision: revision, hash: hash, json: json, sources: sources, pluginSources: pluginSources, modelPins: verifiedModelPins)
     }
 }

@@ -1,0 +1,104 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 472]
+[Planning deferred tasks]
+[6 / 51] SVGRenderer-product
+[10 / 54] SVGRenderer-product
+[12 / 54] StudioDesignSystem
+[19 / 62] StudioFixtures
+[22 / 65] StudioFixtures
+[23 / 66] StudioFixtures
+[30 / 75] StudioScreens
+[39 / 86] StudioScreens
+[40 / 97] StudioBackend
+[41 / 97] StudioScreens
+[42 / 97] StudioScreens
+[46 / 99] StudioScreens
+[53 / 101] StudioBackend
+[55 / 102] StudioBackend
+[57 / 106] AudioStudioApp-product
+[58 / 106] AudioStudioApp
+[58 / 106] StudioBackendTests-product
+[59 / 104] AudioStudioApp-product
+[63 / 112] AudioStudioApp
+[64 / 112] StudioBackend
+[66 / 112] AudioStudioApp-product
+[68 / 112] AudioStudioApp-product
+[71 / 112] AudioStudioApp
+[72 / 112]
+[72 / 112] AudioStudioApp
+[77 / 118] StudioBackend
+[78 / 118] AudioStudioApp-product
+[78 / 118] AudioStudioApp
+[78 / 118] StudioFixtures
+[83 / 118] StudioScreens
+[91 / 118] StudioSnapshotTests-product
+[99 / 130] StudioUITests-product
+[100 / 131] StudioBackendTests-product
+[104 / 141] StudioUITests-product
+[107 / 141] StudioSnapshotTests-product
+[110 / 141] StudioBackendTests-product
+[112 / 141] StudioBackendTests-product
+[123 / 144] StudioBackendTests-product
+[125 / 150] StudioUITests-product
+[126 / 148] StudioBackendTests-product
+[132 / 148] StudioSnapshotTests-product
+[132 / 148] StudioBackendTests-product
+[134 / 148] StudioBackendTests-product
+[136 / 148] AudioStudioApp
+[140 / 150] AudioStudioApp-product
+[144 / 150] AudioStudioAppTests-product
+[149 / 155] AudioStudioAppTests-product
+[152 / 156] AudioStudioAppTests-product
+[154 / 156] AudioStudioAppTests-product
+Build complete! (51,04 giây)
+Test Suite 'Selected tests' started at 2026-12-19 00:01:43.474.
+Test Suite 'StudioUITests.xctest' started at 2026-12-19 00:01:43.477.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-19 00:01:43.477.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:01:43.477.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:01:43.571.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-19 00:01:43.572.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-19 00:01:43.572.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:01:43.572.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:01:43.645.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-19 00:01:43.646.
+Test Suite 'CacheCleanupRegressionTests' started at 2026-12-19 00:01:43.646.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCachePromotedToLinkedSourceIsPreservedWithItsMetadata]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCachePromotedToLinkedSourceIsPreservedWithItsMetadata]' passed (0.161 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCleanupRemovesTheManagedRelativeFileAndReportsActualFreedBytes]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCleanupRemovesTheManagedRelativeFileAndReportsActualFreedBytes]' passed (0.011 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testInterruptedUnlinkLedgerRecoversWithoutDoubleCountingOrDeletingRecreatedArtifact]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testInterruptedUnlinkLedgerRecoversWithoutDoubleCountingOrDeletingRecreatedArtifact]' passed (0.032 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testOrphanArtifactCountsOneEntryAndRetryDoesNotRecount]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testOrphanArtifactCountsOneEntryAndRetryDoesNotRecount]' passed (0.021 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSharedCacheArtifactIsCountedOnceAndAnyLiveReferenceProtectsIt]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSharedCacheArtifactIsCountedOnceAndAnyLiveReferenceProtectsIt]' passed (0.017 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSQLFailurePreservesFileAndMetadataAndMissingFileDoesNotReportFreedSpace]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSQLFailurePreservesFileAndMetadataAndMissingFileDoesNotReportFreedSpace]' passed (0.010 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testUnsafeArtifactLocatorCannotUnlinkAFileOutsideManagedStorage]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testUnsafeArtifactLocatorCannotUnlinkAFileOutsideManagedStorage]' passed (0.009 seconds).
+Test Suite 'CacheCleanupRegressionTests' passed at 2026-12-19 00:01:43.908.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.261 (0.262) seconds
+Test Suite 'ResidualBoundaryTests' started at 2026-12-19 00:01:43.908.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testBackendStampFailuresAreDomainErrorsAndValidStampUnchanged]' started.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testBackendStampFailuresAreDomainErrorsAndValidStampUnchanged]' passed (0.008 seconds).
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testLegacyDSPSourceUsesCanonicalParamsAndStrictness]' started.
+Test Case '-[StudioBackendTests.ResidualBoundaryTests testLegacyDSPSourceUsesCanonicalParamsAndStrictness]' passed (0.730 seconds).
+Test Suite 'ResidualBoundaryTests' passed at 2026-12-19 00:01:44.647.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.738 (0.738) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-19 00:01:44.647.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.999 (1.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:01:44.647.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.999 (1.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:01:44.743.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 00:01:44.744.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-19 00:01:44.744.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:01:44.744.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

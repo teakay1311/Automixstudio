@@ -1,0 +1,10 @@
+[
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+    "start_line": 299,
+    "end_line": 300,
+    "category": "bug",
+    "severity": "high",
+    "content": "[P1] Giữ source legacy trước khi serialize lựa chọn None. Khi source hợp lệ chỉ nằm trong paramsJson (hoặc paramsJson + params chứa tham số khác), hydrateLiveProject chỉ đọc params nên EffectSourceSelection hiểu thành none. Save gửi JSON null và effect.setParams chấp nhận, xóa binding nguồn vẫn còn tồn tại. Probe thật qua builder + IPC + SQLite tái hiện ở cả offset_phase và parallel_compression: 4/4 ca legacy/mixed mất ID; 2/2 ca modern giữ ID. Đây là tồn đọng tương thích có trước đợt vá, chưa đáp ứng yêu cầu giữ các liên kết hợp lệ. Cần gộp paramsJson với params (modern thắng) trước hydrate và kiểm chứng mở/lưu không sửa source giữ nguyên ID."
+  }
+]

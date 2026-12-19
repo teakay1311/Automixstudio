@@ -1,0 +1,129 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[2 / 6] StudioScreens
+[3 / 7] StudioScreens
+[16 / 21] StudioScreens
+[19 / 24] StudioBackend
+[30 / 35] StudioBackend
+[33 / 38] StudioBackend
+[36 / 41] AudioStudioApp
+[40 / 45] AudioStudioApp
+[43 / 48] AudioStudioApp-product
+[47 / 52] AudioStudioApp-product
+[49 / 55] AudioStudioApp-product
+[52 / 53] AudioStudioAppTests-product
+[53 / 56] AudioStudioAppTests-product
+[59 / 62] AudioStudioAppTests-product
+[61 / 62] AudioStudioAppTests-product
+[65 / 65] AudioStudioAppTests-product
+[75 / 86] AudioStudioAppTests-product
+[75 / 87] StudioSnapshotTests-product
+[85 / 98] StudioUITests-product
+[85 / 98] StudioBackendTests-product
+[91 / 111] StudioUITests-product
+[97 / 113] StudioBackendTests-product
+[99 / 113] StudioBackendTests-product
+[101 / 114] StudioBackendTests-product
+[102 / 114] StudioBackendTests-product
+[106 / 114] StudioBackendTests-product
+[107 / 114] StudioBackendTests-product
+[111 / 116] StudioSnapshotTests-product
+[111 / 114] StudioBackendTests-product
+[113 / 117] StudioBackendTests-product
+Build complete! (88,61 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:29:54.421.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:29:54.424.
+Test Suite 'RenderAndLocaleTests' started at 2026-12-18 12:29:54.424.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testBatchTitleUsesSelectedCountWithoutDispatch]' passed (0.005 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testDetailLabelsTranslateWithoutChangingFixtureOrRoutingAction]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testHydrationPreservesSelectedVersionStatus]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testLiveLabelsPreserveQueueTargets]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testManualFeedbackIsScopedToCommandAndStatus]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testMissingModelActionReusesDialogAndPreservesWorkingContext]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testModelSearchUsesVisibleStatusWithoutChangingFiltersOrRecords]' passed (0.012 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPairStatusAndRoleLabelsTranslateWithoutChangingDraft]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testPerformanceAndPluginLabelsPreserveCommands]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testResidualLabelsAndKnownErrorsHaveTranslations]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' started.
+Test Case '-[StudioUITests.RenderAndLocaleTests testSettingsDisplayTranslationsKeepOriginalValues]' passed (0.001 seconds).
+Test Suite 'RenderAndLocaleTests' passed at 2026-12-18 12:29:54.446.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.021 (0.022) seconds
+Test Suite 'RoutingDraftRecoveryTests' started at 2026-12-18 12:29:54.446.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testAllPrunedDraftCanAcknowledgeWithZeroCommandsAndWarningIsLocalized]' passed (0.002 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCommittedValuesDoNotWarnAndNoGeneralDraftPersistenceIsAdded]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testCompletionAcknowledgesOnlyOriginalValuesAndPreservesNewerEdits]' passed (0.000 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testExistingLockedAndCycleGuardsStillKeepPendingChanges]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testInvalidIncompleteCrossProjectAndStaleGraphsLeaveDraftUntouched]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testLaterHydrationFailureDoesNotPruneCachedDraft]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMissingBusDropsOnlyItsDraftAndDoesNotRemapActualTrack]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testMixedDraftPrunesMissingIDsAndCommittedValuesOnceAcrossReopen]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testNewestUIValuesAndExplicitRevertSurviveRefreshAndProjectClear]' passed (0.001 seconds).
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' started.
+Test Case '-[StudioUITests.RoutingDraftRecoveryTests testOldCompletionCannotClearNewBatchOrAnotherProject]' passed (0.000 seconds).
+Test Suite 'RoutingDraftRecoveryTests' passed at 2026-12-18 12:29:54.455.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:29:54.455.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.029 (0.031) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:29:54.455.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.029 (0.034) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:29:54.593.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:29:54.594.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:29:54.594.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:29:54.594.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:29:54.704.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:29:54.705.
+Test Suite 'EQBandPersistenceTests' started at 2026-12-18 12:29:54.705.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23MissingOrLockedBandCannotChangeGlobalEQ]' started.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23MissingOrLockedBandCannotChangeGlobalEQ]' passed (0.363 seconds).
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23SavingBandChangesOnlyItsStableIDAndReplays]' started.
+Test Case '-[StudioBackendTests.EQBandPersistenceTests testD23SavingBandChangesOnlyItsStableIDAndReplays]' passed (0.174 seconds).
+Test Suite 'EQBandPersistenceTests' passed at 2026-12-18 12:29:55.242.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.537 (0.537) seconds
+Test Suite 'Followup612Tests' started at 2026-12-18 12:29:55.242.
+Test Case '-[StudioBackendTests.Followup612Tests testInventoryCursorRoundTripAndMalformedInput]' started.
+Test Case '-[StudioBackendTests.Followup612Tests testInventoryCursorRoundTripAndMalformedInput]' passed (0.000 seconds).
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' started.
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' passed (0.017 seconds).
+Test Suite 'Followup612Tests' passed at 2026-12-18 12:29:55.260.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.018 (0.018) seconds
+Test Suite 'PluginvalExecutionTests' started at 2026-12-18 12:29:55.260.
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB06PinnedValidatorRejectsMissingPluginWithoutCLIParseError]' started.
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB06PinnedValidatorRejectsMissingPluginWithoutCLIParseError]' passed (0.894 seconds).
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB29CancelledValidationReapsItsProcess]' started.
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB29CancelledValidationReapsItsProcess]' passed (0.105 seconds).
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB29LargeOutputDoesNotBlockValidation]' started.
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB29LargeOutputDoesNotBlockValidation]' passed (0.061 seconds).
+Test Suite 'PluginvalExecutionTests' passed at 2026-12-18 12:29:56.320.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.060 (1.060) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 12:29:56.320.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.614 (1.615) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:29:56.320.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.614 (1.616) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:29:56.448.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:29:56.449.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:29:56.449.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:29:56.449.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

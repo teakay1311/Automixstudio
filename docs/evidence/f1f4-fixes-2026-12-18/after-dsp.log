@@ -1,0 +1,10 @@
+{
+  "inputHz": 224.50747898995942,
+  "staticHz": 219.99838471515383,
+  "automatedHz": 219.99838471515383,
+  "pitchStaticDelta": 0.200566828250885,
+  "pitchAutomatedDelta": 0.200566828250885,
+  "noise_static": "ok",
+  "noise_automated": "ok"
+}
+COMPLETE_JSON={"inputHz": 224.50747898995942, "staticHz": 219.99838471515383, "automatedHz": 219.99838471515383, "pitchStaticDelta": 0.200566828250885, "pitchAutomatedDelta": 0.200566828250885, "noise_static": "ok", "noise_automated": "ok", "breathStaticDelta": 0.09450632333755493, "breathAutomatedDelta": 0.09450632333755493, "breathStaticOutsideRegionDelta": 0.0}

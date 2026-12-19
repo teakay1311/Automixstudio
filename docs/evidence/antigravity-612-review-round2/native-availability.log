@@ -1,0 +1,13 @@
+sssssssssssssssssssssss                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [4] AudioEngine/tests/test_native_plugin_guards.py:28: Explicit installed QA plugin path is required
+SKIPPED [1] AudioEngine/tests/test_native_plugin_guards.py:36: Explicit installed QA plugin path is required
+SKIPPED [1] AudioEngine/tests/test_native_plugin_guards.py:50: Explicit installed QA plugin path is required
+SKIPPED [1] AudioEngine/tests/test_native_plugin_guards.py:54: Explicit installed QA plugin path is required
+SKIPPED [1] AudioEngine/tests/test_native_plugin_guards.py:60: Explicit installed QA plugin path is required
+SKIPPED [1] AudioEngine/tests/test_native_plugin_guards.py:65: Explicit installed QA plugin path is required
+SKIPPED [7] AudioEngine/tests/test_native_plugin_guards.py:72: Explicit installed QA plugin path is required
+SKIPPED [5] AudioEngine/tests/test_native_plugin_guards.py:80: Explicit installed QA plugin path is required
+SKIPPED [1] AudioEngine/tests/test_native_plugin_guards.py:88: Explicit installed QA plugin path is required
+SKIPPED [1] AudioEngine/tests/test_native_plugin_guards.py:97: Explicit installed QA plugin path is required
+23 skipped in 0.08s

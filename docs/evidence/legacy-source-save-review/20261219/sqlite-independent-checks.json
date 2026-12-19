@@ -1,0 +1,75 @@
+[
+  {
+    "name": "testMatrix",
+    "database": "/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-post-review-12F1D5BA-7F79-42A1-AB25-6312097A6C80/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeyErrors": [],
+    "effects": [
+      [
+        "legacy-offset_phase",
+        "A",
+        "BE8CFDD2-7D55-451A-AC8C-CF590A6D981C",
+        null,
+        null
+      ],
+      [
+        "legacy-parallel_compression",
+        "A",
+        "BE8CFDD2-7D55-451A-AC8C-CF590A6D981C",
+        null,
+        null
+      ]
+    ],
+    "projectRevisions": [
+      [
+        "A",
+        19
+      ],
+      [
+        "B",
+        0
+      ]
+    ],
+    "sourceSHA256": "f8b319347e49cfb203cf7619529c1a370a32029bea7e2fe4b520e3426a64d43a",
+    "sourceHashMatchesMatrix": true,
+    "snapshots": [
+      {
+        "hash": "e5aa78e1430f20d9218440b29ae546222a0afc06c7781f9fa8afd9ab8dfb3edc",
+        "documentSHA256": "edc3679950b85c755ce06e15ff42c3945df2fdf18ef5651f3dbe4e0d864a143a",
+        "rawDocumentHashIsNotSnapshotIdentity": true,
+        "hashRule": "ProjectSnapshot hashes the canonical document before adding snapshotHash",
+        "canonicalMatches": true
+      }
+    ]
+  },
+  {
+    "name": "independentProbe",
+    "database": "/private/tmp/automix-legacy-save-review-20261219/probe-qa-CAB6073F-4B80-44F5-85B5-23D1CC8277B6/studio.sqlite",
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeyErrors": [],
+    "effects": [
+      [
+        "fx",
+        "A",
+        null,
+        "target",
+        null
+      ]
+    ],
+    "projectRevisions": [
+      [
+        "A",
+        24
+      ]
+    ],
+    "snapshots": []
+  }
+]

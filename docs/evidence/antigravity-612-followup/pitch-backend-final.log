@@ -1,0 +1,21 @@
+In file included from /Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_pitch_time/rubberband-4.0.0/single/RubberBandSingle.cpp:87:
+In file included from /Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_pitch_time/rubberband-4.0.0/single/../src/rubberband-c.cpp:24:
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_pitch_time/rubberband-4.0.0/single/../src/../rubberband/rubberband-c.h:32:9: warning: 'RUBBERBAND_VERSION' macro redefined [-Wmacro-redefined]
+   32 | #define RUBBERBAND_VERSION "4.0.0"
+      |         ^
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_pitch_time/rubberband-4.0.0/single/../src/finer/../../rubberband/RubberBandLiveShifter.h:27:9: note: previous definition is here
+   27 | #define RUBBERBAND_VERSION "4.0.0+automix.1"
+      |         ^
+1 warning generated.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_pitch_time/bin/libsndfile.1.dylib: replacing existing signature
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/NativeWorkers/build_pitch_time/bin/rubberband: replacing existing signature
+{
+  "id": "rubberband",
+  "version": "4.0.0+automix.1",
+  "dspRevision": 2,
+  "binarySHA256": "8b25ab52ac3c6e021d2f9dfe1440848e57a80b5d09419acd700fdfe934cb6fe1",
+  "librarySHA256": "839adb10cc2008529962681460844bbbc46d699481d1f10cdd1aa7be2f16c32f",
+  "sourceSHA256": "24300f48a8014b7c863b573a9647e61b1b19b37875e2cdd92005e64c6424d266",
+  "upstreamCommit": "1d95888bec3ae0a17c0c4af791810d5a63f6bc35",
+  "floatOutputPreservesHeadroom": true
+}

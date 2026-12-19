@@ -1,0 +1,103 @@
+Building for debugging...
+[Computing dependencies]
+[2 / 6] StudioScreens
+[3 / 7] StudioScreens
+[7 / 11] StudioBackend
+[8 / 12] StudioBackend
+[12 / 15] StudioScreens
+[14 / 17] StudioBackend
+[17 / 20] StudioBackend
+[19 / 21] StudioBackend
+[20 / 22] AudioStudioApp-product
+[23 / 24] AudioStudioAppTests-product
+[25 / 32] StudioBackendTests-product
+[30 / 38] StudioBackendTests-product
+[38 / 45] StudioUITests-product
+[38 / 43] StudioBackendTests-product
+[41 / 44] StudioBackendTests-product
+[43 / 47] StudioBackendTests-product
+Build complete! (8,47 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:36:03.274.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:36:03.275.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:36:03.275.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:36:03.275.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:36:03.373.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:36:03.374.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:36:03.374.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:36:03.374.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:36:03.448.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:36:03.449.
+Test Suite 'PluginScanPersistenceTests' started at 2026-12-18 12:36:03.449.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17BatchAllocationRollsBackWhenDedupReceiptFails]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17BatchAllocationRollsBackWhenDedupReceiptFails]' passed (0.125 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17DiscoveryInventoryRollsBackWhenDedupReceiptFails]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17DiscoveryInventoryRollsBackWhenDedupReceiptFails]' passed (0.188 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17FailedScanCommitLeavesNoPublishedOrphanState]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17FailedScanCommitLeavesNoPublishedOrphanState]' passed (0.129 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17RescanUsesCanonicalProfileForEvidenceAndActivePins]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testA17RescanUsesCanonicalProfileForEvidenceAndActivePins]' passed (0.129 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB15DeepDiagnosticWaitsForRenderUsesRequestedStrictnessAndPreservesProfile]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB15DeepDiagnosticWaitsForRenderUsesRequestedStrictnessAndPreservesProfile]' passed (0.430 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB15ScanLogLinksValidatorOutputAndRejectsTamperedArtifact]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB15ScanLogLinksValidatorOutputAndRejectsTamperedArtifact]' passed (0.249 seconds).
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB30SecondConnectionCannotClaimACompetingPluginJob]' started.
+Test Case '-[StudioBackendTests.PluginScanPersistenceTests testB30SecondConnectionCannotClaimACompetingPluginJob]' passed (0.096 seconds).
+Test Suite 'PluginScanPersistenceTests' passed at 2026-12-18 12:36:04.796.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.345 (1.346) seconds
+Test Suite 'PostReviewWorkflowTests' started at 2026-12-18 12:36:04.796.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testActualRoutingUISaveUsesTypedAdapterPersistsReplaysAndUndoRedo]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testActualRoutingUISaveUsesTypedAdapterPersistsReplaysAndUndoRedo]' passed (1.309 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRegionKindsKeepTheirSchemaNullAndFrameGuards]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRegionKindsKeepTheirSchemaNullAndFrameGuards]' passed (0.037 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingAllPrunedDraftAcknowledgesWithoutDatabaseMutation]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingAllPrunedDraftAcknowledgesWithoutDatabaseMutation]' passed (0.875 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingFailureAtEveryPositionKeepsCommittedPrefixDraftAndRetry]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingFailureAtEveryPositionKeepsCommittedPrefixDraftAndRetry]' passed (2.686 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingPreflightsAllPayloadsAndStopsOnSelectionChange]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingPreflightsAllPayloadsAndStopsOnSelectionChange]' passed (1.063 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedBusKeepsActualBusAndOtherEdits]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedBusKeepsActualBusAndOtherEdits]' passed (0.951 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedEdgePersistsSurvivingEditsAndHistory]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedEdgePersistsSurvivingEditsAndHistory]' passed (0.971 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedTrackPersistsSurvivingEditsAndHistory]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testRoutingRecoveryAfterDeletedTrackPersistsSurvivingEditsAndHistory]' passed (0.921 seconds).
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testStringRegionsSaveSnapshotPresetAndLegacyReadWithoutChangingSources]' started.
+Test Case '-[StudioBackendTests.PostReviewWorkflowTests testStringRegionsSaveSnapshotPresetAndLegacyReadWithoutChangingSources]' passed (2.561 seconds).
+Test Suite 'PostReviewWorkflowTests' passed at 2026-12-18 12:36:16.171.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 11.374 (11.375) seconds
+Test Suite 'Subsystem2Tests' started at 2026-12-18 12:36:16.171.
+Test Case '-[StudioBackendTests.Subsystem2Tests testAudioPlayerLoadSeekABAndUnderrunAdaptation]' started.
+2026-12-18 12:36:16.182 xctest[61458:3460562] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-18 12:36:16.195 xctest[61458:3460562] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[StudioBackendTests.Subsystem2Tests testAudioPlayerLoadSeekABAndUnderrunAdaptation]' passed (0.129 seconds).
+Test Case '-[StudioBackendTests.Subsystem2Tests testB15InvalidOutputDeviceCannotReportSuccessOrChangeSettings]' started.
+Test Case '-[StudioBackendTests.Subsystem2Tests testB15InvalidOutputDeviceCannotReportSuccessOrChangeSettings]' passed (0.196 seconds).
+Test Case '-[StudioBackendTests.Subsystem2Tests testResourceAndQueueManagers]' started.
+2026-12-18 12:36:16.604 xctest[61458:3460633] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/Subsystem2Tests.swift:149: error: -[StudioBackendTests.Subsystem2Tests testResourceAndQueueManagers] : XCTAssertTrue failed
+/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/Tests/StudioBackendTests/Subsystem2Tests.swift:152: error: -[StudioBackendTests.Subsystem2Tests testResourceAndQueueManagers] : XCTAssertEqual failed: ("["7E22B230-A43E-4D86-9AF9-6BDEBC047BDD", "E2A88794-766A-4BC9-A878-135F09A45C3B"]") is not equal to ("["E2A88794-766A-4BC9-A878-135F09A45C3B", "7E22B230-A43E-4D86-9AF9-6BDEBC047BDD"]")
+Test Case '-[StudioBackendTests.Subsystem2Tests testResourceAndQueueManagers]' failed (1.440 seconds).
+Test Case '-[StudioBackendTests.Subsystem2Tests testWorkerSupervisorLengthPrefixedPipeRoundtrip]' started.
+Test Case '-[StudioBackendTests.Subsystem2Tests testWorkerSupervisorLengthPrefixedPipeRoundtrip]' passed (0.133 seconds).
+Test Suite 'Subsystem2Tests' failed at 2026-12-18 12:36:18.070.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 1.898 (1.899) seconds
+Test Suite 'StudioBackendTests.xctest' failed at 2026-12-18 12:36:18.070.
+	 Executed 20 tests, with 2 failures (0 unexpected) in 14.618 (14.620) seconds
+Test Suite 'Selected tests' failed at 2026-12-18 12:36:18.070.
+	 Executed 20 tests, with 2 failures (0 unexpected) in 14.618 (14.621) seconds
+ROUTING_ZERO_COMMAND_ACK revision=1 database=unchanged history=empty
+ROUTING_RECOVERY kind=bus prefix=1 retryCommands=2 revision=4->6 snapshot/version/source/otherProject=unchanged integrity=ok db=/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-post-review-2FE4B4BE-9AE8-4584-B14E-E6CBCCC7C89E/studio.sqlite
+ROUTING_RECOVERY kind=edge prefix=1 retryCommands=2 revision=4->6 snapshot/version/source/otherProject=unchanged integrity=ok db=/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-post-review-ED0EEB51-83AD-4B5F-9876-7B4B6E0C9D4D/studio.sqlite
+ROUTING_RECOVERY kind=track prefix=1 retryCommands=1 revision=4->5 snapshot/version/source/otherProject=unchanged integrity=ok db=/var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-post-review-856E0633-484F-4367-B83D-C2043FC2A487/studio.sqlite
+Test Suite 'Selected tests' started at 2026-12-18 12:36:18.194.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:36:18.196.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:36:18.196.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:36:18.196.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Note: Some test targets reported failures:
+  - StudioBackendTests (XCTest)

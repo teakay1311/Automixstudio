@@ -1,0 +1,46 @@
+{
+  "cwd": "/Users/teakay/Downloads/U\u031b\u0301NG DU\u0323NG + EXTENSIONS/AutoMixStudio",
+  "mode": "delegation",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "AudioEngine/.venv/bin/python",
+  "swift": "Xcode toolchain; existing .build; CLANG_MODULE_CACHE_PATH and SWIFT_MODULECACHE_PATH=/private/tmp/automix-f1f4-20261218/clang",
+  "qaRoot": "/private/tmp/automix-f1f4-review/swift-qa",
+  "executions": [
+    {
+      "command": "AudioEngine/.venv/bin/python -m pytest AudioEngine/tests/test_f1f4_regressions.py AudioEngine/tests/test_pitch_time_quality.py AudioEngine/tests/test_preview_region.py AudioEngine/tests/test_snapshot_graph.py AudioEngine/tests/test_followup_612.py AudioEngine/tests/test_registered_dsp_controls.py AudioEngine/tests/test_export_publication.py AudioEngine/tests/test_playback_loudness_pair.py -q",
+      "exitCode": 0,
+      "log": "python-focused.log",
+      "passed": 189,
+      "skipped": 0
+    },
+    {
+      "command": "AUTOMIX_NATIVE_QA_PLUGIN=<repo>/NativeWorkers/build_followup/AutoMixQAPlugin_artefacts/Release/VST3/AutoMix QA.vst3 AUTOMIX_NATIVE_QA_WORKER=<repo>/NativeWorkers/build_followup/PluginWorker_artefacts/Release/PluginWorker AudioEngine/.venv/bin/python -m pytest AudioEngine/tests/test_native_plugin_guards.py -q",
+      "exitCode": 0,
+      "log": "native-current.log",
+      "passed": 23,
+      "skipped": 0,
+      "toolSandbox": "escalated for native shared memory"
+    },
+    {
+      "command": "swift test --disable-sandbox --filter 'FollowupUIBoundaryTests|AntigravityRemediationTests|PlaybackLoudnessPairTests|PlaybackPairVerificationTests|RoleConfirmation|RoutingDraftRecoveryTests|SnapshotDependencyTests|PreviewPairTests|QuickPreviewClockTests|QueuedAutoExportWorkflowTests|PostReviewPresentationTests|AuditRegressionTests'",
+      "cwd": "<repo>/AudioStudioUI",
+      "exitCode": 0,
+      "log": "swift-focused.log",
+      "xctest": 122,
+      "swiftTesting": 28,
+      "toolSandbox": "escalated for CoreAudio and QA data"
+    },
+    {
+      "command": "PYTHONPATH=<repo> AudioEngine/.venv/bin/python <evidence>/independent_probe.py",
+      "exitCode": 0,
+      "log": "independent-probe.log",
+      "result": "Observed residual compatibility failures; 36 sparse envelope and 12 decoder comparisons passed"
+    },
+    {
+      "command": "swift test list --disable-sandbox",
+      "exitCode": 1,
+      "log": "swift-list-initial-environment-error.log",
+      "classification": "Environment error: default Clang module cache outside writable roots. Retry with QA cache paths and escalation exited 0."
+    }
+  ]
+}

@@ -512,16 +512,23 @@ def apply_effect(
     mode: str = "auto",
     sidechain_pcm: np.ndarray | None = None,
     permissions: dict[str, bool] | None = None,
+    envelopes: dict[str, Any] | None = None,
 ) -> tuple[np.ndarray, int]:
     """Process `(channels, frames)` Float32 PCM through any of the 32 DSP groups.
     Returns `(output_pcm, latency_samples)`. Mode `'off'`/`'bypass'` guarantees exact identity (`<= -100 dBFS`)."""
     arr = pcm.astype(np.float32) if pcm.ndim == 2 else pcm[None, :].astype(np.float32)
+    if arr.shape[1] == 0:
+        return arr.copy(), 0
     if mode in ("off", "bypass"):
         return arr.copy(), 0
 
     raw_params = params or {}
     p = clamp_params(effect_id, raw_params)
     perms = permissions or {}
+    controls = envelopes or {}
+
+    def control(key, positions=None):
+        return controls[key](positions) if key in controls else p[key]
 
     if effect_id == "gain":
         if bool(_p(p, "gain.mute", "mute", default=False)):
@@ -610,7 +617,8 @@ def apply_effect(
         dw = dw_raw / 100.0
         return _compress_array(arr, sr, thresh, ratio, att, rel, makeup_db=makeup, dry_wet=dw,
                                knee_db=knee, stereo_link=link, detector=p[f"{pref}.detector"],
-                               lookahead_ms=p[f"{pref}.lookahead"]), 0
+                               lookahead_ms=p[f"{pref}.lookahead"],
+                               key=sidechain_pcm if effect_id == "parallel_compression" and p.get("parallel_compression.source") is not None else None), 0
 
     if effect_id == "multiband":
         dw = float(_p(p, "multiband.dryWet", default=100.0)) / 100.0
@@ -734,24 +742,36 @@ def apply_effect(
     if effect_id == "noise_reduction":
         if arr.shape[1] < 4:
             return arr.copy(), 0
-        red_db = abs(float(_p(p, "noise_reduction.reduction", "amount_db", default=8.0)))
-        strength = float(_p(p, "noise_reduction.strength", default=50.0)) / 100.0
-        smooth_pct = float(np.clip(_p(p, "noise_reduction.smoothing", default=0.0), 0.0, 100.0)) / 100.0
-        if red_db < 1e-3 or strength < 1e-3:
+        if (("noise_reduction.reduction" not in controls and p["noise_reduction.reduction"] < 1e-3)
+                or ("noise_reduction.strength" not in controls and p["noise_reduction.strength"]/100 < 1e-3)):
             return arr.copy(), 0
-        # Spectral subtraction per channel
-        nperseg = min(1024, arr.shape[1])
+        profile_start,profile_end=0,arr.shape[1]
+        if p["noise_reduction.profile"] == "selection":
+            if raw_params.get("noise_reduction.region") is None:raise ValueError("effect.regionSelectionRequired")
+            profile_start,profile_end=processing_region(arr.shape[1],raw_params,perms,"noise_reduction")
+            if profile_end-profile_start<64:raise ValueError("effect.regionSelectionRequired")
+        # Learn from the selected noise-only interval, apply to the full target.
+        nperseg = min(1024, arr.shape[1],profile_end-profile_start)
         out = np.empty_like(arr)
-        floor_lin = 10.0 ** (-red_db / 20.0)
         for ch in range(arr.shape[0]):
-            _, _, Z = stft(arr[ch], fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
+            _, times, Z = stft(arr[ch], fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
+            positions = np.rint(times*sr).astype(np.int64)
+            red_db = control("noise_reduction.reduction", positions)
+            strength = control("noise_reduction.strength", positions)/100
+            smooth_pct = np.clip(control("noise_reduction.smoothing", positions), 0, 100)/100
+            floor_lin = 10.0 ** (-red_db / 20.0)
             mag = np.abs(Z)
-            noise_est = np.percentile(mag, 15, axis=1, keepdims=True)
+            if p["noise_reduction.profile"] == "selection":
+                _,_,profile=stft(arr[ch,profile_start:profile_end],fs=sr,nperseg=nperseg,noverlap=nperseg//2)
+                noise_est=np.percentile(abs(profile),50,axis=1,keepdims=True)
+            else:
+                noise_est = np.percentile(mag, 15, axis=1, keepdims=True)
             gain = np.clip(1.0 - strength * (noise_est / np.maximum(mag, 1e-12)), floor_lin, 1.0)
-            if smooth_pct > 0.05 and gain.shape[1] > 2:
-                a_sm = 0.85 * smooth_pct
+            if np.any(smooth_pct > 0.05) and gain.shape[1] > 2:
+                a_sm = np.broadcast_to(0.85 * smooth_pct, (gain.shape[1],))
                 for ti in range(1, gain.shape[1]):
-                    gain[:, ti] = a_sm * gain[:, ti - 1] + (1.0 - a_sm) * gain[:, ti]
+                    coefficient = float(a_sm[ti]) if a_sm[ti] > 0.85*0.05 else 0
+                    gain[:, ti] = coefficient * gain[:, ti - 1] + (1.0 - coefficient) * gain[:, ti]
             _, y = istft(Z * gain, fs=sr, nperseg=nperseg, noverlap=nperseg // 2)
             out[ch] = y[: arr.shape[1]].astype(np.float32)
         return out, 0
@@ -852,9 +872,7 @@ def apply_effect(
         return ((arr - lows) + lows * gain[None, :]).astype(np.float32), 0
 
     if effect_id == "breath":
-        amt = float(_p(p, "breath.amount", default=50.0)) / 100.0
-        rng_db = -abs(float(_p(p, "breath.range", default=8.0)))
-        if amt < 1e-3:
+        if "breath.amount" not in controls and p["breath.amount"]/100 < 1e-3:
             return arr.copy(), 0
         # Attenuate quiet high-frequency breath passages (-45..-24 dBFS, high HF/LF ratio)
         sos_hp = butter(2, 1800.0 / (0.5 * sr), btype="highpass", output="sos")
@@ -864,9 +882,23 @@ def apply_effect(
         tot_db = 20.0 * np.log10(np.maximum(env_tot, 1e-12))
         hf_ratio = env_hf / np.maximum(env_tot, 1e-9)
         is_breath = (tot_db > -50.0) & (tot_db < -22.0) & (hf_ratio > 0.45)
-        gain = np.ones(arr.shape[1], dtype=np.float32)
-        gain[is_breath] = np.float32(10.0 ** ((rng_db * amt) / 20.0))
-        return (arr * gain[None, :]).astype(np.float32), 0
+        start,end=processing_region(arr.shape[1],raw_params,perms,"breath")
+        attenuation=np.zeros(arr.shape[1],dtype=np.float32)
+        # Generate sample controls one at a time and reuse their product buffer.
+        amount = np.asarray(control("breath.amount"), dtype=np.float32)/100
+        reduction = np.asarray(np.asarray(control("breath.range"), dtype=np.float32)*amount,
+                               dtype=np.float32)
+        reduction *= np.float32(-1/20)
+        np.power(10., reduction, out=reduction)
+        np.subtract(np.float32(1), reduction, out=reduction)
+        attenuation[start:end]=is_breath[start:end]*np.broadcast_to(reduction, (arr.shape[1],))[start:end]
+        del amount, reduction
+        depth=_envelope_follower(attenuation,sr,10,50).astype(np.float32)
+        depth[:start]=0;depth[end:]=0
+        fade=min(round(.01*sr),max(0,(end-start)//2))
+        if fade:
+            depth[start:start+fade]*=np.linspace(0,1,fade);depth[end-fade:end]*=np.linspace(1,0,fade)
+        return (arr*(1-depth[None,:])).astype(np.float32),0
 
     if effect_id == "dereverb":
         if arr.shape[1] < 4:
@@ -891,84 +923,23 @@ def apply_effect(
         return out, 0
 
     if effect_id == "pitch":
-        if not perms.get("pitch", False):
-            return arr.copy(), 0
-        strength = float(_p(p, "pitch.strength", default=50.0)) / 100.0
-        max_shift = abs(float(_p(p, "pitch.maxShift", default=0.0)))
-        if strength <= 1e-4 or max_shift < 0.1:
-            return arr.copy(), 0
-        n = arr.shape[1]
-        s_idx, e_idx = processing_region(n, raw_params, perms, "pitch")
-        if e_idx - s_idx < 64:
-            return arr.copy(), 0
-        seg_len = e_idx - s_idx
-        key_map = {"c": 0, "c#": 1, "db": 1, "d": 2, "d#": 3, "eb": 3, "e": 4, "f": 5, "f#": 6, "gb": 6, "g": 7, "g#": 8, "ab": 8, "a": 9, "a#": 10, "bb": 10, "b": 11}
-        scale_map = {
-            "chromatic": (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11),
-            "major": (0, 2, 4, 5, 7, 9, 11),
-            "minor": (0, 2, 3, 5, 7, 8, 10),
-            "natural_minor": (0, 2, 3, 5, 7, 8, 10),
-            "harmonic_minor": (0, 2, 3, 5, 7, 8, 11),
-            "pentatonic_major": (0, 2, 4, 7, 9),
-            "pentatonic_minor": (0, 3, 5, 7, 10),
-            "dorian": (0, 2, 3, 5, 7, 9, 10),
-            "mixolydian": (0, 2, 4, 5, 7, 9, 10),
-        }
-        if "pitch.scale" in raw_params or "pitch.key" in raw_params:
-            # Scale-aware pitch correction: estimate dominant fundamental in vocal range (80..1000 Hz)
-            # and snap to the nearest pitch class in the selected key + scale.
-            mono_seg = np.mean(arr[:, s_idx:e_idx], axis=0).astype(np.float64)
-            win = np.hanning(len(mono_seg))
-            spec = np.abs(np.fft.rfft(mono_seg * win))
-            freqs = np.fft.rfftfreq(len(mono_seg), 1.0 / sr)
-            band = (freqs >= 80.0) & (freqs <= 1000.0)
-            if not np.any(band) or float(np.max(spec[band])) < 1e-5:
-                return arr.copy(), 0
-            band_indices = np.where(band)[0]
-            peak_local = int(np.argmax(spec[band_indices]))
-            peak_bin = int(band_indices[peak_local])
-            if 0 < peak_bin < len(spec) - 1:
-                a, b, c = float(spec[peak_bin - 1]), float(spec[peak_bin]), float(spec[peak_bin + 1])
-                denom = a - 2.0 * b + c
-                delta_bin = 0.5 * (a - c) / denom if abs(denom) > 1e-12 else 0.0
-                f0 = float((peak_bin + np.clip(delta_bin, -0.5, 0.5)) * (sr / len(mono_seg)))
-            else:
-                f0 = float(freqs[peak_bin])
-            if f0 <= 0.0:
-                return arr.copy(), 0
-            a4 = float(_p(p, "pitch.a4", default=440.0))
-            midi = 69.0 + 12.0 * math.log2(f0 / max(400.0, a4))
-            root_pc = key_map.get(str(_p(p, "pitch.key", default="C")).strip().lower(), 0)
-            scale_intervals = scale_map.get(str(_p(p, "pitch.scale", default="chromatic")).strip().lower(), scale_map["chromatic"])
-            allowed_pcs = {(root_pc + iv) % 12 for iv in scale_intervals}
-            base_int = int(math.floor(midi))
-            candidates = [m for m in range(base_int - 2, base_int + 3) if (m % 12) in allowed_pcs]
-            nearest = min(candidates, key=lambda m: abs(m - midi)) if candidates else round(midi)
-            deviation_cents = (nearest - midi) * 100.0
-            if abs(deviation_cents) < 1.0:
-                return arr.copy(), 0
-            retune_scale = 1.0
-            if "pitch.retune" in raw_params:
-                retune_ms = float(_p(p, "pitch.retune", default=20.0))
-                retune_scale = float(np.clip(1.0 - max(0.0, retune_ms - 10.0) / 400.0, 0.25, 1.0))
-            cents = float(np.clip(deviation_cents, -max_shift, max_shift)) * strength * retune_scale
-        else:
-            # Explicit shift when no key/scale target is requested
-            cents = float(_p(p, "pitch.maxShift", default=0.0)) * strength
-        if abs(cents) < 0.5:
-            return arr.copy(), 0
-        factor = 2.0 ** (cents / 1200.0)
-        out = arr.copy()
-        for ch in range(arr.shape[0]):
-            seg = arr[ch, s_idx:e_idx]
-            stretched = _phase_vocoder_stretch(seg, rate=factor)
-            resampled = np.interp(
-                np.linspace(0.0, max(1, len(stretched) - 1), seg_len),
-                np.arange(len(stretched)),
-                stretched,
-            ).astype(np.float32)
-            out[ch, s_idx:e_idx] = np.nan_to_num(resampled, nan=0.0, posinf=0.0, neginf=0.0)
-        return out, 0
+        if (not perms.get("pitch", False)
+                or ("pitch.strength" not in controls and float(p["pitch.strength"])<=0)
+                or ("pitch.maxShift" not in controls and float(p["pitch.maxShift"])<=0)):
+            return arr.copy(),0
+        start,end=processing_region(arr.shape[1],raw_params,perms,"pitch")
+        if end-start<64:return arr.copy(),0
+        from .pitch_time import correction_map, stretch
+        frames,shifts=correction_map(arr[:,start:end],sr,p,
+            controls={key: (lambda frames, key=key: control(key, frames+start)) for key in controls})
+        if not np.any(abs(shifts)>.005):return arr.copy(),0
+        corrected=stretch(arr[:,start:end],sr,pitch_map=(frames,shifts),preserve_formant=bool(p["pitch.preserveFormant"]))
+        fade=min(round(.01*sr),(end-start)//2)
+        weight=np.ones(end-start,dtype=np.float32)
+        if fade:
+            weight[:fade]=np.linspace(0,1,fade);weight[-fade:]=np.linspace(1,0,fade)
+        out=arr.copy();out[:,start:end]+=weight[None,:]*(corrected-arr[:,start:end])
+        return out,0
 
     if effect_id == "timing":
         n = arr.shape[1]
@@ -976,13 +947,13 @@ def apply_effect(
         if segment is None:
             return arr.copy(), 0
         s_idx, e_idx, new_seg_n, stretch = segment
-        seg_out = np.empty((arr.shape[0], new_seg_n), dtype=np.float32)
-        for ch in range(arr.shape[0]):
-            stretched = _phase_vocoder_stretch(arr[ch, s_idx:e_idx], rate=stretch)
-            if len(stretched) >= new_seg_n:
-                seg_out[ch] = stretched[:new_seg_n]
-            else:
-                seg_out[ch] = np.pad(stretched, (0, new_seg_n - len(stretched)))
+        from .pitch_time import stretch as stretch_pcm
+        seg_out=stretch_pcm(arr[:,s_idx:e_idx],sr,stretch,preserve_formant=bool(p["timing.preserveFormant"]))
+        fade=min(round(.01*sr),seg_out.shape[1]//2,arr[:,s_idx:e_idx].shape[1]//2)
+        if fade:
+            weight=np.linspace(0,1,fade,dtype=np.float32)
+            seg_out[:,:fade]=arr[:,s_idx:s_idx+fade]*(1-weight)+seg_out[:,:fade]*weight
+            seg_out[:,-fade:]=seg_out[:,-fade:]*(1-weight)+arr[:,e_idx-fade:e_idx]*weight
         if s_idx == 0 and e_idx == n:
             return seg_out, 0
         return np.concatenate([arr[:, :s_idx], seg_out, arr[:, e_idx:]], axis=1).astype(np.float32), 0
@@ -997,6 +968,22 @@ def apply_effect(
         elif polarity == "invert_right" and out.shape[0] > 1:
             out[1] = -out[1]
         shift = int(_p(p, "offset_phase.offsetFrames", "offset_samples", default=0))
+        if p.get("offset_phase.autoAlign",False):
+            if sidechain_pcm is None:raise ValueError("effect.sourceUnavailable")
+            from .analyzer import gcc_phat_delay_samples
+            key=_aligned_key(sidechain_pcm,arr)
+            a=np.mean(arr,axis=0);b=np.mean(key,axis=0)
+            size=min(len(a),sr*2);shifts=[]
+            for begin in sorted(set([0,max(0,(len(a)-size)//2),max(0,len(a)-size)])):
+                aa=a[begin:begin+size];bb=b[begin:begin+size]
+                if size<64 or min(np.linalg.norm(aa),np.linalg.norm(bb))<1e-6:continue
+                lag=gcc_phat_delay_samples(aa,bb,min(96000,sr//10,size//2))
+                x,y=(aa[lag:],bb[:size-lag]) if lag>=0 else (aa[:size+lag],bb[-lag:])
+                score=abs(float(np.dot(x,y)))/max(1e-12,float(np.linalg.norm(x)*np.linalg.norm(y)))
+                if score>=.6:shifts.append(lag)
+            if not shifts or max(shifts)-min(shifts)>1:raise ValueError("effect.alignmentUncertain")
+            shift-=int(round(float(np.median(shifts))))
+            shift=int(np.clip(shift,-96000,96000))
         if shift != 0:
             delayed = np.zeros_like(out)
             if 0 < shift < out.shape[1]:

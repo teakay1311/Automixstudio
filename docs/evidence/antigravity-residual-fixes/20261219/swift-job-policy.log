@@ -1,0 +1,41 @@
+Another instance of SwiftPM (PID: 89464) is already running using '/Users/teakay/Downloads/ỨNG DỤNG + EXTENSIONS/AutoMixStudio/AudioStudioUI/.build', waiting until that process has finished execution...Building for debugging...
+[Computing dependencies]
+Build complete! (0,63 giây)
+Test Suite 'Selected tests' started at 2026-12-19 00:09:21.770.
+Test Suite 'StudioUITests.xctest' started at 2026-12-19 00:09:21.771.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-19 00:09:21.771.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:09:21.771.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:09:21.869.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-19 00:09:21.870.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-19 00:09:21.870.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:09:21.870.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-19 00:09:21.945.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-19 00:09:21.946.
+Test Suite 'AntigravityRemediationTests' started at 2026-12-19 00:09:21.946.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testLegacyUnfinishedJobsWaitForExplicitResumeAndKeepFrozenInputs]' passed (1.890 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassFractionalRoundTripPreservesLinkedData]' passed (2.082 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassJobStateMatrixKeepsFrozenInputsAndRequiresExplicitAction]' passed (2.052 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassMismatchedWorkerResultCannotPublish]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR1BypassMismatchedWorkerResultCannotPublish]' passed (1.793 seconds).
+Test Suite 'AntigravityRemediationTests' passed at 2026-12-19 00:09:29.765.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 7.817 (7.818) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-19 00:09:29.765.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 7.817 (7.818) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:09:29.765.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 7.817 (7.819) seconds
+R1_FRACTIONAL_LINKS_OK /var/folders/wt/rwss5xtd2wn2zlcfvz_wk5wc0000gn/T/automix-ag-41EEE270-C7D5-4344-8F0A-0B407E284C57
+R1_JOB_MATRIX_OK ["queued", "paused", "preflight", "running", "pausing", "cancelling", "failed", "cancelled", "partial", "completed"]
+R1_RESULT_MISMATCH_REJECTED 15D1A10A-FB63-4A5B-90C9-04D9938599F3
+Test Suite 'Selected tests' started at 2026-12-19 00:09:29.876.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-19 00:09:29.877.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-19 00:09:29.877.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-19 00:09:29.877.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

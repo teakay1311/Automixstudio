@@ -1,0 +1,72 @@
+{
+  "mode": "delegation",
+  "verdict": "changes_requested",
+  "findings": [
+    {
+      "id": "F1",
+      "path": "AudioEngine/dsp.py",
+      "start_line": 917,
+      "end_line": 919,
+      "severity": "high",
+      "category": "bug",
+      "content": "Pitch correction becomes a silent no-op whenever an active numeric automation lane is present. apply_persisted_chain sends pitch through 1024-frame blocks, but the new YIN tracker needs a 60 ms analysis window and correction_map needs eight voiced hops. At 48 kHz, each block plus overlap is only 22.7 ms, so every pitch map is zero. A constant strength=100 lane leaves the detuned tone at 224.507 Hz, while identical static parameters correct it to 219.998 Hz. Analyze over sufficient continuous context and apply the automation envelope without resetting pitch analysis per block.",
+      "evidence": "dsp-repro.json",
+      "plan_items": [
+        "M10"
+      ]
+    },
+    {
+      "id": "F2",
+      "path": "AudioEngine/dsp.py",
+      "start_line": 745,
+      "end_line": 749,
+      "severity": "high",
+      "category": "bug",
+      "content": "Selected-region DSP uses project frame coordinates against block-local PCM when automation is active. With a valid noise profile region [24000,48000] and a constant strength lane, the first 1024-frame block raises effect.regionSelectionRequired, while static processing succeeds. The new breath region branch has the same coordinate error: a valid selected interval attenuates with static parameters, but becomes a no-op under a constant amount lane. Learn the noise profile from the full selected interval, carry project offsets through block processing, and preserve continuous breath envelope state and region boundaries.",
+      "related_locations": [
+        {
+          "path": "AudioEngine/dsp.py",
+          "start_line": 880,
+          "end_line": 887
+        },
+        {
+          "path": "AudioEngine/graph.py",
+          "start_line": 278,
+          "end_line": 279
+        }
+      ],
+      "evidence": "dsp-repro.json",
+      "plan_items": [
+        "M10",
+        "M11"
+      ]
+    },
+    {
+      "id": "F3",
+      "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+      "start_line": 165,
+      "end_line": 166,
+      "severity": "medium",
+      "category": "bug",
+      "content": "The new automation validation caps project time using max(track.durationSec), omitting offsetFrames. A 10-second track at +20 seconds is visible until project second 30, but saving a gain point at second 25 is rejected before dispatch. The actual production parser returns nil with duration=10 and accepts the same point with duration=30. Derive the project end using the same offset-plus-duration clock as the timeline, retaining the new invalid-input and gain bounds checks.",
+      "evidence": "automation-repro.json",
+      "plan_items": [
+        "M15",
+        "H7"
+      ]
+    },
+    {
+      "id": "F4",
+      "path": "AudioEngine/io_engine.py",
+      "start_line": 132,
+      "end_line": 134,
+      "severity": "medium",
+      "category": "bug",
+      "content": "The new FFmpeg channel cap changes confirmed multichannel downmix semantics. -ac 2 performs FFmpeg speaker-layout mixing before the shared mean-to-dual-mono branch, causing that branch to be skipped. For identical lossless six-channel PCM with signal only in channel 1, WAV still gives equal L/R RMS 0.011785, while MKA now gives L=0.070711 and R=0. Before the patch both containers gave identical results. Preserve a single explicit downmix matrix across decoding backends while keeping the new duration, stream and resource limits.",
+      "evidence": "downmix-repro.json",
+      "plan_items": [
+        "H5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "backend": {
+    "id": "rubberband",
+    "version": "4.0.0+automix.1",
+    "dspRevision": 4,
+    "binarySHA256": "8b25ab52ac3c6e021d2f9dfe1440848e57a80b5d09419acd700fdfe934cb6fe1",
+    "librarySHA256": "839adb10cc2008529962681460844bbbc46d699481d1f10cdd1aa7be2f16c32f"
+  },
+  "runtime": "/private/tmp/automix-r1-bypass-20261218/AutoMixStudio R1 QA.app/Contents/Resources/Runtime",
+  "dspModule": "/private/tmp/automix-r1-bypass-20261218/AutoMixStudio R1 QA.app/Contents/Resources/Runtime/AudioEngine/dsp.py",
+  "pitchModule": "/private/tmp/automix-r1-bypass-20261218/AutoMixStudio R1 QA.app/Contents/Resources/Runtime/AudioEngine/pitch_time.py",
+  "staticCases": [
+    {
+      "effect": "noise_reduction",
+      "value": 0.05,
+      "beforeAfterMaxAbs": 0.0003371238708496094,
+      "identityAfter": true
+    },
+    {
+      "effect": "noise_reduction",
+      "value": 0.1,
+      "beforeAfterMaxAbs": 0.0,
+      "identityAfter": false
+    },
+    {
+      "effect": "noise_reduction",
+      "value": 50,
+      "beforeAfterMaxAbs": 0.0,
+      "identityAfter": false
+    },
+    {
+      "effect": "breath",
+      "value": 0.05,
+      "beforeAfterMaxAbs": 3.452599048614502e-05,
+      "identityAfter": true
+    },
+    {
+      "effect": "breath",
+      "value": 0.1,
+      "beforeAfterMaxAbs": 0.0,
+      "identityAfter": false
+    },
+    {
+      "effect": "breath",
+      "value": 50,
+      "beforeAfterMaxAbs": 0.0,
+      "identityAfter": false
+    }
+  ],
+  "dynamicZeroScalarRuns": true,
+  "selectionNullLowStrengthIdentity": true,
+  "negativeMetadata": [
+    {
+      "case": "revision3",
+      "error": "processing.pitchBackendMismatch"
+    },
+    {
+      "case": "hash",
+      "error": "processing.pitchBackendMismatch"
+    },
+    {
+      "case": "missing",
+      "error": "processing.pitchBackendUnavailable"
+    }
+  ]
+}

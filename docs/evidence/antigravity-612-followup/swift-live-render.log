@@ -1,0 +1,46 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 1] AudioStudioAppTests-product
+[2 / 7] StudioUITests-product
+[4 / 9] StudioUITests-product
+[7 / 10] StudioUITests-product
+[9 / 13] StudioUITests-product
+[11 / 13] StudioUITests-product
+Build complete! (2,48 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:55:26.008.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:55:26.009.
+Test Suite 'FollowupUIBoundaryTests' started at 2026-12-18 12:55:26.009.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testBackdropAndEscapeShareIntentLockWithoutDiscardingDraft]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testBackdropAndEscapeShareIntentLockWithoutDiscardingDraft]' passed (0.001 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testInvalidAutomationNeverBecomesAValidZeroPoint]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testInvalidAutomationNeverBecomesAValidZeroPoint]' passed (0.002 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testLiveEQShowsFifthBandAndRetainsDisabledBandData]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testLiveEQShowsFifthBandAndRetainsDisabledBandData]' passed (0.865 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testNewErrorsAndScopedLiveLabelsTranslateInBothLanguages]' passed (0.000 seconds).
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testTimelineProjectionUsesOffsetZoomAndSelectionBounds]' started.
+Test Case '-[StudioUITests.FollowupUIBoundaryTests testTimelineProjectionUsesOffsetZoomAndSelectionBounds]' passed (0.000 seconds).
+Test Suite 'FollowupUIBoundaryTests' passed at 2026-12-18 12:55:26.878.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.868 (0.869) seconds
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:55:26.878.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.868 (0.869) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:55:26.878.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.868 (0.870) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:55:26.979.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:55:26.980.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:55:26.980.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:55:26.980.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:55:27.077.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:55:27.078.
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 12:55:27.078.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:55:27.078.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:55:27.174.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:55:27.175.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:55:27.175.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:55:27.175.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

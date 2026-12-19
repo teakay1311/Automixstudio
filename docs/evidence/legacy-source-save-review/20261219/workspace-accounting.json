@@ -1,0 +1,1064 @@
+[
+  {
+    "path": "AudioEngine/ai_adapters.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/decision.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/dsp.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/exporter.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/graph.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/io_engine.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/mixer.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/plugin_probe.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/snapshot_renderer.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/worker_main.py",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/AudioStudioApp.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/AudioStudioApp/StudioBackendController.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Audio/AudioPlayerService.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ModelManager.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/NativeEffectState.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "reason": "Reviewed latest approved delta and required context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingExportCoordinator.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProcessingJobs.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/ProjectSnapshot.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/QueueManager.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/RoutingGraph.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/RuntimeLocator.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Core/SecurityBookmarkStore.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/AudioEngineBridge.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "reason": "Reviewed latest approved delta and required context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/IPC/IPCCommandRouter.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginCoordinator.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginvalAdapter.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/AssetMutations.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/CacheCleanup.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/ProjectPresets.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/RenderJobs.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Storage/StorageMove.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioButton.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Primitives/StudioControlRow.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Shell/StudioSidebarView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioDesignSystem/Tokens/StudioLocalization.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "reason": "Reviewed latest approved delta and required context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/StudioUIState.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "reason": "Reviewed latest approved delta and required context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/ArtboardRendererView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/MasteringWorkspaceView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/QueueWorkspaceView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/RefineWorkspaceView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TimelineWorkspaceView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/CoreFlows/TrackInspectorView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/CustomDialogsPartB.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/ModalBackdropContainer.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Dialogs/StructuredDialogView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Effects/EffectEditorView.swift",
+    "status": "modified",
+    "review_status": "reviewed",
+    "reason": "Reviewed latest approved delta and required context"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginExtraViews.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/Plugin/PluginInteractiveModalsView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioScreens/Settings/SettingsWorkspaceView.swift",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "NativeWorkers/PluginWorker/src/main.cpp",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_commands.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_domain.schema.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_ipc_request.schema.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_ipc_response.schema.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "Plugin_Engine/contracts/plugin_worker_response.schema.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "contracts/domain.schema.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "contracts/ipc_commands.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "contracts/ipc_request.schema.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "contracts/ipc_response.schema.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "registries/dsp_parameters.json",
+    "status": "modified",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioEngine/pitch_time.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioBackend/Plugin/PluginInventoryCursor.swift",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/FollowupInput.swift",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "AudioStudioUI/Sources/StudioFixtures/TimelineProjection.swift",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "NativeWorkers/build_pitch_time.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/acceptance-summary.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/baseline.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/package-manifest.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/package-probe.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/package-startup.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/probe_package.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-followup/scope-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/SHA256SUMS",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/automation-repro.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/coverage.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/downmix-repro.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/dsp-repro.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/findings.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/io_before.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/preview.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/probe_automation.swift",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/probe_downmix.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/probe_dsp.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/production-hashes.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/rules.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/source-integrity.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review-round2/summary.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review/coverage.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review/preview.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review/rules.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-612-review/workspace-before.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/baseline-manifest.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/execution.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/render-smoke-final/ocr.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/render-smoke-red/ocr.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/scope-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-fixes/20261219/summary.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/LegacySourceProbe.swift",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/checklist.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/coverage.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/execution.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/findings.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/json-review.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/legacy-baseline-analysis.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/legacy-source-result.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/linked-module-hashes.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/preview.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/read-only-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/render-smoke/ocr.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/rules.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/scope.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/source-audio-impact.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/antigravity-residual-review/20261219/source_audio_impact.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/M7ExportProbe.swift",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/M7Probe.swift",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/SHA256SUMS",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/UIProbe.swift",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/after-downmix.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/baseline.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/before-downmix.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/check_static.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/m7-result.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/native-fixture-manifest.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-manifest.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-probe.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-signature.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/package-startup.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/performance.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/performance.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/probe_package.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/qa-cleanup.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/scope-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/static-compatibility.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/summary.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-fixes-2026-12-18/ui-result.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/SHA256SUMS",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/coverage.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/execution.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/findings.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/independent-results.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/independent_probe.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/package-and-db-current.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/preview.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/prior-evidence-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/rules.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/scope-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/f1f4-review-2026-12-18/summary.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/legacy-source-save-fix/20261219/baseline-sha256.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/legacy-source-save-fix/20261219/legacy-save-matrix.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/legacy-source-save-fix/20261219/verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/R1RuntimeProbe.swift",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/SHA256SUMS",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/baseline.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/execution.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/package-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/probe_r1_runtime.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-python.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/runtime-swift-negative.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/scope-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/smoke-postconditions.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/summary.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-fixes/20261218/verify_smoke.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/SHA256SUMS",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/coverage.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/execution.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/findings.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/independent-current.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/independent_review.py",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/package-db-current.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/packaged-python-current.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/packaged-swift-negative-current.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/preview.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/prior-evidence-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/rules.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/scope-verification.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "docs/evidence/r1-bypass-review/20261218/summary.json",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  },
+  {
+    "path": "licenses/rubberband/COPYING",
+    "status": "added",
+    "review_status": "skipped",
+    "reason": "Outside the latest approved legacy-source Save patch: earlier dirty-workspace change or generated/archived evidence; not a whole-workspace review"
+  }
+]

@@ -1,0 +1,9 @@
+warning: /Users/teakay/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+warning: /Users/teakay/Library/Caches/org.swift.swiftpm is not accessible or not writable, disabling user-level cache features.
+warning: 'audiostudioui': failed storing manifest for 'audiostudioui' in cache: attempt to write a readonly database
+Building for debugging...
+[Pre-planning 1 / 181]
+[Planning deferred tasks]
+[2 / 11] StudioBackend
+Build complete! (0,63 giây)

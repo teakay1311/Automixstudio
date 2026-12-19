@@ -1,0 +1,6 @@
+......................................Note: Illegal Audio-MPEG-Header 0x00000000 at offset 9.
+Note: Trying to resync...
+Note: Hit end of (available) data during resync.
+...........{'breathMaximumGainStep': 0.0007724165916442871}
+....
+53 passed in 1.16s

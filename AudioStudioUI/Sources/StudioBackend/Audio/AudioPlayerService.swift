@@ -131,6 +131,9 @@ public final class AudioPlayerService {
     private var currentFrameOffset: AVAudioFramePosition = 0
     private var meterTapInstalled = false
     private var selectionRange: ClosedRange<AVAudioFramePosition>?
+    #if DEBUG
+    package var timelineLoopForTesting: ClosedRange<Int64>? { selectionRange }
+    #endif
     private var requestedSelection: PlaybackSelection?
     private var finishExistingLoop = false
     private struct Preview {
@@ -890,11 +893,16 @@ public final class AudioPlayerService {
     // PCM here; only the timestamp and computed levels leave the callback.
     nonisolated static func meterTap(_ publish: @escaping @Sendable (Date, Double, Double) -> Void)
         -> @Sendable (AVAudioPCMBuffer, AVAudioTime) -> Void {
+        timedMeterTap { now, peak, rms, _ in publish(now, peak, rms) }
+    }
+
+    nonisolated static func timedMeterTap(_ publish: @escaping @Sendable (Date, Double, Double, Double) -> Void)
+        -> @Sendable (AVAudioPCMBuffer, AVAudioTime) -> Void {
         { @Sendable buffer, _ in
             guard let channelData = buffer.floatChannelData else { return }
             let frames = Int(buffer.frameLength)
             guard frames > 0 else { return }
-            let now = Date()
+            let now = Date(timeIntervalSinceReferenceDate: ProcessInfo.processInfo.systemUptime)
             var peak: Float = 0
             var sumSq: Double = 0
             let channels = Int(buffer.format.channelCount)
@@ -909,7 +917,7 @@ public final class AudioPlayerService {
             let rms = sqrt(sumSq / Double(frames * max(1, channels)))
             let peakDB = 20.0 * log10(max(Double(peak), 1e-6))
             let rmsDB = 20.0 * log10(max(rms, 1e-6))
-            publish(now, peakDB, rmsDB)
+            publish(now, peakDB, rmsDB, Double(frames) / max(8000, buffer.format.sampleRate))
         }
     }
 
@@ -917,16 +925,15 @@ public final class AudioPlayerService {
         guard !meterTapInstalled else { return }
         let format = engine.mainMixerNode.outputFormat(forBus: 0)
         let bufferFrames = AVAudioFrameCount(max(256, currentBufferFrames))
-        let expectedInterval = max(0.01, Double(bufferFrames) / max(8000.0, format.sampleRate))
-        lastMeterTapTime = Date()
+        lastMeterTapTime = nil
         lastMeterEmitTime = nil
         meterTapInstalled = true
         let generation = tapGeneration
-        let tap = Self.meterTap { @Sendable [weak self] now, peakDB, rmsDB in
+        let tap = Self.timedMeterTap { @Sendable [weak self] now, peakDB, rmsDB, actualInterval in
             Task { @MainActor [weak self] in
                 guard let self, self.isPlaying, self.tapGeneration == generation else { return }
-                if let prev = self.lastMeterTapTime, now.timeIntervalSince(prev) > expectedInterval * 3.0 {
-                    _ = self.reportUnderrun(at: now)
+                if !self.engine.isInManualRenderingMode, let prev = self.lastMeterTapTime, now.timeIntervalSince(prev) > max(0.01, actualInterval) * 3.0 {
+                    _ = self.reportUnderrun(at: Date())
                     // Adaptive buffer changes can replace this tap synchronously.
                     guard self.tapGeneration == generation else { return }
                 }

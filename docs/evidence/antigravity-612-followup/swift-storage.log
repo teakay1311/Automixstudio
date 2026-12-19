@@ -1,0 +1,140 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[2 / 6] StudioBackend
+[3 / 7] StudioBackend
+[8 / 12] AudioStudioApp
+[9 / 13] AudioStudioApp
+[13 / 16] AudioStudioApp-product
+[14 / 17] AudioStudioApp-product
+[17 / 20] StudioBackend
+[21 / 24] StudioBackend
+[23 / 27] AudioStudioApp
+[26 / 29] AudioStudioApp
+[31 / 34] AudioStudioApp-product
+[33 / 37] AudioStudioApp-product
+[36 / 39] AudioStudioAppTests-product
+[42 / 45] AudioStudioAppTests-product
+[44 / 45] AudioStudioAppTests-product
+[50 / 55] StudioBackendTests-product
+[61 / 66] StudioBackendTests-product
+[62 / 66] StudioBackendTests-product
+[64 / 67] StudioBackendTests-product
+[66 / 70] StudioBackendTests-product
+Build complete! (80,12 giây)
+Test Suite 'Selected tests' started at 2026-12-18 12:18:42.421.
+Test Suite 'StudioUITests.xctest' started at 2026-12-18 12:18:42.422.
+Test Suite 'StudioUITests.xctest' passed at 2026-12-18 12:18:42.422.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:18:42.422.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:18:42.514.
+Test Suite 'StudioSnapshotTests.xctest' started at 2026-12-18 12:18:42.515.
+Test Suite 'StudioSnapshotTests.xctest' passed at 2026-12-18 12:18:42.515.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:18:42.515.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:18:42.588.
+Test Suite 'StudioBackendTests.xctest' started at 2026-12-18 12:18:42.588.
+Test Suite 'AntigravityRemediationTests' started at 2026-12-18 12:18:42.588.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupPresetImportDropsLegacyAliasesForForeignEffects]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupPresetImportDropsLegacyAliasesForForeignEffects]' passed (0.628 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupQueueCASRejectsStaleReviewWithoutCreatingJobs]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupQueueCASRejectsStaleReviewWithoutCreatingJobs]' passed (1.108 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupRecoveryMaterializesClaimAndDoesNotRepeatTerminalCancellation]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupRecoveryMaterializesClaimAndDoesNotRepeatTerminalCancellation]' passed (0.134 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupRegionUsesSQLRateAndOffsetWithoutDocumentSampleRate]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupRegionUsesSQLRateAndOffsetWithoutDocumentSampleRate]' passed (0.963 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupTerminalCancellationsDoNotStarveRecoveryLimit]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testFollowupTerminalCancellationsDoNotStarveRecoveryLimit]' passed (0.137 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR01FallbackCreatesNewStereoAttemptWithoutMutatingIntentOrParentSnapshot]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR01FallbackCreatesNewStereoAttemptWithoutMutatingIntentOrParentSnapshot]' passed (1.203 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR01LegacyFallbackReadIsPureAndRevisionStable]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR01LegacyFallbackReadIsPureAndRevisionStable]' passed (0.226 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR02RequiredPluginCancellationScopesThroughSnapshotsAndReplays]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR02RequiredPluginCancellationScopesThroughSnapshotsAndReplays]' passed (0.163 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR03StorageCollisionAndActiveLeaseLeaveSettingsUnchanged]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR03StorageCollisionAndActiveLeaseLeaveSettingsUnchanged]' passed (0.161 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR03StorageMoveVerifiesFilesCommitsRootAndKeepsOldRoot]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR03StorageMoveVerifiesFilesCommitsRootAndKeepsOldRoot]' passed (0.232 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR04NotificationPersistsDeduplicatesAndSurvivesReopen]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR04NotificationPersistsDeduplicatesAndSurvivesReopen]' passed (0.093 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR08UndoKeepsCurrentConsentAndCopyDropsHistoricalLedger]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR08UndoKeepsCurrentConsentAndCopyDropsHistoricalLedger]' passed (0.129 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR12CanonicalStateIdentityReusesLegacyArtifactWithoutRewritingIt]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR12CanonicalStateIdentityReusesLegacyArtifactWithoutRewritingIt]' passed (0.093 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR21FailedAndCancelledCheckpointsCreateNewAttemptWhilePausedResumesInPlace]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR21FailedAndCancelledCheckpointsCreateNewAttemptWhilePausedResumesInPlace]' passed (1.124 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR22PreviewLeaseProtectsPlaybackAndCleanupRetainsUnknownFolders]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR22PreviewLeaseProtectsPlaybackAndCleanupRetainsUnknownFolders]' passed (0.130 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR22PreviewLinkedAsSourceCannotBeEvicted]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR22PreviewLinkedAsSourceCannotBeEvicted]' passed (0.128 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24AtomicPublicationCommitsTerminalBeforeLateCancel]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24AtomicPublicationCommitsTerminalBeforeLateCancel]' passed (0.134 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24CancelBeforePublicationWinsAndIsDurable]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24CancelBeforePublicationWinsAndIsDurable]' passed (0.134 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24RecoveryDoesNotReencodeOrDeleteJournalPaths]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24RecoveryDoesNotReencodeOrDeleteJournalPaths]' passed (0.127 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24RetryKeepsSessionOwnershipAndParentHistory]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR24RetryKeepsSessionOwnershipAndParentHistory]' passed (0.125 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR25CompositeCursorDoesNotDropEqualQueueOrders]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR25CompositeCursorDoesNotDropEqualQueueOrders]' passed (0.092 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26AutoExportBindsTheActualVersionRunsOnceAndPreservesFailedOutputHistory]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26AutoExportBindsTheActualVersionRunsOnceAndPreservesFailedOutputHistory]' passed (0.126 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26CanonicalPresetImportDropsPermissionsAndForeignOwnership]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26CanonicalPresetImportDropsPermissionsAndForeignOwnership]' passed (0.295 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26QueueEditPreservesFrozenSourcesAndDoesNotWriteProjectOrSettings]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR26QueueEditPreservesFrozenSourcesAndDoesNotWriteProjectOrSettings]' passed (1.109 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR33NestedRegionValidationRejectsMalformedValues]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR33NestedRegionValidationRejectsMalformedValues]' passed (0.036 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR33OutOfTrackRegionIsRejectedBeforeCreatingEffect]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR33OutOfTrackRegionIsRejectedBeforeCreatingEffect]' passed (0.909 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR34RejectsUnknownAndTerminalSelfTransitionsButKeepsInstanceCleanup]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR34RejectsUnknownAndTerminalSelfTransitionsButKeepsInstanceCleanup]' passed (0.001 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR35aSettingsRepairPreservesRootsAndRevision]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR35aSettingsRepairPreservesRootsAndRevision]' passed (0.162 seconds).
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR35BundleIdentityDetectsSameLengthEditWithRestoredMtime]' started.
+Test Case '-[StudioBackendTests.AntigravityRemediationTests testR35BundleIdentityDetectsSameLengthEditWithRestoredMtime]' passed (0.002 seconds).
+Test Suite 'AntigravityRemediationTests' passed at 2026-12-18 12:18:52.498.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 9.906 (9.909) seconds
+Test Suite 'CacheCleanupRegressionTests' started at 2026-12-18 12:18:52.498.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCachePromotedToLinkedSourceIsPreservedWithItsMetadata]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCachePromotedToLinkedSourceIsPreservedWithItsMetadata]' passed (0.126 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCleanupRemovesTheManagedRelativeFileAndReportsActualFreedBytes]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testCleanupRemovesTheManagedRelativeFileAndReportsActualFreedBytes]' passed (0.010 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testInterruptedUnlinkLedgerRecoversWithoutDoubleCountingOrDeletingRecreatedArtifact]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testInterruptedUnlinkLedgerRecoversWithoutDoubleCountingOrDeletingRecreatedArtifact]' passed (0.032 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSharedCacheArtifactIsCountedOnceAndAnyLiveReferenceProtectsIt]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSharedCacheArtifactIsCountedOnceAndAnyLiveReferenceProtectsIt]' passed (0.018 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSQLFailurePreservesFileAndMetadataAndMissingFileDoesNotReportFreedSpace]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testSQLFailurePreservesFileAndMetadataAndMissingFileDoesNotReportFreedSpace]' passed (0.009 seconds).
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testUnsafeArtifactLocatorCannotUnlinkAFileOutsideManagedStorage]' started.
+Test Case '-[StudioBackendTests.CacheCleanupRegressionTests testUnsafeArtifactLocatorCannotUnlinkAFileOutsideManagedStorage]' passed (0.008 seconds).
+Test Suite 'CacheCleanupRegressionTests' passed at 2026-12-18 12:18:52.702.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.204 (0.204) seconds
+Test Suite 'Followup612Tests' started at 2026-12-18 12:18:52.702.
+Test Case '-[StudioBackendTests.Followup612Tests testInventoryCursorRoundTripAndMalformedInput]' started.
+Test Case '-[StudioBackendTests.Followup612Tests testInventoryCursorRoundTripAndMalformedInput]' passed (0.000 seconds).
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' started.
+Test Case '-[StudioBackendTests.Followup612Tests testSchedulerRecoveryFailureReleasesOwnershipAndCanRetry]' passed (0.013 seconds).
+Test Suite 'Followup612Tests' passed at 2026-12-18 12:18:52.715.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.013 (0.013) seconds
+Test Suite 'PluginvalExecutionTests' started at 2026-12-18 12:18:52.715.
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB06PinnedValidatorRejectsMissingPluginWithoutCLIParseError]' started.
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB06PinnedValidatorRejectsMissingPluginWithoutCLIParseError]' passed (0.782 seconds).
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB29CancelledValidationReapsItsProcess]' started.
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB29CancelledValidationReapsItsProcess]' passed (30.148 seconds).
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB29LargeOutputDoesNotBlockValidation]' started.
+Test Case '-[StudioBackendTests.PluginvalExecutionTests testB29LargeOutputDoesNotBlockValidation]' passed (0.069 seconds).
+Test Suite 'PluginvalExecutionTests' passed at 2026-12-18 12:19:23.715.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 30.999 (31.000) seconds
+Test Suite 'StudioBackendTests.xctest' passed at 2026-12-18 12:19:23.715.
+	 Executed 40 tests, with 0 failures (0 unexpected) in 41.122 (41.127) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:19:23.715.
+	 Executed 40 tests, with 0 failures (0 unexpected) in 41.122 (41.127) seconds
+Test Suite 'Selected tests' started at 2026-12-18 12:19:23.819.
+Test Suite 'AudioStudioAppTests.xctest' started at 2026-12-18 12:19:23.820.
+Test Suite 'AudioStudioAppTests.xctest' passed at 2026-12-18 12:19:23.820.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 12:19:23.820.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

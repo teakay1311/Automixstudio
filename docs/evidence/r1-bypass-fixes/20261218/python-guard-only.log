@@ -1,0 +1,88 @@
+..........FF......................                                       [100%]
+=================================== FAILURES ===================================
+_ test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.09999999999999998-noise_reduction-noise_reduction.strength] _
+
+kind = 'noise_reduction', param = 'noise_reduction.strength'
+value = np.float64(0.09999999999999998)
+
+    @pytest.mark.parametrize("kind,param", [
+        ("noise_reduction", "noise_reduction.strength"), ("breath", "breath.amount"),
+    ])
+    @pytest.mark.parametrize("value", [0., .0005, .001, .05, .099,
+        np.nextafter(np.nextafter(.1, 0.), 0.), np.nextafter(.1, 0.),
+        .1, np.nextafter(.1, np.inf), .101, 50.])
+    def test_r1_scalar_and_constant_lane_keep_percentage_bypass(kind, param, value):
+        pcm = source(kind, seconds=.5)
+        params = {param: value, kind+(".reduction" if kind == "noise_reduction" else ".range"): 12}
+        effect = node(kind, params)
+        static, latency = apply_effect(kind, pcm, 48000, params, mode="manual")
+        curve = lane(kind, param, [value, value], pcm.shape[1])
+        curve["points"][0]["frame"] = 100  # Constant extrapolation before the first point.
+        automated = render(pcm, 48000, effect, [curve])
+        assert latency == 0 and static.shape == pcm.shape
+        if value/100 < 1e-3:
+            np.testing.assert_array_equal(static, pcm)
+>           np.testing.assert_array_equal(automated, pcm)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 24000 / 24000 (100%)
+E           First 5 mismatches are at indices:
+E            [0, 0]: 0.01414346694946289 (ACTUAL), 0.014153586700558662 (DESIRED)
+E            [0, 1]: 0.019363481551408768 (ACTUAL), 0.019375242292881012 (DESIRED)
+E            [0, 2]: -0.01795673556625843 (ACTUAL), -0.017975477501749992 (DESIRED)
+E            [0, 3]: 0.012525036931037903 (ACTUAL), 0.012534117326140404 (DESIRED)
+E            [0, 4]: 0.030751820653676987 (ACTUAL), 0.030763475224375725 (DESIRED)
+E           Max absolute difference among violations: 6.7301095e-05
+E           Max relative difference among violations: 8.47593
+E            ACTUAL: array([[ 0.014143,  0.019363, -0.017957, ...,  0.033561,  0.017733,
+E                    0.026239]], shape=(1, 24000), dtype=float32)
+E            DESIRED: array([[ 0.014154,  0.019375, -0.017975, ...,  0.033589,  0.017747,
+E                    0.026254]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:225: AssertionError
+_ test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.09999999999999998-breath-breath.amount] _
+
+kind = 'breath', param = 'breath.amount'
+value = np.float64(0.09999999999999998)
+
+    @pytest.mark.parametrize("kind,param", [
+        ("noise_reduction", "noise_reduction.strength"), ("breath", "breath.amount"),
+    ])
+    @pytest.mark.parametrize("value", [0., .0005, .001, .05, .099,
+        np.nextafter(np.nextafter(.1, 0.), 0.), np.nextafter(.1, 0.),
+        .1, np.nextafter(.1, np.inf), .101, 50.])
+    def test_r1_scalar_and_constant_lane_keep_percentage_bypass(kind, param, value):
+        pcm = source(kind, seconds=.5)
+        params = {param: value, kind+(".reduction" if kind == "noise_reduction" else ".range"): 12}
+        effect = node(kind, params)
+        static, latency = apply_effect(kind, pcm, 48000, params, mode="manual")
+        curve = lane(kind, param, [value, value], pcm.shape[1])
+        curve["points"][0]["frame"] = 100  # Constant extrapolation before the first point.
+        automated = render(pcm, 48000, effect, [curve])
+        assert latency == 0 and static.shape == pcm.shape
+        if value/100 < 1e-3:
+            np.testing.assert_array_equal(static, pcm)
+>           np.testing.assert_array_equal(automated, pcm)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 23974 / 24000 (99.9%)
+E           First 5 mismatches are at indices:
+E            [0, 25]: -0.024379899725317955 (ACTUAL), -0.024379903450608253 (DESIRED)
+E            [0, 26]: 0.022525086998939514 (ACTUAL), 0.02252509444952011 (DESIRED)
+E            [0, 27]: -0.03992107883095741 (ACTUAL), -0.039921097457408905 (DESIRED)
+E            [0, 28]: 0.0009164719376713037 (ACTUAL), 0.0009164725197479129 (DESIRED)
+E            [0, 29]: 0.010246522724628448 (ACTUAL), 0.01024653110653162 (DESIRED)
+E           Max absolute difference among violations: 0.0001228
+E           Max relative difference among violations: 0.00138068
+E            ACTUAL: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                    0.001292]], shape=(1, 24000), dtype=float32)
+E            DESIRED: array([[ 0.005907, -0.001941, -0.021925, ..., -0.00293 , -0.016034,
+E                    0.001292]], shape=(1, 24000), dtype=float32)
+
+AudioEngine/tests/test_f1f4_regressions.py:225: AssertionError
+=========================== short test summary info ============================
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.09999999999999998-noise_reduction-noise_reduction.strength]
+FAILED AudioEngine/tests/test_f1f4_regressions.py::test_r1_scalar_and_constant_lane_keep_percentage_bypass[0.09999999999999998-breath-breath.amount]
+2 failed, 32 passed, 26 deselected in 0.75s

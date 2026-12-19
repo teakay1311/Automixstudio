@@ -185,8 +185,7 @@ private struct MainStudioRootView: View {
                 } else if state.activePluginModal != nil {
                     state.activePluginModal = nil
                 } else if state.activeDialog != nil {
-                    if state.activeDialog == .a31_track_classify { state.cancelRoleDraft() }
-                    else { state.activeDialog = nil }
+                    state.dismissActiveDialog()
                 }
             }
             .onAppear {
@@ -195,7 +194,7 @@ private struct MainStudioRootView: View {
                         guard event.keyCode == 49, event.modifierFlags.intersection(.deviceIndependentFlagsMask).isEmpty else {
                             return event
                         }
-                        if NSApp.keyWindow?.firstResponder is NSTextView {
+                        if state.activeDialog != nil || state.activePluginModal != nil || state.isDevSwitcherPresented || NSApp.keyWindow?.firstResponder is NSTextView {
                             return event
                         }
                         state.togglePlayback()
